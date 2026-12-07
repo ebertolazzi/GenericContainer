@@ -48,6 +48,8 @@
 #include <regex>
 #include <limits>
 #include <cstdlib>
+#include <string_view>
+#include <vector>
 
 #include "toml++/toml.hpp"
 
@@ -76,6 +78,107 @@ namespace GC_namespace
   //                         |_____|
   */
 
+  static bool fits_int32( std::int64_t const v )
+  {
+    return v >= numeric_limits<int32_t>::min() && v <= numeric_limits<int32_t>::max();
+  }
+
+  // The array stored under key, or nullptr if missing / not an array.
+  static toml::array const * get_array( toml::table const & t, std::string_view const key )
+  {
+    toml::node const * n{ t.get( key ) };
+    return n != nullptr ? n->as_array() : nullptr;
+  }
+
+  static bool get_dim( toml::table const & t, std::string_view const key, std::size_t & dim )
+  {
+    toml::node const * n{ t.get( key ) };
+    if ( n == nullptr || !n->is_integer() ) return false;
+    std::int64_t const v{ n->as_integer()->get() };
+    if ( v < 0 ) return false;
+    dim = static_cast<std::size_t>( v );
+    return true;
+  }
+
+  static bool array_to_reals( toml::array const & a, std::vector<double> & out )
+  {
+    out.clear();
+    out.reserve( a.size() );
+    for ( auto const & v : a )
+    {
+      if ( v.is_floating_point() ) out.push_back( v.as_floating_point()->get() );
+      else if ( v.is_integer() ) out.push_back( static_cast<double>( v.as_integer()->get() ) );
+      else return false;
+    }
+    return true;
+  }
+
+  // Decoder of the tables written by to_toml for matrices:
+  //   { "$mat_integer"|"$mat_long"|"$mat_real" = { $nrows, $ncols, $data } }
+  //   { "$mat_complex" = { $nrows, $ncols, $data_real, $data_imag } }
+  // data are stored in the matrix storage order (column-major).
+  // Returns false (leaving gc untouched) if the table is not a well formed matrix table.
+  static bool TOML_to_matrix( toml::table const & tbl, GenericContainer & gc )
+  {
+    if ( tbl.size() != 1 ) return false;
+    auto const it{ tbl.begin() };
+    std::string_view const tag{ it->first.str() };
+    toml::table const *    m{ it->second.as_table() };
+    if ( m == nullptr ) return false;
+    std::size_t nr{ 0 }, nc{ 0 };
+    if ( !get_dim( *m, "$nrows", nr ) || !get_dim( *m, "$ncols", nc ) ) return false;
+    if ( m->size() != ( tag == "$mat_complex" ? 4u : 3u ) ) return false;
+    if ( nc != 0 && nr > numeric_limits<std::size_t>::max() / nc ) return false;
+    std::size_t const N{ nr * nc };
+
+    if ( tag == "$mat_integer" || tag == "$mat_long" )
+    {
+      toml::array const * a{ get_array( *m, "$data" ) };
+      if ( a == nullptr || a->size() != N ) return false;
+      std::vector<std::int64_t> data;
+      data.reserve( N );
+      for ( auto const & v : *a )
+      {
+        if ( !v.is_integer() ) return false;
+        data.push_back( v.as_integer()->get() );
+      }
+      if ( tag == "$mat_integer" )
+      {
+        for ( auto const v : data )
+          if ( !fits_int32( v ) ) return false;
+        GC::mat_int_type & M{ gc.set_mat_int( nr, nc ) };
+        for ( std::size_t i{ 0 }; i < N; ++i ) M[i] = static_cast<std::int32_t>( data[i] );
+      }
+      else
+      {
+        GC::mat_long_type & M{ gc.set_mat_long( nr, nc ) };
+        for ( std::size_t i{ 0 }; i < N; ++i ) M[i] = data[i];
+      }
+      return true;
+    }
+    if ( tag == "$mat_real" )
+    {
+      toml::array const *   a{ get_array( *m, "$data" ) };
+      std::vector<double> data;
+      if ( a == nullptr || a->size() != N || !array_to_reals( *a, data ) ) return false;
+      GC::mat_real_type & M{ gc.set_mat_real( nr, nc ) };
+      for ( std::size_t i{ 0 }; i < N; ++i ) M[i] = data[i];
+      return true;
+    }
+    if ( tag == "$mat_complex" )
+    {
+      toml::array const * ar{ get_array( *m, "$data_real" ) };
+      toml::array const * ai{ get_array( *m, "$data_imag" ) };
+      std::vector<double> re, im;
+      if ( ar == nullptr || ai == nullptr || ar->size() != N || ai->size() != N ) return false;
+      if ( !array_to_reals( *ar, re ) || !array_to_reals( *ai, im ) ) return false;
+      GC::mat_complex_type & M{ gc.set_mat_complex( nr, nc ) };
+      for ( std::size_t i{ 0 }; i < N; ++i ) M[i] = GC::complex_type( re[i], im[i] );
+      return true;
+    }
+    return false;
+  }
+
   static bool TOML_to_GC( toml::node const & node, GenericContainer & gc )
   {
     // Controlla il tipo di nodo
@@ -85,7 +188,7 @@ namespace GC_namespace
     else if ( node.is_integer() )
     {
       std::int64_t tmp{ node.as_integer()->get() };
-      if ( tmp >= numeric_limits<int32_t>::min() && tmp <= numeric_limits<int32_t>::max() )
+      if ( fits_int32( tmp ) )
       {
         gc.set_int( std::int32_t( tmp ) );
       }
@@ -113,6 +216,10 @@ namespace GC_namespace
       std::ostringstream oss;
       oss << node.as_date_time()->get();
       gc["$date_time"] = oss.str();
+    }
+    else if ( node.is_table() && TOML_to_matrix( *node.as_table(), gc ) )
+    {
+      // matrix table written by to_toml: gc already set
     }
     else if ( node.is_table() )
     {
@@ -156,9 +263,21 @@ namespace GC_namespace
       }
       else if ( is_integer_array )
       {
-        GC::vec_int_type & V{ gc.set_vec_int() };
-        V.reserve( N );
-        for ( const auto & value : *ary ) V.emplace_back( value.as_integer()->get() );
+        bool all_int32{ true };
+        for ( const auto & value : *ary )
+          if ( !fits_int32( value.as_integer()->get() ) ) all_int32 = false;
+        if ( all_int32 )
+        {
+          GC::vec_int_type & V{ gc.set_vec_int() };
+          V.reserve( N );
+          for ( const auto & value : *ary ) V.emplace_back( static_cast<std::int32_t>( value.as_integer()->get() ) );
+        }
+        else
+        {
+          GC::vec_long_type & V{ gc.set_vec_long() };
+          V.reserve( N );
+          for ( const auto & value : *ary ) V.emplace_back( value.as_integer()->get() );
+        }
       }
       else if ( is_float_array )
       {

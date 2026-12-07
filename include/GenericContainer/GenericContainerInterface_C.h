@@ -35,6 +35,13 @@
 extern "C" {
 #endif
 
+//! \note No C++ exception crosses this interface. Functions returning an error
+//! code report failures (wrong type, negative size or index, NULL argument, ...)
+//! with a nonzero code (GENERIC_CONTAINER_NO_DATA for caught errors) and print the
+//! message on stderr. Getters report a failure by returning a neutral value: 0 for
+//! integers and booleans, NaN for reals and for both parts of a complex, "" for
+//! strings. Getters never modify the container.
+//!
 //! \enum GC_ErrorCodes
 //! \brief Error codes returned by the GenericContainer functions.
 enum {
@@ -88,37 +95,37 @@ int GC_fill_for_test( char const id[] );
 //! \brief Move the head pointer up one level in the GenericContainer.
 //! \return Error code: 0 = OK.
 //!
-int GC_pop_head();
+int GC_pop_head( void );
 
 //!
 //! \brief Reset the head pointer to the first level in the GenericContainer.
 //! \return Error code: 0 = OK.
 //!
-int GC_reset_head();
+int GC_reset_head( void );
 
 //!
 //! \brief Dump the contents of the current GenericContainer.
 //! \return Error code: 0 = OK.
 //!
-int GC_dump();
+int GC_dump( void );
 
 //!
 //! \brief Print the content types of the current GenericContainer.
 //! \return Error code: 0 = OK.
 //!
-int GC_print_content_types();
+int GC_print_content_types( void );
 
 //!
 //! \brief Retrieve the type of the current element pointed by the head in the GenericContainer.
 //! \return Error code: 0 = OK.
 //!
-int GC_get_type();
+int GC_get_type( void );
 
 //!
 //! \brief Retrieve the name of the type of the current element in the GenericContainer.
 //! \return The type name as a string.
 //!
-char const * GC_get_type_name();
+char const * GC_get_type_name( void );
 
 //!
 //! \brief Get a pointer to the internal memory of the GenericContainer object.
@@ -212,7 +219,7 @@ int GC_set_string( char const a[] );
 //!
 //! \return The boolean value (as integer, 0 = false, 1 = true).
 //!
-int GC_get_bool();
+int GC_get_bool( void );
 
 //!
 //! \brief Retrieve the integer value from the current element of the `GenericContainer`.
@@ -223,7 +230,7 @@ int GC_get_bool();
 //!
 //! \return The integer value.
 //!
-int GC_get_int();
+int GC_get_int( void );
 
 //!
 //! \brief Retrieve the long integer value from the current element of the `GenericContainer`.
@@ -234,7 +241,7 @@ int GC_get_int();
 //!
 //! \return The long integer value.
 //!
-long GC_get_long();
+long GC_get_long( void );
 
 //!
 //! \brief Retrieve the real number value from the current element of the `GenericContainer`.
@@ -245,7 +252,7 @@ long GC_get_long();
 //!
 //! \return The floating-point value.
 //!
-double GC_get_real();
+double GC_get_real( void );
 
 //!
 //! \brief Retrieve the complex number from the current element of the `GenericContainer`.
@@ -256,7 +263,7 @@ double GC_get_real();
 //!
 //! \return The complex number value as `c_complex_type`.
 //!
-c_complex_type GC_get_complex();
+c_complex_type GC_get_complex( void );
 
 //!
 //! \brief Retrieve the real part of a complex number from the current element of the `GenericContainer`.
@@ -267,7 +274,7 @@ c_complex_type GC_get_complex();
 //!
 //! \return The real part of the complex number.
 //!
-double GC_get_complex_re();
+double GC_get_complex_re( void );
 
 //!
 //! \brief Retrieve the imaginary part of a complex number from the current element of the `GenericContainer`.
@@ -278,7 +285,7 @@ double GC_get_complex_re();
 //!
 //! \return The imaginary part of the complex number.
 //!
-double GC_get_complex_im();
+double GC_get_complex_im( void );
 
 //!
 //! \brief Retrieve the string from the current element of the `GenericContainer`.
@@ -289,7 +296,7 @@ double GC_get_complex_im();
 //!
 //! \return The C-string (null-terminated).
 //!
-char const * GC_get_string();
+char const * GC_get_string( void );
 
 // -----------------------------------------------------------------------------
 
@@ -537,7 +544,7 @@ double GC_get_complex_imag_at_coor( int i, int j );
 //!
 //! \return Error code: 0 = OK, other values indicate failure.
 //!
-int GC_set_empty_vector_of_bool();
+int GC_set_empty_vector_of_bool( void );
 
 //!
 //! \brief Initialize the current element of the `GenericContainer` to an empty vector of integers.
@@ -547,7 +554,7 @@ int GC_set_empty_vector_of_bool();
 //!
 //! \return Error code: 0 = OK, other values indicate failure.
 //!
-int GC_set_empty_vector_of_int();
+int GC_set_empty_vector_of_int( void );
 
 //!
 //! \brief Initialize the current element of the `GenericContainer` to an empty vector of real numbers.
@@ -557,7 +564,7 @@ int GC_set_empty_vector_of_int();
 //!
 //! \return Error code: 0 = OK, other values indicate failure.
 //!
-int GC_set_empty_vector_of_real();
+int GC_set_empty_vector_of_real( void );
 
 //!
 //! \brief Initialize the current element of the `GenericContainer` to an empty vector of complex numbers.
@@ -567,7 +574,7 @@ int GC_set_empty_vector_of_real();
 //!
 //! \return Error code: 0 = OK, other values indicate failure.
 //!
-int GC_set_empty_vector_of_complex();
+int GC_set_empty_vector_of_complex( void );
 
 //!
 //! \brief Initialize the current element of the `GenericContainer` to an empty vector of strings.
@@ -577,7 +584,7 @@ int GC_set_empty_vector_of_complex();
 //!
 //! \return Error code: 0 = OK, other values indicate failure.
 //!
-int GC_set_empty_vector_of_string();
+int GC_set_empty_vector_of_string( void );
 
 // -----------------------------------------------------------------------------
 
@@ -669,7 +676,7 @@ int GC_set_vector( int nelem );
 //!
 //! \return Error code: 0 = OK, other values indicate failure.
 //!
-int GC_set_empty_vector();
+int GC_set_empty_vector( void );
 
 //!
 //! \brief Retrieve the number of elements in the current vector of the `GenericContainer`.
@@ -680,7 +687,7 @@ int GC_set_empty_vector();
 //!
 //! \return The number of elements in the current vector, or an error code.
 //!
-int GC_get_vector_size();
+int GC_get_vector_size( void );
 
 //!
 //! \brief Retrieve the number of rows in the current matrix of the `GenericContainer`.
@@ -691,7 +698,7 @@ int GC_get_vector_size();
 //!
 //! \return The number of rows in the current matrix, or an error code.
 //!
-int GC_get_matrix_num_rows();
+int GC_get_matrix_num_rows( void );
 
 //!
 //! \brief Retrieve the number of columns in the current matrix of the `GenericContainer`.
@@ -702,7 +709,7 @@ int GC_get_matrix_num_rows();
 //!
 //! \return The number of columns in the current matrix, or an error code.
 //!
-int GC_get_matrix_num_cols();
+int GC_get_matrix_num_cols( void );
 
 //!
 //! \brief Set the insertion point in the current vector of the `GenericContainer`.
@@ -727,7 +734,7 @@ int GC_push_vector_position( int pos );
 //!
 //! \return Error code: 0 = OK, other values indicate failure.
 //!
-int GC_set_map();
+int GC_set_map( void );
 
 //!
 //! \brief Initialize the current element as a map key in the `GenericContainer`.
@@ -738,7 +745,7 @@ int GC_set_map();
 //!
 //! \return Error code: 0 = OK, other values indicate failure.
 //!
-int GC_init_map_key();
+int GC_init_map_key( void );
 
 //!
 //! \brief Retrieve the key of the next element in a map from the `GenericContainer`.

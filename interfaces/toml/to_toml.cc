@@ -120,7 +120,12 @@ namespace GC_namespace
       case GC_type::VECTOR:
       {
         DEF_UNIQUE( toml::array );
-        for ( auto vi : gc.get_vector() ) node->as_array()->push_back( std::move( *GC_to_TOML( vi ) ) );
+        for ( auto const & vi : gc.get_vector() )
+        {
+          // TOML has no null: NOTYPE elements are skipped
+          std::unique_ptr<toml::node> child{ GC_to_TOML( vi ) };
+          if ( child ) node->as_array()->push_back( std::move( *child ) );
+        }
         return node;
       }
       case GC_type::MAP:
@@ -128,7 +133,9 @@ namespace GC_namespace
         DEF_UNIQUE( toml::table );
         for ( auto const & im : gc.get_map() )
         {
-          node->as_table()->insert( im.first, std::move( *GC_to_TOML( im.second ) ) );
+          // TOML has no null: NOTYPE values are skipped
+          std::unique_ptr<toml::node> child{ GC_to_TOML( im.second ) };
+          if ( child ) node->as_table()->insert( im.first, std::move( *child ) );
         }
         return node;
       }
@@ -168,7 +175,7 @@ namespace GC_namespace
         mat_real.insert( "$ncols", static_cast<int64_t>( gc.num_cols() ) );
         mat_real.insert( "$data", data );
         DEF_UNIQUE( toml::table );
-        node->as_table()->insert( "$mat_long", std::move( mat_real ) );
+        node->as_table()->insert( "$mat_real", std::move( mat_real ) );
         return node;
       }
       case GC_type::MAT_COMPLEX:
@@ -184,7 +191,7 @@ namespace GC_namespace
         mat_complex.insert( "$data_real", data_real );
         mat_complex.insert( "$data_imag", data_imag );
         DEF_UNIQUE( toml::table );
-        node->as_table()->insert( "$mat_long", std::move( mat_complex ) );
+        node->as_table()->insert( "$mat_complex", std::move( mat_complex ) );
         return node;
       }
       case GC_type::POINTER:
@@ -215,8 +222,9 @@ namespace GC_namespace
     try
     {
       // deserialize the loaded file contents.
+      // an empty (NOTYPE) container has no TOML representation: write nothing
       std::unique_ptr<toml::node> root{ GC_to_TOML( *this ) };
-      if ( ok ) stream << toml::toml_formatter( *root );
+      if ( root ) stream << toml::toml_formatter( *root );
     }
     catch ( std::exception const & e )
     {

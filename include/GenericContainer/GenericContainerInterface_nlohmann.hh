@@ -29,6 +29,8 @@
 #include <cstdint>
 #include <limits>
 #include <sstream>
+#include <stdexcept>
+#include <string>
 #include <utility>
 
 //!
@@ -186,22 +188,31 @@ namespace nlohmann
       else if ( j.is_boolean() ) { gc = j.get<bool>(); }
       else if ( j.is_number_integer() )
       {
+        // nlohmann stores every non-negative integer literal as unsigned, so the
+        // representation must be chosen by value (signed ranges), never by the
+        // unsigned type: values in (INT32_MAX, UINT32_MAX] must not wrap.
+        using int_type  = GenericContainer::int_type;
+        using long_type = GenericContainer::long_type;
         if ( j.is_number_unsigned() )
         {
           auto const v{ j.get<std::uint64_t>() };
-          if ( v <= static_cast<std::uint64_t>( std::numeric_limits<GenericContainer::uint_type>::max() ) )
-            gc = static_cast<GenericContainer::uint_type>( v );
+          if ( v <= static_cast<std::uint64_t>( std::numeric_limits<int_type>::max() ) )
+            gc.set_int( static_cast<int_type>( v ) );
+          else if ( v <= static_cast<std::uint64_t>( std::numeric_limits<long_type>::max() ) )
+            gc.set_long( static_cast<long_type>( v ) );
           else
-            gc = static_cast<GenericContainer::ulong_type>( v );
+            // No signed type can hold it and a real would silently lose digits.
+            throw std::out_of_range( "GenericContainer from_json: integer " + std::to_string( v ) +
+                                     " exceeds the 64-bit signed range" );
         }
         else
         {
           auto const v{ j.get<std::int64_t>() };
-          if ( v >= std::numeric_limits<GenericContainer::int_type>::min() &&
-               v <= std::numeric_limits<GenericContainer::int_type>::max() )
-            gc = static_cast<GenericContainer::int_type>( v );
+          if ( v >= static_cast<std::int64_t>( std::numeric_limits<int_type>::min() ) &&
+               v <= static_cast<std::int64_t>( std::numeric_limits<int_type>::max() ) )
+            gc.set_int( static_cast<int_type>( v ) );
           else
-            gc = static_cast<GenericContainer::long_type>( v );
+            gc.set_long( static_cast<long_type>( v ) );
         }
       }
       else if ( j.is_number_float() ) { gc = j.get<GenericContainer::real_type>(); }

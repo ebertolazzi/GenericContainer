@@ -124,6 +124,27 @@ namespace GC_namespace
       }
       case fkyaml::node_type::MAPPING:
       {
+        // `{ $complex: [ re, im ] }` is the representation written by to_yaml for complex numbers
+        if ( node.size() == 1 && node.contains( "$complex" ) )
+        {
+          fkyaml::node const & c{ node["$complex"] };
+          if ( c.is_sequence() && c.size() == 2 )
+          {
+            double part[2];
+            bool   numeric{ true };
+            for ( size_t k{ 0 }; k < 2; ++k )
+            {
+              if ( c[k].is_float_number() ) part[k] = c[k].get_value<double>();
+              else if ( c[k].is_integer() ) part[k] = static_cast<double>( c[k].get_value<std::int64_t>() );
+              else numeric = false;
+            }
+            if ( numeric )
+            {
+              gc.set_complex( part[0], part[1] );
+              break;
+            }
+          }
+        }
         map_type & M{ gc.set_map() };
         for ( auto const it : node.map_items() )
         {
