@@ -49,15 +49,14 @@ namespace GC_namespace
     auto ends_with = []( string_view str, string_view suffix ) -> bool
     { return str.size() >= suffix.size() && str.compare( str.size() - suffix.size(), suffix.size(), suffix ) == 0; };
 
-    // Unlike the Yaml/Toml bridges (built as separate opt-in libraries,
-    // GenericContainer::Yaml / GenericContainer::Toml, so the core library
-    // stays self-contained and standalone-linkable), the JSON bridge
-    // (interfaces/json/GenericContainerJson.cc, nlohmann::json-backed) is
-    // compiled directly into this same core target whenever
-    // GENERIC_CONTAINER_ENABLE_JSON is ON (the default) -- see CMakeLists.txt.
-    // GENERIC_CONTAINER_HAS_JSON is defined precisely then, so calling
-    // from_json() here is safe: the symbol is guaranteed to be part of this
-    // same translation unit's library, never an external/optional one.
+    // The JSON, YAML and TOML bridges (interfaces/json, interfaces/yaml,
+    // interfaces/toml) are compiled directly into this same core target
+    // whenever GENERIC_CONTAINER_ENABLE_JSON / _YAML / _TOML are ON (the
+    // default) -- see CMakeLists.txt. GENERIC_CONTAINER_HAS_JSON / _YAML /
+    // _TOML are defined precisely then, so calling from_json(), from_yaml()
+    // or from_toml() here is safe: the symbol is guaranteed to be part of
+    // this same library. When a bridge is disabled the call fails with an
+    // explicit message instead of silently returning false.
     if ( ends_with( file_name, ".json" ) )
     {
 #ifdef GENERIC_CONTAINER_HAS_JSON
@@ -74,25 +73,36 @@ namespace GC_namespace
 #endif
     }
 
-    // from_yaml/from_toml ARE implemented, but as separate opt-in libraries
-    // (src_yaml_interface/, src_toml_interface/, built as GenericContainer::
-    // Yaml / GenericContainer::Toml -- see their CMakeLists.txt) rather than
-    // linked into this core library, precisely so the core stays a
-    // self-contained, standalone-linkable target (a shared build must
-    // resolve every symbol its object files reference at link time; calling
-    // through to a backend this library doesn't itself link would break
-    // that regardless of whether the branch is ever taken). Callers who
-    // need yaml/toml should link the relevant optional library and call
-    // gc.from_yaml()/gc.from_toml() directly instead of going through this
-    // extension-sniffing convenience dispatch.
-    if ( ends_with( file_name, ".yaml" ) || ends_with( file_name, ".yml" ) || ends_with( file_name, ".toml" ) )
+    if ( ends_with( file_name, ".yaml" ) || ends_with( file_name, ".yml" ) )
     {
+#ifdef GENERIC_CONTAINER_HAS_YAML
+      bool const ok = this->from_yaml( file );
+      file.close();
+      return ok;
+#else
       file.close();
       GC_assert(
         false,
-        "GenericContainer::from_file: yaml/toml support is not linked into this library; "
-        "link GenericContainer::Yaml or GenericContainer::Toml and call from_yaml()/from_toml() directly"
+        "GenericContainer::from_file: YAML support is not compiled into this library; "
+        "rebuild with GENERIC_CONTAINER_ENABLE_YAML=ON and call from_yaml() directly"
       );
+#endif
+    }
+
+    if ( ends_with( file_name, ".toml" ) )
+    {
+#ifdef GENERIC_CONTAINER_HAS_TOML
+      bool const ok = this->from_toml( file );
+      file.close();
+      return ok;
+#else
+      file.close();
+      GC_assert(
+        false,
+        "GenericContainer::from_file: TOML support is not compiled into this library; "
+        "rebuild with GENERIC_CONTAINER_ENABLE_TOML=ON and call from_toml() directly"
+      );
+#endif
     }
     file.close();
     return false;

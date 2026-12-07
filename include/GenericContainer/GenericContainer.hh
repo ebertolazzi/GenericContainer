@@ -903,8 +903,12 @@ namespace GC_namespace
     {
       if ( this != &other )
       {
-        m_data = std::move( other.m_data );
+        // `other` may live inside the value owned by *this (gc = std::move(gc["a"])):
+        // take the source value out first, leave `other` empty, and only then
+        // replace (and destroy) the old value of *this.
+        Data tmp{ std::move( other.m_data ) };
         other.m_data.emplace<std::monostate>();
+        m_data = std::move( tmp );
       }
       return *this;
     }
@@ -917,9 +921,14 @@ namespace GC_namespace
      * of move assignment and generic algorithms.
      *
      * \param other The container to swap with.
+     *
+     * \note Self-swap is a no-op. Swapping a container with one of its own
+     *       descendants (`gc.swap(gc["a"])`) has no meaningful result (the
+     *       container would end up owning itself) and is not supported.
      */
     void swap( GenericContainer & other ) noexcept
     {
+      if ( this == &other ) return;
       // Do not call std::variant::swap here. It performs a visitation nested
       // inside another visitation, so the compiler instantiates an N x N
       // table of lambdas (N = 21 alternatives, each a heavy template type).
@@ -3704,13 +3713,19 @@ namespace GC_namespace
     }
 
     //!
-    //! Assign an integer to the generic container.
+    //! Assign an unsigned integer to the generic container.
     //!
-    //! \param[in] a integer to be stored
+    //! The value is stored as `int_type` when it fits, as `long_type`
+    //! otherwise (it is never wrapped to a negative number).
+    //!
+    //! \param[in] a unsigned integer to be stored
     //!
     GenericContainer & operator=( uint_type const & a )
     {
-      this->set_int( int_type( a ) );
+      if ( std::in_range<int_type>( a ) )
+        this->set_int( static_cast<int_type>( a ) );
+      else
+        this->set_long( static_cast<long_type>( a ) );
       return *this;
     }
 
@@ -3728,11 +3743,18 @@ namespace GC_namespace
     //!
     //! Assign an std::size_t long to the generic container.
     //!
+    //! The value is stored as `long_type`; values above the `long_type`
+    //! range raise an error instead of wrapping to a negative number.
+    //!
     //! \param[in] a std::size_t long to be stored
     //!
     GenericContainer & operator=( ulong_type const & a )
     {
-      this->set_long( long_type( a ) );
+      GC_assert(
+        std::in_range<long_type>( a ),
+        "GenericContainer::operator=( ulong_type ): value {} does not fit into long_type", a
+      );
+      this->set_long( static_cast<long_type>( a ) );
       return *this;
     }
 

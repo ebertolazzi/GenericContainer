@@ -640,7 +640,7 @@ namespace GC_namespace
         case GC_type::MAT_LONG: val = { static_cast<real_type>( _m_l()[i] ), 0 }; break;
         case GC_type::MAT_REAL: val = { _m_r()[i], 0 }; break;
         case GC_type::MAT_COMPLEX: val = _m_c()[i]; break;
-        case GC_type::VECTOR: val = ( *this )( i ).get_complex(); break;
+        case GC_type::VECTOR: val = ( *this )( i ).get_complex_number(); break;
 
         case GC_type::NOTYPE:
         case GC_type::POINTER:

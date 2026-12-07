@@ -2725,18 +2725,18 @@ values = [1.1, 2.2, 3.3]
     all_passed &= passed;
   }
 
-  // Test 9: exception static method
+  // Test 9: throw_runtime_error (replaces the removed GenericContainer::exception)
   {
     bool passed = false;
     try {
-      GenericContainer::exception("Test exception method");
+      throw_runtime_error( string( "Test exception method" ) );
       passed = false;
     } catch (std::exception const & e) {
       passed = true;
       cout << "  Expected exception: " << e.what() << "\n";
     }
-    
-    print_test_case("exception static method (throws)", passed);
+
+    print_test_case("throw_runtime_error (throws)", passed);
     all_passed &= passed;
   }
 
@@ -2747,7 +2747,7 @@ values = [1.1, 2.2, 3.3]
 
     bool passed = false;
     try {
-      GenericContainer::exception( string_view( backing.data(), expected.size() ) );
+      throw_runtime_error( "{}", string_view( backing.data(), expected.size() ) );
     } catch ( std::exception const & e ) {
       passed = string( e.what() ) == expected;
       cout << "  Expected exception: " << e.what() << "\n";

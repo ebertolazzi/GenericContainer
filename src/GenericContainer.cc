@@ -232,43 +232,37 @@ namespace GC_namespace
 
   GenericContainer & GenericContainer::operator=( vec_bool_type const & a )
   {
-    set_vec_bool( static_cast<std::size_t>( a.size() ) );
-    std::copy( a.begin(), a.end(), _v_b().begin() );
+    set_vec_bool( a );
     return *this;
   }
 
   GenericContainer & GenericContainer::operator=( vec_int_type const & a )
   {
-    set_vec_int( static_cast<std::size_t>( a.size() ) );
-    std::copy( a.begin(), a.end(), _v_i().begin() );
+    set_vec_int( a );
     return *this;
   }
 
   GenericContainer & GenericContainer::operator=( vec_long_type const & a )
   {
-    set_vec_long( a.size() );
-    std::copy( a.begin(), a.end(), _v_l().begin() );
+    set_vec_long( a );
     return *this;
   }
 
   GenericContainer & GenericContainer::operator=( vec_real_type const & a )
   {
-    set_vec_real( a.size() );
-    std::copy( a.begin(), a.end(), _v_r().begin() );
+    set_vec_real( a );
     return *this;
   }
 
   GenericContainer & GenericContainer::operator=( vec_complex_type const & a )
   {
-    set_vec_complex( a.size() );
-    std::copy( a.begin(), a.end(), _v_c().begin() );
+    set_vec_complex( a );
     return *this;
   }
 
   GenericContainer & GenericContainer::operator=( vec_string_type const & a )
   {
-    set_vec_string( a.size() );
-    std::copy( a.begin(), a.end(), _v_s().begin() );
+    set_vec_string( a );
     return *this;
   }
 
@@ -663,8 +657,10 @@ namespace GC_namespace
 
   void GenericContainer::allocate_vec_pointer( std::size_t const sz )
   {
-    if ( get_type() != GC_type::VEC_POINTER ) reset_to<vec_pointer_type>();
-    if ( sz > 0 ) _v_p().resize( sz );
+    if ( get_type() != GC_type::VEC_POINTER )
+      reset_to<vec_pointer_type>( sz );
+    else
+      _v_p().resize( sz );  // also for sz == 0: the request is the final size
   }
 
   GenericContainer & GenericContainer::free_pointer()
@@ -681,32 +677,42 @@ namespace GC_namespace
 
   void GenericContainer::allocate_vec_bool( std::size_t const sz )
   {
-    if ( get_type() != GC_type::VEC_BOOL ) reset_to<vec_bool_type>();
-    if ( sz > 0 ) _v_b().resize( sz );
+    if ( get_type() != GC_type::VEC_BOOL )
+      reset_to<vec_bool_type>( sz );
+    else
+      _v_b().resize( sz );  // also for sz == 0: the request is the final size
   }
 
   void GenericContainer::allocate_vec_int( std::size_t const sz )
   {
-    if ( get_type() != GC_type::VEC_INTEGER ) reset_to<vec_int_type>();
-    if ( sz > 0 ) _v_i().resize( sz );
+    if ( get_type() != GC_type::VEC_INTEGER )
+      reset_to<vec_int_type>( sz );
+    else
+      _v_i().resize( sz );  // also for sz == 0: the request is the final size
   }
 
   void GenericContainer::allocate_vec_long( std::size_t const sz )
   {
-    if ( get_type() != GC_type::VEC_LONG ) reset_to<vec_long_type>();
-    if ( sz > 0 ) _v_l().resize( sz );
+    if ( get_type() != GC_type::VEC_LONG )
+      reset_to<vec_long_type>( sz );
+    else
+      _v_l().resize( sz );  // also for sz == 0: the request is the final size
   }
 
   void GenericContainer::allocate_vec_real( std::size_t const sz )
   {
-    if ( get_type() != GC_type::VEC_REAL ) reset_to<vec_real_type>();
-    if ( sz > 0 ) _v_r().resize( sz );
+    if ( get_type() != GC_type::VEC_REAL )
+      reset_to<vec_real_type>( sz );
+    else
+      _v_r().resize( sz );  // also for sz == 0: the request is the final size
   }
 
   void GenericContainer::allocate_vec_complex( std::size_t const sz )
   {
-    if ( get_type() != GC_type::VEC_COMPLEX ) reset_to<vec_complex_type>();
-    if ( sz > 0 ) _v_c().resize( sz );
+    if ( get_type() != GC_type::VEC_COMPLEX )
+      reset_to<vec_complex_type>( sz );
+    else
+      _v_c().resize( sz );  // also for sz == 0: the request is the final size
   }
 
   void GenericContainer::allocate_mat_int( std::size_t const nr, std::size_t const nc )
@@ -743,14 +749,18 @@ namespace GC_namespace
 
   void GenericContainer::allocate_vec_string( std::size_t const sz )
   {
-    if ( get_type() != GC_type::VEC_STRING ) reset_to<vec_string_type>();
-    if ( sz > 0 ) _v_s().resize( sz );
+    if ( get_type() != GC_type::VEC_STRING )
+      reset_to<vec_string_type>( sz );
+    else
+      _v_s().resize( sz );  // also for sz == 0: the request is the final size
   }
 
   void GenericContainer::allocate_vector( std::size_t const sz )
   {
-    if ( get_type() != GC_type::VECTOR ) reset_to<vector_type>();
-    if ( sz > 0 ) _v().resize( sz );
+    if ( get_type() != GC_type::VECTOR )
+      reset_to<vector_type>( sz );
+    else
+      _v().resize( sz );  // also for sz == 0: the request is the final size
   }
 
   void GenericContainer::allocate_map()
@@ -803,8 +813,9 @@ namespace GC_namespace
 
   string_type & GenericContainer::set_string( string_view const value )
   {
-    allocate_string();
-    return ( _s() = value );
+    // `value` may view the stored string or a string inside the stored value
+    if ( get_type() == GC_type::STRING ) return ( _s() = value );
+    return reset_to<string_type>( value );
   }
 
   vec_pointer_type & GenericContainer::set_vec_pointer( std::size_t const sz )
@@ -815,9 +826,15 @@ namespace GC_namespace
 
   vec_pointer_type & GenericContainer::set_vec_pointer( vec_pointer_type const & v )
   {
-    allocate_vec_pointer( static_cast<std::size_t>( v.size() ) );
-    std::copy( v.begin(), v.end(), _v_p().begin() );
-    return _v_p();
+    // `v` may live inside the value stored in *this (e.g. gc = gc["k"].get_...()):
+    // when the type changes the new value is fully built, by copy, before the
+    // old one is destroyed; otherwise copy-assign in place (self-assign safe).
+    if ( get_type() == GC_type::VEC_POINTER )
+    {
+      _v_p() = v;
+      return _v_p();
+    }
+    return reset_to<vec_pointer_type>( v );
   }
 
   vec_bool_type & GenericContainer::set_vec_bool( std::size_t const sz )
@@ -828,9 +845,15 @@ namespace GC_namespace
 
   vec_bool_type & GenericContainer::set_vec_bool( vec_bool_type const & v )
   {
-    allocate_vec_bool( static_cast<std::size_t>( v.size() ) );
-    std::copy( v.begin(), v.end(), _v_b().begin() );
-    return _v_b();
+    // `v` may live inside the value stored in *this (e.g. gc = gc["k"].get_...()):
+    // when the type changes the new value is fully built, by copy, before the
+    // old one is destroyed; otherwise copy-assign in place (self-assign safe).
+    if ( get_type() == GC_type::VEC_BOOL )
+    {
+      _v_b() = v;
+      return _v_b();
+    }
+    return reset_to<vec_bool_type>( v );
   }
 
   vec_int_type & GenericContainer::set_vec_int( std::size_t const sz )
@@ -841,9 +864,15 @@ namespace GC_namespace
 
   vec_int_type & GenericContainer::set_vec_int( vec_int_type const & v )
   {
-    allocate_vec_int( static_cast<std::size_t>( v.size() ) );
-    std::copy( v.begin(), v.end(), _v_i().begin() );
-    return _v_i();
+    // `v` may live inside the value stored in *this (e.g. gc = gc["k"].get_...()):
+    // when the type changes the new value is fully built, by copy, before the
+    // old one is destroyed; otherwise copy-assign in place (self-assign safe).
+    if ( get_type() == GC_type::VEC_INTEGER )
+    {
+      _v_i() = v;
+      return _v_i();
+    }
+    return reset_to<vec_int_type>( v );
   }
 
   vec_long_type & GenericContainer::set_vec_long( std::size_t const sz )
@@ -854,9 +883,15 @@ namespace GC_namespace
 
   vec_long_type & GenericContainer::set_vec_long( vec_long_type const & v )
   {
-    allocate_vec_long( static_cast<std::size_t>( v.size() ) );
-    std::copy( v.begin(), v.end(), _v_l().begin() );
-    return _v_l();
+    // `v` may live inside the value stored in *this (e.g. gc = gc["k"].get_...()):
+    // when the type changes the new value is fully built, by copy, before the
+    // old one is destroyed; otherwise copy-assign in place (self-assign safe).
+    if ( get_type() == GC_type::VEC_LONG )
+    {
+      _v_l() = v;
+      return _v_l();
+    }
+    return reset_to<vec_long_type>( v );
   }
 
   vec_real_type & GenericContainer::set_vec_real( std::size_t const sz )
@@ -867,9 +902,15 @@ namespace GC_namespace
 
   vec_real_type & GenericContainer::set_vec_real( vec_real_type const & v )
   {
-    allocate_vec_real( static_cast<std::size_t>( v.size() ) );
-    std::copy( v.begin(), v.end(), _v_r().begin() );
-    return _v_r();
+    // `v` may live inside the value stored in *this (e.g. gc = gc["k"].get_...()):
+    // when the type changes the new value is fully built, by copy, before the
+    // old one is destroyed; otherwise copy-assign in place (self-assign safe).
+    if ( get_type() == GC_type::VEC_REAL )
+    {
+      _v_r() = v;
+      return _v_r();
+    }
+    return reset_to<vec_real_type>( v );
   }
 
   vec_complex_type & GenericContainer::set_vec_complex( std::size_t const sz )
@@ -880,9 +921,15 @@ namespace GC_namespace
 
   vec_complex_type & GenericContainer::set_vec_complex( vec_complex_type const & v )
   {
-    allocate_vec_complex( static_cast<std::size_t>( v.size() ) );
-    std::copy( v.begin(), v.end(), _v_c().begin() );
-    return _v_c();
+    // `v` may live inside the value stored in *this (e.g. gc = gc["k"].get_...()):
+    // when the type changes the new value is fully built, by copy, before the
+    // old one is destroyed; otherwise copy-assign in place (self-assign safe).
+    if ( get_type() == GC_type::VEC_COMPLEX )
+    {
+      _v_c() = v;
+      return _v_c();
+    }
+    return reset_to<vec_complex_type>( v );
   }
 
   mat_int_type & GenericContainer::set_mat_int( std::size_t const nr, std::size_t const nc )
@@ -893,9 +940,13 @@ namespace GC_namespace
 
   mat_int_type & GenericContainer::set_mat_int( mat_int_type const & m )
   {
-    allocate_mat_int( m.num_rows(), m.num_cols() );
-    std::copy( m.begin(), m.end(), _m_i().begin() );
-    return _m_i();
+    // see set_vec_*(): safe when `m` is (or lives inside) the stored value
+    if ( get_type() == GC_type::MAT_INTEGER )
+    {
+      if ( &m != &_m_i() ) _m_i() = m;
+      return _m_i();
+    }
+    return reset_to<mat_int_type>( m );
   }
 
   mat_long_type & GenericContainer::set_mat_long( std::size_t const nr, std::size_t const nc )
@@ -906,9 +957,13 @@ namespace GC_namespace
 
   mat_long_type & GenericContainer::set_mat_long( mat_long_type const & m )
   {
-    allocate_mat_long( m.num_rows(), m.num_cols() );
-    std::copy( m.begin(), m.end(), _m_l().begin() );
-    return _m_l();
+    // see set_vec_*(): safe when `m` is (or lives inside) the stored value
+    if ( get_type() == GC_type::MAT_LONG )
+    {
+      if ( &m != &_m_l() ) _m_l() = m;
+      return _m_l();
+    }
+    return reset_to<mat_long_type>( m );
   }
 
   mat_real_type & GenericContainer::set_mat_real( std::size_t const nr, std::size_t const nc )
@@ -919,9 +974,13 @@ namespace GC_namespace
 
   mat_real_type & GenericContainer::set_mat_real( mat_real_type const & m )
   {
-    allocate_mat_real( m.num_rows(), m.num_cols() );
-    std::copy( m.begin(), m.end(), _m_r().begin() );
-    return _m_r();
+    // see set_vec_*(): safe when `m` is (or lives inside) the stored value
+    if ( get_type() == GC_type::MAT_REAL )
+    {
+      if ( &m != &_m_r() ) _m_r() = m;
+      return _m_r();
+    }
+    return reset_to<mat_real_type>( m );
   }
 
   mat_complex_type & GenericContainer::set_mat_complex( std::size_t const nr, std::size_t const nc )
@@ -932,9 +991,13 @@ namespace GC_namespace
 
   mat_complex_type & GenericContainer::set_mat_complex( mat_complex_type const & m )
   {
-    allocate_mat_complex( m.num_rows(), m.num_cols() );
-    std::copy( m.begin(), m.end(), _m_c().begin() );
-    return _m_c();
+    // see set_vec_*(): safe when `m` is (or lives inside) the stored value
+    if ( get_type() == GC_type::MAT_COMPLEX )
+    {
+      if ( &m != &_m_c() ) _m_c() = m;
+      return _m_c();
+    }
+    return reset_to<mat_complex_type>( m );
   }
 
   vec_string_type & GenericContainer::set_vec_string( std::size_t const sz )
@@ -945,9 +1008,15 @@ namespace GC_namespace
 
   vec_string_type & GenericContainer::set_vec_string( vec_string_type const & v )
   {
-    allocate_vec_string( static_cast<std::size_t>( v.size() ) );
-    std::copy( v.begin(), v.end(), _v_s().begin() );
-    return _v_s();
+    // `v` may live inside the value stored in *this (e.g. gc = gc["k"].get_...()):
+    // when the type changes the new value is fully built, by copy, before the
+    // old one is destroyed; otherwise copy-assign in place (self-assign safe).
+    if ( get_type() == GC_type::VEC_STRING )
+    {
+      _v_s() = v;
+      return _v_s();
+    }
+    return reset_to<vec_string_type>( v );
   }
 
   vector_type & GenericContainer::set_vector( std::size_t const sz )
@@ -989,6 +1058,7 @@ namespace GC_namespace
 
   void GenericContainer::push_int( int_type const i )
   {
+    if ( get_type() == GC_type::NOTYPE ) set_vec_int();  // empty container: start from an empty vector
     if ( get_type() == GC_type::VEC_INTEGER ) { _v_i().emplace_back( i ); }
     else if ( get_type() == GC_type::VEC_LONG ) { _v_l().emplace_back( static_cast<long_type>( i ) ); }
     else if ( get_type() == GC_type::VEC_REAL ) { _v_r().emplace_back( i ); }
@@ -1007,6 +1077,7 @@ namespace GC_namespace
 
   void GenericContainer::push_long( long_type const l )
   {
+    if ( get_type() == GC_type::NOTYPE ) set_vec_long();  // empty container: start from an empty vector
     if ( get_type() == GC_type::VEC_LONG ) { _v_l().emplace_back( l ); }
     else if ( get_type() == GC_type::VEC_REAL ) { _v_r().emplace_back( static_cast<real_type>( l ) ); }
     else if ( get_type() == GC_type::VEC_COMPLEX ) { _v_c().emplace_back( static_cast<real_type>( l ), 0 ); }
@@ -1024,6 +1095,7 @@ namespace GC_namespace
 
   void GenericContainer::push_real( real_type const r )
   {
+    if ( get_type() == GC_type::NOTYPE ) set_vec_real();  // empty container: start from an empty vector
     if ( get_type() == GC_type::VEC_REAL ) { _v_r().emplace_back( r ); }
     else if ( get_type() == GC_type::VEC_COMPLEX ) { _v_c().emplace_back( r, 0 ); }
     else if ( get_type() == GC_type::VECTOR )
@@ -1040,6 +1112,7 @@ namespace GC_namespace
 
   void GenericContainer::push_complex( complex_type & c )
   {
+    if ( get_type() == GC_type::NOTYPE ) set_vec_complex();  // empty container: start from an empty vector
     if ( get_type() == GC_type::VECTOR )
     {
       _v().resize( _v().size() + 1 );
@@ -1060,6 +1133,7 @@ namespace GC_namespace
 
   void GenericContainer::push_string( string_view const s )
   {
+    if ( get_type() == GC_type::NOTYPE ) set_vec_string();  // empty container: start from an empty vector
     if ( get_type() != GC_type::VEC_STRING ) promote_to_vector();
     if ( get_type() == GC_type::VEC_STRING ) { _v_s().emplace_back( s ); }
     else
@@ -1508,15 +1582,15 @@ namespace GC_namespace
     switch ( get_type() )
     {
       case GC_type::BOOL: v = _b() ? 1 : 0; break;
-      case GC_type::INTEGER: v = static_cast<long>( _i() ); break;
-      case GC_type::LONG: v = static_cast<long>( _l() ); break;
+      case GC_type::INTEGER: v = static_cast<long_type>( _i() ); break;
+      case GC_type::LONG: v = static_cast<long_type>( _l() ); break;
       case GC_type::REAL:
         GC_assert(
           GC_details::real_fits_integral<long_type>( _r() ),
           "{} in get_value(...) fractional `real` value '{}' cannot be converted into `long_type'",
           where,  _r()
         );
-        v = static_cast<long>( _r() );
+        v = static_cast<long_type>( _r() );
         break;
       case GC_type::COMPLEX:
         GC_assert(
@@ -1524,7 +1598,7 @@ namespace GC_namespace
           "{} in get_value(...) `complex` value = {} cannot be converted into `long_type'",
           where, to_string( _c() )
         );
-        v = static_cast<long>( _c().real() );
+        v = static_cast<long_type>( _c().real() );
         break;
       case GC_type::NOTYPE:
       case GC_type::POINTER:
@@ -1724,16 +1798,35 @@ namespace GC_namespace
 
   real_type GenericContainer::get_number_at( std::size_t const i, string_view const where ) const
   {
+    auto const chk = [&]( std::size_t const n ) {
+      GC_assert( i < n, "{} get_number_at( {} ), out of range [0,{})", where, i, n );
+    };
     switch ( get_type() )
     {
-      case GC_type::VEC_BOOL: return _v_b()[i] ? 1 : 0;
-      case GC_type::VEC_INTEGER: return static_cast<real_type>( _v_i()[i] );
-      case GC_type::VEC_LONG: return static_cast<real_type>( _v_l()[i] );
-      case GC_type::VEC_REAL: return _v_r()[i];
-      case GC_type::MAT_INTEGER: return static_cast<real_type>( _m_i()[i] );
-      case GC_type::MAT_LONG: return static_cast<real_type>( _m_l()[i] );
-      case GC_type::MAT_REAL: return _m_r()[i];
-      case GC_type::VECTOR: return _v()[i].get_number();
+      case GC_type::VEC_BOOL:
+        chk( _v_b().size() );
+        return _v_b()[i] ? 1 : 0;
+      case GC_type::VEC_INTEGER:
+        chk( _v_i().size() );
+        return static_cast<real_type>( _v_i()[i] );
+      case GC_type::VEC_LONG:
+        chk( _v_l().size() );
+        return static_cast<real_type>( _v_l()[i] );
+      case GC_type::VEC_REAL:
+        chk( _v_r().size() );
+        return _v_r()[i];
+      case GC_type::MAT_INTEGER:
+        chk( _m_i().size() );
+        return static_cast<real_type>( _m_i()[i] );
+      case GC_type::MAT_LONG:
+        chk( _m_l().size() );
+        return static_cast<real_type>( _m_l()[i] );
+      case GC_type::MAT_REAL:
+        chk( _m_r().size() );
+        return _m_r()[i];
+      case GC_type::VECTOR:
+        chk( _v().size() );
+        return _v()[i].get_number();
       case GC_type::NOTYPE:
       case GC_type::POINTER:
       case GC_type::BOOL:
@@ -1758,18 +1851,41 @@ namespace GC_namespace
 
   complex_type GenericContainer::get_complex_number_at( std::size_t const i, string_view const where ) const
   {
+    auto const chk = [&]( std::size_t const n ) {
+      GC_assert( i < n, "{} get_complex_number_at( {} ), out of range [0,{})", where, i, n );
+    };
     switch ( get_type() )
     {
-      case GC_type::VEC_BOOL: return { static_cast<real_type>( _v_b()[i] ? 1 : 0 ), 0 };
-      case GC_type::VEC_INTEGER: return { static_cast<real_type>( _v_i()[i] ), 0 };
-      case GC_type::VEC_LONG: return { static_cast<real_type>( _v_l()[i] ), 0 };
-      case GC_type::VEC_REAL: return { _v_r()[i], 0 };
-      case GC_type::VEC_COMPLEX: return _v_c()[i];
-      case GC_type::MAT_INTEGER: return { static_cast<real_type>( _m_i()[i] ), 0 };
-      case GC_type::MAT_LONG: return { static_cast<real_type>( _m_l()[i] ), 0 };
-      case GC_type::MAT_REAL: return { _m_r()[i], 0 };
-      case GC_type::MAT_COMPLEX: return _m_c()[i];
-      case GC_type::VECTOR: return _v()[i].get_complex_number();
+      case GC_type::VEC_BOOL:
+        chk( _v_b().size() );
+        return { static_cast<real_type>( _v_b()[i] ? 1 : 0 ), 0 };
+      case GC_type::VEC_INTEGER:
+        chk( _v_i().size() );
+        return { static_cast<real_type>( _v_i()[i] ), 0 };
+      case GC_type::VEC_LONG:
+        chk( _v_l().size() );
+        return { static_cast<real_type>( _v_l()[i] ), 0 };
+      case GC_type::VEC_REAL:
+        chk( _v_r().size() );
+        return { _v_r()[i], 0 };
+      case GC_type::VEC_COMPLEX:
+        chk( _v_c().size() );
+        return _v_c()[i];
+      case GC_type::MAT_INTEGER:
+        chk( _m_i().size() );
+        return { static_cast<real_type>( _m_i()[i] ), 0 };
+      case GC_type::MAT_LONG:
+        chk( _m_l().size() );
+        return { static_cast<real_type>( _m_l()[i] ), 0 };
+      case GC_type::MAT_REAL:
+        chk( _m_r().size() );
+        return { _m_r()[i], 0 };
+      case GC_type::MAT_COMPLEX:
+        chk( _m_c().size() );
+        return _m_c()[i];
+      case GC_type::VECTOR:
+        chk( _v().size() );
+        return _v()[i].get_complex_number();
       case GC_type::NOTYPE:
       case GC_type::POINTER:
       case GC_type::BOOL:
@@ -2379,7 +2495,10 @@ namespace GC_namespace
     {
       case GC_type::BOOL: value = iv->second._b() ? 1 : 0; break;
       case GC_type::INTEGER: value = iv->second._i(); break;
-      case GC_type::LONG: value = static_cast<int_type>( iv->second._l() ); break;
+      case GC_type::LONG:
+        if ( !std::in_range<int_type>( iv->second._l() ) ) return false;
+        value = static_cast<int_type>( iv->second._l() );
+        break;
       case GC_type::REAL:
         if ( !GC_details::real_fits_integral<int_type>( iv->second._r() ) ) return false;
         value = static_cast<int_type>( iv->second._r() );
@@ -2634,7 +2753,7 @@ namespace GC_namespace
     }
     if ( get_type() != GC_type::VECTOR ) promote_to_vector();
     CHECK_RESIZE( _v(), i );
-    return _v()[i].set_bool( false );
+    return _v()[i].get_bool();  // empty element -> false; existing bool is kept
   }
 
   bool_type GenericContainer::get_bool_at( std::size_t const i, string_view const where ) const
@@ -2714,7 +2833,7 @@ namespace GC_namespace
     }
     if ( get_type() != GC_type::VECTOR ) promote_to_vector();
     CHECK_RESIZE( _v(), i );
-    return _v()[i].set_long( 0 );
+    return _v()[i].get_long();  // empty element -> 0; existing long is kept
   }
 
   long_type const & GenericContainer::get_long_at( std::size_t const i, string_view const where ) const
@@ -2766,7 +2885,7 @@ namespace GC_namespace
     }
     if ( get_type() != GC_type::VECTOR ) promote_to_vector();
     CHECK_RESIZE( _v(), i );
-    return _v()[i].set_real( 0 );
+    return _v()[i].get_real();  // empty element -> 0; existing real is kept
   }
 
   real_type const & GenericContainer::get_real_at( std::size_t const i, string_view const where ) const
@@ -2820,7 +2939,7 @@ namespace GC_namespace
     }
     if ( get_type() != GC_type::VECTOR ) promote_to_vector();
     CHECK_RESIZE( _v(), i );
-    return _v()[i].set_complex( 0, 0 );
+    return _v()[i].get_complex();  // empty element -> 0; existing complex is kept
   }
 
   complex_type const & GenericContainer::get_complex_at( std::size_t const i, string_view const where ) const
@@ -2868,8 +2987,9 @@ namespace GC_namespace
       CHECK_RESIZE( _v_s(), i );
       return _v_s()[i];
     }
-    promote_to_vector();
-    return ( *this )[i].set_string( "" );
+    if ( get_type() != GC_type::VECTOR ) promote_to_vector();
+    CHECK_RESIZE( _v(), i );
+    return _v()[i].get_string();  // empty element -> ""; existing string is kept
   }
 
   string const & GenericContainer::get_string_at( std::size_t const i, string_view const where ) const
@@ -3107,8 +3227,13 @@ namespace GC_namespace
     {
       case GC_type::NOTYPE: stream << prefix << "null\n"; break;
       case GC_type::POINTER:
+      {
+        // do not leave hex/showbase set on the caller's stream
+        std::ios_base::fmtflags const saved_flags{ stream.flags() };
         stream << prefix << std::hex << std::showbase << reinterpret_cast<uintptr_t>( _p() ) << '\n';
-        break;
+        stream.flags( saved_flags );
+      }
+      break;
       case GC_type::BOOL: stream << prefix << ( _b() ? "true" : "false" ) << '\n'; break;
       case GC_type::INTEGER: stream << prefix << _i() << '\n'; break;
       case GC_type::LONG: stream << prefix << _l() << '\n'; break;
@@ -3117,10 +3242,14 @@ namespace GC_namespace
       case GC_type::STRING: stream << prefix << "\"" << _s() << "\"\n"; break;
       case GC_type::VEC_POINTER:
       {
-        vec_pointer_type const & v{ _v_p() };
+        vec_pointer_type const &          v{ _v_p() };
+        std::ios_base::fmtflags const saved_flags{ stream.flags() };
         for ( vec_pointer_type::size_type i{ 0 }; i < v.size(); ++i )
+        {
           stream << prefix << "vec_pointer(" << i << "): " << std::hex << std::showbase
                  << reinterpret_cast<uintptr_t>( v[i] ) << '\n';
+          stream.flags( saved_flags );  // the next index must print in decimal
+        }
       }
       break;
       case GC_type::VEC_BOOL:
@@ -3445,6 +3574,7 @@ namespace GC_namespace
 
   void GenericContainer::to_gc( GenericContainer & gc ) const
   {
+    if ( this == &gc ) return;
     switch ( get_type() )
     {
       case GC_type::NOTYPE: gc.clear(); break;
@@ -3461,7 +3591,6 @@ namespace GC_namespace
       case GC_type::VEC_STRING: gc = _v_s(); break;
 
       case GC_type::VECTOR:
-        gc.set_vector();
         {
           vector_type const & v{ _v() };
           vector_type &       vv = gc.set_vector( static_cast<std::size_t>( v.size() ) );
@@ -3481,13 +3610,7 @@ namespace GC_namespace
       case GC_type::VEC_COMPLEX: gc = _v_c(); break;
       case GC_type::MAT_COMPLEX: gc = _m_c(); break;
       case GC_type::POINTER: gc = this->get_pointer<void *>(); break;
-      case GC_type::VEC_POINTER:
-      {
-        vec_pointer_type const & v  = this->get_vec_pointer();
-        vec_pointer_type &       vv = gc.set_vec_pointer( v.size() );
-        for ( vec_pointer_type::size_type i{ 0 }; i < v.size(); ++i ) vv[i] = v[i];
-      }
-      break;
+      case GC_type::VEC_POINTER: gc.set_vec_pointer( _v_p() ); break;
     }
   }
 
@@ -3502,6 +3625,7 @@ namespace GC_namespace
 
   void GenericContainer::from_gc( GenericContainer const & gc )
   {
+    if ( this == &gc ) return;
     switch ( gc.get_type() )
     {
       case GC_type::NOTYPE: this->clear(); break;
@@ -3518,33 +3642,45 @@ namespace GC_namespace
       case GC_type::VEC_STRING: this->set_vec_string( gc._v_s() ); break;
 
       case GC_type::VECTOR:
-        this->set_vector();
+      {
+        vector_type const & v{ gc._v() };
+        if ( get_type() == GC_type::VECTOR )
         {
-          vector_type const & v{ gc._v() };
-          vector_type &       vv = this->set_vector( static_cast<std::size_t>( v.size() ) );
+          vector_type & vv = this->set_vector( static_cast<std::size_t>( v.size() ) );
           for ( vector_type::size_type i{ 0 }; i < v.size(); ++i ) vv[i].from_gc( v[i] );
         }
-        break;
-      case GC_type::MAP:
-        this->set_map();
+        else
         {
-          map_type const & m{ gc._m() };
+          // the source may live inside the value that is about to be replaced:
+          // build the new vector completely, then swap it in
+          vector_type nv( v.size() );
+          for ( vector_type::size_type i{ 0 }; i < v.size(); ++i ) nv[i].from_gc( v[i] );
+          reset_to<vector_type>( std::move( nv ) );
+        }
+      }
+      break;
+      case GC_type::MAP:
+      {
+        map_type const & m{ gc._m() };
+        if ( get_type() == GC_type::MAP )
+        {
           for ( const auto & [fst, snd] : m ) ( *this )[fst].from_gc( snd );
         }
-        break;
+        else
+        {
+          map_type nm;
+          for ( const auto & [fst, snd] : m ) nm[fst].from_gc( snd );
+          reset_to<map_type>( std::move( nm ) );
+        }
+      }
+      break;
       case GC_type::MAT_INTEGER: this->set_mat_int( gc._m_i() ); break;
       case GC_type::MAT_LONG: this->set_mat_long( gc._m_l() ); break;
       case GC_type::MAT_REAL: this->set_mat_real( gc._m_r() ); break;
       case GC_type::VEC_COMPLEX: this->set_vec_complex( gc._v_c() ); break;
       case GC_type::MAT_COMPLEX: this->set_mat_complex( gc._m_c() ); break;
       case GC_type::POINTER: this->set_pointer( gc.get_pointer<void *>() ); break;
-      case GC_type::VEC_POINTER:
-      {
-        vec_pointer_type const & v  = gc.get_vec_pointer();
-        vec_pointer_type &       vv = this->set_vec_pointer( v.size() );
-        for ( vec_pointer_type::size_type i{ 0 }; i < v.size(); ++i ) vv[i] = v[i];
-      }
-      break;
+      case GC_type::VEC_POINTER: this->set_vec_pointer( gc._v_p() ); break;
     }
   }
 

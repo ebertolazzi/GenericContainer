@@ -1193,9 +1193,9 @@ if ( GENERIC_CONTAINER_ENABLE_JSON )
   target_sources( GenericContainer PRIVATE interfaces/json/GenericContainerJson.cc )
   target_link_libraries( GenericContainer PRIVATE $<BUILD_INTERFACE:nlohmann_json::nlohmann_json> )
   # Lets GenericContainerSupport.cc's from_file() dispatch ".json" files to
-  # from_json() -- safe only because, unlike the Yaml/Toml bridges, the JSON
-  # bridge is compiled straight into this same target, so the symbol is
-  # guaranteed to be defined whenever this macro is visible.
+  # from_json() -- safe because the JSON bridge is compiled straight into
+  # this same target (as are the YAML and TOML bridges below), so the symbol
+  # is guaranteed to be defined whenever this macro is visible.
   target_compile_definitions( GenericContainer PRIVATE GENERIC_CONTAINER_HAS_JSON )
   generic_container_add_backend_alias( GenericContainerJson Json )
 endif()
@@ -1241,6 +1241,8 @@ if ( GENERIC_CONTAINER_ENABLE_YAML )
     interfaces/yaml/to_yaml.cc
   )
   target_link_libraries( GenericContainer PRIVATE $<BUILD_INTERFACE:fkYAML::fkYAML> )
+  # Lets from_file() dispatch ".yaml"/".yml" files to from_yaml() (see HAS_JSON).
+  target_compile_definitions( GenericContainer PRIVATE GENERIC_CONTAINER_HAS_YAML )
   generic_container_add_backend_alias( GenericContainerYaml Yaml )
 endif()
 
@@ -1282,6 +1284,8 @@ if ( GENERIC_CONTAINER_ENABLE_TOML )
     interfaces/toml/to_toml.cc
   )
   target_link_libraries( GenericContainer PRIVATE $<BUILD_INTERFACE:tomlplusplus::tomlplusplus> )
+  # Lets from_file() dispatch ".toml" files to from_toml() (see HAS_JSON).
+  target_compile_definitions( GenericContainer PRIVATE GENERIC_CONTAINER_HAS_TOML )
   generic_container_add_backend_alias( GenericContainerToml Toml )
 endif()
 

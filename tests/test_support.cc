@@ -22,22 +22,20 @@ namespace
 
 TEST_CASE( "from_file dispatches on extension", "[support]" )
 {
-  // ".json" is compiled straight into the core library whenever
-  // GENERIC_CONTAINER_ENABLE_JSON is ON (the default -- see CMakeLists.txt),
-  // unlike ".yaml"/".yml"/".toml" which live in separate opt-in libraries
-  // (GenericContainer::Yaml / ::Toml) that this unit-test binary does not
-  // link, so those two still hit the "not linked" GC_assert.
+  // ".json", ".yaml"/".yml" and ".toml" are all compiled straight into the
+  // core library (GENERIC_CONTAINER_ENABLE_JSON/YAML/TOML, default ON -- see
+  // CMakeLists.txt), so from_file() dispatches each of them to its parser.
   GenericContainer gc;
   CHECK( gc.from_file( fixture_path( "test.json" ).string() ) );
   CHECK_FALSE( gc.empty() );
 
   GenericContainer gy;
-  CHECK_THROWS_AS( gy.from_file( fixture_path( "test.yml" ).string() ), std::runtime_error );
-  CHECK( gy.empty() );
+  CHECK( gy.from_file( fixture_path( "test.yml" ).string() ) );
+  CHECK_FALSE( gy.empty() );
 
   GenericContainer gt;
-  CHECK_THROWS_AS( gt.from_file( fixture_path( "test.toml" ).string() ), std::runtime_error );
-  CHECK( gt.empty() );
+  CHECK( gt.from_file( fixture_path( "test.toml" ).string() ) );
+  CHECK_FALSE( gt.empty() );
 }
 
 TEST_CASE( "from_file returns false for missing file or unknown extension", "[support]" )

@@ -62,7 +62,12 @@ namespace GC_namespace
         // posso collassare solo i vettori
         vector_type & v{ _v() };
         if ( v.empty() ) break;  // empty vector nothing to do
-        auto     max_sub_type{ GC_type::NOTYPE };
+        // Numeric lattice bool < int < long < real < complex. `rank` is the join of
+        // all elements (the smallest type that can hold every element), `any_vec`
+        // tells whether some element is itself a vector (result is then a matrix).
+        int      rank{ -1 };
+        bool     any_vec{ false };
+        bool     numeric_only{ true };
         bool     can_collapse{ true };
         bool     all_string{ true };
         int_type last_nelem{ -1 };
@@ -72,7 +77,26 @@ namespace GC_namespace
           // get type
           auto ti{ vi.get_type() };
           if ( ti != GC_type::STRING ) all_string = false;
-          if ( max_sub_type < ti ) max_sub_type = ti;
+          {
+            int  r{ -1 };
+            bool is_vec{ false };
+            switch ( ti )
+            {
+              case GC_type::BOOL: r = 0; break;
+              case GC_type::INTEGER: r = 1; break;
+              case GC_type::LONG: r = 2; break;
+              case GC_type::REAL: r = 3; break;
+              case GC_type::COMPLEX: r = 4; break;
+              case GC_type::VEC_BOOL: r = 0; is_vec = true; break;
+              case GC_type::VEC_INTEGER: r = 1; is_vec = true; break;
+              case GC_type::VEC_LONG: r = 2; is_vec = true; break;
+              case GC_type::VEC_REAL: r = 3; is_vec = true; break;
+              case GC_type::VEC_COMPLEX: r = 4; is_vec = true; break;
+              default: numeric_only = false; break;
+            }
+            if ( r > rank ) rank = r;
+            if ( is_vec ) any_vec = true;
+          }
           int_type ne{ static_cast<int_type>( vi.get_num_elements() ) };
           if ( last_nelem >= 0 && can_collapse ) { can_collapse = last_nelem == ne; }
           last_nelem = ne;
@@ -86,7 +110,15 @@ namespace GC_namespace
           *this = tmp;
           break;
         }
-        switch ( max_sub_type )
+        if ( !numeric_only ) break;  // strings/pointers/maps/matrices/empty: leave as is
+        // target chosen from the lattice join, not from the enum order
+        static constexpr GC_type scalar_target[]{
+          GC_type::BOOL, GC_type::INTEGER, GC_type::LONG, GC_type::REAL, GC_type::COMPLEX
+        };
+        static constexpr GC_type vec_target[]{
+          GC_type::VEC_BOOL, GC_type::VEC_INTEGER, GC_type::VEC_LONG, GC_type::VEC_REAL, GC_type::VEC_COMPLEX
+        };
+        switch ( any_vec ? vec_target[rank] : scalar_target[rank] )
         {
           case GC_type::BOOL:
           {
