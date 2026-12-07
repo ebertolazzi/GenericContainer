@@ -44,8 +44,11 @@
 #include <sstream>
 #include <iomanip>
 #include <stdexcept>
+#include <exception>
 #include <utility>
-
+#include <type_traits>
+#include <initializer_list>
+#include <cstddef>
 
 #include "GenericContainerConfig.hh"
 

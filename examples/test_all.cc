@@ -27,6 +27,8 @@
 #include <vector>
 #include <map>
 #include <complex>
+#include <chrono>
+#include <algorithm>
 
 #ifdef __clang__
 #pragma clang diagnostic ignored "-Wsign-conversion"

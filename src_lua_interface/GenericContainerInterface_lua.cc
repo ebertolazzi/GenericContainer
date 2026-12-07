@@ -21,6 +21,8 @@
 
 #include "GenericContainer/GenericContainerInterface_lua.hh"
 
+#include <cmath>
+
 #ifndef DOXYGEN_SHOULD_SKIP_THIS
 
 #ifdef __GNUC__
