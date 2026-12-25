@@ -101,6 +101,12 @@ if(Git_FOUND)
   if(GIT_VERSION MATCHES "^v")
     string(SUBSTRING ${GIT_VERSION} 1 -1 GIT_VERSION)
   endif()
+  # project(VERSION ...) accepts only up to four dot-separated integers: a tag
+  # such as `GC2.0` or `2.0-rc1` would make configure fail.
+  if(GIT_VERSION AND NOT GIT_VERSION MATCHES "^[0-9]+(\\.[0-9]+)?(\\.[0-9]+)?(\\.[0-9]+)?$")
+    message(WARNING "GenericContainer: git tag '${GIT_VERSION}' is not a numeric version, using the fallback")
+    unset(GIT_VERSION)
+  endif()
 endif()
 
 # ----------------------------------------------------------------------------
@@ -1458,9 +1464,12 @@ endif()
 # ============================================================================
 # Examples are built only in a top-level source checkout and only when the
 # examples option is enabled. Executables are written to the source-tree bin/
-# directory to preserve the project’s historical layout.
+# directory to preserve the project’s historical layout; a second build tree
+# (for example a sanitizer build) should set GENERIC_CONTAINER_EXAMPLE_BIN_DIR
+# to its own folder, otherwise the two overwrite each other's executables.
 if ( GENERIC_CONTAINER_BUILD_EXAMPLES AND PROJECT_IS_TOP_LEVEL )
-  set( GENERIC_CONTAINER_EXAMPLE_BIN_DIR "${CMAKE_CURRENT_SOURCE_DIR}/bin" )
+  set( GENERIC_CONTAINER_EXAMPLE_BIN_DIR "${CMAKE_CURRENT_SOURCE_DIR}/bin"
+       CACHE PATH "Folder receiving the example executables" )
 
   function( generic_container_add_example EXAMPLE_NAME )
     set( options )
