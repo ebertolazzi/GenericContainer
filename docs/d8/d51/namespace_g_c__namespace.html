@@ -376,9 +376,9 @@ Functions</h2></td></tr>
 <tr class="memitem:abf1100d578b98c73acb2cad1ca51f5f0" id="r_abf1100d578b98c73acb2cad1ca51f5f0"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#abf1100d578b98c73acb2cad1ca51f5f0">to_mxArray</a> (bool const &amp;val, mxArray *&amp;mx)</td></tr>
 <tr class="memdesc:abf1100d578b98c73acb2cad1ca51f5f0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert a boolean to a <span class="tt">mxArray</span>.  <br /></td></tr>
 <tr class="memitem:a45444d64604638b4af7d78ec52f2c824" id="r_a45444d64604638b4af7d78ec52f2c824"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a45444d64604638b4af7d78ec52f2c824">to_mxArray</a> (<a class="el" href="#a776609e34ec4b5b2bd8a0b54e6d582a5">int_type</a> const &amp;val, mxArray *&amp;mx)</td></tr>
-<tr class="memdesc:a45444d64604638b4af7d78ec52f2c824"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert an integer to a <span class="tt">mxArray</span>.  <br /></td></tr>
+<tr class="memdesc:a45444d64604638b4af7d78ec52f2c824"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert an integer to a <span class="tt">mxArray</span> (<span class="tt">int32</span> scalar).  <br /></td></tr>
 <tr class="memitem:a1042d27ed2fe76c30b4d3a4e9eb3ff51" id="r_a1042d27ed2fe76c30b4d3a4e9eb3ff51"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a1042d27ed2fe76c30b4d3a4e9eb3ff51">to_mxArray</a> (<a class="el" href="#a47c2a1a1a368276d4dc2582d59ddf5bf">long_type</a> const &amp;val, mxArray *&amp;mx)</td></tr>
-<tr class="memdesc:a1042d27ed2fe76c30b4d3a4e9eb3ff51"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert a long integer to a <span class="tt">mxArray</span>.  <br /></td></tr>
+<tr class="memdesc:a1042d27ed2fe76c30b4d3a4e9eb3ff51"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert a long integer to a <span class="tt">mxArray</span> (<span class="tt">int64</span> scalar).  <br /></td></tr>
 <tr class="memitem:a47fb87e041f8db4a447d841fc6387e35" id="r_a47fb87e041f8db4a447d841fc6387e35"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a47fb87e041f8db4a447d841fc6387e35">to_mxArray</a> (<a class="el" href="#aad3d5c33d82da816678e3d65a224036e">real_type</a> const &amp;val, mxArray *&amp;mx)</td></tr>
 <tr class="memdesc:a47fb87e041f8db4a447d841fc6387e35"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert a real number to a <span class="tt">mxArray</span>.  <br /></td></tr>
 <tr class="memitem:a442c11cb9bd6714bc49f3b9fa66923ae" id="r_a442c11cb9bd6714bc49f3b9fa66923ae"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a442c11cb9bd6714bc49f3b9fa66923ae">to_mxArray</a> (<a class="el" href="#a2e0eb02c625923e195bdb791b1eeb30f">complex_type</a> const &amp;val, mxArray *&amp;mx)</td></tr>
@@ -388,21 +388,21 @@ Functions</h2></td></tr>
 <tr class="memitem:adaaa20e7b3add97705c278ef87d644d8" id="r_adaaa20e7b3add97705c278ef87d644d8"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#adaaa20e7b3add97705c278ef87d644d8">to_mxArray</a> (string_view val, mxArray *&amp;mx)</td></tr>
 <tr class="memdesc:adaaa20e7b3add97705c278ef87d644d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert a string to a <span class="tt">mxArray</span>.  <br /></td></tr>
 <tr class="memitem:a05bdeaf88752a2f8fc143eaa4c7183d1" id="r_a05bdeaf88752a2f8fc143eaa4c7183d1"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a05bdeaf88752a2f8fc143eaa4c7183d1">to_mxArray</a> (<a class="el" href="#a189eb4b54c8ae45fdd5f99a1778cc370">vec_bool_type</a> const &amp;val, mxArray *&amp;mx)</td></tr>
-<tr class="memdesc:a05bdeaf88752a2f8fc143eaa4c7183d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert a vector of boolean to a <span class="tt">mxArray</span>.  <br /></td></tr>
+<tr class="memdesc:a05bdeaf88752a2f8fc143eaa4c7183d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert a vector of boolean to a <span class="tt">mxArray</span> (<span class="tt">logical</span> column, n x 1).  <br /></td></tr>
 <tr class="memitem:ac25af9b08f9fa753806596b49aa35aa6" id="r_ac25af9b08f9fa753806596b49aa35aa6"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ac25af9b08f9fa753806596b49aa35aa6">to_mxArray</a> (<a class="el" href="#a16c8b4751167155f436ddce425052f65">vec_int_type</a> const &amp;val, mxArray *&amp;mx)</td></tr>
-<tr class="memdesc:ac25af9b08f9fa753806596b49aa35aa6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert a vector of integer to a <span class="tt">mxArray</span>.  <br /></td></tr>
+<tr class="memdesc:ac25af9b08f9fa753806596b49aa35aa6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert a vector of integer to a <span class="tt">mxArray</span> (<span class="tt">int32</span> column, n x 1).  <br /></td></tr>
 <tr class="memitem:a522eaedd39f6bbf7dbab80cd38febd5c" id="r_a522eaedd39f6bbf7dbab80cd38febd5c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a522eaedd39f6bbf7dbab80cd38febd5c">to_mxArray</a> (<a class="el" href="#a51b4da0bf694cc66bd2791d76668ef9f">vec_long_type</a> const &amp;val, mxArray *&amp;mx)</td></tr>
-<tr class="memdesc:a522eaedd39f6bbf7dbab80cd38febd5c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert a vector of long integer to a <span class="tt">mxArray</span>.  <br /></td></tr>
+<tr class="memdesc:a522eaedd39f6bbf7dbab80cd38febd5c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert a vector of long integer to a <span class="tt">mxArray</span> (<span class="tt">int64</span> column, n x 1).  <br /></td></tr>
 <tr class="memitem:afe8cacdabe31239124336401ecffe2c4" id="r_afe8cacdabe31239124336401ecffe2c4"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#afe8cacdabe31239124336401ecffe2c4">to_mxArray</a> (<a class="el" href="#a16e700f5566488517a6f20bca58b7a4b">vec_real_type</a> const &amp;val, mxArray *&amp;mx)</td></tr>
-<tr class="memdesc:afe8cacdabe31239124336401ecffe2c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert a vector of real number to a <span class="tt">mxArray</span>.  <br /></td></tr>
+<tr class="memdesc:afe8cacdabe31239124336401ecffe2c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert a vector of real number to a <span class="tt">mxArray</span> (column, n x 1).  <br /></td></tr>
 <tr class="memitem:a5c4b45354c084fd9de13865c7ff38c29" id="r_a5c4b45354c084fd9de13865c7ff38c29"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a5c4b45354c084fd9de13865c7ff38c29">to_mxArray</a> (<a class="el" href="#ae506bd3caac73dd358f417624aa7e9b5">vec_complex_type</a> const &amp;val, mxArray *&amp;mx)</td></tr>
-<tr class="memdesc:a5c4b45354c084fd9de13865c7ff38c29"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert a vector of complex number to a <span class="tt">mxArray</span>.  <br /></td></tr>
+<tr class="memdesc:a5c4b45354c084fd9de13865c7ff38c29"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert a vector of complex number to a <span class="tt">mxArray</span> (column, n x 1).  <br /></td></tr>
 <tr class="memitem:a70d6cf0fb7b2a99f7b51606b6b7a64c3" id="r_a70d6cf0fb7b2a99f7b51606b6b7a64c3"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a70d6cf0fb7b2a99f7b51606b6b7a64c3">to_mxArray</a> (<a class="el" href="#a638017cff2286972d6a30b9a3c409077">vec_string_type</a> const &amp;val, mxArray *&amp;mx)</td></tr>
 <tr class="memdesc:a70d6cf0fb7b2a99f7b51606b6b7a64c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert a vector of string to a <span class="tt">mxArray</span>.  <br /></td></tr>
 <tr class="memitem:a2a7cd8da056c1856e1543e818e61fe69" id="r_a2a7cd8da056c1856e1543e818e61fe69"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a2a7cd8da056c1856e1543e818e61fe69">to_mxArray</a> (<a class="el" href="#a0af8d4ef7f1578c9ee717f82285a2bdd">mat_int_type</a> const &amp;val, mxArray *&amp;mx)</td></tr>
-<tr class="memdesc:a2a7cd8da056c1856e1543e818e61fe69"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert a matrix of integer to a <span class="tt">mxArray</span>.  <br /></td></tr>
+<tr class="memdesc:a2a7cd8da056c1856e1543e818e61fe69"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert a matrix of integer to a <span class="tt">mxArray</span> (<span class="tt">int32</span>).  <br /></td></tr>
 <tr class="memitem:a3a26e25a291f8670cf385d14c8b37ce9" id="r_a3a26e25a291f8670cf385d14c8b37ce9"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a3a26e25a291f8670cf385d14c8b37ce9">to_mxArray</a> (<a class="el" href="#a160b17e464aa5634213779e62efd841a">mat_long_type</a> const &amp;val, mxArray *&amp;mx)</td></tr>
-<tr class="memdesc:a3a26e25a291f8670cf385d14c8b37ce9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert a matrix of long integer to a <span class="tt">mxArray</span>.  <br /></td></tr>
+<tr class="memdesc:a3a26e25a291f8670cf385d14c8b37ce9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert a matrix of long integer to a <span class="tt">mxArray</span> (<span class="tt">int64</span>).  <br /></td></tr>
 <tr class="memitem:a7ff3737f001a5978191d30e4bc90d8a8" id="r_a7ff3737f001a5978191d30e4bc90d8a8"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a7ff3737f001a5978191d30e4bc90d8a8">to_mxArray</a> (<a class="el" href="#a2e60874c678fe38416bfa3bd9866e102">mat_real_type</a> const &amp;val, mxArray *&amp;mx)</td></tr>
 <tr class="memdesc:a7ff3737f001a5978191d30e4bc90d8a8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert a matrix of real number to a <span class="tt">mxArray</span>.  <br /></td></tr>
 <tr class="memitem:a6270ec33fe7f69b938bfadf26f98186b" id="r_a6270ec33fe7f69b938bfadf26f98186b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a6270ec33fe7f69b938bfadf26f98186b">to_mxArray</a> (<a class="el" href="#a78b1dd4a53b6369660231f2aa3f39da4">mat_complex_type</a> const &amp;val, mxArray *&amp;mx)</td></tr>
@@ -2627,7 +2627,7 @@ Example</h3>
 
 <p>Convert an <span class="tt">mxArray</span> to a <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span>. </p>
 <p>Throws <span class="tt">std::runtime_error</span> for unsupported data (N-D numeric, logical and char arrays, uint64 values above INT64_MAX, unsupported classes): the caller must catch it before returning from <span class="tt">mexFunction</span>.</p>
-<p>Mapping: scalars become <span class="tt"><a class="el" href="#a702bc5f477d8672279092b44a8b82d35" title="boolean">bool_type</a></span>, <span class="tt"><a class="el" href="#a776609e34ec4b5b2bd8a0b54e6d582a5" title="32 bit signed integer">int_type</a></span> (int8..int32, uint8, uint16), <span class="tt"><a class="el" href="#a47c2a1a1a368276d4dc2582d59ddf5bf" title="64 bit signed integer">long_type</a></span> (int64, uint32, uint64) or <span class="tt"><a class="el" href="#aad3d5c33d82da816678e3d65a224036e" title="double precision real number">real_type</a></span>; a 1 x n array becomes a vector (<span class="tt"><a class="el" href="#a189eb4b54c8ae45fdd5f99a1778cc370" title="vector of booleans">vec_bool_type</a></span>, <span class="tt"><a class="el" href="#a16c8b4751167155f436ddce425052f65" title="vector of int_type">vec_int_type</a></span>, ...), any other 2-D numeric array a matrix; a logical matrix is flattened (column-major) into a <span class="tt"><a class="el" href="#a189eb4b54c8ae45fdd5f99a1778cc370" title="vector of booleans">vec_bool_type</a></span>. Complex arrays become <span class="tt"><a class="el" href="#a2e0eb02c625923e195bdb791b1eeb30f" title="complex number with real_type parts">complex_type</a></span> containers (the integer ones are converted to double). A char array with one row becomes a string, with several rows a <span class="tt"><a class="el" href="#a638017cff2286972d6a30b9a3c409077" title="vector of strings">vec_string_type</a></span> (one string per row, padding kept). A cell array becomes a generic vector, a struct a map (a struct array becomes a vector of the field values, element by element).</p>
+<p>Mapping: scalars become <span class="tt"><a class="el" href="#a702bc5f477d8672279092b44a8b82d35" title="boolean">bool_type</a></span>, <span class="tt"><a class="el" href="#a776609e34ec4b5b2bd8a0b54e6d582a5" title="32 bit signed integer">int_type</a></span> (int8..int32, uint8, uint16), <span class="tt"><a class="el" href="#a47c2a1a1a368276d4dc2582d59ddf5bf" title="64 bit signed integer">long_type</a></span> (int64, uint32, uint64) or <span class="tt"><a class="el" href="#aad3d5c33d82da816678e3d65a224036e" title="double precision real number">real_type</a></span>; a 1 x n array becomes a vector (<span class="tt"><a class="el" href="#a189eb4b54c8ae45fdd5f99a1778cc370" title="vector of booleans">vec_bool_type</a></span>, <span class="tt"><a class="el" href="#a16c8b4751167155f436ddce425052f65" title="vector of int_type">vec_int_type</a></span>, ...), any other 2-D numeric array a matrix. A logical scalar becomes <span class="tt"><a class="el" href="#a702bc5f477d8672279092b44a8b82d35" title="boolean">bool_type</a></span>, a logical vector (1 x n or n x 1) a <span class="tt"><a class="el" href="#a189eb4b54c8ae45fdd5f99a1778cc370" title="vector of booleans">vec_bool_type</a></span>; since there is no boolean matrix type, a logical matrix becomes a generic vector with one <span class="tt"><a class="el" href="#a189eb4b54c8ae45fdd5f99a1778cc370" title="vector of booleans">vec_bool_type</a></span> per row (it is exported as an n_rows x 1 cell array of logical column vectors). Complex arrays become <span class="tt"><a class="el" href="#a2e0eb02c625923e195bdb791b1eeb30f" title="complex number with real_type parts">complex_type</a></span> containers (the integer ones are converted to double). A char array with one row becomes a string, with several rows a <span class="tt"><a class="el" href="#a638017cff2286972d6a30b9a3c409077" title="vector of strings">vec_string_type</a></span> (one string per row, padding kept). A cell array becomes a generic vector, a struct a map (a struct array becomes a vector of the field values, element by element).</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">mx</td><td><span class="tt">mxArray</span> to convert. </td></tr>
@@ -2695,7 +2695,7 @@ Example</h3>
 </div><div class="memdoc">
 
 <p>Convert <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> to an <span class="tt">mxArray</span>. </p>
-<p>Vectors are written as ROW vectors (1 x n), matrices column-major, all the integer types (<a class="el" href="#a776609e34ec4b5b2bd8a0b54e6d582a5" title="32 bit signed integer">int_type</a> and <a class="el" href="#a47c2a1a1a368276d4dc2582d59ddf5bf" title="64 bit signed integer">long_type</a>, scalars, vectors, matrices) as <span class="tt">int64</span>, <span class="tt"><a class="el" href="#a702bc5f477d8672279092b44a8b82d35" title="boolean">bool_type</a></span> vectors as <span class="tt">logical</span>, string vectors as cell arrays, a generic vector as a cell array and a map as a 1 x 1 struct. A map key that is not a valid MATLAB field name is changed like <span class="tt">matlab.lang.makeValidName</span> does (invalid characters become '_', an 'x' is prefixed if the first one is not a letter, at most 63 characters, unique). Throws <span class="tt">std::runtime_error</span> if a stored value cannot be read as its type.</p>
+<p>Every vector is written as a COLUMN vector (n x 1), matrices column-major. The integer classes follow the type: <span class="tt"><a class="el" href="#a776609e34ec4b5b2bd8a0b54e6d582a5" title="32 bit signed integer">int_type</a></span> (scalars, vectors, matrices) becomes <span class="tt">int32</span>, <span class="tt"><a class="el" href="#a47c2a1a1a368276d4dc2582d59ddf5bf" title="64 bit signed integer">long_type</a></span> becomes <span class="tt">int64</span>; <span class="tt"><a class="el" href="#a702bc5f477d8672279092b44a8b82d35" title="boolean">bool_type</a></span> vectors become <span class="tt">logical</span>, string vectors and generic vectors n x 1 cell arrays, a map a 1 x 1 struct. A map key that is not a valid MATLAB field name is changed like <span class="tt">matlab.lang.makeValidName</span> does (invalid characters become '_', an 'x' is prefixed if the first one is not a letter, at most 63 characters, unique). Throws <span class="tt">std::runtime_error</span> if a stored value cannot be read as its type.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">gc</td><td>Container to convert. </td></tr>
@@ -2780,7 +2780,7 @@ Example</h3>
       </table>
 </div><div class="memdoc">
 
-<p>Convert an integer to a <span class="tt">mxArray</span>. </p>
+<p>Convert an integer to a <span class="tt">mxArray</span> (<span class="tt">int32</span> scalar). </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">val</td><td>Value to convert. </td></tr>
@@ -2810,7 +2810,7 @@ Example</h3>
       </table>
 </div><div class="memdoc">
 
-<p>Convert a long integer to a <span class="tt">mxArray</span>. </p>
+<p>Convert a long integer to a <span class="tt">mxArray</span> (<span class="tt">int64</span> scalar). </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">val</td><td>Value to convert. </td></tr>
@@ -2960,7 +2960,7 @@ Example</h3>
       </table>
 </div><div class="memdoc">
 
-<p>Convert a vector of boolean to a <span class="tt">mxArray</span>. </p>
+<p>Convert a vector of boolean to a <span class="tt">mxArray</span> (<span class="tt">logical</span> column, n x 1). </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">val</td><td>Value to convert. </td></tr>
@@ -2990,7 +2990,7 @@ Example</h3>
       </table>
 </div><div class="memdoc">
 
-<p>Convert a vector of integer to a <span class="tt">mxArray</span>. </p>
+<p>Convert a vector of integer to a <span class="tt">mxArray</span> (<span class="tt">int32</span> column, n x 1). </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">val</td><td>Value to convert. </td></tr>
@@ -3020,7 +3020,7 @@ Example</h3>
       </table>
 </div><div class="memdoc">
 
-<p>Convert a vector of long integer to a <span class="tt">mxArray</span>. </p>
+<p>Convert a vector of long integer to a <span class="tt">mxArray</span> (<span class="tt">int64</span> column, n x 1). </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">val</td><td>Value to convert. </td></tr>
@@ -3050,7 +3050,7 @@ Example</h3>
       </table>
 </div><div class="memdoc">
 
-<p>Convert a vector of real number to a <span class="tt">mxArray</span>. </p>
+<p>Convert a vector of real number to a <span class="tt">mxArray</span> (column, n x 1). </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">val</td><td>Value to convert. </td></tr>
@@ -3080,7 +3080,7 @@ Example</h3>
       </table>
 </div><div class="memdoc">
 
-<p>Convert a vector of complex number to a <span class="tt">mxArray</span>. </p>
+<p>Convert a vector of complex number to a <span class="tt">mxArray</span> (column, n x 1). </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">val</td><td>Value to convert. </td></tr>
@@ -3111,7 +3111,7 @@ Example</h3>
 </div><div class="memdoc">
 
 <p>Convert a vector of string to a <span class="tt">mxArray</span>. </p>
-<p>The data will be a cell array.</p>
+<p>The data will be an n x 1 cell array.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">val</td><td>Value to convert. </td></tr>
@@ -3141,7 +3141,7 @@ Example</h3>
       </table>
 </div><div class="memdoc">
 
-<p>Convert a matrix of integer to a <span class="tt">mxArray</span>. </p>
+<p>Convert a matrix of integer to a <span class="tt">mxArray</span> (<span class="tt">int32</span>). </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">val</td><td>Value to convert. </td></tr>
@@ -3171,7 +3171,7 @@ Example</h3>
       </table>
 </div><div class="memdoc">
 
-<p>Convert a matrix of long integer to a <span class="tt">mxArray</span>. </p>
+<p>Convert a matrix of long integer to a <span class="tt">mxArray</span> (<span class="tt">int64</span>). </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">val</td><td>Value to convert. </td></tr>
