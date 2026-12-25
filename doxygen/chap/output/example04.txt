@@ -14,7 +14,7 @@ d: "pippo"
 e: 1
 f: 1.2
 g: true
-pointer: 0x16ddb9c70
+pointer: 0x16dbd1c70
 vec_real:
     [ 1 2 3 4 ]
  bad data type, expect: vector_type but data stored is of type: map_type

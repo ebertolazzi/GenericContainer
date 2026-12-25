@@ -145,26 +145,35 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('d7/d75/structn
 </div><!--header-->
 <div class="contents">
 
+<p><span class="tt">nlohmann::adl_serializer</span> specialization for <span class="tt"><a class="el" href="#aaba5e4718cdca2e829cfdf6147df57ea" title="Shorthand for GC_namespace::GenericContainer.">GenericContainer</a></span>.  
+ <a href="#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="../../dd/d4d/_generic_container_interface__nlohmann_8hh_source.html">GenericContainerInterface_nlohmann.hh</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public Types</h2></td></tr>
 <tr class="memitem:aaba5e4718cdca2e829cfdf6147df57ea" id="r_aaba5e4718cdca2e829cfdf6147df57ea"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#aaba5e4718cdca2e829cfdf6147df57ea">GenericContainer</a> = <a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html">GC_namespace::GenericContainer</a></td></tr>
+<tr class="memdesc:aaba5e4718cdca2e829cfdf6147df57ea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Shorthand for <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GC_namespace::GenericContainer</a></span>.  <br /></td></tr>
 <tr class="memitem:a16763de56605c18d8da036b81bff0ab9" id="r_a16763de56605c18d8da036b81bff0ab9"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a16763de56605c18d8da036b81bff0ab9">GC_type</a> = <a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a70084c68182ff58891e286be9907a9bd">GC_namespace::GC_type</a></td></tr>
+<tr class="memdesc:a16763de56605c18d8da036b81bff0ab9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Shorthand for <span class="tt"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a70084c68182ff58891e286be9907a9bd" title="Enum class representing types allowed for the GenericContainer.">GC_namespace::GC_type</a></span>.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Methods</h2></td></tr>
 <tr class="memitem:a772275493a1184545f3ef4e31d309177" id="r_a772275493a1184545f3ef4e31d309177"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a772275493a1184545f3ef4e31d309177">to_json</a> (json &amp;j, <a class="el" href="#aaba5e4718cdca2e829cfdf6147df57ea">GenericContainer</a> const &amp;gc)</td></tr>
+<tr class="memdesc:a772275493a1184545f3ef4e31d309177"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert a <span class="tt"><a class="el" href="#aaba5e4718cdca2e829cfdf6147df57ea" title="Shorthand for GC_namespace::GenericContainer.">GenericContainer</a></span> to a <span class="tt">nlohmann::json</span> value.  <br /></td></tr>
 <tr class="memitem:a751d485bc1682dd3bd1be16eabaa519a" id="r_a751d485bc1682dd3bd1be16eabaa519a"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a751d485bc1682dd3bd1be16eabaa519a">from_json</a> (json const &amp;j, <a class="el" href="#aaba5e4718cdca2e829cfdf6147df57ea">GenericContainer</a> &amp;gc)</td></tr>
+<tr class="memdesc:a751d485bc1682dd3bd1be16eabaa519a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert a <span class="tt">nlohmann::json</span> value to a <span class="tt"><a class="el" href="#aaba5e4718cdca2e829cfdf6147df57ea" title="Shorthand for GC_namespace::GenericContainer.">GenericContainer</a></span>.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-attribs" class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
 Static Public Attributes</h2></td></tr>
 <tr class="memitem:a6ebf79985c91a3d9f35e93d247b68810" id="r_a6ebf79985c91a3d9f35e93d247b68810"><td class="memItemLeft">static constexpr std::size_t&#160;</td><td class="memItemRight"><a class="el" href="#a6ebf79985c91a3d9f35e93d247b68810">max_nesting_depth</a> { 512 }</td></tr>
-<tr class="memdesc:a6ebf79985c91a3d9f35e93d247b68810"><td class="mdescLeft">&#160;</td><td class="mdescRight">Maximum nesting depth accepted by <span class="tt"><a class="el" href="#a751d485bc1682dd3bd1be16eabaa519a">from_json</a></span> (same limit as the YAML bridge).  <br /></td></tr>
+<tr class="memdesc:a6ebf79985c91a3d9f35e93d247b68810"><td class="mdescLeft">&#160;</td><td class="mdescRight">Maximum nesting depth accepted by <span class="tt"><a class="el" href="#a751d485bc1682dd3bd1be16eabaa519a" title="Convert a nlohmann::json value to a GenericContainer.">from_json</a></span> (same limit as the YAML bridge).  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock">
-<p class="definition">Definition at line <a class="el" href="../../dd/d4d/_generic_container_interface__nlohmann_8hh_source.html#l00099">99</a> of file <a class="el" href="../../dd/d4d/_generic_container_interface__nlohmann_8hh_source.html">GenericContainerInterface_nlohmann.hh</a>.</p>
+<div class="textblock"><p><span class="tt">nlohmann::adl_serializer</span> specialization for <span class="tt"><a class="el" href="#aaba5e4718cdca2e829cfdf6147df57ea" title="Shorthand for GC_namespace::GenericContainer.">GenericContainer</a></span>. </p>
+<p>It lets <span class="tt">nlohmann::json j = gc;</span> and <span class="tt">j.get&lt;<a class="el" href="#aaba5e4718cdca2e829cfdf6147df57ea" title="Shorthand for GC_namespace::GenericContainer.">GenericContainer</a>&gt;()</span> convert between a <span class="tt"><a class="el" href="#aaba5e4718cdca2e829cfdf6147df57ea" title="Shorthand for GC_namespace::GenericContainer.">GenericContainer</a></span> and a <span class="tt">nlohmann::json</span> value (see the notes above for the mapping of non finite reals, complex numbers, pointers and matrices). </p>
+
+<p class="definition">Definition at line <a class="el" href="../../dd/d4d/_generic_container_interface__nlohmann_8hh_source.html#l00113">113</a> of file <a class="el" href="../../dd/d4d/_generic_container_interface__nlohmann_8hh_source.html">GenericContainerInterface_nlohmann.hh</a>.</p>
 </div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Typedefs</h2>
 <a id="aaba5e4718cdca2e829cfdf6147df57ea" name="aaba5e4718cdca2e829cfdf6147df57ea"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aaba5e4718cdca2e829cfdf6147df57ea">&#9670;&#160;</a></span>GenericContainer</h2>
@@ -178,7 +187,9 @@ Static Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d4d/_generic_container_interface__nlohmann_8hh_source.html#l00101">101</a> of file <a class="el" href="../../dd/d4d/_generic_container_interface__nlohmann_8hh_source.html">GenericContainerInterface_nlohmann.hh</a>.</p>
+<p>Shorthand for <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GC_namespace::GenericContainer</a></span>. </p>
+
+<p class="definition">Definition at line <a class="el" href="../../dd/d4d/_generic_container_interface__nlohmann_8hh_source.html#l00116">116</a> of file <a class="el" href="../../dd/d4d/_generic_container_interface__nlohmann_8hh_source.html">GenericContainerInterface_nlohmann.hh</a>.</p>
 
 </div>
 </div>
@@ -194,7 +205,9 @@ Static Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d4d/_generic_container_interface__nlohmann_8hh_source.html#l00102">102</a> of file <a class="el" href="../../dd/d4d/_generic_container_interface__nlohmann_8hh_source.html">GenericContainerInterface_nlohmann.hh</a>.</p>
+<p>Shorthand for <span class="tt"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a70084c68182ff58891e286be9907a9bd" title="Enum class representing types allowed for the GenericContainer.">GC_namespace::GC_type</a></span>. </p>
+
+<p class="definition">Definition at line <a class="el" href="../../dd/d4d/_generic_container_interface__nlohmann_8hh_source.html#l00118">118</a> of file <a class="el" href="../../dd/d4d/_generic_container_interface__nlohmann_8hh_source.html">GenericContainerInterface_nlohmann.hh</a>.</p>
 
 </div>
 </div>
@@ -226,7 +239,16 @@ Static Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d4d/_generic_container_interface__nlohmann_8hh_source.html#l00108">108</a> of file <a class="el" href="../../dd/d4d/_generic_container_interface__nlohmann_8hh_source.html">GenericContainerInterface_nlohmann.hh</a>.</p>
+<p>Convert a <span class="tt"><a class="el" href="#aaba5e4718cdca2e829cfdf6147df57ea" title="Shorthand for GC_namespace::GenericContainer.">GenericContainer</a></span> to a <span class="tt">nlohmann::json</span> value. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[out]</td><td class="paramname">j</td><td>JSON value receiving the result. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">gc</td><td>Container to convert. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="../../dd/d4d/_generic_container_interface__nlohmann_8hh_source.html#l00130">130</a> of file <a class="el" href="../../dd/d4d/_generic_container_interface__nlohmann_8hh_source.html">GenericContainerInterface_nlohmann.hh</a>.</p>
 
 </div>
 </div>
@@ -257,7 +279,17 @@ Static Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d4d/_generic_container_interface__nlohmann_8hh_source.html#l00177">177</a> of file <a class="el" href="../../dd/d4d/_generic_container_interface__nlohmann_8hh_source.html">GenericContainerInterface_nlohmann.hh</a>.</p>
+<p>Convert a <span class="tt">nlohmann::json</span> value to a <span class="tt"><a class="el" href="#aaba5e4718cdca2e829cfdf6147df57ea" title="Shorthand for GC_namespace::GenericContainer.">GenericContainer</a></span>. </p>
+<p>The container is cleared first and the result is collapsed (homogeneous arrays become typed vectors or matrices). Nesting deeper than <span class="tt"><a class="el" href="#a6ebf79985c91a3d9f35e93d247b68810" title="Maximum nesting depth accepted by from_json (same limit as the YAML bridge).">max_nesting_depth</a></span> is rejected.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">j</td><td>JSON value to convert. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">gc</td><td>Container receiving the result. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="../../dd/d4d/_generic_container_interface__nlohmann_8hh_source.html#l00209">209</a> of file <a class="el" href="../../dd/d4d/_generic_container_interface__nlohmann_8hh_source.html">GenericContainerInterface_nlohmann.hh</a>.</p>
 
 </div>
 </div>
@@ -282,9 +314,9 @@ Static Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Maximum nesting depth accepted by <span class="tt"><a class="el" href="#a751d485bc1682dd3bd1be16eabaa519a">from_json</a></span> (same limit as the YAML bridge). </p>
+<p>Maximum nesting depth accepted by <span class="tt"><a class="el" href="#a751d485bc1682dd3bd1be16eabaa519a" title="Convert a nlohmann::json value to a GenericContainer.">from_json</a></span> (same limit as the YAML bridge). </p>
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d4d/_generic_container_interface__nlohmann_8hh_source.html#l00105">105</a> of file <a class="el" href="../../dd/d4d/_generic_container_interface__nlohmann_8hh_source.html">GenericContainerInterface_nlohmann.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d4d/_generic_container_interface__nlohmann_8hh_source.html#l00121">121</a> of file <a class="el" href="../../dd/d4d/_generic_container_interface__nlohmann_8hh_source.html">GenericContainerInterface_nlohmann.hh</a>.</p>
 
 </div>
 </div>

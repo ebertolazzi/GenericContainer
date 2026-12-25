@@ -27,12 +27,14 @@ var searchData=
   ['and_20binary_20round_20trip_24',['Example 15: JSON and binary round trip',['../dc/dbb/_usage.html#usage_ex15',1,'']]],
   ['and_20commands_25',['Executing Lua Scripts and Commands',['../d0/d27/group___l_u_a.html#autotoc_md52',1,'']]],
   ['and_20deallocation_26',['Cleanup and Deallocation',['../db/de3/group___g_c.html#autotoc_md34',1,'']]],
-  ['and_20genericcontainer_27',['Working with Lua Global Variables and GenericContainer',['../d0/d27/group___l_u_a.html#autotoc_md47',1,'']]],
-  ['and_20maps_28',['Advanced Manipulation: Vectors and Maps',['../db/de3/group___g_c.html#autotoc_md31',1,'']]],
-  ['and_20read_29',['How values are stored and read',['../d4/d8e/_introduction.html#intro_rules',1,'']]],
-  ['and_20toml_30',['JSON, YAML and TOML',['../dc/d2e/_quick.html#autotoc_md18',1,'']]],
-  ['and_20yaml_31',['Example 13: JSON and YAML',['../dc/dbb/_usage.html#usage_ex13',1,'']]],
-  ['are_20stored_20and_20read_32',['How values are stored and read',['../d4/d8e/_introduction.html#intro_rules',1,'']]],
-  ['assigning_20values_33',['Example 2: Assigning values',['../dc/dbb/_usage.html#usage_ex02',1,'']]],
-  ['at_20position_34',['get at position',['../dc/d2e/_quick.html#autotoc_md13',1,'']]]
+  ['and_20errors_27',['Return values and errors',['../db/dc1/_c_interface.html#capi_errors',1,'']]],
+  ['and_20genericcontainer_28',['Working with Lua Global Variables and GenericContainer',['../d0/d27/group___l_u_a.html#autotoc_md47',1,'']]],
+  ['and_20maps_29',['Advanced Manipulation: Vectors and Maps',['../db/de3/group___g_c.html#autotoc_md31',1,'']]],
+  ['and_20read_30',['How values are stored and read',['../d4/d8e/_introduction.html#intro_rules',1,'']]],
+  ['and_20ruby_20interfaces_31',['C, FFI and Ruby interfaces',['../db/dc1/_c_interface.html',1,'']]],
+  ['and_20toml_32',['JSON, YAML and TOML',['../dc/d2e/_quick.html#autotoc_md18',1,'']]],
+  ['and_20yaml_33',['Example 13: JSON and YAML',['../dc/dbb/_usage.html#usage_ex13',1,'']]],
+  ['are_20stored_20and_20read_34',['How values are stored and read',['../d4/d8e/_introduction.html#intro_rules',1,'']]],
+  ['assigning_20values_35',['Example 2: Assigning values',['../dc/dbb/_usage.html#usage_ex02',1,'']]],
+  ['at_20position_36',['get at position',['../dc/d2e/_quick.html#autotoc_md13',1,'']]]
 ];

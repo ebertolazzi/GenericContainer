@@ -73,6 +73,14 @@ var NAVTREE =
       [ "Conversion rules", "d3/d90/_lua.html#lua_rules", null ],
       [ "Example programs", "d3/d90/_lua.html#lua_examples", null ]
     ] ],
+    [ "C, FFI and Ruby interfaces", "db/dc1/_c_interface.html", [
+      [ "The GC_ interface", "db/dc1/_c_interface.html#capi_model", [
+        [ "Return values and errors", "db/dc1/_c_interface.html#capi_errors", null ],
+        [ "Function groups", "db/dc1/_c_interface.html#capi_reference", null ]
+      ] ],
+      [ "The gc_ handle interface", "db/dc1/_c_interface.html#ffi_model", null ],
+      [ "Ruby", "db/dc1/_c_interface.html#ruby_binding", null ]
+    ] ],
     [ "Deprecated List", "da/d58/deprecated.html", null ],
     [ "Topics", "topics.html", "topics" ],
     [ "Namespaces", "namespaces.html", [
@@ -114,11 +122,11 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "annotated.html",
-"d9/d35/class_g_c__namespace_1_1_generic_container.html#a001bbf9cc5646f2c2c1194f8d3667ffe",
-"d9/d35/class_g_c__namespace_1_1_generic_container.html#a609406ab230fb89f0c7a647d0cd659fb",
-"d9/d35/class_g_c__namespace_1_1_generic_container.html#ab711579604034908315e1043ad6627a7",
-"db/de3/group___g_c.html#ga580b30b6b2cd870df70a7d63a4d1f90e",
-"namespacemembers_type.html"
+"d9/d35/class_g_c__namespace_1_1_generic_container.html#a0b6058b08fabce1667ab63d445de199c",
+"d9/d35/class_g_c__namespace_1_1_generic_container.html#a63ad02097f6aa464a00b13e97fc5f5ad",
+"d9/d35/class_g_c__namespace_1_1_generic_container.html#ab09a76575d59fead7f452f04a00a395a",
+"db/de3/group___g_c.html",
+"functions_func_l.html"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

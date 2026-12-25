@@ -175,7 +175,7 @@ Loading YAML Data into a GenericContainer</h2>
 Loading YAML from a File</h3>
 <p>The <span class="tt"><a class="el" href="#ga39e421bb50e970288633ad737ba3dc67" title="Convert a YAML file to a GenericContainer.">file_YAML_to_GC</a></span> function reads YAML data from a file and populates a <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span>. This is useful for handling configuration files or other data stored in YAML format.</p>
 <div class="fragment"><div class="line"><span class="keywordtype">bool</span> <a class="code hl_function" href="#ga39e421bb50e970288633ad737ba3dc67">file_YAML_to_GC</a>( std::string <span class="keyword">const</span> &amp; file_name_YAML, GenericContainer &amp; gc );</div>
-<div class="ttc" id="agroup___y_a_m_l_html_ga39e421bb50e970288633ad737ba3dc67"><div class="ttname"><a href="#ga39e421bb50e970288633ad737ba3dc67">GC_namespace::file_YAML_to_GC</a></div><div class="ttdeci">bool file_YAML_to_GC(string_view file_name, GenericContainer &amp;gc)</div><div class="ttdoc">Convert a YAML file to a GenericContainer.</div><div class="ttdef"><b>Definition</b> <a href="../../d8/d30/_generic_container_interface__yaml_8hh_source.html#l00053">GenericContainerInterface_yaml.hh:53</a></div></div>
+<div class="ttc" id="agroup___y_a_m_l_html_ga39e421bb50e970288633ad737ba3dc67"><div class="ttname"><a href="#ga39e421bb50e970288633ad737ba3dc67">GC_namespace::file_YAML_to_GC</a></div><div class="ttdeci">bool file_YAML_to_GC(string_view file_name, GenericContainer &amp;gc)</div><div class="ttdoc">Convert a YAML file to a GenericContainer.</div><div class="ttdef"><b>Definition</b> <a href="../../d8/d30/_generic_container_interface__yaml_8hh_source.html#l00071">GenericContainerInterface_yaml.hh:71</a></div></div>
 </div><!-- fragment --><p>Example:</p>
 <div class="fragment"><div class="line">GenericContainer gc;</div>
 <div class="line">std::string file_name = <span class="stringliteral">&quot;config.yaml&quot;</span>;</div>
@@ -189,8 +189,8 @@ Loading YAML from a File</h3>
 Loading YAML from an Input Stream</h3>
 <p>The <span class="tt"><a class="el" href="#gaeb69b1a8ba585b19ebb4950c4aa6a8db" title="Convert a YAML file stream to a GenericContainer.">YAML_to_GC</a></span> function allows loading YAML data from an input stream, such as a file stream or a string stream.</p>
 <div class="fragment"><div class="line"><span class="keywordtype">bool</span> <a class="code hl_function" href="#gaeb69b1a8ba585b19ebb4950c4aa6a8db">YAML_to_GC</a>( <a class="code hl_typedef" href="../../d8/d51/namespace_g_c__namespace.html#afc3dff4f02db495ebc457f02e89bc7de">istream_type</a> &amp; file_YAML, GenericContainer &amp; gc );</div>
-<div class="ttc" id="agroup___y_a_m_l_html_gaeb69b1a8ba585b19ebb4950c4aa6a8db"><div class="ttname"><a href="#gaeb69b1a8ba585b19ebb4950c4aa6a8db">GC_namespace::YAML_to_GC</a></div><div class="ttdeci">bool YAML_to_GC(istream_type &amp;stream, GenericContainer &amp;gc)</div><div class="ttdoc">Convert a YAML file stream to a GenericContainer.</div><div class="ttdef"><b>Definition</b> <a href="../../d8/d30/_generic_container_interface__yaml_8hh_source.html#l00071">GenericContainerInterface_yaml.hh:71</a></div></div>
-<div class="ttc" id="anamespace_g_c__namespace_html_afc3dff4f02db495ebc457f02e89bc7de"><div class="ttname"><a href="../../d8/d51/namespace_g_c__namespace.html#afc3dff4f02db495ebc457f02e89bc7de">GC_namespace::istream_type</a></div><div class="ttdeci">std::basic_istream&lt; char &gt; istream_type</div><div class="ttdoc">Alias for a character-based input stream.</div><div class="ttdef"><b>Definition</b> <a href="../../d8/d68/_generic_container_8hh_source.html#l00133">GenericContainer.hh:133</a></div></div>
+<div class="ttc" id="agroup___y_a_m_l_html_gaeb69b1a8ba585b19ebb4950c4aa6a8db"><div class="ttname"><a href="#gaeb69b1a8ba585b19ebb4950c4aa6a8db">GC_namespace::YAML_to_GC</a></div><div class="ttdeci">bool YAML_to_GC(istream_type &amp;stream, GenericContainer &amp;gc)</div><div class="ttdoc">Convert a YAML file stream to a GenericContainer.</div><div class="ttdef"><b>Definition</b> <a href="../../d8/d30/_generic_container_interface__yaml_8hh_source.html#l00089">GenericContainerInterface_yaml.hh:89</a></div></div>
+<div class="ttc" id="anamespace_g_c__namespace_html_afc3dff4f02db495ebc457f02e89bc7de"><div class="ttname"><a href="../../d8/d51/namespace_g_c__namespace.html#afc3dff4f02db495ebc457f02e89bc7de">GC_namespace::istream_type</a></div><div class="ttdeci">std::basic_istream&lt; char &gt; istream_type</div><div class="ttdoc">Alias for a character-based input stream.</div><div class="ttdef"><b>Definition</b> <a href="../../d8/d68/_generic_container_8hh_source.html#l00188">GenericContainer.hh:188</a></div></div>
 </div><!-- fragment --><p>Example: </p><div class="fragment"><div class="line">GenericContainer gc;</div>
 <div class="line">std::ifstream file_stream(<span class="stringliteral">&quot;config.yaml&quot;</span>);</div>
 <div class="line"> </div>
@@ -241,8 +241,8 @@ Converting a GenericContainer to YAML</h2>
 Converting to a YAML File Stream</h3>
 <p>You can write the contents of a <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> to an output stream (e.g., a file) in YAML format using the <span class="tt"><a class="el" href="#ga022a06c5b1a5303b8de55594366cf8c5" title="Convert a GenericContainer to a YAML string.">GC_to_YAML</a></span> function.</p>
 <div class="fragment"><div class="line"><span class="keywordtype">void</span> <a class="code hl_function" href="#ga022a06c5b1a5303b8de55594366cf8c5">GC_to_YAML</a>( GenericContainer <span class="keyword">const</span> &amp; gc, <a class="code hl_typedef" href="../../d8/d51/namespace_g_c__namespace.html#aba86b1e2daf9221d49718c3eedd4c4f4">ostream_type</a> &amp; file_YAML );</div>
-<div class="ttc" id="agroup___y_a_m_l_html_ga022a06c5b1a5303b8de55594366cf8c5"><div class="ttname"><a href="#ga022a06c5b1a5303b8de55594366cf8c5">GC_namespace::GC_to_YAML</a></div><div class="ttdeci">bool GC_to_YAML(GenericContainer const &amp;gc, std::string &amp;res)</div><div class="ttdoc">Convert a GenericContainer to a YAML string.</div><div class="ttdef"><b>Definition</b> <a href="../../d8/d30/_generic_container_interface__yaml_8hh_source.html#l00101">GenericContainerInterface_yaml.hh:101</a></div></div>
-<div class="ttc" id="anamespace_g_c__namespace_html_aba86b1e2daf9221d49718c3eedd4c4f4"><div class="ttname"><a href="../../d8/d51/namespace_g_c__namespace.html#aba86b1e2daf9221d49718c3eedd4c4f4">GC_namespace::ostream_type</a></div><div class="ttdeci">std::basic_ostream&lt; char &gt; ostream_type</div><div class="ttdoc">Alias for a character-based output stream.</div><div class="ttdef"><b>Definition</b> <a href="../../d8/d68/_generic_container_8hh_source.html#l00124">GenericContainer.hh:124</a></div></div>
+<div class="ttc" id="agroup___y_a_m_l_html_ga022a06c5b1a5303b8de55594366cf8c5"><div class="ttname"><a href="#ga022a06c5b1a5303b8de55594366cf8c5">GC_namespace::GC_to_YAML</a></div><div class="ttdeci">bool GC_to_YAML(GenericContainer const &amp;gc, std::string &amp;res)</div><div class="ttdoc">Convert a GenericContainer to a YAML string.</div><div class="ttdef"><b>Definition</b> <a href="../../d8/d30/_generic_container_interface__yaml_8hh_source.html#l00119">GenericContainerInterface_yaml.hh:119</a></div></div>
+<div class="ttc" id="anamespace_g_c__namespace_html_aba86b1e2daf9221d49718c3eedd4c4f4"><div class="ttname"><a href="../../d8/d51/namespace_g_c__namespace.html#aba86b1e2daf9221d49718c3eedd4c4f4">GC_namespace::ostream_type</a></div><div class="ttdeci">std::basic_ostream&lt; char &gt; ostream_type</div><div class="ttdoc">Alias for a character-based output stream.</div><div class="ttdef"><b>Definition</b> <a href="../../d8/d68/_generic_container_8hh_source.html#l00179">GenericContainer.hh:179</a></div></div>
 </div><!-- fragment --><p>Example: </p><div class="fragment"><div class="line">GenericContainer gc;</div>
 <div class="line">gc[<span class="stringliteral">&quot;key1&quot;</span>] = <span class="stringliteral">&quot;value1&quot;</span>;</div>
 <div class="line">gc[<span class="stringliteral">&quot;key2&quot;</span>] = 42;</div>
@@ -251,7 +251,15 @@ Converting to a YAML File Stream</h3>
 <div class="line"><a class="code hl_function" href="#ga022a06c5b1a5303b8de55594366cf8c5">GC_to_YAML</a>(gc, file_stream);</div>
 <div class="line"> </div>
 <div class="line">std::cout &lt;&lt; <span class="stringliteral">&quot;YAML data written to output.yaml&quot;</span> &lt;&lt; std::endl;</div>
-</div><!-- fragment --> </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Functions</h2>
+</div><!-- fragment --><dl class="section user"><dt>Round trip notes</dt><dd><ul>
+<li>YAML has a single integer type: integers that fit in 32 bits are read as <span class="tt">INTEGER</span>, the others as <span class="tt">LONG</span>. A <span class="tt">LONG</span> / <span class="tt">VEC_LONG</span> / <span class="tt">MAT_LONG</span> whose values all fit in 32 bits therefore comes back as <span class="tt">INTEGER</span> / <span class="tt">VEC_INTEGER</span> / <span class="tt">MAT_INTEGER</span> (same numeric values).</li>
+<li>A map with the single key <span class="tt">$<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#dc/de8/class_g_c__namespace_1_1complex" title="STL class.">complex</a></span> (a pair of numbers) or <span class="tt">$mat_integer</span>, <span class="tt">$mat_long</span>, <span class="tt">$mat_real</span>, <span class="tt">$mat_complex</span> (<span class="tt">[ nrows, ncols ]</span> with a zero dimension) is decoded as the tagged value (complex number, matrix without entries), because that is how those values are written: a GC map that happens to have exactly such a key reads back as the tagged value. (<span class="tt">$real</span> is a JSON-only tag, YAML writes <span class="tt">.nan</span>, <span class="tt">.inf</span> natively.)</li>
+<li>Strings that are not valid UTF-8 are written by <span class="tt">to_yaml</span> with every invalid byte sequence replaced by U+FFFD (lossy, like the JSON bridge); the input of <span class="tt">from_yaml</span> must be valid UTF-8 without NUL bytes (UTF-16/32 are rejected).</li>
+<li><span class="tt">from_yaml</span> accepts a single document: an input with several documents (<span class="tt">---</span> separated) fails (<span class="tt">false</span> and a message on <span class="tt">std::cerr</span>) instead of silently dropping the others.</li>
+<li><span class="tt">from_yaml</span> limits untrusted input: nesting depth 512, 4194304 materialised nodes and 256 MiB of materialised scalar bytes (aliases are expanded when converting, so a "billion laughs" document is rejected); on failure the target is left untouched. </li>
+</ul>
+</dd></dl>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Functions</h2>
 <a id="ga39e421bb50e970288633ad737ba3dc67" name="ga39e421bb50e970288633ad737ba3dc67"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga39e421bb50e970288633ad737ba3dc67">&#9670;&#160;</a></span>file_YAML_to_GC()</h2>
 
@@ -290,7 +298,7 @@ Converting to a YAML File Stream</h3>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true if the conversion was successful, false otherwise. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d8/d30/_generic_container_interface__yaml_8hh_source.html#l00053">53</a> of file <a class="el" href="../../d8/d30/_generic_container_interface__yaml_8hh_source.html">GenericContainerInterface_yaml.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d8/d30/_generic_container_interface__yaml_8hh_source.html#l00071">71</a> of file <a class="el" href="../../d8/d30/_generic_container_interface__yaml_8hh_source.html">GenericContainerInterface_yaml.hh</a>.</p>
 
 </div>
 </div>
@@ -332,7 +340,7 @@ Converting to a YAML File Stream</h3>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true if the conversion was successful, false otherwise. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d8/d30/_generic_container_interface__yaml_8hh_source.html#l00071">71</a> of file <a class="el" href="../../d8/d30/_generic_container_interface__yaml_8hh_source.html">GenericContainerInterface_yaml.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d8/d30/_generic_container_interface__yaml_8hh_source.html#l00089">89</a> of file <a class="el" href="../../d8/d30/_generic_container_interface__yaml_8hh_source.html">GenericContainerInterface_yaml.hh</a>.</p>
 
 </div>
 </div>
@@ -374,7 +382,7 @@ Converting to a YAML File Stream</h3>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true if the conversion was successful, false otherwise. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d8/d30/_generic_container_interface__yaml_8hh_source.html#l00087">87</a> of file <a class="el" href="../../d8/d30/_generic_container_interface__yaml_8hh_source.html">GenericContainerInterface_yaml.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d8/d30/_generic_container_interface__yaml_8hh_source.html#l00105">105</a> of file <a class="el" href="../../d8/d30/_generic_container_interface__yaml_8hh_source.html">GenericContainerInterface_yaml.hh</a>.</p>
 
 </div>
 </div>
@@ -415,7 +423,7 @@ Converting to a YAML File Stream</h3>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> on success, <span class="tt">false</span> if the conversion failed (<span class="tt">res</span> is then empty). </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d8/d30/_generic_container_interface__yaml_8hh_source.html#l00101">101</a> of file <a class="el" href="../../d8/d30/_generic_container_interface__yaml_8hh_source.html">GenericContainerInterface_yaml.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d8/d30/_generic_container_interface__yaml_8hh_source.html#l00119">119</a> of file <a class="el" href="../../d8/d30/_generic_container_interface__yaml_8hh_source.html">GenericContainerInterface_yaml.hh</a>.</p>
 
 </div>
 </div>
@@ -457,7 +465,7 @@ Converting to a YAML File Stream</h3>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if the stream is still in a good state after the write. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d8/d30/_generic_container_interface__yaml_8hh_source.html#l00127">127</a> of file <a class="el" href="../../d8/d30/_generic_container_interface__yaml_8hh_source.html">GenericContainerInterface_yaml.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d8/d30/_generic_container_interface__yaml_8hh_source.html#l00145">145</a> of file <a class="el" href="../../d8/d30/_generic_container_interface__yaml_8hh_source.html">GenericContainerInterface_yaml.hh</a>.</p>
 
 </div>
 </div>

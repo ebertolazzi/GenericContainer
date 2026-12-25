@@ -38,7 +38,7 @@ The most used member functions at a glance.</div>
 <div class="gc-card"><strong>\ref GC_namespace::GenericContainer "Class reference"</strong>
 Every member of GenericContainer.</div>
 <div class="gc-card"><strong>Bridges</strong>
-\ref Lua "Lua", \ref Matlab "MATLAB", JSON, YAML and TOML (see Topics).</div>
+\ref Lua "Lua", \ref Matlab "MATLAB", \ref CInterface "C, FFI and Ruby", JSON, YAML and TOML (see Topics).</div>
 </div>
 
 \author Enrico Bertolazzi

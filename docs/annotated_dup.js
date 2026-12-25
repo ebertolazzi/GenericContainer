@@ -1,12 +1,6 @@
 var annotated_dup =
 [
     [ "GC_namespace", "d8/d51/namespace_g_c__namespace.html", [
-      [ "GC_details", "dc/d10/namespace_g_c__namespace_1_1_g_c__details.html", [
-        [ "Box", "d3/dc9/class_g_c__namespace_1_1_g_c__details_1_1_box.html", "d3/dc9/class_g_c__namespace_1_1_g_c__details_1_1_box" ],
-        [ "overloaded", "d8/d08/struct_g_c__namespace_1_1_g_c__details_1_1overloaded.html", null ],
-        [ "is_box", "de/da0/struct_g_c__namespace_1_1_g_c__details_1_1is__box.html", null ],
-        [ "is_box&lt; Box&lt; T &gt; &gt;", "d7/dd2/struct_g_c__namespace_1_1_g_c__details_1_1is__box_3_01_box_3_01_t_01_4_01_4.html", null ]
-      ] ],
       [ "complex", "d8/d51/namespace_g_c__namespace.html#dc/de8/class_g_c__namespace_1_1complex", null ],
       [ "deque", "d8/d51/namespace_g_c__namespace.html#db/da4/class_g_c__namespace_1_1deque", "d8/d51/namespace_g_c__namespace_db/da4/class_g_c__namespace_1_1deque_dup" ],
       [ "exception", "d7/dcd/class_g_c__namespace_1_1exception.html", null ],

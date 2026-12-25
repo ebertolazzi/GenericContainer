@@ -148,179 +148,20 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('dc/d10/namespa
 <p>Implementation details of the variant-based storage.  
 <a href="#details">More...</a></p>
 <table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
-Classes</h2></td></tr>
-<tr class="memitem:Box" id="r_Box"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="../../d3/dc9/class_g_c__namespace_1_1_g_c__details_1_1_box.html">Box</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Deep-copying heap box used as variant alternative.  <a href="../../d3/dc9/class_g_c__namespace_1_1_g_c__details_1_1_box.html#details">More...</a><br /></td></tr>
-<tr class="memitem:overloaded" id="r_overloaded"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="../../d8/d08/struct_g_c__namespace_1_1_g_c__details_1_1overloaded.html">overloaded</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Overload set builder for <span class="tt">std::visit</span>.  <a href="../../d8/d08/struct_g_c__namespace_1_1_g_c__details_1_1overloaded.html#details">More...</a><br /></td></tr>
-<tr class="memitem:is_5Fbox" id="r_is_5Fbox"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="../../de/da0/struct_g_c__namespace_1_1_g_c__details_1_1is__box.html">is_box</a></td></tr>
-<tr class="memitem:is_5Fbox_3C_20Box_3C_20T_20_3E_20_3E" id="r_is_5Fbox_3C_20Box_3C_20T_20_3E_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="../../d7/dd2/struct_g_c__namespace_1_1_g_c__details_1_1is__box_3_01_box_3_01_t_01_4_01_4.html">is_box&lt; Box&lt; T &gt; &gt;</a></td></tr>
-</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-concepts" class="groupheader"><a id="concepts" name="concepts"></a>
 Concepts</h2></td></tr>
 <tr class="memitem:gc_5Fextra_5Finteger" id="r_gc_5Fextra_5Finteger"><td class="memItemLeft">concept &#160;</td><td class="memItemRight"><a class="el" href="../../d3/d3b/concept_g_c__namespace_1_1_g_c__details_1_1gc__extra__integer.html">gc_extra_integer</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Any other integer type (<span class="tt">long</span>, <span class="tt">long long</span>, <span class="tt">unsigned long</span>, <span class="tt">size_t</span>, <span class="tt">ptrdiff_t</span>, <span class="tt">short</span>, <span class="tt">char</span>, ...), <span class="tt">bool</span> excluded. <br /></td></tr>
 </table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
-Functions</h2></td></tr>
-<tr class="memitem:a67b4f5cd739d96f07918f95b6daebb56" id="r_a67b4f5cd739d96f07918f95b6daebb56"><td class="memTemplParams" colspan="2">template&lt;typename... Ts&gt; </td></tr>
-<tr class="memitem:a67b4f5cd739d96f07918f95b6daebb56 template"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a67b4f5cd739d96f07918f95b6daebb56">overloaded</a> (Ts...) -&gt; overloaded&lt; Ts... &gt;</td></tr>
-<tr class="memitem:a51136e04c3b0bf2f4e6c62be8229cf70" id="r_a51136e04c3b0bf2f4e6c62be8229cf70"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a51136e04c3b0bf2f4e6c62be8229cf70">is_zero0</a> (<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#aad3d5c33d82da816678e3d65a224036e">real_type</a> const x)</td></tr>
-<tr class="memdesc:a51136e04c3b0bf2f4e6c62be8229cf70"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when <span class="tt">x</span> is (numerically) zero, treating subnormals as zero.  <br /></td></tr>
-<tr class="memitem:aae78af0f1e3f8ef5336cefd2b81e6184" id="r_aae78af0f1e3f8ef5336cefd2b81e6184"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aae78af0f1e3f8ef5336cefd2b81e6184">is_integral_value</a> (<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#aad3d5c33d82da816678e3d65a224036e">real_type</a> const x)</td></tr>
-<tr class="memdesc:aae78af0f1e3f8ef5336cefd2b81e6184"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when <span class="tt">x</span> holds an integral value (NaN and infinities fail).  <br /></td></tr>
-<tr class="memitem:ab92bbcd292890493cd03379690e0e4d4" id="r_ab92bbcd292890493cd03379690e0e4d4"><td class="memTemplParams" colspan="2">template&lt;std::integral To&gt; </td></tr>
-<tr class="memitem:ab92bbcd292890493cd03379690e0e4d4 template"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ab92bbcd292890493cd03379690e0e4d4">real_fits_integral</a> (<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#aad3d5c33d82da816678e3d65a224036e">real_type</a> const x)</td></tr>
-<tr class="memdesc:ab92bbcd292890493cd03379690e0e4d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when the real <span class="tt">x</span> holds an integral value exactly representable in the integer type <span class="tt">To</span>.  <br /></td></tr>
-</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
-<tr class="memitem:a90a1851773d0d698e9cff1ad08d40400" id="r_a90a1851773d0d698e9cff1ad08d40400"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
-<tr class="memitem:a90a1851773d0d698e9cff1ad08d40400 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="#a90a1851773d0d698e9cff1ad08d40400">is_box_v</a> = <a class="el" href="../../de/da0/struct_g_c__namespace_1_1_g_c__details_1_1is__box.html">is_box</a>&lt;T&gt;::value</td></tr>
 <tr class="memitem:aecfc044c3f087ce1099f87231a59b66c" id="r_aecfc044c3f087ce1099f87231a59b66c"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:aecfc044c3f087ce1099f87231a59b66c template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="#aecfc044c3f087ce1099f87231a59b66c">is_gc_exact_integer_v</a></td></tr>
 <tr class="memdesc:aecfc044c3f087ce1099f87231a59b66c"><td class="mdescLeft">&#160;</td><td class="mdescRight">True for the four integer types the container natively stores or converts (exact overloads).  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Implementation details of the variant-based storage. </p>
-</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Functions</h2>
-<a id="a67b4f5cd739d96f07918f95b6daebb56" name="a67b4f5cd739d96f07918f95b6daebb56"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a67b4f5cd739d96f07918f95b6daebb56">&#9670;&#160;</a></span>overloaded()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename... Ts&gt; </div>
-      <table class="memname">
-        <tr>
-          <td class="memname">GC_namespace::GC_details::overloaded </td>
-          <td>(</td>
-          <td class="paramtype">Ts...</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> -&gt;  overloaded&lt; Ts... &gt;</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a51136e04c3b0bf2f4e6c62be8229cf70" name="a51136e04c3b0bf2f4e6c62be8229cf70"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a51136e04c3b0bf2f4e6c62be8229cf70">&#9670;&#160;</a></span>is_zero0()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">bool GC_namespace::GC_details::is_zero0 </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#aad3d5c33d82da816678e3d65a224036e">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>True when <span class="tt">x</span> is (numerically) zero, treating subnormals as zero. </p>
-
-<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00245">245</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
-
-</div>
-</div>
-<a id="aae78af0f1e3f8ef5336cefd2b81e6184" name="aae78af0f1e3f8ef5336cefd2b81e6184"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aae78af0f1e3f8ef5336cefd2b81e6184">&#9670;&#160;</a></span>is_integral_value()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">bool GC_namespace::GC_details::is_integral_value </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#aad3d5c33d82da816678e3d65a224036e">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>True when <span class="tt">x</span> holds an integral value (NaN and infinities fail). </p>
-
-<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00252">252</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
-
-</div>
-</div>
-<a id="ab92bbcd292890493cd03379690e0e4d4" name="ab92bbcd292890493cd03379690e0e4d4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab92bbcd292890493cd03379690e0e4d4">&#9670;&#160;</a></span>real_fits_integral()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;std::integral To&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">bool GC_namespace::GC_details::real_fits_integral </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#aad3d5c33d82da816678e3d65a224036e">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>True when the real <span class="tt">x</span> holds an integral value exactly representable in the integer type <span class="tt">To</span>. </p>
-<p>The upper bound is computed as an exact power of two and compared strictly, so boundary values like 2^31 for int32 are correctly rejected; NaN and infinities fail the integral test. </p>
-
-<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00264">264</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
-
-</div>
-</div>
-<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variables</h2>
-<a id="a90a1851773d0d698e9cff1ad08d40400" name="a90a1851773d0d698e9cff1ad08d40400"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a90a1851773d0d698e9cff1ad08d40400">&#9670;&#160;</a></span>is_box_v</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename T&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">bool GC_namespace::GC_details::is_box_v = <a class="el" href="../../de/da0/struct_g_c__namespace_1_1_g_c__details_1_1is__box.html">is_box</a>&lt;T&gt;::value</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00228">228</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
-
-</div>
-</div>
+</div><a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variables</h2>
 <a id="aecfc044c3f087ce1099f87231a59b66c" name="aecfc044c3f087ce1099f87231a59b66c"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aecfc044c3f087ce1099f87231a59b66c">&#9670;&#160;</a></span>is_gc_exact_integer_v</h2>
 
@@ -348,7 +189,7 @@ template&lt;typename T&gt; </div>
 </div><!-- fragment -->
 <p>True for the four integer types the container natively stores or converts (exact overloads). </p>
 
-<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00232">232</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00291">291</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
 
 </div>
 </div>

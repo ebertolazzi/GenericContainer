@@ -178,6 +178,7 @@ Enumerations</h2></td></tr>
 &#160;&#160;<a class="el" href="#gga3f52b9197a1e8a33a2268218b6a9083da3879c1942c8b331b52936300ce4d6bac">GENERIC_CONTAINER_BAD_HEAD</a>
 <br />
  }</td></tr>
+<tr class="memdesc:ga3f52b9197a1e8a33a2268218b6a9083d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Error codes returned by the GenericContainer functions.  <a href="#ga3f52b9197a1e8a33a2268218b6a9083d">More...</a><br /></td></tr>
 <tr class="memitem:gafbe63a5d6adf407f6e74dc53ab720c95" id="r_gafbe63a5d6adf407f6e74dc53ab720c95"><td class="memItemLeft">enum &#160;</td><td class="memItemRight"><a class="el" href="#gafbe63a5d6adf407f6e74dc53ab720c95">GC_TypeCodes</a> { <br />
 &#160;&#160;<a class="el" href="#ggafbe63a5d6adf407f6e74dc53ab720c95ae157759999a161884e7cd6dc32c2927a">GC_TYPE_ERROR</a> = -1
 , <a class="el" href="#ggafbe63a5d6adf407f6e74dc53ab720c95ac1f2c570bea3376ea8454705a0f9c71f">GC_TYPE_NOTYPE</a> = 0
@@ -213,22 +214,33 @@ Enumerations</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:gaf703bef937f6e4baba3c3b90578b9d35" id="r_gaf703bef937f6e4baba3c3b90578b9d35"><td class="memItemLeft"><a class="el" href="#ga40c94cd0d3eb51242dce95bd433f80a5">gc_handle_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#gaf703bef937f6e4baba3c3b90578b9d35">gc_new</a> (void)</td></tr>
-<tr class="memdesc:gaf703bef937f6e4baba3c3b90578b9d35"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create a new, empty <span class="tt">GenericContainer</span>. Returns NULL on allocation failure.  <br /></td></tr>
+<tr class="memdesc:gaf703bef937f6e4baba3c3b90578b9d35"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create a new, empty <span class="tt">GenericContainer</span>.  <br /></td></tr>
 <tr class="memitem:ga9bc3c06daba6fee696d53098469adadb" id="r_ga9bc3c06daba6fee696d53098469adadb"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga9bc3c06daba6fee696d53098469adadb">gc_free</a> (<a class="el" href="#ga40c94cd0d3eb51242dce95bd433f80a5">gc_handle_t</a> h)</td></tr>
-<tr class="memdesc:ga9bc3c06daba6fee696d53098469adadb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destroy a <span class="tt">GenericContainer</span> created by <a class="el" href="#gaf703bef937f6e4baba3c3b90578b9d35" title="Create a new, empty GenericContainer. Returns NULL on allocation failure.">gc_new()</a>. NULL is a safe no-op.  <br /></td></tr>
+<tr class="memdesc:ga9bc3c06daba6fee696d53098469adadb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destroy a <span class="tt">GenericContainer</span> created by <a class="el" href="#gaf703bef937f6e4baba3c3b90578b9d35" title="Create a new, empty GenericContainer.">gc_new()</a>.  <br /></td></tr>
 <tr class="memitem:ga2f4955f37da8c9ad6fe40e85f4b0792a" id="r_ga2f4955f37da8c9ad6fe40e85f4b0792a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga2f4955f37da8c9ad6fe40e85f4b0792a">gc_set_bool</a> (<a class="el" href="#ga40c94cd0d3eb51242dce95bd433f80a5">gc_handle_t</a> h, int v)</td></tr>
+<tr class="memdesc:ga2f4955f37da8c9ad6fe40e85f4b0792a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Store a boolean in <span class="tt">h</span> (any nonzero <span class="tt">v</span> stores true).  <br /></td></tr>
 <tr class="memitem:gaafa6706f080321732561cded50875bd1" id="r_gaafa6706f080321732561cded50875bd1"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#gaafa6706f080321732561cded50875bd1">gc_set_int32</a> (<a class="el" href="#ga40c94cd0d3eb51242dce95bd433f80a5">gc_handle_t</a> h, int32_t v)</td></tr>
+<tr class="memdesc:gaafa6706f080321732561cded50875bd1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Store a 32 bit integer in <span class="tt">h</span>.  <br /></td></tr>
 <tr class="memitem:ga7c7d906342c84b3a15ef180228659ed8" id="r_ga7c7d906342c84b3a15ef180228659ed8"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga7c7d906342c84b3a15ef180228659ed8">gc_set_int64</a> (<a class="el" href="#ga40c94cd0d3eb51242dce95bd433f80a5">gc_handle_t</a> h, int64_t v)</td></tr>
+<tr class="memdesc:ga7c7d906342c84b3a15ef180228659ed8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Store a 64 bit integer in <span class="tt">h</span>.  <br /></td></tr>
 <tr class="memitem:ga4c6846d0023d7b668acf7cbda8ede379" id="r_ga4c6846d0023d7b668acf7cbda8ede379"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga4c6846d0023d7b668acf7cbda8ede379">gc_set_real</a> (<a class="el" href="#ga40c94cd0d3eb51242dce95bd433f80a5">gc_handle_t</a> h, double v)</td></tr>
+<tr class="memdesc:ga4c6846d0023d7b668acf7cbda8ede379"><td class="mdescLeft">&#160;</td><td class="mdescRight">Store a real number in <span class="tt">h</span>.  <br /></td></tr>
 <tr class="memitem:ga71e2ceed0a76f2442f39607e270200a8" id="r_ga71e2ceed0a76f2442f39607e270200a8"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga71e2ceed0a76f2442f39607e270200a8">gc_set_string</a> (<a class="el" href="#ga40c94cd0d3eb51242dce95bd433f80a5">gc_handle_t</a> h, char const *v)</td></tr>
-<tr class="memdesc:ga71e2ceed0a76f2442f39607e270200a8"><td class="mdescLeft">&#160;</td><td class="mdescRight">A NULL string is an error (last error set, container unchanged), not an empty string.  <br /></td></tr>
+<tr class="memdesc:ga71e2ceed0a76f2442f39607e270200a8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Store a copy of a C string in <span class="tt">h</span>.  <br /></td></tr>
 <tr class="memitem:ga9fb60ca172ae1e4e39cc1ddc8157aea0" id="r_ga9fb60ca172ae1e4e39cc1ddc8157aea0"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ga9fb60ca172ae1e4e39cc1ddc8157aea0">gc_get_bool</a> (<a class="el" href="#ga40c94cd0d3eb51242dce95bd433f80a5">gc_handle_t</a> h)</td></tr>
+<tr class="memdesc:ga9fb60ca172ae1e4e39cc1ddc8157aea0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read the boolean stored in <span class="tt">h</span>.  <br /></td></tr>
 <tr class="memitem:gad5a10653c0858516fd6dbd2b52096c5f" id="r_gad5a10653c0858516fd6dbd2b52096c5f"><td class="memItemLeft">int32_t&#160;</td><td class="memItemRight"><a class="el" href="#gad5a10653c0858516fd6dbd2b52096c5f">gc_get_int32</a> (<a class="el" href="#ga40c94cd0d3eb51242dce95bd433f80a5">gc_handle_t</a> h)</td></tr>
+<tr class="memdesc:gad5a10653c0858516fd6dbd2b52096c5f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read the 32 bit integer stored in <span class="tt">h</span>.  <br /></td></tr>
 <tr class="memitem:ga12637b7bac69b0f81bdda312adc6f32d" id="r_ga12637b7bac69b0f81bdda312adc6f32d"><td class="memItemLeft">int64_t&#160;</td><td class="memItemRight"><a class="el" href="#ga12637b7bac69b0f81bdda312adc6f32d">gc_get_int64</a> (<a class="el" href="#ga40c94cd0d3eb51242dce95bd433f80a5">gc_handle_t</a> h)</td></tr>
+<tr class="memdesc:ga12637b7bac69b0f81bdda312adc6f32d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read the integer stored in <span class="tt">h</span> as 64 bits.  <br /></td></tr>
 <tr class="memitem:gadfaaa32bd287d78aa83b1f05aade49aa" id="r_gadfaaa32bd287d78aa83b1f05aade49aa"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#gadfaaa32bd287d78aa83b1f05aade49aa">gc_get_real</a> (<a class="el" href="#ga40c94cd0d3eb51242dce95bd433f80a5">gc_handle_t</a> h)</td></tr>
+<tr class="memdesc:gadfaaa32bd287d78aa83b1f05aade49aa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read the real number stored in <span class="tt">h</span>.  <br /></td></tr>
 <tr class="memitem:gac67035795d15bae57448bc8fa995742a" id="r_gac67035795d15bae57448bc8fa995742a"><td class="memItemLeft">char const *&#160;</td><td class="memItemRight"><a class="el" href="#gac67035795d15bae57448bc8fa995742a">gc_get_string</a> (<a class="el" href="#ga40c94cd0d3eb51242dce95bd433f80a5">gc_handle_t</a> h)</td></tr>
+<tr class="memdesc:gac67035795d15bae57448bc8fa995742a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read the string stored in <span class="tt">h</span>.  <br /></td></tr>
 <tr class="memitem:ga34ac46c86dc5477c2efee47680655eee" id="r_ga34ac46c86dc5477c2efee47680655eee"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ga34ac46c86dc5477c2efee47680655eee">gc_type</a> (<a class="el" href="#ga40c94cd0d3eb51242dce95bd433f80a5">gc_handle_t</a> h)</td></tr>
+<tr class="memdesc:ga34ac46c86dc5477c2efee47680655eee"><td class="mdescLeft">&#160;</td><td class="mdescRight">Type of the value stored in <span class="tt">h</span>.  <br /></td></tr>
 <tr class="memitem:gaed2ef8e50d19162df328467309131ba8" id="r_gaed2ef8e50d19162df328467309131ba8"><td class="memItemLeft">char const *&#160;</td><td class="memItemRight"><a class="el" href="#gaed2ef8e50d19162df328467309131ba8">gc_type_name</a> (<a class="el" href="#ga40c94cd0d3eb51242dce95bd433f80a5">gc_handle_t</a> h)</td></tr>
+<tr class="memdesc:gaed2ef8e50d19162df328467309131ba8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Name of the type of the value stored in <span class="tt">h</span>.  <br /></td></tr>
 <tr class="memitem:gaf3b615a063f42af2483b5227a5f8f680" id="r_gaf3b615a063f42af2483b5227a5f8f680"><td class="memItemLeft">char const *&#160;</td><td class="memItemRight"><a class="el" href="#gaf3b615a063f42af2483b5227a5f8f680">gc_last_error</a> (void)</td></tr>
 <tr class="memitem:gabc5be84dd048a37ae7b391f1a5a2f798" id="r_gabc5be84dd048a37ae7b391f1a5a2f798"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#gabc5be84dd048a37ae7b391f1a5a2f798">GC_new</a> (char const id[])</td></tr>
 <tr class="memdesc:gabc5be84dd048a37ae7b391f1a5a2f798"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create a new GenericContainer object and make it the active one.  <br /></td></tr>
@@ -523,7 +535,7 @@ Key Functions</h2>
 </table>
 <p>It is a single header/implementation pair, exporting only C-compatible types (opaque handle, fixed-width integers, <span class="tt">double</span>, <span class="tt">char*</span>) &ndash; no C++ type ever crosses this boundary, and no C++ exception ever escapes it.</p>
 <p>Design:</p><ul>
-<li>Lifecycle: <a class="el" href="#gaf703bef937f6e4baba3c3b90578b9d35" title="Create a new, empty GenericContainer. Returns NULL on allocation failure.">gc_new()</a> / <a class="el" href="#ga9bc3c06daba6fee696d53098469adadb" title="Destroy a GenericContainer created by gc_new(). NULL is a safe no-op.">gc_free()</a>.</li>
+<li>Lifecycle: <a class="el" href="#gaf703bef937f6e4baba3c3b90578b9d35" title="Create a new, empty GenericContainer.">gc_new()</a> / <a class="el" href="#ga9bc3c06daba6fee696d53098469adadb" title="Destroy a GenericContainer created by gc_new().">gc_free()</a>.</li>
 <li>A handful of scalar get/set functions cover the common case where the whole container is just one value.</li>
 <li>Every function that can fail clears the thread-local last-error message on entry and sets it if it catches a C++ exception; check <a class="el" href="#gaf3b615a063f42af2483b5227a5f8f680">gc_last_error()</a> right after a call if its return value alone (0, 0.0, NULL, an empty string) cannot distinguish success from failure.</li>
 <li>Every function accepts a NULL handle safely (sets the last error, returns a sentinel) instead of crashing the host process. </li>
@@ -542,7 +554,7 @@ Key Functions</h2>
 </div><div class="memdoc">
 <div class="textblock"><p>A structure representing a complex number, with real and imaginary components. </p>
 
-<p class="definition">Definition at line <a class="el" href="../../da/d4f/_generic_container_interface___c_8h_source.html#l00113">113</a> of file <a class="el" href="../../da/d4f/_generic_container_interface___c_8h_source.html">GenericContainerInterface_C.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../da/d4f/_generic_container_interface___c_8h_source.html#l00116">116</a> of file <a class="el" href="../../da/d4f/_generic_container_interface___c_8h_source.html">GenericContainerInterface_C.h</a>.</p>
 </div><table class="fieldtable">
 <tr><th colspan="3">Class Members</th></tr>
 <tr><td class="fieldtype">
@@ -609,15 +621,22 @@ Imaginary part of the complex number. </td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Error codes returned by the GenericContainer functions. </p>
 <table class="fieldtable">
-<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga3f52b9197a1e8a33a2268218b6a9083da10cac9643f13d14a6340fde2ffb52862" name="gga3f52b9197a1e8a33a2268218b6a9083da10cac9643f13d14a6340fde2ffb52862"></a>GENERIC_CONTAINER_OK&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="gga3f52b9197a1e8a33a2268218b6a9083dab4c3cc98ed3d5ca75eb8e0364a73559e" name="gga3f52b9197a1e8a33a2268218b6a9083dab4c3cc98ed3d5ca75eb8e0364a73559e"></a>GENERIC_CONTAINER_BAD_TYPE&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="gga3f52b9197a1e8a33a2268218b6a9083da818e2c729fe66ecef8c5640fdb66584e" name="gga3f52b9197a1e8a33a2268218b6a9083da818e2c729fe66ecef8c5640fdb66584e"></a>GENERIC_CONTAINER_NO_DATA&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="gga3f52b9197a1e8a33a2268218b6a9083dac172ab4356b118118134320b824fc96c" name="gga3f52b9197a1e8a33a2268218b6a9083dac172ab4356b118118134320b824fc96c"></a>GENERIC_CONTAINER_NOT_EMPTY&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="gga3f52b9197a1e8a33a2268218b6a9083da3879c1942c8b331b52936300ce4d6bac" name="gga3f52b9197a1e8a33a2268218b6a9083da3879c1942c8b331b52936300ce4d6bac"></a>GENERIC_CONTAINER_BAD_HEAD&#160;</td><td class="fielddoc"></td></tr>
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga3f52b9197a1e8a33a2268218b6a9083da10cac9643f13d14a6340fde2ffb52862" name="gga3f52b9197a1e8a33a2268218b6a9083da10cac9643f13d14a6340fde2ffb52862"></a>GENERIC_CONTAINER_OK&#160;</td><td class="fielddoc"><p>success </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga3f52b9197a1e8a33a2268218b6a9083dab4c3cc98ed3d5ca75eb8e0364a73559e" name="gga3f52b9197a1e8a33a2268218b6a9083dab4c3cc98ed3d5ca75eb8e0364a73559e"></a>GENERIC_CONTAINER_BAD_TYPE&#160;</td><td class="fielddoc"><p>the element under the head has the wrong type </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga3f52b9197a1e8a33a2268218b6a9083da818e2c729fe66ecef8c5640fdb66584e" name="gga3f52b9197a1e8a33a2268218b6a9083da818e2c729fe66ecef8c5640fdb66584e"></a>GENERIC_CONTAINER_NO_DATA&#160;</td><td class="fielddoc"><p>no data under the head, or an error was caught (bad argument, ...); see <a class="el" href="#gab8fa11229e879610b1d759e659226b14" title="Message of the last failure of the calling thread.">GC_last_error()</a> </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga3f52b9197a1e8a33a2268218b6a9083dac172ab4356b118118134320b824fc96c" name="gga3f52b9197a1e8a33a2268218b6a9083dac172ab4356b118118134320b824fc96c"></a>GENERIC_CONTAINER_NOT_EMPTY&#160;</td><td class="fielddoc"><p>the element under the head already holds a value of a different type </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga3f52b9197a1e8a33a2268218b6a9083da3879c1942c8b331b52936300ce4d6bac" name="gga3f52b9197a1e8a33a2268218b6a9083da3879c1942c8b331b52936300ce4d6bac"></a>GENERIC_CONTAINER_BAD_HEAD&#160;</td><td class="fielddoc"><p>empty head stack or no active container </p>
+</td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="../../da/d4f/_generic_container_interface___c_8h_source.html#l00072">72</a> of file <a class="el" href="../../da/d4f/_generic_container_interface___c_8h_source.html">GenericContainerInterface_C.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../da/d4f/_generic_container_interface___c_8h_source.html#l00075">75</a> of file <a class="el" href="../../da/d4f/_generic_container_interface___c_8h_source.html">GenericContainerInterface_C.h</a>.</p>
 
 </div>
 </div>
@@ -666,7 +685,7 @@ Imaginary part of the complex number. </td></tr>
 </td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="../../da/d4f/_generic_container_interface___c_8h_source.html#l00086">86</a> of file <a class="el" href="../../da/d4f/_generic_container_interface___c_8h_source.html">GenericContainerInterface_C.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../da/d4f/_generic_container_interface___c_8h_source.html#l00089">89</a> of file <a class="el" href="../../da/d4f/_generic_container_interface___c_8h_source.html">GenericContainerInterface_C.h</a>.</p>
 
 </div>
 </div>
@@ -686,7 +705,8 @@ Imaginary part of the complex number. </td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Create a new, empty <span class="tt">GenericContainer</span>. Returns NULL on allocation failure. </p>
+<p>Create a new, empty <span class="tt">GenericContainer</span>. </p>
+<dl class="section return"><dt>Returns</dt><dd>The new handle, or NULL on allocation failure (see <a class="el" href="#gaf3b615a063f42af2483b5227a5f8f680">gc_last_error()</a>). </dd></dl>
 
 </div>
 </div>
@@ -705,7 +725,14 @@ Imaginary part of the complex number. </td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Destroy a <span class="tt">GenericContainer</span> created by <a class="el" href="#gaf703bef937f6e4baba3c3b90578b9d35" title="Create a new, empty GenericContainer. Returns NULL on allocation failure.">gc_new()</a>. NULL is a safe no-op. </p>
+<p>Destroy a <span class="tt">GenericContainer</span> created by <a class="el" href="#gaf703bef937f6e4baba3c3b90578b9d35" title="Create a new, empty GenericContainer.">gc_new()</a>. </p>
+<p>NULL is a safe no-op.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">h</td><td>Handle returned by <a class="el" href="#gaf703bef937f6e4baba3c3b90578b9d35" title="Create a new, empty GenericContainer.">gc_new()</a>, or NULL. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -728,6 +755,15 @@ Imaginary part of the complex number. </td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Store a boolean in <span class="tt">h</span> (any nonzero <span class="tt">v</span> stores true). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">h</td><td>Container handle. A NULL handle sets the last error and does nothing. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">v</td><td>Value to store. </td></tr>
+  </table>
+  </dd>
+</dl>
+
 </div>
 </div>
 <a id="gaafa6706f080321732561cded50875bd1" name="gaafa6706f080321732561cded50875bd1"></a>
@@ -748,6 +784,15 @@ Imaginary part of the complex number. </td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Store a 32 bit integer in <span class="tt">h</span>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">h</td><td>Container handle. A NULL handle sets the last error and does nothing. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">v</td><td>Value to store. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -770,6 +815,15 @@ Imaginary part of the complex number. </td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Store a 64 bit integer in <span class="tt">h</span>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">h</td><td>Container handle. A NULL handle sets the last error and does nothing. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">v</td><td>Value to store. </td></tr>
+  </table>
+  </dd>
+</dl>
+
 </div>
 </div>
 <a id="ga4c6846d0023d7b668acf7cbda8ede379" name="ga4c6846d0023d7b668acf7cbda8ede379"></a>
@@ -790,6 +844,15 @@ Imaginary part of the complex number. </td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Store a real number in <span class="tt">h</span>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">h</td><td>Container handle. A NULL handle sets the last error and does nothing. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">v</td><td>Value to store. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -812,7 +875,15 @@ Imaginary part of the complex number. </td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>A NULL string is an error (last error set, container unchanged), not an empty string. </p>
+<p>Store a copy of a C string in <span class="tt">h</span>. </p>
+<p>A NULL string is an error (last error set, container unchanged), not an empty string.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">h</td><td>Container handle. A NULL handle sets the last error and does nothing. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">v</td><td>Null-terminated string to copy. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -830,7 +901,15 @@ Imaginary part of the complex number. </td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<dl class="section return"><dt>Returns</dt><dd>The stored value, or 0/0.0 on type mismatch or NULL handle. </dd></dl>
+
+<p>Read the boolean stored in <span class="tt">h</span>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">h</td><td>Container handle. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The stored value, or 0 on type mismatch or NULL handle. </dd></dl>
 
 </div>
 </div>
@@ -848,6 +927,14 @@ Imaginary part of the complex number. </td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Read the 32 bit integer stored in <span class="tt">h</span>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">h</td><td>Container handle. </td></tr>
+  </table>
+  </dd>
+</dl>
 <dl class="section return"><dt>Returns</dt><dd>The stored value, or 0 on type mismatch or NULL handle. </dd></dl>
 
 </div>
@@ -866,6 +953,15 @@ Imaginary part of the complex number. </td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Read the integer stored in <span class="tt">h</span> as 64 bits. </p>
+<p>The element must be a 64 bit or a 32 bit integer (the latter is widened).</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">h</td><td>Container handle. </td></tr>
+  </table>
+  </dd>
+</dl>
 <dl class="section return"><dt>Returns</dt><dd>The stored value, or 0 on type mismatch or NULL handle. </dd></dl>
 
 </div>
@@ -884,6 +980,14 @@ Imaginary part of the complex number. </td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Read the real number stored in <span class="tt">h</span>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">h</td><td>Container handle. </td></tr>
+  </table>
+  </dd>
+</dl>
 <dl class="section return"><dt>Returns</dt><dd>The stored value, or 0.0 on type mismatch or NULL handle. </dd></dl>
 
 </div>
@@ -902,6 +1006,14 @@ Imaginary part of the complex number. </td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Read the string stored in <span class="tt">h</span>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">h</td><td>Container handle. </td></tr>
+  </table>
+  </dd>
+</dl>
 <dl class="section return"><dt>Returns</dt><dd>The stored string, borrowed &ndash; valid until the next call made on <span class="tt">h</span>, do not free it. Empty string on type mismatch or NULL handle. </dd></dl>
 
 </div>
@@ -920,6 +1032,14 @@ Imaginary part of the complex number. </td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Type of the value stored in <span class="tt">h</span>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">h</td><td>Container handle. </td></tr>
+  </table>
+  </dd>
+</dl>
 <dl class="section return"><dt>Returns</dt><dd>The numeric GC_type of the value stored in <span class="tt">h</span> (see <a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a70084c68182ff58891e286be9907a9bd" title="Enum class representing types allowed for the GenericContainer.">GC_namespace::GC_type</a>), or -1 on a NULL handle. </dd></dl>
 
 </div>
@@ -938,6 +1058,14 @@ Imaginary part of the complex number. </td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Name of the type of the value stored in <span class="tt">h</span>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">h</td><td>Container handle. </td></tr>
+  </table>
+  </dd>
+</dl>
 <dl class="section return"><dt>Returns</dt><dd>The name of the GC_type of the value stored in <span class="tt">h</span> (e.g. "int_type", "map_type"), or "" on a NULL handle. </dd></dl>
 
 </div>
@@ -1183,7 +1311,7 @@ Imaginary part of the complex number. </td></tr>
 </div><div class="memdoc">
 
 <p>Message of the last failure of the calling thread. </p>
-<p>Every call that fails (a caught C++ exception, no active container, NULL argument, negative size or index, wrong head type, ...) stores a short message, in addition to the one printed on stderr for caught exceptions. Successful calls do not clear it (like <span class="tt">errno</span>), so read it right after a failure. Failures of the getters that return a <span class="tt"><a class="el" href="#d6/d33/structc__complex__type" title="A structure representing a complex number, with real and imaginary components.">c_complex_type</a></span>, and of the complex-part getters when no container is active, are not recorded.</p>
+<p>Every call that fails (a caught C++ exception, no active container, NULL argument, negative size or index, wrong head type, ...) stores a short message, in addition to the one printed on stderr for caught exceptions. Successful calls do not clear it (like <span class="tt">errno</span>), so read it right after a failure.</p>
 <dl class="section return"><dt>Returns</dt><dd>The message, or an empty string if nothing failed yet. Never NULL. Valid until the next failing call in the same thread. </dd></dl>
 
 </div>
@@ -1204,7 +1332,7 @@ Imaginary part of the complex number. </td></tr>
 </div><div class="memdoc">
 
 <p>Retrieve the name of the type of the current element in the GenericContainer. </p>
-<dl class="section return"><dt>Returns</dt><dd>The type name as a string (static storage); "" if no container is active. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>The type name as a string (static storage); "" if no container is active (the error "no active container" is then recorded, see <a class="el" href="#gab8fa11229e879610b1d759e659226b14" title="Message of the last failure of the calling thread.">GC_last_error()</a>). </dd></dl>
 
 </div>
 </div>
@@ -1587,6 +1715,13 @@ Imaginary part of the complex number. </td></tr>
 </div><div class="memdoc">
 
 <p>Retrieve entry <span class="tt">(i,j)</span> of the current matrix of <span class="tt">int_type</span>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">i</td><td>Row index (0-based). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">j</td><td>Column index (0-based). </td></tr>
+  </table>
+  </dd>
+</dl>
 <dl class="section return"><dt>Returns</dt><dd>The value; 0 on failure (see <a class="el" href="#gab8fa11229e879610b1d759e659226b14" title="Message of the last failure of the calling thread.">GC_last_error()</a>). </dd></dl>
 
 </div>
@@ -1611,6 +1746,13 @@ Imaginary part of the complex number. </td></tr>
 </div><div class="memdoc">
 
 <p>Retrieve entry <span class="tt">(i,j)</span> of the current matrix of <span class="tt">long_type</span> (or <span class="tt">int_type</span>) as <span class="tt">int64_t</span>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">i</td><td>Row index (0-based). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">j</td><td>Column index (0-based). </td></tr>
+  </table>
+  </dd>
+</dl>
 <dl class="section return"><dt>Returns</dt><dd>The value; 0 on failure (see <a class="el" href="#gab8fa11229e879610b1d759e659226b14" title="Message of the last failure of the calling thread.">GC_last_error()</a>). </dd></dl>
 
 </div>

@@ -1,0 +1,158 @@
+/*!
+
+\page CInterface C, FFI and Ruby interfaces
+\tableofcontents
+
+Besides the C++ class, the library exports two plain C interfaces, both
+compiled into the main `GenericContainer` library:
+
+| Header | Prefix | Model | Use it for |
+|--------|--------|-------|------------|
+| `GenericContainerInterface_C.h` | `GC_` | named containers, a *head* that walks the tree | C programs, the Ruby binding, tools that build a whole tree |
+| `GenericContainer_ffi.h`        | `gc_` | opaque handles, scalar values only | foreign function interfaces (Python `ctypes`, Julia, ...) |
+
+Both headers compile as C99 (`examples/example06.c` is built as C to check it)
+and never let a C++ exception cross the C boundary: a failure is reported by
+the return value and by a message from `GC_last_error()` / `gc_last_error()`.
+
+\section capi_model The GC_ interface
+
+The `GC_` functions operate on a set of containers identified by a name.
+`GC_select( "name" )` (or `GC_new`) makes one of them the *active* container;
+inside it a *head* points to the element that the next `GC_set_*`, `GC_get_*`
+or `GC_push_*` call works on. `GC_push_vector_position` and
+`GC_push_map_position` move the head down into a vector element or a map
+value, `GC_pop_head` moves it up one level and `GC_reset_head` back to the
+root.
+
+\code{.c}
+#include "GenericContainer/GenericContainerInterface_C.h"
+
+GC_select( "data" );            /* create (or reuse) and activate "data"   */
+GC_set_map();                   /* the root becomes a map                  */
+
+GC_push_map_position( "n" );    /* head -> data["n"] (created if missing)  */
+GC_set_int( 10 );
+GC_pop_head();                  /* head -> root                            */
+
+GC_push_map_position( "v" );
+GC_set_empty_vector_of_real();
+GC_push_real( 1.5 );
+GC_push_real( 2.5 );
+GC_pop_head();
+
+GC_dump();                      /* print the active container              */
+GC_delete( "data" );
+\endcode
+
+\warning The active container, the head and the map-key iteration are global
+state: the interface is not thread safe. Only the last-error message is per
+thread.
+
+\subsection capi_errors Return values and errors
+
+Functions that change the container return an `int` from `enum GC_ErrorCodes`:
+
+| Code | Meaning |
+|------|---------|
+| `GENERIC_CONTAINER_OK` (0) | success |
+| `GENERIC_CONTAINER_BAD_TYPE` | the element under the head has the wrong type |
+| `GENERIC_CONTAINER_NO_DATA` | no active container, NULL argument, index out of range |
+| `GENERIC_CONTAINER_NOT_EMPTY` | the element is not empty where an empty one is required |
+| `GENERIC_CONTAINER_BAD_HEAD` | the head cannot be moved as requested |
+
+Getters return a neutral value on failure (`0`, `NaN`, `""`, `GC_TYPE_ERROR`
+for `GC_get_type`), so check `GC_last_error()` when the value alone is
+ambiguous. Strings returned by the library (`GC_get_string`,
+`GC_get_type_name`, `GC_get_next_key`, `GC_last_error`) are owned by it: do
+not free them, and do not keep the pointer from `GC_get_string` past the next
+change of the container.
+
+\subsection capi_reference Function groups
+
+| Group | Functions |
+|-------|-----------|
+| containers | `GC_new`, `GC_select`, `GC_delete`, `GC_fill_for_test`, `GC_mem_ptr` (the `GenericContainer *` of the root, for C++ code) |
+| head | `GC_push_vector_position`, `GC_push_map_position`, `GC_pop_head`, `GC_reset_head` |
+| inspection | `GC_get_type`, `GC_get_type_name`, `GC_dump`, `GC_print_content_types`, `GC_last_error` |
+| scalars | `GC_set_bool`, `GC_set_int`, `GC_set_long`, `GC_set_real`, `GC_set_complex`, `GC_set_complex2`, `GC_set_string` and the matching `GC_get_bool`, `GC_get_int`, `GC_get_long`, `GC_get_long64`, `GC_get_real`, `GC_get_complex_re`, `GC_get_complex_im`, `GC_get_string` |
+| typed vectors | `GC_set_empty_vector_of_{bool,int,long,real,complex,string}`, `GC_set_vector_of_{bool,int,long,real,complex,string}` (from a C array), `GC_push_{bool,int,long,real,complex,complex2,string}`, `GC_get_vector_size` |
+| element access | `GC_get_{bool,int,long,real,complex_real,complex_imag,string}_at_pos( pos )`, `GC_get_{int,long,real,complex_real,complex_imag}_at_coor( i, j )`, `GC_get_matrix_num_rows`, `GC_get_matrix_num_cols` |
+| generic vectors | `GC_set_vector( n )`, `GC_set_empty_vector`, then `GC_push_vector_position` to fill each element |
+| maps | `GC_set_map`, `GC_get_map_size`, and the key iteration `GC_init_map_key`, `GC_has_next_key`, `GC_get_next_key` |
+
+`GC_get_long` returns a C `long` (32 bits on Windows); use `GC_get_long64`,
+`GC_set_long` and `GC_push_long`, which take `int64_t`, for portable 64-bit
+values. Indexes are 0-based. The full reference of each function is in the
+\ref GenericContainerInterface_C.h "header documentation"; a complete program
+is \ref Usage "example 6".
+
+Iterating the keys of the map under the head:
+
+\code{.c}
+GC_init_map_key();
+while ( GC_has_next_key() ) {
+  char const * key = GC_get_next_key();
+  GC_push_map_position( key );
+  printf( "%s : %s\n", key, GC_get_type_name() );
+  GC_pop_head();
+}
+\endcode
+
+\section ffi_model The gc_ handle interface
+
+`GenericContainer_ffi.h` exposes containers as opaque handles and covers the
+case where the whole container holds one scalar, which is what most foreign
+function interfaces need first:
+
+\code{.c}
+#include "GenericContainer/GenericContainer_ffi.h"
+
+gc_handle_t h = gc_new();
+gc_set_real( h, 3.5 );
+double x = gc_get_real( h );           /* 3.5                        */
+printf( "%s\n", gc_type_name( h ) );   /* "real_type"                */
+gc_set_string( h, "hello" );
+printf( "%s\n", gc_get_string( h ) );
+gc_free( h );
+\endcode
+
+| Function | Purpose |
+|----------|---------|
+| `gc_new`, `gc_free` | create and destroy a container (`gc_free(NULL)` is a no-op) |
+| `gc_set_bool`, `gc_set_int32`, `gc_set_int64`, `gc_set_real`, `gc_set_string` | store a scalar |
+| `gc_get_bool`, `gc_get_int32`, `gc_get_int64`, `gc_get_real`, `gc_get_string` | read a scalar of exactly that type (another type gives `0`, `0.0` or `""` and an error) |
+| `gc_type`, `gc_type_name` | the `GC_type` code and its name |
+| `gc_last_error` | the message of the last failure on this thread, `""` after a success |
+
+Every function accepts a NULL handle without crashing: it records an error
+and returns a neutral value. The string returned by `gc_get_string` is valid
+until the container is changed or freed.
+
+\section ruby_binding Ruby
+
+`ruby/GenericContainer_ffi.rb` binds the `GC_` interface with the
+[ffi](https://github.com/ffi/ffi) gem and converts Ruby data in both
+directions: `Hash` to map (keys become strings), `Array` to a typed vector
+chosen from its first element (bool, integer, real or string), `Integer` to
+int or long, `Float` to real, `String` and `Symbol` to string, `true`/`false`
+to bool. Matrices of the container come back as arrays of rows, and complex
+values as two-element arrays `[re, im]`.
+
+\code{.rb}
+require './GenericContainer_ffi.rb'
+
+gc = ::GenericContainer::GenericContainer.new   # a named container, freed by the GC
+gc.load( { :n => 10, :v => [1.5, 2.5], :name => "test" } )
+gc.dump                                        # print it
+hsh = gc.get_data                              # back to a Ruby Hash
+\endcode
+
+The shared library is looked up as `libGenericContainer.{dylib,so,dll}` in
+the current directory and in `./lib`, `../lib`, `./libs`, `../libs`; to give
+an explicit path, set the module variable `@libGenericContainer` first
+(`module GenericContainer; @libGenericContainer = "/path/libGenericContainer.so"; end`). Build
+the library with `-DBUILD_SHARED_LIBS=ON` for this binding. Errors of the C
+layer are raised as `RuntimeError` with the message of `GC_last_error`.
+
+*/

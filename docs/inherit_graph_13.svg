@@ -11,10 +11,10 @@
 <!-- Node0 -->
 <g id="Node000000" class="node">
 <title>Node0</title>
-<g id="a_Node000000"><a xlink:href="d8/d51/namespace_g_c__namespace.html#d7/d46/class_g_c__namespace_1_1map" target="_top" xlink:title="STL class.">
+<g id="a_Node000000"><a xlink:href="d8/d51/namespace_g_c__namespace.html#d4/d92/class_g_c__namespace_1_1map_1_1const__iterator" target="_top" xlink:title="STL iterator class.">
 <polygon fill="white" stroke="#666666" points="117.25,-30.5 0,-30.5 0,0 117.25,0 117.25,-30.5"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-17" font-family="Helvetica,sans-Serif" font-size="10.00">GC_namespace::map&lt;</text>
-<text xml:space="preserve" text-anchor="middle" x="58.62" y="-5.75" font-family="Helvetica,sans-Serif" font-size="10.00"> K, T &gt;</text>
+<text xml:space="preserve" text-anchor="middle" x="58.62" y="-5.75" font-family="Helvetica,sans-Serif" font-size="10.00"> K, T &gt;::const_iterator</text>
 </a>
 </g>
 </g>

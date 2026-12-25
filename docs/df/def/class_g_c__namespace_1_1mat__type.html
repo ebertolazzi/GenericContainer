@@ -159,12 +159,22 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('df/def/class_g
 <tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public Types</h2></td></tr>
 <tr class="memitem:add74a216a8dd47258ce90bd629f5e241" id="r_add74a216a8dd47258ce90bd629f5e241"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#add74a216a8dd47258ce90bd629f5e241">Base</a> = std::vector&lt;TYPE&gt;</td></tr>
+<tr class="memdesc:add74a216a8dd47258ce90bd629f5e241"><td class="mdescLeft">&#160;</td><td class="mdescRight">Underlying <span class="tt">std::vector</span> type.  <br /></td></tr>
 <tr class="memitem:a31edc124537fac962d4badf44a8a5018" id="r_a31edc124537fac962d4badf44a8a5018"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a31edc124537fac962d4badf44a8a5018">value_type</a> = TYPE</td></tr>
+<tr class="memdesc:a31edc124537fac962d4badf44a8a5018"><td class="mdescLeft">&#160;</td><td class="mdescRight">Type of the matrix elements.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Methods</h2></td></tr>
 <tr class="memitem:ab59f1ec2db53142a315015556f522f9a" id="r_ab59f1ec2db53142a315015556f522f9a"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ab59f1ec2db53142a315015556f522f9a">mat_type</a> ()</td></tr>
 <tr class="memdesc:ab59f1ec2db53142a315015556f522f9a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Empty 0 x 0 matrix.  <br /></td></tr>
+<tr class="memitem:a96d73b7bb9efefb58958309c5c3c6098" id="r_a96d73b7bb9efefb58958309c5c3c6098"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a96d73b7bb9efefb58958309c5c3c6098">mat_type</a> (mat_type const &amp;)=default</td></tr>
+<tr class="memdesc:a96d73b7bb9efefb58958309c5c3c6098"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy constructor (copies storage and dimensions).  <br /></td></tr>
+<tr class="memitem:a83a12ab8e8fa8565c05b300c53b2fb47" id="r_a83a12ab8e8fa8565c05b300c53b2fb47"><td class="memItemLeft"><a class="el" href="#ab59f1ec2db53142a315015556f522f9a">mat_type</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a83a12ab8e8fa8565c05b300c53b2fb47">operator=</a> (<a class="el" href="#ab59f1ec2db53142a315015556f522f9a">mat_type</a> const &amp;)=default</td></tr>
+<tr class="memdesc:a83a12ab8e8fa8565c05b300c53b2fb47"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy assignment (copies storage and dimensions).  <br /></td></tr>
+<tr class="memitem:ad1ac539070779963b4a6e87fa8fb1bc1" id="r_ad1ac539070779963b4a6e87fa8fb1bc1"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ad1ac539070779963b4a6e87fa8fb1bc1">mat_type</a> (mat_type &amp;&amp;other) noexcept</td></tr>
+<tr class="memdesc:ad1ac539070779963b4a6e87fa8fb1bc1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move constructor; the source is left as an empty 0 x 0 matrix.  <br /></td></tr>
+<tr class="memitem:a7faa88524a9577b341888827a6168c7e" id="r_a7faa88524a9577b341888827a6168c7e"><td class="memItemLeft"><a class="el" href="#ab59f1ec2db53142a315015556f522f9a">mat_type</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a7faa88524a9577b341888827a6168c7e">operator=</a> (<a class="el" href="#ab59f1ec2db53142a315015556f522f9a">mat_type</a> &amp;&amp;other) noexcept</td></tr>
+<tr class="memdesc:a7faa88524a9577b341888827a6168c7e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move assignment; the source is left as an empty 0 x 0 matrix.  <br /></td></tr>
 <tr class="memitem:aaefb13faf1a224d6016f83855132689e" id="r_aaefb13faf1a224d6016f83855132689e"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aaefb13faf1a224d6016f83855132689e">mat_type</a> (std::size_t const nr, std::size_t const nc)</td></tr>
 <tr class="memdesc:aaefb13faf1a224d6016f83855132689e"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">nr</span> x <span class="tt">nc</span> matrix with all elements zero-initialized.  <br /></td></tr>
 <tr class="memitem:a5f07f6ad1dc9f517d07f8d1bfd3a4744" id="r_a5f07f6ad1dc9f517d07f8d1bfd3a4744"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a5f07f6ad1dc9f517d07f8d1bfd3a4744">resize</a> (std::size_t const nr, std::size_t const nc)</td></tr>
@@ -175,6 +185,7 @@ Public Methods</h2></td></tr>
 <tr class="memdesc:a1786d1616e1130acd6375ffee48b82be"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when the matrix holds no elements.  <br /></td></tr>
 <tr class="memitem:ab96aa65fe01765265b058dcf51856c0d" id="r_ab96aa65fe01765265b058dcf51856c0d"><td class="memTemplParams" colspan="2">template&lt;std::integral T1, std::integral T2&gt; </td></tr>
 <tr class="memitem:ab96aa65fe01765265b058dcf51856c0d template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab96aa65fe01765265b058dcf51856c0d">resize</a> (T1 const nr, T2 const nc)</td></tr>
+<tr class="memdesc:ab96aa65fe01765265b058dcf51856c0d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resize to <span class="tt">nr</span> x <span class="tt">nc</span> (any integral types), zero-filling all elements.  <br /></td></tr>
 <tr class="memitem:a6667b80b1788d17f008883d4d3bdb358" id="r_a6667b80b1788d17f008883d4d3bdb358"><td class="memItemLeft">std::size_t&#160;</td><td class="memItemRight"><a class="el" href="#a6667b80b1788d17f008883d4d3bdb358">num_rows</a> () const</td></tr>
 <tr class="memdesc:a6667b80b1788d17f008883d4d3bdb358"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of rows.  <br /></td></tr>
 <tr class="memitem:a188b808e3ae54815946b2b466fb5ca0b" id="r_a188b808e3ae54815946b2b466fb5ca0b"><td class="memItemLeft">std::size_t&#160;</td><td class="memItemRight"><a class="el" href="#a188b808e3ae54815946b2b466fb5ca0b">num_cols</a> () const</td></tr>
@@ -184,13 +195,15 @@ Public Methods</h2></td></tr>
 <tr class="memitem:ac95eb04fec85833d6278dedd6d796d13" id="r_ac95eb04fec85833d6278dedd6d796d13"><td class="memItemLeft">TYPE &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ac95eb04fec85833d6278dedd6d796d13">operator()</a> (std::size_t const i, std::size_t const j)</td></tr>
 <tr class="memdesc:ac95eb04fec85833d6278dedd6d796d13"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bounds-checked element access (throws on out-of-range indices).  <br /></td></tr>
 <tr class="memitem:abc157e9a31acb8e0d2a1af64ebb382f3" id="r_abc157e9a31acb8e0d2a1af64ebb382f3"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#abc157e9a31acb8e0d2a1af64ebb382f3">get_column</a> (std::size_t const nc, vector&lt; TYPE &gt; &amp;C) const</td></tr>
-<tr class="memdesc:abc157e9a31acb8e0d2a1af64ebb382f3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy column <span class="tt">nc</span> into vector <span class="tt">C</span>.  <br /></td></tr>
+<tr class="memdesc:abc157e9a31acb8e0d2a1af64ebb382f3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy column <span class="tt">nc</span> into vector <span class="tt">C</span> (resized to <span class="tt"><a class="el" href="#a6667b80b1788d17f008883d4d3bdb358" title="Number of rows.">num_rows()</a></span>).  <br /></td></tr>
 <tr class="memitem:a212f4ef80050d25d1dc7a1d184c3122a" id="r_a212f4ef80050d25d1dc7a1d184c3122a"><td class="memTemplParams" colspan="2">template&lt;std::integral T&gt; </td></tr>
 <tr class="memitem:a212f4ef80050d25d1dc7a1d184c3122a template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a212f4ef80050d25d1dc7a1d184c3122a">get_column</a> (T const nc, vector&lt; TYPE &gt; &amp;C) const</td></tr>
+<tr class="memdesc:a212f4ef80050d25d1dc7a1d184c3122a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy column <span class="tt">nc</span> into vector <span class="tt">C</span> (any integral index type).  <br /></td></tr>
 <tr class="memitem:a545065e1f363da9bab1a1c4c2541fdd1" id="r_a545065e1f363da9bab1a1c4c2541fdd1"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a545065e1f363da9bab1a1c4c2541fdd1">get_row</a> (std::size_t const nr, vector&lt; TYPE &gt; &amp;R) const</td></tr>
-<tr class="memdesc:a545065e1f363da9bab1a1c4c2541fdd1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy row <span class="tt">nr</span> into vector <span class="tt">R</span>.  <br /></td></tr>
+<tr class="memdesc:a545065e1f363da9bab1a1c4c2541fdd1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy row <span class="tt">nr</span> into vector <span class="tt">R</span> (resized to <span class="tt"><a class="el" href="#a188b808e3ae54815946b2b466fb5ca0b" title="Number of columns.">num_cols()</a></span>).  <br /></td></tr>
 <tr class="memitem:ac7a9dee6fa3e0f576dfef121eeadc5e9" id="r_ac7a9dee6fa3e0f576dfef121eeadc5e9"><td class="memTemplParams" colspan="2">template&lt;std::integral T&gt; </td></tr>
 <tr class="memitem:ac7a9dee6fa3e0f576dfef121eeadc5e9 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ac7a9dee6fa3e0f576dfef121eeadc5e9">get_row</a> (T const nr, vector&lt; TYPE &gt; &amp;R) const</td></tr>
+<tr class="memdesc:ac7a9dee6fa3e0f576dfef121eeadc5e9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy row <span class="tt">nr</span> into vector <span class="tt">R</span> (any integral index type).  <br /></td></tr>
 <tr class="memitem:af6a631d71c3fbfab806f4b599c4199c3" id="r_af6a631d71c3fbfab806f4b599c4199c3"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#af6a631d71c3fbfab806f4b599c4199c3">get_column</a> (std::size_t const nc, TYPE *C) const</td></tr>
 <tr class="memdesc:af6a631d71c3fbfab806f4b599c4199c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy column <span class="tt">nc</span> into buffer <span class="tt">C</span> (must hold <span class="tt"><a class="el" href="#a6667b80b1788d17f008883d4d3bdb358" title="Number of rows.">num_rows()</a></span> elements).  <br /></td></tr>
 <tr class="memitem:ad6120c422b49039f0717b86d40bb37a2" id="r_ad6120c422b49039f0717b86d40bb37a2"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad6120c422b49039f0717b86d40bb37a2">get_row</a> (std::size_t const nr, TYPE *R) const</td></tr>
@@ -210,8 +223,10 @@ class GC_namespace::mat_type&lt; TYPE &gt;</div><p>Dense dynamic matrix type bac
 <li>the sized constructor and <span class="tt">resize(nr,nc)</span> zero-fill;</li>
 <li><span class="tt"><a class="el" href="#a6667b80b1788d17f008883d4d3bdb358" title="Number of rows.">num_rows()</a>/num_cols()</span> std::size_t accessors;</li>
 <li>linear <span class="tt">operator[]</span> indexing in storage order;</li>
-<li><span class="tt">get_row/get_column</span> copy-out helpers.</li>
+<li><span class="tt">get_row/get_column</span> copy-out helpers (they throw if the storage is smaller than <span class="tt">nr*nc</span>);</li>
+<li>moving from a matrix leaves it as an empty 0 x 0 matrix.</li>
 </ul>
+<p>Since the base class is a public <span class="tt">std::vector</span>, the storage can be resized behind the matrix's back (<span class="tt">push_back</span>, ...); the checked accessors detect that and throw.</p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">TYPE</td><td>The scalar type of the matrix elements. </td></tr>
@@ -219,7 +234,7 @@ class GC_namespace::mat_type&lt; TYPE &gt;</div><p>Dense dynamic matrix type bac
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00290">290</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00357">357</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
 </div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Typedefs</h2>
 <a id="add74a216a8dd47258ce90bd629f5e241" name="add74a216a8dd47258ce90bd629f5e241"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#add74a216a8dd47258ce90bd629f5e241">&#9670;&#160;</a></span>Base</h2>
@@ -235,7 +250,9 @@ template&lt;typename TYPE&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00293">293</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
+<p>Underlying <span class="tt">std::vector</span> type. </p>
+
+<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00361">361</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
 
 </div>
 </div>
@@ -253,13 +270,15 @@ template&lt;typename TYPE&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00294">294</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
+<p>Type of the matrix elements. </p>
+
+<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00363">363</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
 
 </div>
 </div>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructors</h2>
 <a id="ab59f1ec2db53142a315015556f522f9a" name="ab59f1ec2db53142a315015556f522f9a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab59f1ec2db53142a315015556f522f9a">&#9670;&#160;</a></span>mat_type() <span class="overload">[1/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ab59f1ec2db53142a315015556f522f9a">&#9670;&#160;</a></span>mat_type() <span class="overload">[1/4]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -285,12 +304,78 @@ template&lt;typename TYPE&gt; </div>
 
 <p>Empty 0 x 0 matrix. </p>
 
-<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00311">311</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00390">390</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
+
+</div>
+</div>
+<a id="a96d73b7bb9efefb58958309c5c3c6098" name="a96d73b7bb9efefb58958309c5c3c6098"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a96d73b7bb9efefb58958309c5c3c6098">&#9670;&#160;</a></span>mat_type() <span class="overload">[2/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename TYPE&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="../../df/def/class_g_c__namespace_1_1mat__type.html">GC_namespace::mat_type</a>&lt; TYPE &gt;::mat_type </td>
+          <td>(</td>
+          <td class="paramtype">mat_type&lt; TYPE &gt; const &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel default">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Copy constructor (copies storage and dimensions). </p>
+
+</div>
+</div>
+<a id="ad1ac539070779963b4a6e87fa8fb1bc1" name="ad1ac539070779963b4a6e87fa8fb1bc1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad1ac539070779963b4a6e87fa8fb1bc1">&#9670;&#160;</a></span>mat_type() <span class="overload">[3/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename TYPE&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="../../df/def/class_g_c__namespace_1_1mat__type.html">GC_namespace::mat_type</a>&lt; TYPE &gt;::mat_type </td>
+          <td>(</td>
+          <td class="paramtype">mat_type&lt; TYPE &gt; &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Move constructor; the source is left as an empty 0 x 0 matrix. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">other</td><td>Matrix to move from (reset to 0 x 0). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00404">404</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
 
 </div>
 </div>
 <a id="aaefb13faf1a224d6016f83855132689e" name="aaefb13faf1a224d6016f83855132689e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aaefb13faf1a224d6016f83855132689e">&#9670;&#160;</a></span>mat_type() <span class="overload">[2/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#aaefb13faf1a224d6016f83855132689e">&#9670;&#160;</a></span>mat_type() <span class="overload">[4/4]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -319,12 +404,87 @@ template&lt;typename TYPE&gt; </div>
 </div><div class="memdoc">
 
 <p><span class="tt">nr</span> x <span class="tt">nc</span> matrix with all elements zero-initialized. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">nr</td><td>Number of rows. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">nc</td><td>Number of columns. </td></tr>
+  </table>
+  </dd>
+</dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00314">314</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00440">440</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
 
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Functions</h2>
+<a id="a83a12ab8e8fa8565c05b300c53b2fb47" name="a83a12ab8e8fa8565c05b300c53b2fb47"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a83a12ab8e8fa8565c05b300c53b2fb47">&#9670;&#160;</a></span>operator=() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename TYPE&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#ab59f1ec2db53142a315015556f522f9a">mat_type</a> &amp; <a class="el" href="../../df/def/class_g_c__namespace_1_1mat__type.html">GC_namespace::mat_type</a>&lt; TYPE &gt;::operator= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#ab59f1ec2db53142a315015556f522f9a">mat_type</a>&lt; TYPE &gt; const &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel default">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Copy assignment (copies storage and dimensions). </p>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">*this</span>. </dd></dl>
+
+</div>
+</div>
+<a id="a7faa88524a9577b341888827a6168c7e" name="a7faa88524a9577b341888827a6168c7e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7faa88524a9577b341888827a6168c7e">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename TYPE&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#ab59f1ec2db53142a315015556f522f9a">mat_type</a> &amp; <a class="el" href="../../df/def/class_g_c__namespace_1_1mat__type.html">GC_namespace::mat_type</a>&lt; TYPE &gt;::operator= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#ab59f1ec2db53142a315015556f522f9a">mat_type</a>&lt; TYPE &gt; &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Move assignment; the source is left as an empty 0 x 0 matrix. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">other</td><td>Matrix to move from (reset to 0 x 0). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">*this</span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00420">420</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
+
+</div>
+</div>
 <a id="a5f07f6ad1dc9f517d07f8d1bfd3a4744" name="a5f07f6ad1dc9f517d07f8d1bfd3a4744"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a5f07f6ad1dc9f517d07f8d1bfd3a4744">&#9670;&#160;</a></span>resize() <span class="overload">[1/2]</span></h2>
 
@@ -355,8 +515,15 @@ template&lt;typename TYPE&gt; </div>
 </div><div class="memdoc">
 
 <p>Resize to <span class="tt">nr</span> x <span class="tt">nc</span>, zero-filling all elements (destructive, as before). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">nr</td><td>Number of rows. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">nc</td><td>Number of columns. </td></tr>
+  </table>
+  </dd>
+</dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00321">321</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00452">452</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
 
 </div>
 </div>
@@ -387,7 +554,7 @@ template&lt;typename TYPE&gt; </div>
 
 <p>Reset to an empty 0 x 0 matrix. </p>
 
-<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00329">329</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00460">460</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
 
 </div>
 </div>
@@ -417,8 +584,9 @@ template&lt;typename TYPE&gt; </div>
 </div><div class="memdoc">
 
 <p>True when the matrix holds no elements. </p>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if the matrix is empty. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00337">337</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00472">472</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
 
 </div>
 </div>
@@ -453,7 +621,16 @@ template&lt;std::integral T1, std::integral T2&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00339">339</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
+<p>Resize to <span class="tt">nr</span> x <span class="tt">nc</span> (any integral types), zero-filling all elements. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">nr</td><td>Number of rows. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">nc</td><td>Number of columns. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00480">480</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
 
 </div>
 </div>
@@ -483,8 +660,9 @@ template&lt;typename TYPE&gt; </div>
 </div><div class="memdoc">
 
 <p>Number of rows. </p>
+<dl class="section return"><dt>Returns</dt><dd>The number of rows. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00345">345</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00490">490</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
 
 </div>
 </div>
@@ -514,8 +692,9 @@ template&lt;typename TYPE&gt; </div>
 </div><div class="memdoc">
 
 <p>Number of columns. </p>
+<dl class="section return"><dt>Returns</dt><dd>The number of columns. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00347">347</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00496">496</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
 
 </div>
 </div>
@@ -549,8 +728,16 @@ template&lt;typename TYPE&gt; </div>
 </div><div class="memdoc">
 
 <p>Bounds-checked element access (throws on out-of-range indices). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">i</td><td>Row index (0-based). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">j</td><td>Column index (0-based). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Reference to the element <span class="tt">(i,j)</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00350">350</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00505">505</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
 
 </div>
 </div>
@@ -584,8 +771,16 @@ template&lt;typename TYPE&gt; </div>
 </div><div class="memdoc">
 
 <p>Bounds-checked element access (throws on out-of-range indices). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">i</td><td>Row index (0-based). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">j</td><td>Column index (0-based). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Reference to the element <span class="tt">(i,j)</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00361">361</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00522">522</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
 
 </div>
 </div>
@@ -618,9 +813,16 @@ template&lt;typename TYPE&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Copy column <span class="tt">nc</span> into vector <span class="tt">C</span>. </p>
+<p>Copy column <span class="tt">nc</span> into vector <span class="tt">C</span> (resized to <span class="tt"><a class="el" href="#a6667b80b1788d17f008883d4d3bdb358" title="Number of rows.">num_rows()</a></span>). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">nc</td><td>Column index (0-based). </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">C</td><td>Vector receiving the column. </td></tr>
+  </table>
+  </dd>
+</dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00372">372</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00538">538</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
 
 </div>
 </div>
@@ -655,7 +857,16 @@ template&lt;std::integral T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00383">383</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
+<p>Copy column <span class="tt">nc</span> into vector <span class="tt">C</span> (any integral index type). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">nc</td><td>Column index (0-based). </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">C</td><td>Vector receiving the column. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00556">556</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
 
 </div>
 </div>
@@ -688,9 +899,16 @@ template&lt;typename TYPE&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Copy row <span class="tt">nr</span> into vector <span class="tt">R</span>. </p>
+<p>Copy row <span class="tt">nr</span> into vector <span class="tt">R</span> (resized to <span class="tt"><a class="el" href="#a188b808e3ae54815946b2b466fb5ca0b" title="Number of columns.">num_cols()</a></span>). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">nr</td><td>Row index (0-based). </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">R</td><td>Vector receiving the row. </td></tr>
+  </table>
+  </dd>
+</dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00390">390</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00568">568</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
 
 </div>
 </div>
@@ -725,7 +943,16 @@ template&lt;std::integral T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00401">401</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
+<p>Copy row <span class="tt">nr</span> into vector <span class="tt">R</span> (any integral index type). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">nr</td><td>Row index (0-based). </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">R</td><td>Vector receiving the row. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00586">586</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
 
 </div>
 </div>
@@ -759,8 +986,15 @@ template&lt;typename TYPE&gt; </div>
 </div><div class="memdoc">
 
 <p>Copy column <span class="tt">nc</span> into buffer <span class="tt">C</span> (must hold <span class="tt"><a class="el" href="#a6667b80b1788d17f008883d4d3bdb358" title="Number of rows.">num_rows()</a></span> elements). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">nc</td><td>Column index (0-based). </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">C</td><td>Buffer receiving the column. </td></tr>
+  </table>
+  </dd>
+</dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00408">408</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00598">598</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
 
 </div>
 </div>
@@ -794,8 +1028,15 @@ template&lt;typename TYPE&gt; </div>
 </div><div class="memdoc">
 
 <p>Copy row <span class="tt">nr</span> into buffer <span class="tt">R</span> (must hold <span class="tt"><a class="el" href="#a188b808e3ae54815946b2b466fb5ca0b" title="Number of columns.">num_cols()</a></span> elements). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">nr</td><td>Row index (0-based). </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">R</td><td>Buffer receiving the row. </td></tr>
+  </table>
+  </dd>
+</dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00420">420</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00616">616</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
 
 </div>
 </div>
@@ -825,8 +1066,14 @@ template&lt;typename TYPE&gt; </div>
 </div><div class="memdoc">
 
 <p>Print a short description of the matrix to <span class="tt">stream</span>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[out]</td><td class="paramname">stream</td><td>Output stream. </td></tr>
+  </table>
+  </dd>
+</dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00432">432</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00633">633</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
 
 </div>
 </div>
@@ -856,8 +1103,9 @@ template&lt;typename TYPE&gt; </div>
 </div><div class="memdoc">
 
 <p>Return a short description of the matrix as a string. </p>
+<dl class="section return"><dt>Returns</dt><dd>The description (same text as <span class="tt"><a class="el" href="#a712e3e72ee4ecf43374f5ea0cfd1dd43" title="Print a short description of the matrix to stream.">info</a>(<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#aba86b1e2daf9221d49718c3eedd4c4f4" title="Alias for a character-based output stream.">ostream_type</a>&amp;)</span>). </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00438">438</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00646">646</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
 
 </div>
 </div>
@@ -887,8 +1135,15 @@ template&lt;typename TYPE&gt; </div>
 </div><div class="memdoc">
 
 <p>Deep element-wise equality (dimensions and values). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">other</td><td>Matrix to compare with. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if dimensions and all elements are equal. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00446">446</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00659">659</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
 
 </div>
 </div>

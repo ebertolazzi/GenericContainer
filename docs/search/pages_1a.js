@@ -12,6 +12,9 @@ var searchData=
   ['retrieve_20a_20string_9',['Retrieve a String',['../db/de3/group___g_c.html#autotoc_md29',1,'']]],
   ['retrieve_20an_20integer_10',['Retrieve an Integer',['../db/de3/group___g_c.html#autotoc_md27',1,'']]],
   ['retrieve_20elements_20from_20a_20vector_20of_20integers_11',['Retrieve Elements from a Vector of Integers',['../db/de3/group___g_c.html#autotoc_md30',1,'']]],
-  ['round_20trip_12',['Example 15: JSON and binary round trip',['../dc/dbb/_usage.html#usage_ex15',1,'']]],
-  ['rules_13',['Conversion rules',['../d3/d90/_lua.html#lua_rules',1,'']]]
+  ['return_20values_20and_20errors_12',['Return values and errors',['../db/dc1/_c_interface.html#capi_errors',1,'']]],
+  ['round_20trip_13',['Example 15: JSON and binary round trip',['../dc/dbb/_usage.html#usage_ex15',1,'']]],
+  ['ruby_14',['Ruby',['../db/dc1/_c_interface.html#ruby_binding',1,'']]],
+  ['ruby_20interfaces_15',['C, FFI and Ruby interfaces',['../db/dc1/_c_interface.html',1,'']]],
+  ['rules_16',['Conversion rules',['../d3/d90/_lua.html#lua_rules',1,'']]]
 ];

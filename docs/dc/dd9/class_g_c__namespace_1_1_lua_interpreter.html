@@ -161,6 +161,7 @@ Public Methods</h2></td></tr>
 <tr class="memitem:ac97887ebd2693ca0d670c61335af84b1" id="r_ac97887ebd2693ca0d670c61335af84b1"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ac97887ebd2693ca0d670c61335af84b1">LuaInterpreter</a> (LuaInterpreter const &amp;)=delete</td></tr>
 <tr class="memdesc:ac97887ebd2693ca0d670c61335af84b1"><td class="mdescLeft">&#160;</td><td class="mdescRight">The interpreter owns its <span class="tt">lua_State</span>: it cannot be copied (that would close it twice).  <br /></td></tr>
 <tr class="memitem:aab05ca7db5627cc814abfd3d8a5dcc35" id="r_aab05ca7db5627cc814abfd3d8a5dcc35"><td class="memItemLeft"><a class="el" href="#a2c67dc333eb7557ae31c0548072d9215">LuaInterpreter</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#aab05ca7db5627cc814abfd3d8a5dcc35">operator=</a> (<a class="el" href="#a2c67dc333eb7557ae31c0548072d9215">LuaInterpreter</a> const &amp;)=delete</td></tr>
+<tr class="memdesc:aab05ca7db5627cc814abfd3d8a5dcc35"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy assignment (deleted, see the copy constructor).  <br /></td></tr>
 <tr class="memitem:ae641e5c0dbd8bbb2bf1b00364d8cd475" id="r_ae641e5c0dbd8bbb2bf1b00364d8cd475"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ae641e5c0dbd8bbb2bf1b00364d8cd475">LuaInterpreter</a> (LuaInterpreter &amp;&amp;rhs) noexcept</td></tr>
 <tr class="memdesc:ae641e5c0dbd8bbb2bf1b00364d8cd475"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move constructor: takes over the <span class="tt">lua_State</span>, the source is left empty (every method of an empty interpreter throws "lua_State invalid").  <br /></td></tr>
 <tr class="memitem:ad975b811f778e092f13d2b126f82579b" id="r_ad975b811f778e092f13d2b126f82579b"><td class="memItemLeft"><a class="el" href="#a2c67dc333eb7557ae31c0548072d9215">LuaInterpreter</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ad975b811f778e092f13d2b126f82579b">operator=</a> (<a class="el" href="#a2c67dc333eb7557ae31c0548072d9215">LuaInterpreter</a> &amp;&amp;rhs) noexcept</td></tr>
@@ -273,6 +274,12 @@ Public Methods</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Move constructor: takes over the <span class="tt">lua_State</span>, the source is left empty (every method of an empty interpreter throws "lua_State invalid"). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">rhs</td><td>Interpreter to take the state from. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -301,9 +308,10 @@ Public Methods</h2></td></tr>
 </div><div class="memdoc">
 
 <p>The raw <span class="tt">lua_State *</span> owned by this interpreter (null after a move). </p>
-<p>It stays owned by the interpreter: do not close it. Useful to use the Lua C API directly. </p>
+<p>It stays owned by the interpreter: do not close it. Useful to use the Lua C API directly.</p>
+<dl class="section return"><dt>Returns</dt><dd>The <span class="tt">lua_State *</span> (as <span class="tt">void *</span>), or null after a move. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../db/dfe/_generic_container_interface__lua_8hh_source.html#l00116">116</a> of file <a class="el" href="../../db/dfe/_generic_container_interface__lua_8hh_source.html">GenericContainerInterface_lua.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../db/dfe/_generic_container_interface__lua_8hh_source.html#l00119">119</a> of file <a class="el" href="../../db/dfe/_generic_container_interface__lua_8hh_source.html">GenericContainerInterface_lua.hh</a>.</p>
 
 </div>
 </div>
@@ -329,6 +337,9 @@ Public Methods</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Copy assignment (deleted, see the copy constructor). </p>
+<dl class="section return"><dt>Returns</dt><dd>Not applicable (deleted). </dd></dl>
 
 </div>
 </div>
@@ -356,6 +367,13 @@ Public Methods</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Move assignment: closes the current <span class="tt">lua_State</span> and takes over that of <span class="tt">rhs</span>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">rhs</td><td>Interpreter to take the state from. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">*this</span>. </dd></dl>
 
 </div>
 </div>
@@ -479,7 +497,7 @@ Public Methods</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../db/dfe/_generic_container_interface__lua_8hh_source.html#l00172">172</a> of file <a class="el" href="../../db/dfe/_generic_container_interface__lua_8hh_source.html">GenericContainerInterface_lua.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../db/dfe/_generic_container_interface__lua_8hh_source.html#l00187">187</a> of file <a class="el" href="../../db/dfe/_generic_container_interface__lua_8hh_source.html">GenericContainerInterface_lua.hh</a>.</p>
 
 </div>
 </div>
@@ -520,7 +538,7 @@ Public Methods</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../db/dfe/_generic_container_interface__lua_8hh_source.html#l00185">185</a> of file <a class="el" href="../../db/dfe/_generic_container_interface__lua_8hh_source.html">GenericContainerInterface_lua.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../db/dfe/_generic_container_interface__lua_8hh_source.html#l00200">200</a> of file <a class="el" href="../../db/dfe/_generic_container_interface__lua_8hh_source.html">GenericContainerInterface_lua.hh</a>.</p>
 
 </div>
 </div>

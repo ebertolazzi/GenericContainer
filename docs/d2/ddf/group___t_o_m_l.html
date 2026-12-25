@@ -175,7 +175,7 @@ Loading TOML Data into a GenericContainer</h2>
 Loading TOML from a File</h3>
 <p>The <span class="tt"><a class="el" href="#ga3ea6e1a2ce20dc535b889b4ebc4e5936" title="Convert a TOML file to a GenericContainer.">file_TOML_to_GC</a></span> function reads TOML data from a file and populates a <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span>. This is useful for handling configuration files or other data stored in TOML format.</p>
 <div class="fragment"><div class="line"><span class="keywordtype">bool</span> <a class="code hl_function" href="#ga3ea6e1a2ce20dc535b889b4ebc4e5936">file_TOML_to_GC</a>( std::string <span class="keyword">const</span> &amp; file_name_TOML, GenericContainer &amp; gc );</div>
-<div class="ttc" id="agroup___t_o_m_l_html_ga3ea6e1a2ce20dc535b889b4ebc4e5936"><div class="ttname"><a href="#ga3ea6e1a2ce20dc535b889b4ebc4e5936">GC_namespace::file_TOML_to_GC</a></div><div class="ttdeci">bool file_TOML_to_GC(string_view file_name, GenericContainer &amp;gc)</div><div class="ttdoc">Convert a TOML file to a GenericContainer.</div><div class="ttdef"><b>Definition</b> <a href="../../d0/dcf/_generic_container_interface__toml_8hh_source.html#l00053">GenericContainerInterface_toml.hh:53</a></div></div>
+<div class="ttc" id="agroup___t_o_m_l_html_ga3ea6e1a2ce20dc535b889b4ebc4e5936"><div class="ttname"><a href="#ga3ea6e1a2ce20dc535b889b4ebc4e5936">GC_namespace::file_TOML_to_GC</a></div><div class="ttdeci">bool file_TOML_to_GC(string_view file_name, GenericContainer &amp;gc)</div><div class="ttdoc">Convert a TOML file to a GenericContainer.</div><div class="ttdef"><b>Definition</b> <a href="../../d0/dcf/_generic_container_interface__toml_8hh_source.html#l00066">GenericContainerInterface_toml.hh:66</a></div></div>
 </div><!-- fragment --><p>Example:</p>
 <div class="fragment"><div class="line">GenericContainer gc;</div>
 <div class="line">std::string file_name = <span class="stringliteral">&quot;config.toml&quot;</span>;</div>
@@ -189,8 +189,8 @@ Loading TOML from a File</h3>
 Loading TOML from an Input Stream</h3>
 <p>The <span class="tt"><a class="el" href="#gab7d007e1bd923171902d6dc06801fc51" title="Convert a TOML file stream to a GenericContainer.">TOML_to_GC</a></span> function allows loading TOML data from an input stream, such as a file stream or a string stream.</p>
 <div class="fragment"><div class="line"><span class="keywordtype">bool</span> <a class="code hl_function" href="#gab7d007e1bd923171902d6dc06801fc51">TOML_to_GC</a>( <a class="code hl_typedef" href="../../d8/d51/namespace_g_c__namespace.html#afc3dff4f02db495ebc457f02e89bc7de">istream_type</a> &amp; file_TOML, GenericContainer &amp; gc );</div>
-<div class="ttc" id="agroup___t_o_m_l_html_gab7d007e1bd923171902d6dc06801fc51"><div class="ttname"><a href="#gab7d007e1bd923171902d6dc06801fc51">GC_namespace::TOML_to_GC</a></div><div class="ttdeci">bool TOML_to_GC(istream_type &amp;stream, GenericContainer &amp;gc)</div><div class="ttdoc">Convert a TOML file stream to a GenericContainer.</div><div class="ttdef"><b>Definition</b> <a href="../../d0/dcf/_generic_container_interface__toml_8hh_source.html#l00071">GenericContainerInterface_toml.hh:71</a></div></div>
-<div class="ttc" id="anamespace_g_c__namespace_html_afc3dff4f02db495ebc457f02e89bc7de"><div class="ttname"><a href="../../d8/d51/namespace_g_c__namespace.html#afc3dff4f02db495ebc457f02e89bc7de">GC_namespace::istream_type</a></div><div class="ttdeci">std::basic_istream&lt; char &gt; istream_type</div><div class="ttdoc">Alias for a character-based input stream.</div><div class="ttdef"><b>Definition</b> <a href="../../d8/d68/_generic_container_8hh_source.html#l00133">GenericContainer.hh:133</a></div></div>
+<div class="ttc" id="agroup___t_o_m_l_html_gab7d007e1bd923171902d6dc06801fc51"><div class="ttname"><a href="#gab7d007e1bd923171902d6dc06801fc51">GC_namespace::TOML_to_GC</a></div><div class="ttdeci">bool TOML_to_GC(istream_type &amp;stream, GenericContainer &amp;gc)</div><div class="ttdoc">Convert a TOML file stream to a GenericContainer.</div><div class="ttdef"><b>Definition</b> <a href="../../d0/dcf/_generic_container_interface__toml_8hh_source.html#l00084">GenericContainerInterface_toml.hh:84</a></div></div>
+<div class="ttc" id="anamespace_g_c__namespace_html_afc3dff4f02db495ebc457f02e89bc7de"><div class="ttname"><a href="../../d8/d51/namespace_g_c__namespace.html#afc3dff4f02db495ebc457f02e89bc7de">GC_namespace::istream_type</a></div><div class="ttdeci">std::basic_istream&lt; char &gt; istream_type</div><div class="ttdoc">Alias for a character-based input stream.</div><div class="ttdef"><b>Definition</b> <a href="../../d8/d68/_generic_container_8hh_source.html#l00188">GenericContainer.hh:188</a></div></div>
 </div><!-- fragment --><p>Example: </p><div class="fragment"><div class="line">GenericContainer gc;</div>
 <div class="line">std::ifstream file_stream(<span class="stringliteral">&quot;config.toml&quot;</span>);</div>
 <div class="line"> </div>
@@ -241,8 +241,8 @@ Converting a GenericContainer to TOML</h2>
 Converting to a TOML File Stream</h3>
 <p>You can write the contents of a <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> to an output stream (e.g., a file) in TOML format using the <span class="tt"><a class="el" href="#ga2ad1dc8500f6ee203dfcd29b2a5fadbc" title="Convert a GenericContainer to a TOML string.">GC_to_TOML</a></span> function.</p>
 <div class="fragment"><div class="line"><span class="keywordtype">void</span> <a class="code hl_function" href="#ga2ad1dc8500f6ee203dfcd29b2a5fadbc">GC_to_TOML</a>( GenericContainer <span class="keyword">const</span> &amp; gc, <a class="code hl_typedef" href="../../d8/d51/namespace_g_c__namespace.html#aba86b1e2daf9221d49718c3eedd4c4f4">ostream_type</a> &amp; file_TOML );</div>
-<div class="ttc" id="agroup___t_o_m_l_html_ga2ad1dc8500f6ee203dfcd29b2a5fadbc"><div class="ttname"><a href="#ga2ad1dc8500f6ee203dfcd29b2a5fadbc">GC_namespace::GC_to_TOML</a></div><div class="ttdeci">bool GC_to_TOML(GenericContainer const &amp;gc, std::string &amp;res)</div><div class="ttdoc">Convert a GenericContainer to a TOML string.</div><div class="ttdef"><b>Definition</b> <a href="../../d0/dcf/_generic_container_interface__toml_8hh_source.html#l00102">GenericContainerInterface_toml.hh:102</a></div></div>
-<div class="ttc" id="anamespace_g_c__namespace_html_aba86b1e2daf9221d49718c3eedd4c4f4"><div class="ttname"><a href="../../d8/d51/namespace_g_c__namespace.html#aba86b1e2daf9221d49718c3eedd4c4f4">GC_namespace::ostream_type</a></div><div class="ttdeci">std::basic_ostream&lt; char &gt; ostream_type</div><div class="ttdoc">Alias for a character-based output stream.</div><div class="ttdef"><b>Definition</b> <a href="../../d8/d68/_generic_container_8hh_source.html#l00124">GenericContainer.hh:124</a></div></div>
+<div class="ttc" id="agroup___t_o_m_l_html_ga2ad1dc8500f6ee203dfcd29b2a5fadbc"><div class="ttname"><a href="#ga2ad1dc8500f6ee203dfcd29b2a5fadbc">GC_namespace::GC_to_TOML</a></div><div class="ttdeci">bool GC_to_TOML(GenericContainer const &amp;gc, std::string &amp;res)</div><div class="ttdoc">Convert a GenericContainer to a TOML string.</div><div class="ttdef"><b>Definition</b> <a href="../../d0/dcf/_generic_container_interface__toml_8hh_source.html#l00115">GenericContainerInterface_toml.hh:115</a></div></div>
+<div class="ttc" id="anamespace_g_c__namespace_html_aba86b1e2daf9221d49718c3eedd4c4f4"><div class="ttname"><a href="../../d8/d51/namespace_g_c__namespace.html#aba86b1e2daf9221d49718c3eedd4c4f4">GC_namespace::ostream_type</a></div><div class="ttdeci">std::basic_ostream&lt; char &gt; ostream_type</div><div class="ttdoc">Alias for a character-based output stream.</div><div class="ttdef"><b>Definition</b> <a href="../../d8/d68/_generic_container_8hh_source.html#l00179">GenericContainer.hh:179</a></div></div>
 </div><!-- fragment --><p>Example: </p><div class="fragment"><div class="line">GenericContainer gc;</div>
 <div class="line">gc[<span class="stringliteral">&quot;key1&quot;</span>] = <span class="stringliteral">&quot;value1&quot;</span>;</div>
 <div class="line">gc[<span class="stringliteral">&quot;key2&quot;</span>] = 42;</div>
@@ -251,7 +251,12 @@ Converting to a TOML File Stream</h3>
 <div class="line"><a class="code hl_function" href="#ga2ad1dc8500f6ee203dfcd29b2a5fadbc">GC_to_TOML</a>(gc, file_stream);</div>
 <div class="line"> </div>
 <div class="line">std::cout &lt;&lt; <span class="stringliteral">&quot;TOML data written to output.toml&quot;</span> &lt;&lt; std::endl;</div>
-</div><!-- fragment --> </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Functions</h2>
+</div><!-- fragment --><dl class="section user"><dt>Round trip notes</dt><dd><ul>
+<li>TOML has a single integer type: integers that fit in 32 bits are read as <span class="tt">INTEGER</span>, the others as <span class="tt">LONG</span>. A <span class="tt">LONG</span> / <span class="tt">VEC_LONG</span> / <span class="tt">MAT_LONG</span> whose values all fit in 32 bits therefore comes back as <span class="tt">INTEGER</span> / <span class="tt">VEC_INTEGER</span> / <span class="tt">MAT_INTEGER</span> (same numeric values).</li>
+<li>A table with the single key <span class="tt">$<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#dc/de8/class_g_c__namespace_1_1complex" title="STL class.">complex</a></span> (<span class="tt">[ re, im ]</span>), <span class="tt">$vec_complex</span> (<span class="tt">{ $data_real, $data_imag }</span>) or <span class="tt">$mat_integer</span>, <span class="tt">$mat_long</span>, <span class="tt">$mat_real</span>, <span class="tt">$mat_complex</span> (<span class="tt">{ $nrows, $ncols, $data... }</span>) is decoded as the tagged value, because that is how those values are written. This holds at any level and also for the document root (a document made of the single key <span class="tt">$<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#dc/de8/class_g_c__namespace_1_1complex" title="STL class.">complex</a></span> is read as a complex number): a GC map that happens to have exactly such a key reads back as the tagged value; a malformed tag is read as an ordinary map. (<span class="tt">$real</span> is a JSON-only tag, TOML has native <span class="tt">nan</span> / <span class="tt">inf</span>.) TOML has no null: a <span class="tt">NOTYPE</span> map value is omitted. </li>
+</ul>
+</dd></dl>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Functions</h2>
 <a id="ga3ea6e1a2ce20dc535b889b4ebc4e5936" name="ga3ea6e1a2ce20dc535b889b4ebc4e5936"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga3ea6e1a2ce20dc535b889b4ebc4e5936">&#9670;&#160;</a></span>file_TOML_to_GC()</h2>
 
@@ -290,7 +295,7 @@ Converting to a TOML File Stream</h3>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true if the conversion was successful, false otherwise. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d0/dcf/_generic_container_interface__toml_8hh_source.html#l00053">53</a> of file <a class="el" href="../../d0/dcf/_generic_container_interface__toml_8hh_source.html">GenericContainerInterface_toml.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d0/dcf/_generic_container_interface__toml_8hh_source.html#l00066">66</a> of file <a class="el" href="../../d0/dcf/_generic_container_interface__toml_8hh_source.html">GenericContainerInterface_toml.hh</a>.</p>
 
 </div>
 </div>
@@ -332,7 +337,7 @@ Converting to a TOML File Stream</h3>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true if the conversion was successful, false otherwise. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d0/dcf/_generic_container_interface__toml_8hh_source.html#l00071">71</a> of file <a class="el" href="../../d0/dcf/_generic_container_interface__toml_8hh_source.html">GenericContainerInterface_toml.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d0/dcf/_generic_container_interface__toml_8hh_source.html#l00084">84</a> of file <a class="el" href="../../d0/dcf/_generic_container_interface__toml_8hh_source.html">GenericContainerInterface_toml.hh</a>.</p>
 
 </div>
 </div>
@@ -374,7 +379,7 @@ Converting to a TOML File Stream</h3>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true if the conversion was successful, false otherwise. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d0/dcf/_generic_container_interface__toml_8hh_source.html#l00087">87</a> of file <a class="el" href="../../d0/dcf/_generic_container_interface__toml_8hh_source.html">GenericContainerInterface_toml.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d0/dcf/_generic_container_interface__toml_8hh_source.html#l00100">100</a> of file <a class="el" href="../../d0/dcf/_generic_container_interface__toml_8hh_source.html">GenericContainerInterface_toml.hh</a>.</p>
 
 </div>
 </div>
@@ -415,7 +420,7 @@ Converting to a TOML File Stream</h3>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> on success, <span class="tt">false</span> if the container has no TOML representation (see <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html#a06da5c5ed56ed58214a58a5899ba72b9" title="Serializes the contents of the GenericContainer into TOML format and writes it to the provided output...">GenericContainer::to_toml</a></span>); <span class="tt">res</span> is then empty. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d0/dcf/_generic_container_interface__toml_8hh_source.html#l00102">102</a> of file <a class="el" href="../../d0/dcf/_generic_container_interface__toml_8hh_source.html">GenericContainerInterface_toml.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d0/dcf/_generic_container_interface__toml_8hh_source.html#l00115">115</a> of file <a class="el" href="../../d0/dcf/_generic_container_interface__toml_8hh_source.html">GenericContainerInterface_toml.hh</a>.</p>
 
 </div>
 </div>
@@ -457,7 +462,7 @@ Converting to a TOML File Stream</h3>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> on success, <span class="tt">false</span> if the container has no TOML representation (nothing is written to <span class="tt">stream</span> in that case). </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d0/dcf/_generic_container_interface__toml_8hh_source.html#l00121">121</a> of file <a class="el" href="../../d0/dcf/_generic_container_interface__toml_8hh_source.html">GenericContainerInterface_toml.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d0/dcf/_generic_container_interface__toml_8hh_source.html#l00134">134</a> of file <a class="el" href="../../d0/dcf/_generic_container_interface__toml_8hh_source.html">GenericContainerInterface_toml.hh</a>.</p>
 
 </div>
 </div>

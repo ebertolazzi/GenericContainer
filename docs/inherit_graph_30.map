@@ -1,19 +1,3 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" href="$d3/d3d/class_g_c__namespace_1_1vector.html" title="STL class." alt="" coords="5,120,197,145"/>
-<area shape="rect" id="Node000001" href="$df/def/class_g_c__namespace_1_1mat__type.html" title=" " alt="" coords="245,71,422,111"/>
-<area shape="poly" id="edge1_Node000000_Node000001" title=" " alt="" coords="191,114,246,105,242,108,193,119"/>
-<area shape="rect" id="Node000003" href="$df/def/class_g_c__namespace_1_1mat__type.html" title=" " alt="" coords="245,136,422,177"/>
-<area shape="poly" id="edge2_Node000000_Node000003" title=" " alt="" coords="212,141,247,146,242,148,213,146"/>
-<area shape="rect" id="Node000004" href="$df/def/class_g_c__namespace_1_1mat__type.html" title=" " alt="" coords="245,201,422,242"/>
-<area shape="poly" id="edge3_Node000000_Node000004" title=" " alt="" coords="181,148,198,154,222,170,246,186,275,201,269,201,243,191,219,174,195,159,182,153"/>
-<area shape="rect" id="Node000005" href="$df/def/class_g_c__namespace_1_1mat__type.html" title=" " alt="" coords="245,267,422,307"/>
-<area shape="poly" id="edge4_Node000000_Node000005" title=" " alt="" coords="192,150,198,154,210,166,217,179,224,204,230,228,247,252,265,267,260,266,243,256,225,230,219,205,212,181,206,170,195,158,192,156"/>
-<area shape="rect" id="Node000006" href="$df/def/class_g_c__namespace_1_1mat__type.html" title="Dense dynamic matrix type backed by std::vector." alt="" coords="245,5,422,46"/>
-<area shape="poly" id="edge5_Node000000_Node000006" title=" " alt="" coords="138,110,244,57,276,45,272,48,246,61,141,114"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="43,169,159,194"/>
-<area shape="poly" id="edge6_Node000002_Node000001" title=" " alt="" coords="172,164,195,155,219,139,243,122,274,110,269,113,246,127,222,144,198,160,175,169"/>
-<area shape="poly" id="edge7_Node000002_Node000003" title=" " alt="" coords="173,171,246,165,242,167,175,176"/>
-<area shape="poly" id="edge8_Node000002_Node000004" title=" " alt="" coords="174,191,247,205,242,207,174,197"/>
-<area shape="poly" id="edge9_Node000002_Node000005" title=" " alt="" coords="141,199,246,251,277,266,272,266,244,256,139,205"/>
-<area shape="poly" id="edge10_Node000002_Node000006" title=" " alt="" coords="172,169,195,156,206,144,213,133,219,108,225,83,232,70,243,57,264,45,260,48,246,61,236,73,230,85,224,110,218,135,210,148,198,160,175,173"/>
+<area shape="rect" id="Node000000" href="$d3/d3d/class_g_c__namespace_1_1vector.html#d8/d83/class_g_c__namespace_1_1vector_1_1const__iterator" title="STL iterator class." alt="" coords="5,5,165,46"/>
 </map>

@@ -1,9 +1,5 @@
 var _generic_container_8hh =
 [
-    [ "GC_namespace::GC_details::Box&lt; T &gt;", "d3/dc9/class_g_c__namespace_1_1_g_c__details_1_1_box.html", "d3/dc9/class_g_c__namespace_1_1_g_c__details_1_1_box" ],
-    [ "GC_namespace::GC_details::overloaded&lt; Ts &gt;", "d8/d08/struct_g_c__namespace_1_1_g_c__details_1_1overloaded.html", null ],
-    [ "GC_namespace::GC_details::is_box&lt; T &gt;", "de/da0/struct_g_c__namespace_1_1_g_c__details_1_1is__box.html", null ],
-    [ "GC_namespace::GC_details::is_box&lt; Box&lt; T &gt; &gt;", "d7/dd2/struct_g_c__namespace_1_1_g_c__details_1_1is__box_3_01_box_3_01_t_01_4_01_4.html", null ],
     [ "GC_namespace::mat_type&lt; TYPE &gt;", "df/def/class_g_c__namespace_1_1mat__type.html", "df/def/class_g_c__namespace_1_1mat__type" ],
     [ "GC_namespace::GenericContainer", "d9/d35/class_g_c__namespace_1_1_generic_container.html", "d9/d35/class_g_c__namespace_1_1_generic_container" ],
     [ "GC_namespace::complex", "d8/d51/namespace_g_c__namespace.html#dc/de8/class_g_c__namespace_1_1complex", null ],
@@ -90,10 +86,6 @@ var _generic_container_8hh =
     [ "GC_namespace::GC_assert", "d8/d51/namespace_g_c__namespace.html#a010889aa6d59d06e0e3d1c8411eb8c02", null ],
     [ "GC_namespace::GC_warning", "d8/d51/namespace_g_c__namespace.html#acc8f2a29eb383535676eac0421343f79", null ],
     [ "GC_namespace::GC_warning", "d8/d51/namespace_g_c__namespace.html#a149bf2cdc6830d2ea77f28c7974e8d8f", null ],
-    [ "GC_namespace::GC_details::overloaded", "dc/d10/namespace_g_c__namespace_1_1_g_c__details.html#a67b4f5cd739d96f07918f95b6daebb56", null ],
-    [ "GC_namespace::GC_details::is_zero0", "dc/d10/namespace_g_c__namespace_1_1_g_c__details.html#a51136e04c3b0bf2f4e6c62be8229cf70", null ],
-    [ "GC_namespace::GC_details::is_integral_value", "dc/d10/namespace_g_c__namespace_1_1_g_c__details.html#aae78af0f1e3f8ef5336cefd2b81e6184", null ],
-    [ "GC_namespace::GC_details::real_fits_integral", "dc/d10/namespace_g_c__namespace_1_1_g_c__details.html#ab92bbcd292890493cd03379690e0e4d4", null ],
     [ "GC_namespace::to_string", "d8/d51/namespace_g_c__namespace.html#a7a3af8625af37072df975e081dd5dfbb", null ],
     [ "GC_namespace::operator<<", "d8/d51/namespace_g_c__namespace.html#adb52384432cec67442ece53d305df98a", null ],
     [ "GC_namespace::operator<<", "d8/d51/namespace_g_c__namespace.html#a1837b74911be99dc67fe2fff570d7a4c", null ],
@@ -117,6 +109,5 @@ var _generic_container_8hh =
     [ "GC_namespace::writeTableFormatted", "d8/d51/namespace_g_c__namespace.html#a14b4cdaae994249f488dba2b2181a5ef", null ],
     [ "GC_namespace::string_escape", "d8/d51/namespace_g_c__namespace.html#a5c3e9ed47725b5ae6865587230e78404", null ],
     [ "GC_namespace::stream_number_precision", "d8/d51/namespace_g_c__namespace.html#a62bbd2c86f991d348fadfbd4fd1c38a3", null ],
-    [ "GC_namespace::GC_details::is_box_v", "dc/d10/namespace_g_c__namespace_1_1_g_c__details.html#a90a1851773d0d698e9cff1ad08d40400", null ],
     [ "GC_namespace::GC_details::is_gc_exact_integer_v", "dc/d10/namespace_g_c__namespace_1_1_g_c__details.html#aecfc044c3f087ce1099f87231a59b66c", null ]
 ];

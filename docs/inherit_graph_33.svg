@@ -11,10 +11,10 @@
 <!-- Node0 -->
 <g id="Node000000" class="node">
 <title>Node0</title>
-<g id="a_Node000000"><a xlink:href="d3/d3d/class_g_c__namespace_1_1vector.html#dd/d1c/class_g_c__namespace_1_1vector_1_1iterator" target="_top" xlink:title="STL iterator class.">
+<g id="a_Node000000"><a xlink:href="d3/d3d/class_g_c__namespace_1_1vector.html#d5/d47/class_g_c__namespace_1_1vector_1_1reverse__iterator" target="_top" xlink:title="STL iterator class.">
 <polygon fill="white" stroke="#666666" points="119.5,-30.5 0,-30.5 0,0 119.5,0 119.5,-30.5"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-17" font-family="Helvetica,sans-Serif" font-size="10.00">GC_namespace::vector</text>
-<text xml:space="preserve" text-anchor="middle" x="59.75" y="-5.75" font-family="Helvetica,sans-Serif" font-size="10.00">&lt; T &gt;::iterator</text>
+<text xml:space="preserve" text-anchor="middle" x="59.75" y="-5.75" font-family="Helvetica,sans-Serif" font-size="10.00">&lt; T &gt;::reverse_iterator</text>
 </a>
 </g>
 </g>

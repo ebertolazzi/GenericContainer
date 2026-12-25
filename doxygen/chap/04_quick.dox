@@ -592,6 +592,15 @@ string diff = gc.compare_content( gc1, "message if fail" );
 gc.to_gc(gc1);   // Copy the contents of gc int gc1
 gc.from_gc(gc1); // Copy the contents of gc1 int gc
 gc.merge(gc1);   // make a union of gc and gc1
+gc.swap(gc1);    // exchange the contents in O(1), no copy
+
+// recursively turn a VECTOR of numbers (or of strings) into the smallest VEC_*
+// type that holds them all (bool < int < long < real < complex), and a VECTOR
+// of equal-length numeric vectors into a matrix
+gc.collapse();
+
+// name of a type tag
+std::string_view name = to_string( GC_type::VEC_REAL );   // "vec_real_type"
 
 \endcode
 
@@ -633,7 +642,11 @@ vector_type     columns;                            // one vector per column
 write_table( headers, columns, std::cout, '\t' );
 mat_real_type   mat( 10, 2 );
 write_table( headers, mat, std::cout, '\t' );
+write_table_formatted( headers, columns, std::cout ); // aligned columns, for humans
 \endcode
+
+`writeTable` and `writeTableFormatted` are the deprecated names of
+`write_table` and `write_table_formatted`.
 
 ## JSON, YAML and TOML
 
@@ -647,6 +660,11 @@ ok = gc.from_yaml( std::string( "a: 1" ) );
 std::ofstream out( "out.json" );
 gc.to_json( out );                        // also to_yaml( out ), to_toml( out )
 std::string text = gc.to_yaml();          // to_json() and to_toml() return strings too
+
+// static constructors: build a new container from text
+GenericContainer a = GenericContainer::gc_from_json( R"({"x": 1})" );
+GenericContainer b = GenericContainer::gc_from_yaml( "x: 1" );
+GenericContainer c = GenericContainer::gc_from_toml( "x = 1" );
 \endcode
 
 The readers return `false` and leave a message on `std::cerr` when the input
