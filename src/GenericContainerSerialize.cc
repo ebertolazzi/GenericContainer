@@ -760,7 +760,8 @@ namespace GC_namespace
           string_type      key{ rd_str( "key" ) };
           GenericContainer child;
           adv( de_serialize_impl( child, avail(), buffer, depth + 1 ) );
-          m[key] = std::move( child );
+          // construct in place (a duplicate key keeps "last wins"): no move-assignment, hence no tree walk
+          m.insert_or_assign( std::move( key ), std::move( child ) );
         }
         break;
       }
@@ -778,7 +779,7 @@ namespace GC_namespace
   {
     GenericContainer tmp;
     int32_t const    nbyte{ de_serialize_impl( tmp, buffer_dim, buffer, 1 ) };
-    *this = std::move( tmp );
+    m_data = std::move( tmp.m_data );  // tmp is private: install without the overlap walk of operator=
     return nbyte;
   }
 

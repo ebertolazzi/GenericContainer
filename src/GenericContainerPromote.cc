@@ -49,6 +49,16 @@ namespace GC_namespace
 
   using std::fpclassify;
 
+  //! Throws unless the (publicly mutable) storage of `m` holds exactly `num_rows() * num_cols()` elements.
+  template <typename MAT> static void check_mat_storage( MAT const & m, char const * const who )
+  {
+    GC_assert(
+      m.size() == m.num_rows() * m.num_cols(),
+      "{}() inconsistent matrix: storage size {} differs from {} x {}",
+      who, m.size(), m.num_rows(), m.num_cols()
+    );
+  }
+
   static bool isZero0( real_type const x )
   {
     int const c{ fpclassify( x ) };
@@ -751,6 +761,7 @@ namespace GC_namespace
       case GC_type::MAT_INTEGER:
       {
         mat_int_type const * m_i{ &_m_i() };
+        check_mat_storage( *m_i, "copyto_mat_int" );
         m.resize( m_i->num_rows(), m_i->num_cols() );
         std::copy_n( m_i->data(), m_i->num_rows() * m_i->num_cols(), m.data() );
       }
@@ -855,6 +866,7 @@ namespace GC_namespace
       case GC_type::MAT_INTEGER:
       {
         mat_int_type const * m_i{ &_m_i() };
+        check_mat_storage( *m_i, "copyto_mat_long" );
         m.resize( m_i->num_rows(), m_i->num_cols() );
         std::copy_n( m_i->data(), m_i->num_rows() * m_i->num_cols(), m.data() );
       }
@@ -862,6 +874,7 @@ namespace GC_namespace
       case GC_type::MAT_LONG:
       {
         mat_long_type const * m_l{ &_m_l() };
+        check_mat_storage( *m_l, "copyto_mat_long" );
         m.resize( m_l->num_rows(), m_l->num_cols() );
         std::copy_n( m_l->data(), m_l->num_rows() * m_l->num_cols(), m.data() );
       }
@@ -976,6 +989,7 @@ namespace GC_namespace
       case GC_type::MAT_INTEGER:
       {
         mat_int_type const * m_i{ &_m_i() };
+        check_mat_storage( *m_i, "copyto_mat_real" );
         m.resize( m_i->num_rows(), m_i->num_cols() );
         std::copy_n( m_i->data(), m_i->num_rows() * m_i->num_cols(), m.data() );
       }
@@ -983,6 +997,7 @@ namespace GC_namespace
       case GC_type::MAT_LONG:
       {
         mat_long_type const * m_l{ &_m_l() };
+        check_mat_storage( *m_l, "copyto_mat_real" );
         m.resize( m_l->num_rows(), m_l->num_cols() );
         std::copy_n( m_l->data(), m_l->num_rows() * m_l->num_cols(), m.data() );
       }
@@ -990,6 +1005,7 @@ namespace GC_namespace
       case GC_type::MAT_REAL:
       {
         mat_real_type const * m_r{ &_m_r() };
+        check_mat_storage( *m_r, "copyto_mat_real" );
         m.resize( m_r->num_rows(), m_r->num_cols() );
         std::copy_n( m_r->data(), m_r->num_rows() * m_r->num_cols(), m.data() );
       }
@@ -1114,6 +1130,7 @@ namespace GC_namespace
       case GC_type::MAT_INTEGER:
       {
         mat_int_type const * m_i{ &_m_i() };
+        check_mat_storage( *m_i, "copyto_mat_complex" );
         m.resize( m_i->num_rows(), m_i->num_cols() );
         std::copy_n( m_i->data(), m_i->num_rows() * m_i->num_cols(), m.data() );
       }
@@ -1121,6 +1138,7 @@ namespace GC_namespace
       case GC_type::MAT_LONG:
       {
         mat_long_type const * m_l{ &_m_l() };
+        check_mat_storage( *m_l, "copyto_mat_complex" );
         m.resize( m_l->num_rows(), m_l->num_cols() );
         std::copy_n( m_l->data(), m_l->num_rows() * m_l->num_cols(), m.data() );
       }
@@ -1128,6 +1146,7 @@ namespace GC_namespace
       case GC_type::MAT_REAL:
       {
         mat_real_type const * m_r{ &_m_r() };
+        check_mat_storage( *m_r, "copyto_mat_complex" );
         m.resize( m_r->num_rows(), m_r->num_cols() );
         std::copy_n( m_r->data(), m_r->num_rows() * m_r->num_cols(), m.data() );
       }
@@ -1135,6 +1154,7 @@ namespace GC_namespace
       case GC_type::MAT_COMPLEX:
       {
         mat_complex_type const * m_c{ &_m_c() };
+        check_mat_storage( *m_c, "copyto_mat_complex" );
         m.resize( m_c->num_rows(), m_c->num_cols() );
         std::copy_n( m_c->data(), m_c->num_rows() * m_c->num_cols(), m.data() );
       }
@@ -1326,8 +1346,7 @@ namespace GC_namespace
       break;
       case GC_type::VEC_BOOL:
       {
-        auto const v_b{ take_box<vec_bool_type>() };
-        set_vec_int( v_b->size() );
+        auto const v_b{ swap_box<vec_bool_type, vec_int_type>( _v_b().size() ) };
         for ( std::size_t i{ 0 }; i < v_b->size(); ++i ) _v_i()[i] = ( ( *v_b )[i] ? 1 : 0 );
       }
       break;
@@ -1385,15 +1404,13 @@ namespace GC_namespace
       break;
       case GC_type::VEC_BOOL:
       {
-        auto const v_b{ take_box<vec_bool_type>() };
-        set_vec_long( v_b->size() );
+        auto const v_b{ swap_box<vec_bool_type, vec_long_type>( _v_b().size() ) };
         for ( std::size_t i{ 0 }; i < v_b->size(); ++i ) _v_l()[i] = ( ( *v_b )[i] ? 1 : 0 );
       }
       break;
       case GC_type::VEC_INTEGER:
       {
-        auto const v_i{ take_box<vec_int_type>() };
-        set_vec_long( v_i->size() );
+        auto const v_i{ swap_box<vec_int_type, vec_long_type>( _v_i().size() ) };
         for ( std::size_t i{ 0 }; i < v_i->size(); ++i ) _v_l()[i] = static_cast<int_type>( ( *v_i )[i] );
       }
       break;
@@ -1458,22 +1475,19 @@ namespace GC_namespace
       break;
       case GC_type::VEC_BOOL:
       {
-        auto const v_b{ take_box<vec_bool_type>() };
-        set_vec_real( v_b->size() );
+        auto const v_b{ swap_box<vec_bool_type, vec_real_type>( _v_b().size() ) };
         for ( std::size_t i{ 0 }; i < v_b->size(); ++i ) _v_r()[i] = ( ( *v_b )[i] ? 1 : 0 );
       }
       break;
       case GC_type::VEC_INTEGER:
       {
-        auto const v_i{ take_box<vec_int_type>() };
-        set_vec_real( v_i->size() );
+        auto const v_i{ swap_box<vec_int_type, vec_real_type>( _v_i().size() ) };
         for ( std::size_t i{ 0 }; i < v_i->size(); ++i ) _v_r()[i] = static_cast<real_type>( ( *v_i )[i] );
       }
       break;
       case GC_type::VEC_LONG:
       {
-        auto const v_l{ take_box<vec_long_type>() };
-        set_vec_real( v_l->size() );
+        auto const v_l{ swap_box<vec_long_type, vec_real_type>( _v_l().size() ) };
         for ( std::size_t i{ 0 }; i < v_l->size(); ++i ) _v_r()[i] = static_cast<real_type>( ( *v_l )[i] );
       }
       break;
@@ -1541,31 +1555,27 @@ namespace GC_namespace
       break;
       case GC_type::VEC_BOOL:
       {
-        auto const v_b{ take_box<vec_bool_type>() };
-        set_vec_complex( v_b->size() );
+        auto const v_b{ swap_box<vec_bool_type, vec_complex_type>( _v_b().size() ) };
         for ( std::size_t i{ 0 }; i < v_b->size(); ++i ) _v_c()[i] = complex_type( ( *v_b )[i] ? 1 : 0, 0 );
       }
       break;
       case GC_type::VEC_INTEGER:
       {
-        auto const v_i{ take_box<vec_int_type>() };
-        set_vec_complex( v_i->size() );
+        auto const v_i{ swap_box<vec_int_type, vec_complex_type>( _v_i().size() ) };
         for ( std::size_t i{ 0 }; i < v_i->size(); ++i )
           _v_c()[i] = complex_type( static_cast<real_type>( ( *v_i )[i] ), 0 );
       }
       break;
       case GC_type::VEC_LONG:
       {
-        auto const v_l{ take_box<vec_long_type>() };
-        set_vec_complex( v_l->size() );
+        auto const v_l{ swap_box<vec_long_type, vec_complex_type>( _v_l().size() ) };
         for ( std::size_t i{ 0 }; i < v_l->size(); ++i )
           _v_c()[i] = complex_type( static_cast<real_type>( ( *v_l )[i] ), 0 );
       }
       break;
       case GC_type::VEC_REAL:
       {
-        auto const v_r{ take_box<vec_real_type>() };
-        set_vec_complex( v_r->size() );
+        auto const v_r{ swap_box<vec_real_type, vec_complex_type>( _v_r().size() ) };
         for ( std::size_t i{ 0 }; i < v_r->size(); ++i ) _v_c()[i] = complex_type( ( *v_r )[i], 0 );
       }
       break;
@@ -1611,15 +1621,13 @@ namespace GC_namespace
       break;
       case GC_type::VEC_BOOL:
       {
-        auto const v_b{ take_box<vec_bool_type>() };
-        set_mat_int( static_cast<std::size_t>( v_b->size() ), 1 );
+        auto const v_b{ swap_box<vec_bool_type, mat_int_type>( static_cast<std::size_t>( _v_b().size() ), 1 ) };
         for ( std::size_t i{ 0 }; i < v_b->size(); ++i ) _m_i()( i, 0 ) = ( ( *v_b )[i] ? 1 : 0 );
       }
       break;
       case GC_type::VEC_INTEGER:
       {
-        auto const v_i{ take_box<vec_int_type>() };
-        set_mat_int( static_cast<std::size_t>( v_i->size() ), 1 );
+        auto const v_i{ swap_box<vec_int_type, mat_int_type>( static_cast<std::size_t>( _v_i().size() ), 1 ) };
         for ( std::size_t i{ 0 }; i < v_i->size(); ++i ) _m_i()( i, 0 ) = ( *v_i )[i];
       }
       break;
@@ -1676,29 +1684,26 @@ namespace GC_namespace
       break;
       case GC_type::VEC_BOOL:
       {
-        auto const v_b{ take_box<vec_bool_type>() };
-        set_mat_long( static_cast<std::size_t>( v_b->size() ), 1 );
+        auto const v_b{ swap_box<vec_bool_type, mat_long_type>( static_cast<std::size_t>( _v_b().size() ), 1 ) };
         for ( std::size_t i{ 0 }; i < v_b->size(); ++i ) _m_l()( i, 0 ) = ( ( *v_b )[i] ? 1 : 0 );
       }
       break;
       case GC_type::VEC_INTEGER:
       {
-        auto const v_i{ take_box<vec_int_type>() };
-        set_mat_long( static_cast<std::size_t>( v_i->size() ), 1 );
+        auto const v_i{ swap_box<vec_int_type, mat_long_type>( static_cast<std::size_t>( _v_i().size() ), 1 ) };
         for ( std::size_t i{ 0 }; i < v_i->size(); ++i ) _m_l()( i, 0 ) = static_cast<long_type>( ( *v_i )[i] );
       }
       break;
       case GC_type::VEC_LONG:
       {
-        auto const v_l{ take_box<vec_long_type>() };
-        set_mat_long( static_cast<std::size_t>( v_l->size() ), 1 );
+        auto const v_l{ swap_box<vec_long_type, mat_long_type>( static_cast<std::size_t>( _v_l().size() ), 1 ) };
         for ( std::size_t i{ 0 }; i < v_l->size(); ++i ) _m_l()( i, 0 ) = ( *v_l )[i];
       }
       break;
       case GC_type::MAT_INTEGER:
       {
-        auto const m_i{ take_box<mat_int_type>() };
-        set_mat_long( m_i->num_rows(), m_i->num_cols() );
+        check_mat_storage( _m_i(), "promote_to_mat_long" );
+        auto const m_i{ swap_box<mat_int_type, mat_long_type>( _m_i().num_rows(), _m_i().num_cols() ) };
         for ( std::size_t i{ 0 }; i < static_cast<std::size_t>( m_i->size() ); ++i ) _m_l()[i] = static_cast<long_type>( ( *m_i )[i] );
       }
       break;
@@ -1760,43 +1765,39 @@ namespace GC_namespace
       break;
       case GC_type::VEC_BOOL:
       {
-        auto const v_b{ take_box<vec_bool_type>() };
-        set_mat_real( static_cast<std::size_t>( v_b->size() ), 1 );
+        auto const v_b{ swap_box<vec_bool_type, mat_real_type>( static_cast<std::size_t>( _v_b().size() ), 1 ) };
         for ( std::size_t i{ 0 }; i < v_b->size(); ++i ) _m_r()( i, 0 ) = ( ( *v_b )[i] ? 1 : 0 );
       }
       break;
       case GC_type::VEC_INTEGER:
       {
-        auto const v_i{ take_box<vec_int_type>() };
-        set_mat_real( static_cast<std::size_t>( v_i->size() ), 1 );
+        auto const v_i{ swap_box<vec_int_type, mat_real_type>( static_cast<std::size_t>( _v_i().size() ), 1 ) };
         for ( std::size_t i{ 0 }; i < v_i->size(); ++i ) _m_r()( i, 0 ) = static_cast<real_type>( ( *v_i )[i] );
       }
       break;
       case GC_type::VEC_LONG:
       {
-        auto const v_l{ take_box<vec_long_type>() };
-        set_mat_real( static_cast<std::size_t>( v_l->size() ), 1 );
+        auto const v_l{ swap_box<vec_long_type, mat_real_type>( static_cast<std::size_t>( _v_l().size() ), 1 ) };
         for ( std::size_t i{ 0 }; i < v_l->size(); ++i ) _m_r()( i, 0 ) = static_cast<real_type>( ( *v_l )[i] );
       }
       break;
       case GC_type::VEC_REAL:
       {
-        auto const v_r{ take_box<vec_real_type>() };
-        set_mat_real( static_cast<std::size_t>( v_r->size() ), 1 );
+        auto const v_r{ swap_box<vec_real_type, mat_real_type>( static_cast<std::size_t>( _v_r().size() ), 1 ) };
         for ( std::size_t i{ 0 }; i < v_r->size(); ++i ) _m_r()( i, 0 ) = ( *v_r )[i];
       }
       break;
       case GC_type::MAT_INTEGER:
       {
-        auto const m_i{ take_box<mat_int_type>() };
-        set_mat_real( m_i->num_rows(), m_i->num_cols() );
+        check_mat_storage( _m_i(), "promote_to_mat_real" );
+        auto const m_i{ swap_box<mat_int_type, mat_real_type>( _m_i().num_rows(), _m_i().num_cols() ) };
         for ( std::size_t i{ 0 }; i < static_cast<std::size_t>( m_i->size() ); ++i ) _m_r()[i] = static_cast<real_type>( ( *m_i )[i] );
       }
       break;
       case GC_type::MAT_LONG:
       {
-        auto const m_l{ take_box<mat_long_type>() };
-        set_mat_real( m_l->num_rows(), m_l->num_cols() );
+        check_mat_storage( _m_l(), "promote_to_mat_real" );
+        auto const m_l{ swap_box<mat_long_type, mat_real_type>( _m_l().num_rows(), _m_l().num_cols() ) };
         for ( std::size_t i{ 0 }; i < static_cast<std::size_t>( m_l->size() ); ++i ) _m_r()[i] = static_cast<real_type>( ( *m_l )[i] );
       }
       break;
@@ -1862,59 +1863,54 @@ namespace GC_namespace
       break;
       case GC_type::VEC_BOOL:
       {
-        auto const v_b{ take_box<vec_bool_type>() };
-        set_mat_complex( static_cast<std::size_t>( v_b->size() ), 1 );
+        auto const v_b{ swap_box<vec_bool_type, mat_complex_type>( static_cast<std::size_t>( _v_b().size() ), 1 ) };
         for ( std::size_t i{ 0 }; i < v_b->size(); ++i ) _m_c()( i, 0 ) = ( ( *v_b )[i] ? 1 : 0 );
       }
       break;
       case GC_type::VEC_INTEGER:
       {
-        auto const v_i{ take_box<vec_int_type>() };
-        set_mat_complex( static_cast<std::size_t>( v_i->size() ), 1 );
+        auto const v_i{ swap_box<vec_int_type, mat_complex_type>( static_cast<std::size_t>( _v_i().size() ), 1 ) };
         for ( std::size_t i{ 0 }; i < v_i->size(); ++i ) _m_c()( i, 0 ) = static_cast<real_type>( ( *v_i )[i] );
       }
       break;
       case GC_type::VEC_LONG:
       {
-        auto const v_l{ take_box<vec_long_type>() };
-        set_mat_complex( static_cast<std::size_t>( v_l->size() ), 1 );
+        auto const v_l{ swap_box<vec_long_type, mat_complex_type>( static_cast<std::size_t>( _v_l().size() ), 1 ) };
         for ( std::size_t i{ 0 }; i < v_l->size(); ++i ) _m_c()( i, 0 ) = static_cast<real_type>( ( *v_l )[i] );
       }
       break;
       case GC_type::VEC_REAL:
       {
-        auto const v_r{ take_box<vec_real_type>() };
-        set_mat_complex( static_cast<std::size_t>( v_r->size() ), 1 );
+        auto const v_r{ swap_box<vec_real_type, mat_complex_type>( static_cast<std::size_t>( _v_r().size() ), 1 ) };
         for ( std::size_t i{ 0 }; i < v_r->size(); ++i ) _m_c()( i, 0 ) = ( *v_r )[i];
       }
       break;
       case GC_type::VEC_COMPLEX:
       {
-        auto const v_c{ take_box<vec_complex_type>() };
-        set_mat_complex( static_cast<std::size_t>( v_c->size() ), 1 );
+        auto const v_c{ swap_box<vec_complex_type, mat_complex_type>( static_cast<std::size_t>( _v_c().size() ), 1 ) };
         for ( std::size_t i{ 0 }; i < v_c->size(); ++i ) _m_c()( i, 0 ) = ( *v_c )[i];
       }
       break;
       case GC_type::MAT_INTEGER:
       {
-        auto const m_i{ take_box<mat_int_type>() };
-        set_mat_complex( m_i->num_rows(), m_i->num_cols() );
+        check_mat_storage( _m_i(), "promote_to_mat_complex" );
+        auto const m_i{ swap_box<mat_int_type, mat_complex_type>( _m_i().num_rows(), _m_i().num_cols() ) };
         for ( std::size_t i{ 0 }; i < static_cast<std::size_t>( m_i->size() ); ++i )
           _m_c()[i] = complex_type( static_cast<real_type>( ( *m_i )[i] ), 0 );
       }
       break;
       case GC_type::MAT_LONG:
       {
-        auto const m_l{ take_box<mat_long_type>() };
-        set_mat_complex( m_l->num_rows(), m_l->num_cols() );
+        check_mat_storage( _m_l(), "promote_to_mat_complex" );
+        auto const m_l{ swap_box<mat_long_type, mat_complex_type>( _m_l().num_rows(), _m_l().num_cols() ) };
         for ( std::size_t i{ 0 }; i < static_cast<std::size_t>( m_l->size() ); ++i )
           _m_c()[i] = complex_type( static_cast<real_type>( ( *m_l )[i] ), 0 );
       }
       break;
       case GC_type::MAT_REAL:
       {
-        auto const m_r{ take_box<mat_real_type>() };
-        set_mat_complex( m_r->num_rows(), m_r->num_cols() );
+        check_mat_storage( _m_r(), "promote_to_mat_complex" );
+        auto const m_r{ swap_box<mat_real_type, mat_complex_type>( _m_r().num_rows(), _m_r().num_cols() ) };
         for ( std::size_t i{ 0 }; i < static_cast<std::size_t>( m_r->size() ); ++i ) _m_c()[i] = complex_type( ( *m_r )[i], 0 );
       }
       break;
@@ -1991,51 +1987,51 @@ namespace GC_namespace
       break;
       case GC_type::VEC_POINTER:
       {
-        auto const v_p{ take_box<vec_pointer_type>() };
-        set_vector( static_cast<std::size_t>( v_p->size() ) );
-        for ( std::size_t i{ 0 }; i < v_p->size(); ++i ) _v()[i] = ( *v_p )[i];
+        vector_type nv( _v_p().size() );  // built aside: a throwing copy leaves *this untouched
+        for ( std::size_t i{ 0 }; i < nv.size(); ++i ) nv[i] = _v_p()[i];
+        reset_to<vector_type>( std::move( nv ) );
       }
       break;
       case GC_type::VEC_BOOL:
       {
-        auto const v_b{ take_box<vec_bool_type>() };
-        set_vector( static_cast<std::size_t>( v_b->size() ) );
-        for ( std::size_t i{ 0 }; i < v_b->size(); ++i ) _v()[i] = ( *v_b )[i];
+        vector_type nv( _v_b().size() );  // built aside: a throwing copy leaves *this untouched
+        for ( std::size_t i{ 0 }; i < nv.size(); ++i ) nv[i] = _v_b()[i];
+        reset_to<vector_type>( std::move( nv ) );
       }
       break;
       case GC_type::VEC_INTEGER:
       {
-        auto const v_i{ take_box<vec_int_type>() };
-        set_vector( static_cast<std::size_t>( v_i->size() ) );
-        for ( std::size_t i{ 0 }; i < v_i->size(); ++i ) _v()[i] = ( *v_i )[i];
+        vector_type nv( _v_i().size() );  // built aside: a throwing copy leaves *this untouched
+        for ( std::size_t i{ 0 }; i < nv.size(); ++i ) nv[i] = _v_i()[i];
+        reset_to<vector_type>( std::move( nv ) );
       }
       break;
       case GC_type::VEC_LONG:
       {
-        auto const v_l{ take_box<vec_long_type>() };
-        set_vector( static_cast<std::size_t>( v_l->size() ) );
-        for ( std::size_t i{ 0 }; i < v_l->size(); ++i ) _v()[i] = ( *v_l )[i];
+        vector_type nv( _v_l().size() );  // built aside: a throwing copy leaves *this untouched
+        for ( std::size_t i{ 0 }; i < nv.size(); ++i ) nv[i] = _v_l()[i];
+        reset_to<vector_type>( std::move( nv ) );
       }
       break;
       case GC_type::VEC_REAL:
       {
-        auto const v_r{ take_box<vec_real_type>() };
-        set_vector( static_cast<std::size_t>( v_r->size() ) );
-        for ( std::size_t i{ 0 }; i < v_r->size(); ++i ) _v()[i] = ( *v_r )[i];
+        vector_type nv( _v_r().size() );  // built aside: a throwing copy leaves *this untouched
+        for ( std::size_t i{ 0 }; i < nv.size(); ++i ) nv[i] = _v_r()[i];
+        reset_to<vector_type>( std::move( nv ) );
       }
       break;
       case GC_type::VEC_COMPLEX:
       {
-        auto const v_c{ take_box<vec_complex_type>() };
-        set_vector( static_cast<std::size_t>( v_c->size() ) );
-        for ( std::size_t i{ 0 }; i < v_c->size(); ++i ) _v()[i] = ( *v_c )[i];
+        vector_type nv( _v_c().size() );  // built aside: a throwing copy leaves *this untouched
+        for ( std::size_t i{ 0 }; i < nv.size(); ++i ) nv[i] = _v_c()[i];
+        reset_to<vector_type>( std::move( nv ) );
       }
       break;
       case GC_type::VEC_STRING:
       {
-        auto const v_s{ take_box<vec_string_type>() };
-        set_vector( static_cast<std::size_t>( v_s->size() ) );
-        for ( std::size_t i{ 0 }; i < v_s->size(); ++i ) _v()[i] = ( *v_s )[i];
+        vector_type nv( _v_s().size() );  // built aside: a throwing copy leaves *this untouched
+        for ( std::size_t i{ 0 }; i < nv.size(); ++i ) nv[i] = _v_s()[i];
+        reset_to<vector_type>( std::move( nv ) );
       }
       break;
       case GC_type::VECTOR: break;

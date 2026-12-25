@@ -341,13 +341,17 @@ TEST_CASE( "any integer type can be stored, assigned and constructed", "[regress
   std::vector<int> v{ 1, 2, 3 };
   {
     GenericContainer gc;
+    // size_t is 32 or 64 bits depending on the platform: check against the
+    // documented mapping instead of assuming LONG.
     gc = v.size();
-    CHECK( gc.get_type() == GC_type::LONG );
-    CHECK( gc.get_long() == 3 );
+    CHECK( gc.get_type() == stored_as<std::size_t>() );
+    CHECK( gc.get_as_ulong() == 3 );
     gc.set( v.size() );
-    CHECK( gc.get_long() == 3 );
+    CHECK( gc.get_type() == stored_as<std::size_t>() );
+    CHECK( gc.get_as_ulong() == 3 );
     GenericContainer const g( v.size() );
-    CHECK( g.get_long() == 3 );
+    CHECK( g.get_type() == stored_as<std::size_t>() );
+    CHECK( g.get_as_ulong() == 3 );
   }
   {
     GenericContainer a;

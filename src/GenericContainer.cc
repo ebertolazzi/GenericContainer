@@ -3774,8 +3774,10 @@ namespace GC_namespace
     {
       // the source overlaps the destination: copying in place would destroy
       // the source while it is being read, so copy it away first
-      GenericContainer const tmp( gc );
-      from_gc_impl( tmp );
+      GenericContainer tmp( gc );
+      // `tmp` is private and shares nothing with *this: steal it (nothrow install,
+      // the old value of *this is destroyed only now)
+      m_data = std::move( tmp.m_data );
     }
     else
     {
@@ -3846,8 +3848,10 @@ namespace GC_namespace
     if ( lives_inside( *this, &gc ) || lives_inside( gc, this ) )
     {
       // overlapping source: merge from a private copy (see from_gc)
-      GenericContainer const tmp( gc );
-      this->merge( tmp, where );
+      GenericContainer tmp( gc );
+      if ( get_type() == GC_type::NOTYPE ) this->set_map();
+      ck( where, GC_type::MAP );
+      this->merge_move_impl( tmp );  // values are moved out of the private copy
       return;
     }
     if ( get_type() == GC_type::NOTYPE ) this->set_map();
@@ -3867,6 +3871,19 @@ namespace GC_namespace
         dst.merge_impl( snd );
       else
         dst.from_gc_impl( snd );
+    }
+  }
+
+  void GenericContainer::merge_move_impl( GenericContainer & gc )
+  {
+    // same as merge_impl(), but `gc` is a private copy that may be consumed
+    for ( auto & [fst, snd] : gc._m() )
+    {
+      auto [it, inserted] = _m().try_emplace( fst );
+      if ( !inserted && snd.get_type() == GC_type::MAP && it->second.get_type() == GC_type::MAP )
+        it->second.merge_move_impl( snd );
+      else
+        it->second.m_data = std::move( snd.m_data );
     }
   }
 }  // namespace GC_namespace
