@@ -29,6 +29,7 @@
 #include "GenericContainer/GenericContainer.hh"
 
 #include <string>
+#include <utility>
 
 using GC_namespace::GenericContainer;
 
@@ -44,10 +45,19 @@ namespace
     g_last_error.clear();
   }
 
+  // Called from catch handlers of extern "C" functions: an allocation failure
+  // here must not escape into the C caller.
   inline void
-  set_error( std::string const & msg )
+  set_error( char const * msg ) noexcept
   {
-    g_last_error = msg;
+    try
+    {
+      g_last_error = msg;
+    }
+    catch ( ... )
+    {
+      g_last_error.clear();
+    }
   }
 
   inline GenericContainer *
@@ -123,11 +133,11 @@ GC_FFI_SET( gc_set_string, char const *, as_gc( h )->set_string( v ? v : "" ) )
     return SENTINEL;                                                    \
   }
 
-GC_FFI_GET( gc_get_bool, int, 0, as_gc( h )->get_bool() ? 1 : 0 )
-GC_FFI_GET( gc_get_int32, int32_t, 0, as_gc( h )->get_int() )
-GC_FFI_GET( gc_get_int64, int64_t, 0, as_gc( h )->get_long() )
-GC_FFI_GET( gc_get_real, double, 0.0, as_gc( h )->get_real() )
-GC_FFI_GET( gc_get_string, char const *, "", as_gc( h )->get_string().c_str() )
+GC_FFI_GET( gc_get_bool, int, 0, std::as_const( *as_gc( h ) ).get_bool() ? 1 : 0 )
+GC_FFI_GET( gc_get_int32, int32_t, 0, std::as_const( *as_gc( h ) ).get_int() )
+GC_FFI_GET( gc_get_int64, int64_t, 0, std::as_const( *as_gc( h ) ).get_long() )
+GC_FFI_GET( gc_get_real, double, 0.0, std::as_const( *as_gc( h ) ).get_real() )
+GC_FFI_GET( gc_get_string, char const *, "", std::as_const( *as_gc( h ) ).get_string().c_str() )
 
 #undef GC_FFI_GET
 

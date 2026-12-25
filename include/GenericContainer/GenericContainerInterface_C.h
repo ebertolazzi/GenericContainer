@@ -93,7 +93,8 @@ int GC_fill_for_test( char const id[] );
 
 //!
 //! \brief Move the head pointer up one level in the GenericContainer.
-//! \return Error code: 0 = OK.
+//! \return Error code: 0 = OK; GENERIC_CONTAINER_NO_DATA if the head is
+//!         already at the root (the root is never popped).
 //!
 int GC_pop_head( void );
 
@@ -204,7 +205,8 @@ int GC_set_complex2( double re, double im );
 //! will be returned.
 //!
 //! \param[in] a C-string to be stored (null-terminated).
-//! \return Error code: 0 = OK, other values indicate failure.
+//! \return Error code: 0 = OK, other values indicate failure
+//!         (GENERIC_CONTAINER_NO_DATA if `a` is NULL).
 //!
 int GC_set_string( char const a[] );
 
@@ -374,7 +376,8 @@ int GC_push_complex2( double re, double im );
 //! of the correct type or is not a vector, an error code will be returned.
 //!
 //! \param[in] a C-string (null-terminated) to be appended.
-//! \return Error code: 0 = OK, other values indicate failure.
+//! \return Error code: 0 = OK, other values indicate failure
+//!         (GENERIC_CONTAINER_NO_DATA if `a` is NULL).
 //!
 int GC_push_string( char const a[] );
 
@@ -750,11 +753,14 @@ int GC_init_map_key( void );
 //!
 //! \brief Retrieve the key of the next element in a map from the `GenericContainer`.
 //!
-//! This function returns the key of the next element in a map within the
-//! `GenericContainer`. If the element is not a map or there are no more keys,
-//! an error code or unexpected value may be returned.
+//! This function returns the next key of the map selected by the last
+//! `GC_init_map_key()`. The keys are copied when `GC_init_map_key()` is called,
+//! so modifying the container during the iteration is safe (the iteration
+//! still lists the keys present at that moment).
 //!
-//! \return The key as a C-string (null-terminated), or an error code.
+//! \return The key as a C-string (null-terminated), valid until the next
+//!         `GC_init_map_key()`; an empty string when the keys are exhausted
+//!         or no iteration was started.
 //!
 char const * GC_get_next_key( void );
 

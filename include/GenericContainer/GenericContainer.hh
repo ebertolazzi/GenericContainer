@@ -279,12 +279,26 @@ namespace GC_namespace
     using Base       = std::vector<TYPE>;
     using value_type = TYPE;
 
+  private:
+    //! `nr * nc`, throws instead of wrapping around on overflow.
+    static std::size_t checked_size( std::size_t const nr, std::size_t const nc )
+    {
+      GC_assert(
+        nr == 0 || nc <= std::numeric_limits<std::size_t>::max() / nr,
+        "mat_type: dimensions {} x {} overflow the number of elements",
+        nr, nc
+      );
+      return nr * nc;
+    }
+
+  public:
+
     //! Empty 0 x 0 matrix.
     mat_type() : Base(), m_num_rows( 0 ), m_num_cols( 0 ) {}
 
     //! `nr` x `nc` matrix with all elements zero-initialized.
     mat_type( std::size_t const nr, std::size_t const nc )
-      : Base( nr * nc ), m_num_rows( nr ), m_num_cols( nc )
+      : Base( checked_size( nr, nc ) ), m_num_rows( nr ), m_num_cols( nc )
     {
       std::fill( Base::begin(), Base::end(), TYPE{} );
     }
@@ -292,9 +306,9 @@ namespace GC_namespace
     //! Resize to `nr` x `nc`, zero-filling all elements (destructive, as before).
     void resize( std::size_t const nr, std::size_t const nc )
     {
+      Base::assign( checked_size( nr, nc ), TYPE{} );  // may throw: dimensions untouched then
       m_num_rows = nr;
       m_num_cols = nc;
-      Base::assign( nr * nc, TYPE{} );
     }
 
     //! Reset to an empty 0 x 0 matrix.
@@ -630,6 +644,9 @@ namespace GC_namespace
 
   private:
     template <typename T> using Box = GC_details::Box<T>;
+
+    //! Deep copy of `gc` into `*this`; `gc` must not alias `*this` (see `from_gc`).
+    void from_gc_impl( GenericContainer const & gc );
 
     //!
     //! \brief Variant for internal data storage.
@@ -3554,7 +3571,7 @@ namespace GC_namespace
     //! container.set(42u); // Store 42 as an std::size_t integer in the container
     //! \endcode
     //!
-    void set( uint_type const & a ) { this->set_int( int_type( a ) ); }
+    void set( uint_type const & a ) { *this = a; }  // same range check as operator=
 
     //!
     //! Assign an integer to the generic container.
@@ -3580,7 +3597,7 @@ namespace GC_namespace
     //! container.set(100000ul); // Store 100000 as an std::size_t long integer in the container
     //! \endcode
     //!
-    void set( ulong_type const & a ) { this->set_long( long_type( a ) ); }
+    void set( ulong_type const & a ) { *this = a; }  // same range check as operator=
 
     //!
     //! Assign a long integer to the generic container.

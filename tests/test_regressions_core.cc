@@ -101,9 +101,13 @@ TEST_CASE( "typed setters whose source lives inside *this", "[regression][aliasi
   }
   {
     GenericContainer gc;
-    gc["v"]["w"] = 1;
-    gc.from_gc( gc["v"] );  // generic MAP source, destination of another type
-    CHECK( std::as_const( gc )( "w" ).get_int() == 1 );
+    gc["v"].set_vector( 2 );
+    gc["v"][0] = 1;
+    gc["v"][1] = 2;
+    gc.from_gc( gc["v"] );  // generic VECTOR source, destination (a MAP) of another type
+    REQUIRE( gc.get_type() == GC_type::VECTOR );
+    CHECK( gc.get_num_elements() == 2 );
+    CHECK( std::as_const( gc )( 1 ).get_int() == 2 );
   }
   {
     GenericContainer gc;

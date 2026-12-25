@@ -71,8 +71,12 @@ namespace GC_namespace
     GenericContainer          data;
     deque<GenericContainer *> head;
 
-    map_type *         ptr_map{ nullptr };
-    map_type::iterator map_iterator;
+    // Keys of the map selected by init_map_key(), copied when the iteration starts.
+    // A snapshot, not an iterator into the map: the map may be modified, replaced
+    // or destroyed (pop, set_*, push_*_position) while the C caller is iterating,
+    // and an iterator would then dangle.
+    std::vector<string_type> map_keys;
+    std::size_t              map_key_pos{ 0 };
 
   public:
     GenericContainerExplorer() { head.push_back( &data ); }
@@ -115,17 +119,15 @@ namespace GC_namespace
   int GenericContainerExplorer::check( GC_type const data_type ) const
   {
     if ( head.empty() ) return GENERIC_CONTAINER_BAD_HEAD;
-    if ( data_type == head.back()->get_type() )
-    {
-      if ( head.back() == nullptr ) return GENERIC_CONTAINER_NO_DATA;
-      return GENERIC_CONTAINER_OK;
-    }
+    if ( head.back() == nullptr ) return GENERIC_CONTAINER_NO_DATA;
+    if ( data_type == head.back()->get_type() ) return GENERIC_CONTAINER_OK;
     return GENERIC_CONTAINER_BAD_TYPE;
   }
 
   int GenericContainerExplorer::check_no_data( GC_type const data_type ) const
   {
     if ( head.empty() ) return GENERIC_CONTAINER_BAD_HEAD;
+    if ( head.back() == nullptr ) return GENERIC_CONTAINER_NO_DATA;
     if ( GC_type::NOTYPE == head.back()->get_type() || data_type == head.back()->get_type() )
       return GENERIC_CONTAINER_OK;
     return GENERIC_CONTAINER_NOT_EMPTY;
@@ -133,7 +135,9 @@ namespace GC_namespace
 
   int GenericContainerExplorer::pop()
   {
-    if ( head.empty() ) return GENERIC_CONTAINER_NO_DATA;
+    // the root (head[0] == &data) is never popped: an empty stack would leave the
+    // explorer unusable, since reset() could not bring it back
+    if ( head.size() <= 1 ) return GENERIC_CONTAINER_NO_DATA;
     head.pop_back();
     return GENERIC_CONTAINER_OK;
   }
@@ -171,21 +175,24 @@ namespace GC_namespace
     int const ok{ check( GC_type::MAP ) };
     if ( ok == GENERIC_CONTAINER_OK )
     {
-      ptr_map      = &head.back()->get_map();
-      map_iterator = ptr_map->begin();
+      map_type const & m = std::as_const( *head.back() ).get_map();
+      map_keys.clear();
+      map_keys.reserve( m.size() );
+      for ( auto const & kv : m ) map_keys.push_back( kv.first );
+      map_key_pos = 0;
     }
     return ok;
   }
 
   string_view GenericContainerExplorer::next_map_key()
   {
-    if ( ptr_map != nullptr && map_iterator != ptr_map->end() ) return map_iterator++->first;
+    if ( map_key_pos < map_keys.size() ) return map_keys[map_key_pos++];
     return "";
   }
 
   int GenericContainerExplorer::reset()
   {
-    if ( head.empty() ) return GENERIC_CONTAINER_NO_DATA;
+    if ( head.empty() ) head.push_back( &data );
     while ( head.size() > 1 ) head.pop_back();
     return GENERIC_CONTAINER_OK;
   }
@@ -465,6 +472,7 @@ extern "C"
   int GC_set_string( char const a[] )
   {
     if ( gc_active == nullptr ) return GENERIC_CONTAINER_BAD_HEAD;
+    if ( a == nullptr ) return GENERIC_CONTAINER_NO_DATA;  // string_view(nullptr) is UB
     GC_TRY( gc_active->top()->set_string( a ) );
     return GENERIC_CONTAINER_OK;
   }
@@ -490,13 +498,13 @@ extern "C"
     // while GenericContainer stores integer values as int64_t.  Keep the
     // existing C ABI and conversion semantics, but make the narrowing
     // explicit so MSVC does not emit C4244 at every consumer build.
-    GC_TRY_RET( return static_cast<long>( gc_active->top()->get_long() ), 0 );
+    GC_TRY_RET( return static_cast<long>( std::as_const( *gc_active->top() ).get_long() ), 0 );
   }
 
   double GC_get_real()
   {
     if ( gc_active == nullptr ) return 0;
-    GC_TRY_RET( return gc_active->top()->get_real(), GC_NAN );
+    GC_TRY_RET( return std::as_const( *gc_active->top() ).get_real(), GC_NAN );
   }
 
   c_complex_type GC_get_complex()
@@ -505,7 +513,7 @@ extern "C"
     if ( gc_active != nullptr )
     {
       GC_TRY_RET(
-        complex_type const t = gc_active->top()->get_complex();
+        complex_type const t = std::as_const( *gc_active->top() ).get_complex();
         tmp.real             = t.real();
         tmp.imag             = t.imag();
         return tmp,
@@ -517,13 +525,13 @@ extern "C"
   double GC_get_complex_re()
   {
     if ( gc_active == nullptr ) return 0;
-    GC_TRY_RET( return gc_active->top()->get_complex().real(), GC_NAN );
+    GC_TRY_RET( return std::as_const( *gc_active->top() ).get_complex().real(), GC_NAN );
   }
 
   double GC_get_complex_im()
   {
     if ( gc_active == nullptr ) return 0;
-    GC_TRY_RET( return gc_active->top()->get_complex().imag(), GC_NAN );
+    GC_TRY_RET( return std::as_const( *gc_active->top() ).get_complex().imag(), GC_NAN );
   }
 
   char const * GC_get_string()
@@ -573,6 +581,7 @@ extern "C"
   int GC_push_string( char const a[] )
   {
     if ( gc_active == nullptr ) return GENERIC_CONTAINER_BAD_HEAD;
+    if ( a == nullptr ) return GENERIC_CONTAINER_NO_DATA;  // string_view(nullptr) is UB
     GC_TRY( gc_active->top()->push_string( a ) );
     return GENERIC_CONTAINER_OK;
   }

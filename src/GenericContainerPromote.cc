@@ -59,9 +59,9 @@ namespace GC_namespace
 
   // ---------------------------------------------------------------------------
   // ---------------------------------------------------------------------------
-  void GenericContainer::copyto_vec_int( vec_int_type & v, string_view const where ) const
+  void GenericContainer::copyto_vec_int( vec_int_type & v_out, string_view const where ) const
   {
-    v.clear();
+    vec_int_type v;  // built locally: v_out may alias the storage of *this
     std::size_t ne = get_num_elements();
     v.reserve( ne );
     long_type    lval;
@@ -170,13 +170,14 @@ namespace GC_namespace
       }
       v.emplace_back( val );
     }
+    v_out = std::move( v );
   }
 
   // ---------------------------------------------------------------------------
   // ---------------------------------------------------------------------------
-  void GenericContainer::copyto_vec_uint( vec_uint_type & v, string_view const where ) const
+  void GenericContainer::copyto_vec_uint( vec_uint_type & v_out, string_view const where ) const
   {
-    v.clear();
+    vec_uint_type v;  // built locally: v_out may alias the storage of *this
     std::size_t ne{ get_num_elements() };
     v.reserve( ne );
     int_type     ival;
@@ -310,13 +311,14 @@ namespace GC_namespace
       }
       v.emplace_back( val );
     }
+    v_out = std::move( v );
   }
 
   // ---------------------------------------------------------------------------
   // ---------------------------------------------------------------------------
-  void GenericContainer::copyto_vec_long( vec_long_type & v, string_view const where ) const
+  void GenericContainer::copyto_vec_long( vec_long_type & v_out, string_view const where ) const
   {
-    v.clear();
+    vec_long_type v;  // built locally: v_out may alias the storage of *this
     std::size_t ne{ get_num_elements() };
     v.reserve( ne );
     real_type    rval;
@@ -400,13 +402,14 @@ namespace GC_namespace
       }
       v.emplace_back( val );
     }
+    v_out = std::move( v );
   }
 
   // ---------------------------------------------------------------------------
   // ---------------------------------------------------------------------------
-  void GenericContainer::copyto_vec_ulong( vec_ulong_type & v, string_view const where ) const
+  void GenericContainer::copyto_vec_ulong( vec_ulong_type & v_out, string_view const where ) const
   {
-    v.clear();
+    vec_ulong_type v;  // built locally: v_out may alias the storage of *this
     std::size_t ne{ get_num_elements() };
     v.reserve( ne );
     int_type     ival;
@@ -540,14 +543,15 @@ namespace GC_namespace
       }
       v.emplace_back( val );
     }
+    v_out = std::move( v );
   }
 
   // ---------------------------------------------------------------------------
   // ---------------------------------------------------------------------------
   // ---------------------------------------------------------------------------
-  void GenericContainer::copyto_vec_real( vec_real_type & v, string_view const where ) const
+  void GenericContainer::copyto_vec_real( vec_real_type & v_out, string_view const where ) const
   {
-    v.clear();
+    vec_real_type v;  // built locally: v_out may alias the storage of *this
     std::size_t ne{ get_num_elements() };
     v.reserve( ne );
     complex_type cval;
@@ -610,14 +614,15 @@ namespace GC_namespace
       }
       v.emplace_back( val );
     }
+    v_out = std::move( v );
   }
 
   // ---------------------------------------------------------------------------
   // ---------------------------------------------------------------------------
   // ---------------------------------------------------------------------------
-  void GenericContainer::copyto_vec_complex( vec_complex_type & v, string_view const where ) const
+  void GenericContainer::copyto_vec_complex( vec_complex_type & v_out, string_view const where ) const
   {
-    v.clear();
+    vec_complex_type v;  // built locally: v_out may alias the storage of *this
     std::size_t const ne{ get_num_elements() };
     v.reserve( ne );
     complex_type val{ 0 };
@@ -656,11 +661,12 @@ namespace GC_namespace
       }
       v.emplace_back( val );
     }
+    v_out = std::move( v );
   }
 
-  void GenericContainer::copyto_vec_string( vec_string_type & v, string_view const where ) const
+  void GenericContainer::copyto_vec_string( vec_string_type & v_out, string_view const where ) const
   {
-    v.clear();
+    vec_string_type v;  // built locally: v_out may alias the storage of *this
     std::size_t const ne{ get_num_elements() };
     switch ( get_type() )
     {
@@ -700,13 +706,14 @@ namespace GC_namespace
       case GC_type::MAP:
         GC_assert( false, "{} bad data type: `{}' cannot be converted into `vec_string_type'", where, to_string( get_type() ) );
     }
+    v_out = std::move( v );
   }
 
   // ---------------------------------------------------------------------------
   // ---------------------------------------------------------------------------
-  void GenericContainer::copyto_mat_int( mat_int_type & m, string_view const where ) const
+  void GenericContainer::copyto_mat_int( mat_int_type & m_out, string_view const where ) const
   {
-    m.clear();
+    mat_int_type m;  // built locally: m_out may alias the storage of *this
     switch ( get_type() )
     {
       case GC_type::NOTYPE:
@@ -790,13 +797,14 @@ namespace GC_namespace
       case GC_type::MAP:
         GC_assert( false, "{} copyto_mat_int() cannot promote {} to mat_int_type", where, get_type_name() );
     }
+    m_out = std::move( m );
   }
 
   // ---------------------------------------------------------------------------
   // ---------------------------------------------------------------------------
-  void GenericContainer::copyto_mat_long( mat_long_type & m, string_view const where ) const
+  void GenericContainer::copyto_mat_long( mat_long_type & m_out, string_view const where ) const
   {
-    m.clear();
+    mat_long_type m;  // built locally: m_out may alias the storage of *this
     switch ( get_type() )
     {
       case GC_type::NOTYPE:
@@ -897,13 +905,14 @@ namespace GC_namespace
       case GC_type::MAP:
         GC_assert( false, "{} copyto_mat_long() cannot promote {} to mat_long_type", where, get_type_name() );
     }
+    m_out = std::move( m );
   }
 
   // ---------------------------------------------------------------------------
   // ---------------------------------------------------------------------------
-  void GenericContainer::copyto_mat_real( mat_real_type & m, string_view const where ) const
+  void GenericContainer::copyto_mat_real( mat_real_type & m_out, string_view const where ) const
   {
-    m.clear();
+    mat_real_type m;  // built locally: m_out may alias the storage of *this
     switch ( get_type() )
     {
       case GC_type::NOTYPE:
@@ -1021,13 +1030,14 @@ namespace GC_namespace
       case GC_type::MAP:
         GC_assert( false, "{} copyto_mat_real() cannot promote {} to mat_real_type", where, get_type_name() );
     }
+    m_out = std::move( m );
   }
 
   // ---------------------------------------------------------------------------
   // ---------------------------------------------------------------------------
-  void GenericContainer::copyto_mat_complex( mat_complex_type & m, string_view const where ) const
+  void GenericContainer::copyto_mat_complex( mat_complex_type & m_out, string_view const where ) const
   {
-    m.clear();
+    mat_complex_type m;  // built locally: m_out may alias the storage of *this
     switch ( get_type() )
     {
       case GC_type::NOTYPE:
@@ -1162,6 +1172,7 @@ namespace GC_namespace
       case GC_type::MAP:
         GC_assert( false, "{} copyto_mat_complex() cannot promote {} to mat_complex_type", where, get_type_name() );
     }
+    m_out = std::move( m );
   }
 
   /*
@@ -1890,7 +1901,7 @@ namespace GC_namespace
       case GC_type::VEC_STRING:
       case GC_type::VECTOR:
       case GC_type::MAP:
-        GC_assert( false, "promote_to_mat_real() cannot promote {} to mat_complex_type", get_type_name() );
+        GC_assert( false, "promote_to_mat_complex() cannot promote {} to mat_complex_type", get_type_name() );
     }
     return *this;
   }

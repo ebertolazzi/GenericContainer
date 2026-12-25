@@ -28,6 +28,7 @@
 #include "GenericContainer/GenericContainer.hh"
 #include <iomanip>
 #include <cmath>
+#include <algorithm>
 
 #ifdef __clang__
 #pragma clang diagnostic ignored "-Wc++98-compat"
@@ -44,8 +45,12 @@
 #include <fstream>
 
 #ifndef DOXYGEN_SHOULD_SKIP_THIS
-#define CHECK_RESIZE( V, I ) \
-  if ( ( V ).size() <= ( I ) ) ( V ).resize( ( I ) + 1 )
+#define CHECK_RESIZE( V, I )                                  \
+  do                                                          \
+  {                                                           \
+    check_resizable_index( I );                               \
+    if ( ( V ).size() <= ( I ) ) ( V ).resize( ( I ) + 1 );   \
+  } while ( false )
 
 using GC_namespace::real_type;
 using std::fpclassify;
@@ -174,18 +179,20 @@ namespace GC_namespace
   template ostream_type & operator<<( ostream_type & s, mat_type<real_type> const & m );
   // template ostream_type & operator << ( ostream_type & s, mat_type<complex_type> const & m );
 
+  // Stateless: the compiled regex is an immutable function-local static
+  // (thread-safe initialization) and the match results are local, so the
+  // const members that use it (dump, print_content_types) are data-race free.
   class Pcre_for_GC
   {
-    std::regex  reCompiled;
-    std::smatch reMatches;
-
   public:
-    Pcre_for_GC() : reCompiled( R"(^\s*\d+\s*(##?)(-|=|~|_|)\s*(.*)$)" ) {}
+    Pcre_for_GC() = default;
 
     ~Pcre_for_GC() = default;
 
-    int exec( string_view const str_in, string_type matches[4] )
+    int exec( string_view const str_in, string_type matches[4] ) const
     {
+      static std::regex const reCompiled( R"(^\s*\d+\s*(##?)(-|=|~|_|)\s*(.*)$)" );
+      std::smatch             reMatches;
       if ( string const str( str_in ); std::regex_match( str, reMatches, reCompiled ) )
       {
         for ( size_t i{ 0 }; i < reMatches.size(); ++i ) matches[i] = reMatches[i].str();
@@ -194,6 +201,25 @@ namespace GC_namespace
       return 0;
     }
   };
+
+  //! Throws when an index cannot be the target of a vector resize( i + 1 )
+  //! (in particular i == SIZE_MAX, for which i + 1 wraps to 0).
+  static void check_resizable_index( std::size_t const i )
+  {
+    static std::size_t const limit{ std::min( vector_type().max_size(), vec_string_type().max_size() ) };
+    GC_assert( i < limit, "index {} is too large: the container cannot be resized to hold it", i );
+  }
+
+  //! Dry run of the promotion to vector_type: throws, leaving `gc` untouched,
+  //! when element `i` of the promoted vector exists and `get` rejects its type.
+  template <typename Get>
+  static void check_promotion_to_vector( GenericContainer const & gc, std::size_t const i, Get && get )
+  {
+    if ( gc.get_type() == GC_type::VECTOR || i >= gc.get_num_elements() ) return;
+    GenericContainer tmp( gc );
+    tmp.promote_to_vector();
+    get( tmp[i] );
+  }
 
   static Pcre_for_GC pcre_for_GC;
 
@@ -598,9 +624,9 @@ namespace GC_namespace
 
   int GenericContainer::ck( TypeAllowed const tp ) const
   {
-    if ( tp == get_type() ) return 0;      // ok
-    if ( tp == GC_type::NOTYPE ) return 1;  //
-    return 2;
+    if ( tp == get_type() ) return 0;                // ok
+    if ( get_type() == GC_type::NOTYPE ) return 1;  // no data stored: it can be allocated
+    return 2;                                        // data of another type is stored
   }
 
   void GenericContainer::ck( string_view const where, TypeAllowed const tp ) const
@@ -2745,12 +2771,14 @@ namespace GC_namespace
   // --------------------------------------------------------------
   bool_type GenericContainer::get_bool_at( std::size_t const i )
   {
+    check_resizable_index( i );
     if ( get_type() == GC_type::NOTYPE ) set_vec_bool();
     if ( get_type() == GC_type::VEC_BOOL )
     {
       CHECK_RESIZE( _v_b(), i );  // correct type, check size
       return _v_b()[i];
     }
+    check_promotion_to_vector( *this, i, []( GenericContainer & g ) { g.get_bool(); } );
     if ( get_type() != GC_type::VECTOR ) promote_to_vector();
     CHECK_RESIZE( _v(), i );
     return _v()[i].get_bool();  // empty element -> false; existing bool is kept
@@ -2765,6 +2793,7 @@ namespace GC_namespace
 
   int_type & GenericContainer::get_int_at( std::size_t const i )
   {
+    check_resizable_index( i );
     if ( get_type() == GC_type::NOTYPE )
       set_vec_int();
     else if ( get_type() == GC_type::BOOL || get_type() == GC_type::INTEGER || get_type() == GC_type::VEC_BOOL )
@@ -2774,14 +2803,10 @@ namespace GC_namespace
       CHECK_RESIZE( _v_i(), i );  // correct type, check size
       return _v_i()[i];
     }
+    check_promotion_to_vector( *this, i, []( GenericContainer & g ) { g.get_int(); } );
     if ( get_type() != GC_type::VECTOR ) promote_to_vector();
     CHECK_RESIZE( _v(), i );
-    if ( _v().size() <= i )
-    {
-      _v().resize( i + 1 );
-      _v().back().set_int( 0 );
-    }
-    return _v()[i].get_int();
+    return _v()[i].get_int();  // empty element -> 0; existing int is kept
   }
 
   int_type const & GenericContainer::get_int_at( std::size_t const i, string_view const where ) const
@@ -2820,6 +2845,7 @@ namespace GC_namespace
 
   long_type & GenericContainer::get_long_at( std::size_t const i )
   {
+    check_resizable_index( i );
     if ( get_type() == GC_type::NOTYPE )
       set_vec_long();
     else if (
@@ -2831,6 +2857,7 @@ namespace GC_namespace
       CHECK_RESIZE( _v_l(), i );  // correct type, check size
       return _v_l()[i];
     }
+    check_promotion_to_vector( *this, i, []( GenericContainer & g ) { g.get_long(); } );
     if ( get_type() != GC_type::VECTOR ) promote_to_vector();
     CHECK_RESIZE( _v(), i );
     return _v()[i].get_long();  // empty element -> 0; existing long is kept
@@ -2873,6 +2900,7 @@ namespace GC_namespace
 
   real_type & GenericContainer::get_real_at( std::size_t const i )
   {
+    check_resizable_index( i );
     if ( get_type() == GC_type::NOTYPE )
       set_vec_real();
     else if (
@@ -2883,6 +2911,7 @@ namespace GC_namespace
       CHECK_RESIZE( _v_r(), i );  // correct type, check size
       return _v_r()[i];
     }
+    check_promotion_to_vector( *this, i, []( GenericContainer & g ) { g.get_real(); } );
     if ( get_type() != GC_type::VECTOR ) promote_to_vector();
     CHECK_RESIZE( _v(), i );
     return _v()[i].get_real();  // empty element -> 0; existing real is kept
@@ -2926,6 +2955,7 @@ namespace GC_namespace
 
   complex_type & GenericContainer::get_complex_at( std::size_t const i )
   {
+    check_resizable_index( i );
     if ( get_type() == GC_type::NOTYPE )
       set_vec_complex();
     else if (
@@ -2937,6 +2967,7 @@ namespace GC_namespace
       CHECK_RESIZE( _v_c(), i );  // correct type, check size
       return _v_c()[i];
     }
+    check_promotion_to_vector( *this, i, []( GenericContainer & g ) { g.get_complex(); } );
     if ( get_type() != GC_type::VECTOR ) promote_to_vector();
     CHECK_RESIZE( _v(), i );
     return _v()[i].get_complex();  // empty element -> 0; existing complex is kept
@@ -2981,12 +3012,14 @@ namespace GC_namespace
 
   string_type & GenericContainer::get_string_at( std::size_t const i )
   {
+    check_resizable_index( i );
     if ( get_type() == GC_type::NOTYPE ) set_vec_string();
     if ( get_type() == GC_type::VEC_STRING )
     {
       CHECK_RESIZE( _v_s(), i );
       return _v_s()[i];
     }
+    check_promotion_to_vector( *this, i, []( GenericContainer & g ) { g.get_string(); } );
     if ( get_type() != GC_type::VECTOR ) promote_to_vector();
     CHECK_RESIZE( _v(), i );
     return _v()[i].get_string();  // empty element -> ""; existing string is kept
@@ -3064,10 +3097,24 @@ namespace GC_namespace
 
   GenericContainer & GenericContainer::operator[]( std::size_t const i )
   {
+    check_resizable_index( i );  // before touching the stored data
     switch ( ck( GC_type::VECTOR ) )
     {
-      case 0: break;          // data present
-      default: set_vector();  // data must be allocated;
+      case 0: break;                // data present
+      case 1: set_vector(); break;  // no data: it must be allocated
+      default:
+        switch ( get_type() )
+        {
+          // historical auto-conversion (kept on purpose): a map or a matrix is
+          // replaced by an empty vector
+          case GC_type::MAP:
+          case GC_type::MAT_INTEGER:
+          case GC_type::MAT_LONG:
+          case GC_type::MAT_REAL:
+          case GC_type::MAT_COMPLEX: set_vector(); break;
+          // scalars and typed vectors are promoted keeping their content
+          default: promote_to_vector(); break;
+        }
     }
     CHECK_RESIZE( _v(), i );
     return _v()[i];
@@ -3190,7 +3237,9 @@ namespace GC_namespace
 
   GenericContainer & GenericContainer::operator[]( string_view const s )
   {
-    if ( ck( GC_type::MAP ) != 0 ) set_map();  // if not data present allocate!
+    // historical auto-conversion (kept on purpose, see test_operators.cc
+    // "[autoconvert]"): any non-map content is replaced by an empty map
+    if ( ck( GC_type::MAP ) != 0 ) set_map();
     return _m()[string_type( s )];
   }
 
@@ -3623,9 +3672,43 @@ namespace GC_namespace
   //                         |_____|___/
   */
 
+  //! True when `p` is `root` itself or lives inside the subtree owned by `root`.
+  static bool lives_inside( GenericContainer const & root, GenericContainer const * const p )
+  {
+    if ( &root == p ) return true;
+    switch ( root.get_type() )
+    {
+      case GC_type::VECTOR:
+        for ( auto const & e : root.get_vector() )
+          if ( lives_inside( e, p ) ) return true;
+        break;
+      case GC_type::MAP:
+        for ( auto const & kv : root.get_map() )
+          if ( lives_inside( kv.second, p ) ) return true;
+        break;
+      default: break;
+    }
+    return false;
+  }
+
   void GenericContainer::from_gc( GenericContainer const & gc )
   {
     if ( this == &gc ) return;
+    if ( lives_inside( *this, &gc ) || lives_inside( gc, this ) )
+    {
+      // the source overlaps the destination: copying in place would destroy
+      // the source while it is being read, so copy it away first
+      GenericContainer const tmp( gc );
+      from_gc_impl( tmp );
+    }
+    else
+    {
+      from_gc_impl( gc );
+    }
+  }
+
+  void GenericContainer::from_gc_impl( GenericContainer const & gc )
+  {
     switch ( gc.get_type() )
     {
       case GC_type::NOTYPE: this->clear(); break;
@@ -3647,14 +3730,14 @@ namespace GC_namespace
         if ( get_type() == GC_type::VECTOR )
         {
           vector_type & vv = this->set_vector( static_cast<std::size_t>( v.size() ) );
-          for ( vector_type::size_type i{ 0 }; i < v.size(); ++i ) vv[i].from_gc( v[i] );
+          for ( vector_type::size_type i{ 0 }; i < v.size(); ++i ) vv[i].from_gc_impl( v[i] );
         }
         else
         {
           // the source may live inside the value that is about to be replaced:
           // build the new vector completely, then swap it in
           vector_type nv( v.size() );
-          for ( vector_type::size_type i{ 0 }; i < v.size(); ++i ) nv[i].from_gc( v[i] );
+          for ( vector_type::size_type i{ 0 }; i < v.size(); ++i ) nv[i].from_gc_impl( v[i] );
           reset_to<vector_type>( std::move( nv ) );
         }
       }
@@ -3664,12 +3747,12 @@ namespace GC_namespace
         map_type const & m{ gc._m() };
         if ( get_type() == GC_type::MAP )
         {
-          for ( const auto & [fst, snd] : m ) ( *this )[fst].from_gc( snd );
+          for ( const auto & [fst, snd] : m ) ( *this )[fst].from_gc_impl( snd );
         }
         else
         {
           map_type nm;
-          for ( const auto & [fst, snd] : m ) nm[fst].from_gc( snd );
+          for ( const auto & [fst, snd] : m ) nm[fst].from_gc_impl( snd );
           reset_to<map_type>( std::move( nm ) );
         }
       }
@@ -3697,11 +3780,19 @@ namespace GC_namespace
       "but data stored is of type: {}",
       where, to_string( GC_type::MAP ), gc.get_type_name()
     );
+    if ( this == &gc ) return;
+    if ( lives_inside( *this, &gc ) || lives_inside( gc, this ) )
+    {
+      // overlapping source: merge from a private copy (see from_gc)
+      GenericContainer const tmp( gc );
+      this->merge( tmp, where );
+      return;
+    }
     if ( get_type() == GC_type::NOTYPE ) this->set_map();
     ck( where, GC_type::MAP );
     {
       map_type const & m{ gc.get_map() };
-      for ( const auto & [fst, snd] : m ) ( *this )[fst].from_gc( snd );
+      for ( const auto & [fst, snd] : m ) ( *this )[fst].from_gc_impl( snd );
     }
   }
 }  // namespace GC_namespace
