@@ -1280,14 +1280,14 @@ namespace GC_namespace
       case GC_type::LONG: set_complex( static_cast<real_type>( _l() ), 0 ); break;
       case GC_type::REAL: set_complex( static_cast<real_type>( _r() ), 0 ); break;
       case GC_type::COMPLEX: break;
-      case GC_type::VEC_POINTER:
       case GC_type::VEC_BOOL:
       case GC_type::VEC_INTEGER:
       case GC_type::VEC_LONG:
       case GC_type::VEC_REAL: promote_to_vec_complex(); break;
+      case GC_type::VEC_COMPLEX: break;
       case GC_type::POINTER:
       case GC_type::STRING:
-      case GC_type::VEC_COMPLEX:
+      case GC_type::VEC_POINTER:
       case GC_type::VEC_STRING:
       case GC_type::MAT_INTEGER:
       case GC_type::MAT_LONG:
@@ -1295,7 +1295,7 @@ namespace GC_namespace
       case GC_type::MAT_COMPLEX:
       case GC_type::VECTOR:
       case GC_type::MAP:
-        GC_assert( false, "promote_to_complex_type() cannot promote {} to real type", get_type_name() );
+        GC_assert( false, "promote_to_complex() cannot promote {} to complex", get_type_name() );
     }
     return *this;
   }
@@ -1580,7 +1580,7 @@ namespace GC_namespace
       case GC_type::MAT_COMPLEX:
       case GC_type::VECTOR:
       case GC_type::MAP:
-        GC_assert( false, "promote_to_vec_real() cannot promote {} to vec_complex_type", get_type_name() );
+        GC_assert( false, "promote_to_vec_complex() cannot promote {} to vec_complex_type", get_type_name() );
     }
     return *this;
   }
@@ -1667,6 +1667,13 @@ namespace GC_namespace
         get_long_at( 0, 0 ) = tmp;
       }
       break;
+      case GC_type::LONG:
+      {
+        long_type const tmp{ _l() };
+        set_mat_long( 1, 1 );
+        get_long_at( 0, 0 ) = tmp;
+      }
+      break;
       case GC_type::VEC_BOOL:
       {
         auto const v_b{ take_box<vec_bool_type>() };
@@ -1698,7 +1705,6 @@ namespace GC_namespace
       case GC_type::MAT_LONG: break;
       case GC_type::POINTER:
       case GC_type::STRING:
-      case GC_type::LONG:
       case GC_type::REAL:
       case GC_type::COMPLEX:
       case GC_type::VEC_REAL:
@@ -1734,6 +1740,13 @@ namespace GC_namespace
       case GC_type::INTEGER:
       {
         real_type const tmp{ static_cast<real_type>( _i() ) };
+        set_mat_real( 1, 1 );
+        get_real_at( 0, 0 ) = tmp;
+      }
+      break;
+      case GC_type::LONG:
+      {
+        real_type const tmp{ static_cast<real_type>( _l() ) };
         set_mat_real( 1, 1 );
         get_real_at( 0, 0 ) = tmp;
       }
@@ -1790,7 +1803,6 @@ namespace GC_namespace
       case GC_type::MAT_REAL: break;
       case GC_type::POINTER:
       case GC_type::STRING:
-      case GC_type::LONG:
       case GC_type::COMPLEX:
       case GC_type::VEC_COMPLEX:
       case GC_type::VEC_POINTER:
@@ -1841,6 +1853,13 @@ namespace GC_namespace
         get_complex_at( 0, 0 ) = tmp;
       }
       break;
+      case GC_type::COMPLEX:
+      {
+        complex_type const tmp{ _c() };
+        set_mat_complex( 1, 1 );
+        get_complex_at( 0, 0 ) = tmp;
+      }
+      break;
       case GC_type::VEC_BOOL:
       {
         auto const v_b{ take_box<vec_bool_type>() };
@@ -1869,6 +1888,13 @@ namespace GC_namespace
         for ( std::size_t i{ 0 }; i < v_r->size(); ++i ) _m_c()( i, 0 ) = ( *v_r )[i];
       }
       break;
+      case GC_type::VEC_COMPLEX:
+      {
+        auto const v_c{ take_box<vec_complex_type>() };
+        set_mat_complex( static_cast<std::size_t>( v_c->size() ), 1 );
+        for ( std::size_t i{ 0 }; i < v_c->size(); ++i ) _m_c()( i, 0 ) = ( *v_c )[i];
+      }
+      break;
       case GC_type::MAT_INTEGER:
       {
         auto const m_i{ take_box<mat_int_type>() };
@@ -1894,10 +1920,8 @@ namespace GC_namespace
       break;
       case GC_type::MAT_COMPLEX: break;
       case GC_type::POINTER:
-      case GC_type::COMPLEX:
       case GC_type::STRING:
       case GC_type::VEC_POINTER:
-      case GC_type::VEC_COMPLEX:
       case GC_type::VEC_STRING:
       case GC_type::VECTOR:
       case GC_type::MAP:

@@ -122,9 +122,13 @@ TEST_CASE( "vec_long promotes to vec_real but vec_int does not promote to vec_in
   // Characterization quirk: a LONG scalar cannot be promoted to vec_int...
   gc.set_long( 5 );
   CHECK_THROWS_AS( gc.promote_to_vec_int(), std::runtime_error );
-  // ...nor to mat_real (while INTEGER can).
+  // ...but it does promote to a 1x1 mat_real, like INTEGER does.
   gc.set_long( 5 );
-  CHECK_THROWS_AS( gc.promote_to_mat_real(), std::runtime_error );
+  gc.promote_to_mat_real();
+  REQUIRE( gc.get_type() == GC_type::MAT_REAL );
+  CHECK( std::as_const( gc ).get_mat_real().num_rows() == 1 );
+  CHECK( std::as_const( gc ).get_mat_real().num_cols() == 1 );
+  CHECK( std::as_const( gc ).get_mat_real()( 0, 0 ) == 5.0 );
 }
 
 TEST_CASE( "vec_real to mat_real promotion produces a column", "[promote]" )

@@ -83,8 +83,9 @@ TEST_CASE( "load and merge with a source inside the destination", "[regression2]
     GenericContainer gc;
     gc["a"]["b"] = 1;
     gc["a"].from_gc( gc );
+    // from_gc REPLACES the destination: gc["a"] becomes a copy of the old gc
     REQUIRE( gc["a"].get_type() == GC_type::MAP );
-    CHECK( std::as_const( gc )( "a" )( "b" ).get_int() == 1 );
+    CHECK( std::as_const( gc )( "a" ).get_num_elements() == 1 );
     CHECK( std::as_const( gc )( "a" )( "a" )( "b" ).get_int() == 1 );
   }
 }

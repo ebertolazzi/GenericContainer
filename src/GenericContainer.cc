@@ -82,8 +82,9 @@ namespace GC_namespace
     ostringstream data;
     data.precision( stream_number_precision );
     data << v.real();
-    if ( v.imag() > 0 ) data << '+' << v.imag() << 'i';
-    if ( v.imag() < 0 ) data << '-' << -v.imag() << 'i';
+    if ( std::isnan( v.imag() ) ) data << "+nan" << 'i';
+    else if ( v.imag() > 0 ) data << '+' << v.imag() << 'i';
+    else if ( v.imag() < 0 ) data << '-' << -v.imag() << 'i';
     return data.str();
   }
 
@@ -173,7 +174,7 @@ namespace GC_namespace
     {
       for ( std::size_t i{ 0 }; i < m.num_rows(); ++i )
       {
-        s << std::setw( 8 ) << m( i, 0 );
+        s << std::setw( 12 ) << to_string( m( i, 0 ) );
         for ( std::size_t j{ 1 }; j < m.num_cols(); ++j ) s << " " << std::setw( 12 ) << to_string( m( i, j ) );
         s << '\n';
       }
@@ -219,6 +220,76 @@ namespace GC_namespace
   {
     static std::size_t const limit{ std::min( vector_type().max_size(), vec_string_type().max_size() ) };
     GC_assert( i < limit, "index {} is too large: the container cannot be resized to hold it", i );
+  }
+
+  //! Numeric rank of the types that promote_to_mat_*() accepts as source
+  //! (bool < int < long < real < complex, scalar, vector or matrix); -1 otherwise.
+  static int mat_source_rank( GC_type const t )
+  {
+    switch ( t )
+    {
+      case GC_type::BOOL:
+      case GC_type::VEC_BOOL: return 0;
+      case GC_type::INTEGER:
+      case GC_type::VEC_INTEGER:
+      case GC_type::MAT_INTEGER: return 1;
+      case GC_type::LONG:
+      case GC_type::VEC_LONG:
+      case GC_type::MAT_LONG: return 2;
+      case GC_type::REAL:
+      case GC_type::VEC_REAL:
+      case GC_type::MAT_REAL: return 3;
+      case GC_type::COMPLEX:
+      case GC_type::VEC_COMPLEX:
+      case GC_type::MAT_COMPLEX: return 4;
+      default: return -1;
+    }
+  }
+
+  //! True when promote_to_mat_<to>() converts a container of type `from` (NOTYPE
+  //! excluded) into the matrix type `to`; false also when `from == to`.
+  static bool promotes_to_mat( GC_type const from, GC_type const to )
+  {
+    int const rf{ mat_source_rank( from ) };
+    return from != to && rf >= 0 && rf <= mat_source_rank( to );
+  }
+
+  enum class MatAccess
+  {
+    NONE,
+    ALLOCATE,
+    PROMOTE
+  };
+
+  //! Pre-flight of the non-const `get_*_at( i, j )`: validates the access BEFORE
+  //! the container is modified, so that a call that throws leaves it untouched.
+  //! ALLOCATE: container empty, the caller must allocate an (i+1) x (j+1) matrix;
+  //! PROMOTE: the caller must call promote_to_mat_*(); NONE: already a matrix of
+  //! the right type (bounds are checked by mat_type) or a type error follows.
+  static MatAccess check_mat_access(
+    GenericContainer const & gc, GC_type const target, std::size_t const i, std::size_t const j, char const * const name
+  )
+  {
+    GC_type const t{ gc.get_type() };
+    if ( t == GC_type::NOTYPE )
+    {
+      static std::size_t const limit{ std::min( vector_type().max_size(), vec_string_type().max_size() ) };
+      GC_assert(
+        i < limit && j < limit && ( i + 1 ) <= limit / ( j + 1 ),
+        "{}( {}, {} ): index too large, the container cannot be resized to hold it", name, i, j
+      );
+      return MatAccess::ALLOCATE;
+    }
+    if ( !promotes_to_mat( t, target ) ) return MatAccess::NONE;
+    bool const is_mat{
+      t == GC_type::MAT_INTEGER || t == GC_type::MAT_LONG || t == GC_type::MAT_REAL || t == GC_type::MAT_COMPLEX };
+    std::size_t const nr{ is_mat ? gc.num_rows() : gc.get_num_elements() };
+    std::size_t const nc{ is_mat ? gc.num_cols() : 1 };
+    GC_assert(
+      i < nr && j < nc, "{}( {}, {} ): out of range for the {} x {} matrix the stored {} is promoted to",
+      name, i, j, nr, nc, to_string( t )
+    );
+    return MatAccess::PROMOTE;
   }
 
   //! Dry run of the promotion to vector_type: throws, leaving `gc` untouched,
@@ -1077,6 +1148,7 @@ namespace GC_namespace
   */
   void GenericContainer::push_bool( bool const b )
   {
+    if ( get_type() == GC_type::NOTYPE ) set_vec_bool();  // empty container: start from an empty vector
     if ( get_type() == GC_type::VEC_BOOL ) { _v_b().push_back( b ); }
     else if ( get_type() == GC_type::VEC_INTEGER ) { _v_i().emplace_back( b ? 1 : 0 ); }
     else if ( get_type() == GC_type::VEC_LONG ) { _v_l().emplace_back( b ? 1 : 0 ); }
@@ -1147,7 +1219,7 @@ namespace GC_namespace
     }
   }
 
-  void GenericContainer::push_complex( complex_type & c )
+  void GenericContainer::push_complex( complex_type const & c )
   {
     if ( get_type() == GC_type::NOTYPE ) set_vec_complex();  // empty container: start from an empty vector
     if ( get_type() == GC_type::VECTOR )
@@ -1194,10 +1266,16 @@ namespace GC_namespace
     return _p();
   }
 
-  void ** GenericContainer::get_ppvoid( string_view const where ) const
+  void * const * GenericContainer::get_ppvoid( string_view const where ) const
   {
     ck( where, GC_type::POINTER );
-    return const_cast<void **>( &_p() );
+    return &_p();
+  }
+
+  void ** GenericContainer::get_ppvoid( string_view const where )
+  {
+    ck( where, GC_type::POINTER );
+    return &_p();
   }
 
   int_type const * GenericContainer::get_int_pointer() const
@@ -2155,9 +2233,7 @@ namespace GC_namespace
   mat_int_type & GenericContainer::get_mat_int( string_view const where )
   {
     if ( get_type() == GC_type::NOTYPE ) set_mat_int();
-    if (
-      get_type() == GC_type::VEC_BOOL || get_type() == GC_type::VEC_INTEGER || get_type() == GC_type::VEC_LONG ||
-      get_type() == GC_type::VEC_REAL )
+    else if ( promotes_to_mat( get_type(), GC_type::MAT_INTEGER ) )
       promote_to_mat_int();
     ck( where, GC_type::MAT_INTEGER );
     return _m_i();
@@ -2172,9 +2248,7 @@ namespace GC_namespace
   mat_long_type & GenericContainer::get_mat_long( string_view const where )
   {
     if ( get_type() == GC_type::NOTYPE ) set_mat_long();
-    if (
-      get_type() == GC_type::VEC_BOOL || get_type() == GC_type::VEC_INTEGER || get_type() == GC_type::VEC_LONG ||
-      get_type() == GC_type::VEC_REAL || get_type() == GC_type::MAT_INTEGER )
+    else if ( promotes_to_mat( get_type(), GC_type::MAT_LONG ) )
       promote_to_mat_long();
     ck( where, GC_type::MAT_LONG );
     return _m_l();
@@ -2189,9 +2263,7 @@ namespace GC_namespace
   mat_real_type & GenericContainer::get_mat_real( string_view const where )
   {
     if ( get_type() == GC_type::NOTYPE ) set_mat_real();
-    if (
-      get_type() == GC_type::VEC_BOOL || get_type() == GC_type::VEC_INTEGER || get_type() == GC_type::VEC_LONG ||
-      get_type() == GC_type::VEC_REAL || get_type() == GC_type::MAT_INTEGER || get_type() == GC_type::MAT_LONG )
+    else if ( promotes_to_mat( get_type(), GC_type::MAT_REAL ) )
       promote_to_mat_real();
     ck( where, GC_type::MAT_REAL );
     return _m_r();
@@ -2206,9 +2278,7 @@ namespace GC_namespace
   mat_complex_type & GenericContainer::get_mat_complex( string_view const where )
   {
     if ( get_type() == GC_type::NOTYPE ) set_mat_complex();
-    if (
-      get_type() == GC_type::VEC_BOOL || get_type() == GC_type::VEC_INTEGER || get_type() == GC_type::VEC_LONG ||
-      get_type() == GC_type::VEC_REAL || get_type() == GC_type::MAT_REAL || get_type() == GC_type::VEC_COMPLEX )
+    else if ( promotes_to_mat( get_type(), GC_type::MAT_COMPLEX ) )
       promote_to_mat_complex();
     ck( where, GC_type::MAT_COMPLEX );
     return _m_c();
@@ -2291,7 +2361,16 @@ namespace GC_namespace
       msg += key;
       msg += ", ";
       if ( this->exists( key ) ) {
-        if ( _m().at( key ).get_type() == GC_type::INTEGER ) return this->get_map_int( key );
+        // same acceptance rule as the key/vector overloads (get_as_int)
+        switch ( _m().at( key ).get_type() )
+        {
+          case GC_type::BOOL:
+          case GC_type::INTEGER:
+          case GC_type::LONG:
+          case GC_type::REAL:
+          case GC_type::COMPLEX: return this->get_map_int( key );
+          default: break;
+        }
       }
     }
     msg.pop_back();
@@ -2829,10 +2908,12 @@ namespace GC_namespace
 
   int_type & GenericContainer::get_int_at( std::size_t const i, std::size_t const j )
   {
-    if ( get_type() == GC_type::NOTYPE )
-      set_mat_int( i + 1, j + 1 );
-    else if ( get_type() == GC_type::VEC_BOOL || get_type() == GC_type::VEC_INTEGER )
-      promote_to_mat_int();
+    switch ( check_mat_access( *this, GC_type::MAT_INTEGER, i, j, "get_int_at" ) )
+    {
+      case MatAccess::ALLOCATE: set_mat_int( i + 1, j + 1 ); break;
+      case MatAccess::PROMOTE: promote_to_mat_int(); break;
+      case MatAccess::NONE: break;
+    }
     GC_assert(
       GC_type::MAT_INTEGER == get_type(),
       "get_int_at( {}, {} ) bad data type\n"
@@ -2883,11 +2964,12 @@ namespace GC_namespace
 
   long_type & GenericContainer::get_long_at( std::size_t const i, std::size_t const j )
   {
-    if ( get_type() == GC_type::NOTYPE )
-      set_mat_long( i + 1, j + 1 );
-    else if (
-      get_type() == GC_type::VEC_BOOL || get_type() == GC_type::VEC_INTEGER || get_type() == GC_type::VEC_LONG )
-      promote_to_mat_long();
+    switch ( check_mat_access( *this, GC_type::MAT_LONG, i, j, "get_long_at" ) )
+    {
+      case MatAccess::ALLOCATE: set_mat_long( i + 1, j + 1 ); break;
+      case MatAccess::PROMOTE: promote_to_mat_long(); break;
+      case MatAccess::NONE: break;
+    }
     GC_assert(
       GC_type::MAT_LONG == get_type(),
       "get_long_at( {}, {} ) bad data type\n"
@@ -2937,12 +3019,12 @@ namespace GC_namespace
 
   real_type & GenericContainer::get_real_at( std::size_t const i, std::size_t const j )
   {
-    if ( get_type() == GC_type::NOTYPE )
-      set_mat_real( i + 1, j + 1 );
-    else if (
-      get_type() == GC_type::VEC_BOOL || get_type() == GC_type::VEC_INTEGER || get_type() == GC_type::VEC_LONG ||
-      get_type() == GC_type::VEC_REAL )
-      promote_to_mat_real();
+    switch ( check_mat_access( *this, GC_type::MAT_REAL, i, j, "get_real_at" ) )
+    {
+      case MatAccess::ALLOCATE: set_mat_real( i + 1, j + 1 ); break;
+      case MatAccess::PROMOTE: promote_to_mat_real(); break;
+      case MatAccess::NONE: break;
+    }
     GC_assert(
       GC_type::MAT_REAL == get_type(),
       "get_real_at( {}, {} ) bad data type\n"
@@ -2993,12 +3075,12 @@ namespace GC_namespace
 
   complex_type & GenericContainer::get_complex_at( std::size_t const i, std::size_t const j )
   {
-    if ( get_type() == GC_type::NOTYPE )
-      set_mat_complex( i + 1, j + 1 );
-    else if (
-      get_type() == GC_type::VEC_BOOL || get_type() == GC_type::VEC_INTEGER || get_type() == GC_type::VEC_LONG ||
-      get_type() == GC_type::VEC_REAL || get_type() == GC_type::VEC_COMPLEX || get_type() == GC_type::MAT_REAL )
-      promote_to_mat_complex();
+    switch ( check_mat_access( *this, GC_type::MAT_COMPLEX, i, j, "get_complex_at" ) )
+    {
+      case MatAccess::ALLOCATE: set_mat_complex( i + 1, j + 1 ); break;
+      case MatAccess::PROMOTE: promote_to_mat_complex(); break;
+      case MatAccess::NONE: break;
+    }
     GC_assert(
       GC_type::MAT_COMPLEX == get_type(),
       "get_complex_at( {}, {} ) bad data type\n"
@@ -3179,7 +3261,9 @@ namespace GC_namespace
       where, s, to_string( GC_type::MAP ), to_string( get_type() )
     );
     auto iv{ _m().find( key ) };
-    GC_assert( iv != _m().end(), "{} operator(): Cannot find key '{}'!\npossibile keys: {}", where, s, get_keys() );
+    // the list of keys is built only on failure
+    if ( iv == _m().end() )
+      GC_assert( false, "{} operator(): Cannot find key '{}'!\npossibile keys: {}", where, s, get_keys() );
     return iv->second;
   }
 
@@ -3195,7 +3279,9 @@ namespace GC_namespace
       where, s, to_string( GC_type::MAP ), to_string( get_type() )
     );
     auto iv{ _m().find( key ) };
-    GC_assert( iv != _m().end(), "{} operator() const: Cannot find key '{}'!\npossibile keys: {}", where, s, get_keys() );
+    // the list of keys is built only on failure
+    if ( iv == _m().end() )
+      GC_assert( false, "{} operator() const: Cannot find key '{}'!\npossibile keys: {}", where, s, get_keys() );
     return iv->second;
   }
 
@@ -3384,12 +3470,12 @@ namespace GC_namespace
           if ( vi.simple_data() || ( vi.simple_vec_data() && vi.get_num_elements() <= 10 ) )
           {
             stream << prefix << i << ": ";
-            vi.dump( stream, "" );
+            vi.dump( stream, "", indent );
           }
           else
           {
             stream << prefix << i << ":\n";
-            vi.dump( stream, prefix2 );
+            vi.dump( stream, prefix2, indent );
           }
         }
       }
@@ -3412,7 +3498,7 @@ namespace GC_namespace
             if ( snd.simple_data() )
             {
               stream << prefix << header << ": ";
-              snd.dump( stream, "" );
+              snd.dump( stream, "", indent );
             }
             else
             {
@@ -3430,7 +3516,7 @@ namespace GC_namespace
                 stream << ':';
               }
               stream << '\n';
-              snd.dump( stream, prefix2 );
+              snd.dump( stream, prefix2, indent );
             }
           }
           else
@@ -3439,12 +3525,12 @@ namespace GC_namespace
             if ( snd.simple_data() )
             {
               stream << prefix << header << ": ";
-              snd.dump( stream, "" );
+              snd.dump( stream, "", indent );
             }
             else
             {
               stream << prefix << header << ":\n";
-              snd.dump( stream, prefix2 );
+              snd.dump( stream, prefix2, indent );
             }
           }
         }
@@ -3634,44 +3720,9 @@ namespace GC_namespace
 
   void GenericContainer::to_gc( GenericContainer & gc ) const
   {
-    if ( this == &gc ) return;
-    switch ( get_type() )
-    {
-      case GC_type::NOTYPE: gc.clear(); break;
-      case GC_type::BOOL: gc = _b(); break;
-      case GC_type::INTEGER: gc = _i(); break;
-      case GC_type::LONG: gc = _l(); break;
-      case GC_type::REAL: gc = _r(); break;
-      case GC_type::COMPLEX: gc = _c(); break;
-      case GC_type::STRING: gc = _s(); break;
-      case GC_type::VEC_BOOL: gc = _v_b(); break;
-      case GC_type::VEC_INTEGER: gc = _v_i(); break;
-      case GC_type::VEC_LONG: gc = _v_l(); break;
-      case GC_type::VEC_REAL: gc = _v_r(); break;
-      case GC_type::VEC_STRING: gc = _v_s(); break;
-
-      case GC_type::VECTOR:
-        {
-          vector_type const & v{ _v() };
-          vector_type &       vv = gc.set_vector( static_cast<std::size_t>( v.size() ) );
-          for ( vector_type::size_type i{ 0 }; i < v.size(); ++i ) v[i].to_gc( vv[i] );
-        }
-        break;
-      case GC_type::MAP:
-        gc.set_map();
-        {
-          map_type const & m{ _m() };
-          for ( const auto & [fst, snd] : m ) snd.to_gc( gc[fst] );
-        }
-        break;
-      case GC_type::MAT_INTEGER: gc = _m_i(); break;
-      case GC_type::MAT_LONG: gc = _m_l(); break;
-      case GC_type::MAT_REAL: gc = _m_r(); break;
-      case GC_type::VEC_COMPLEX: gc = _v_c(); break;
-      case GC_type::MAT_COMPLEX: gc = _m_c(); break;
-      case GC_type::POINTER: gc = this->get_pointer<void *>(); break;
-      case GC_type::VEC_POINTER: gc.set_vec_pointer( _v_p() ); break;
-    }
+    // deep copy that REPLACES the content of `gc` (never merges into an
+    // existing map/vector) and is safe when the two containers overlap
+    gc.from_gc( *this );
   }
 
   /*
@@ -3700,6 +3751,20 @@ namespace GC_namespace
       default: break;
     }
     return false;
+  }
+
+  bool GenericContainer::contains_node( GenericContainer const * const p ) const { return lives_inside( *this, p ); }
+
+  pointer_type GenericContainer::pointer_at( std::size_t const i ) const
+  {
+    if ( get_type() == GC_type::VEC_POINTER )
+    {
+      GC_assert( i < _v_p().size(), "get_pointer_at( {} ), out of range", i );
+      return _v_p()[i];
+    }
+    ck( "get_pointer_at", GC_type::VECTOR );
+    GC_assert( i < _v().size(), "get_pointer_at( {} ), out of range", i );
+    return _v()[i].get_pointer<void *>();
   }
 
   void GenericContainer::from_gc( GenericContainer const & gc )
@@ -3737,35 +3802,21 @@ namespace GC_namespace
 
       case GC_type::VECTOR:
       {
+        // replace (never merge into) the current content: build the new
+        // vector completely from empty elements, then swap it in; this also
+        // covers a source living inside the value that is being replaced
         vector_type const & v{ gc._v() };
-        if ( get_type() == GC_type::VECTOR )
-        {
-          vector_type & vv = this->set_vector( static_cast<std::size_t>( v.size() ) );
-          for ( vector_type::size_type i{ 0 }; i < v.size(); ++i ) vv[i].from_gc_impl( v[i] );
-        }
-        else
-        {
-          // the source may live inside the value that is about to be replaced:
-          // build the new vector completely, then swap it in
-          vector_type nv( v.size() );
-          for ( vector_type::size_type i{ 0 }; i < v.size(); ++i ) nv[i].from_gc_impl( v[i] );
-          reset_to<vector_type>( std::move( nv ) );
-        }
+        vector_type         nv( v.size() );
+        for ( vector_type::size_type i{ 0 }; i < v.size(); ++i ) nv[i].from_gc_impl( v[i] );
+        reset_to<vector_type>( std::move( nv ) );
       }
       break;
       case GC_type::MAP:
       {
         map_type const & m{ gc._m() };
-        if ( get_type() == GC_type::MAP )
-        {
-          for ( const auto & [fst, snd] : m ) ( *this )[fst].from_gc_impl( snd );
-        }
-        else
-        {
-          map_type nm;
-          for ( const auto & [fst, snd] : m ) nm[fst].from_gc_impl( snd );
-          reset_to<map_type>( std::move( nm ) );
-        }
+        map_type         nm;
+        for ( const auto & [fst, snd] : m ) nm[fst].from_gc_impl( snd );
+        reset_to<map_type>( std::move( nm ) );
       }
       break;
       case GC_type::MAT_INTEGER: this->set_mat_int( gc._m_i() ); break;
@@ -3801,9 +3852,21 @@ namespace GC_namespace
     }
     if ( get_type() == GC_type::NOTYPE ) this->set_map();
     ck( where, GC_type::MAP );
+    this->merge_impl( gc );
+  }
+
+  void GenericContainer::merge_impl( GenericContainer const & gc )
+  {
+    // `this` and `gc` are both maps and do not overlap (checked by merge()).
+    // Nested maps are merged recursively; any other value replaces the
+    // existing one (deep copy).
+    for ( const auto & [fst, snd] : gc._m() )
     {
-      map_type const & m{ gc.get_map() };
-      for ( const auto & [fst, snd] : m ) ( *this )[fst].from_gc_impl( snd );
+      GenericContainer & dst{ ( *this )[fst] };
+      if ( snd.get_type() == GC_type::MAP && dst.get_type() == GC_type::MAP )
+        dst.merge_impl( snd );
+      else
+        dst.from_gc_impl( snd );
     }
   }
 }  // namespace GC_namespace
