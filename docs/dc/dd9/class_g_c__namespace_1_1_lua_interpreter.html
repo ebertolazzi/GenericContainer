@@ -1,147 +1,105 @@
-<!-- Modern HTML header for Doxygen 1.12.0 -->
+<!-- HTML header for doxygen 1.18, adapted for doxygen-awesome-css (sidebar-only) -->
 <!DOCTYPE html>
 <html lang="en-US">
 <head>
-  <meta charset="UTF-8"/>
-  <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
-  <meta name="generator" content="Doxygen 1.17.0"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <!-- Title -->
-  <title>GenericContainer: GC_namespace::LuaInterpreter Class Reference</title>
-  <!-- Favicon -->
-  <!-- Core CSS -->
-  <link href="../../tabs.css" rel="stylesheet" type="text/css"/>
-  <link href="../../doxygen.css" rel="stylesheet" type="text/css"/>
-  <link href="../../custom.css" rel="stylesheet" type="text/css"/>
-  <!-- Core JS -->
-  <script src="../../jquery.js"></script>
-  <script src="../../dynsections.js"></script>
-  <script src="../../clipboard.js"></script>
-  <link href="../../navtree.css" rel="stylesheet" type="text/css"/>
+<meta charset="UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>GenericContainer: GC_namespace::LuaInterpreter Class Reference</title>
+<link rel="icon" href="../../GC-new.jpeg" type="image/jpeg"/>
+<link href="../../tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../dynsections.js"></script>
+<link href="../../navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="../../navtreedata.js"></script>
 <script type="text/javascript" src="../../navtree.js"></script>
 <script type="text/javascript" src="../../cookie.js"></script>
-  <link href="../../search/search.css" rel="stylesheet" type="text/css"/>
+<link href="../../search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="../../search/searchdata.js"></script>
 <script type="text/javascript" src="../../search/search.js"></script>
-  <script type="text/x-mathjax-config">
-MathJax.Hub.Config({
-  extensions: ["tex2jax.js", "TeX/AMSmath.js", "TeX/AMSsymbols.js"],
-  jax: ["input/TeX","output/HTML-CSS"],
-});
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/ams']
+  },
+  tex: {
+    macros: {},
+    packages: ['base','configmacros','ams']
+  }
+};
 </script>
-<script type="text/javascript" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@2/MathJax.js"></script>
-  <!-- Doxygen Awesome scripts -->
-  <script src="../../doxygen-awesome-darkmode-toggle.js"></script>
-  <script src="../../doxygen-awesome-interactive-toc.js"></script>
-  <script src="../../doxygen-awesome-tabs.js"></script>
-  <script src="../../doxygen-awesome-paragraph-link.js"></script>
-  <script>
-    DoxygenAwesomeDarkModeToggle.init();
-    DoxygenAwesomeInteractiveToc.init();
-    DoxygenAwesomeTabs.init();
-    DoxygenAwesomeParagraphLink.init();
-  </script>
-  <style>
-    /* --- Modern header styling --- */
-    #titlearea {
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
-      padding: 0.8rem 1rem;
-      background: var(--page-background);
-      border-bottom: 1px solid var(--separator-color);
-      gap: 1rem;
-    }
-    #projectlogo img {
-      max-height: 100px;
-      width: auto;
-    }
-    #projectinfo {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem; /* Aggiunge spazio tra gli elementi figli */
-    }
-    #projectname {
-      font-size: 2rem;
-      font-weight: bold;
-    }
-    #projectnumber {
-      font-size: 0.9rem;
-      margin-left: 0.4rem;
-      opacity: 0.7;
-    }
-    #projectbrief {
-      font-size: 1.2rem;
-      opacity: 0.8;
-    }
-    #searchbox {
-      margin-left: auto;
-      max-width: 260px;
-    }
-  </style>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<link href="../../doxygen.css" rel="stylesheet" type="text/css"/>
+<link href="../../doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="../../doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+<link href="../../doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<link href="../../custom.css" rel="stylesheet" type="text/css"/>
+<!-- doxygen-awesome extensions -->
+<script type="text/javascript" src="../../doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="../../doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="../../doxygen-awesome-interactive-toc.js"></script>
+<script type="text/javascript" src="../../doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript" src="../../doxygen-awesome-tabs.js"></script>
+<script type="text/javascript">
+  DoxygenAwesomeDarkModeToggle.init()
+  DoxygenAwesomeFragmentCopyButton.init()
+  DoxygenAwesomeInteractiveToc.init()
+  DoxygenAwesomeParagraphLink.init()
+  DoxygenAwesomeTabs.init()
+</script>
 </head>
 <body>
-<div id="top"><!-- do not remove -->
-  <header id="titlearea">
-    <!-- Logo -->
-    <div id="projectlogo">
-      <img alt="Logo" src="../../GC.png" />
-    </div>
-    <!-- Project info -->
-    <div id="projectinfo">
-      <div id="projectname">
-        GenericContainer
-      </div>
-      <div id="projectbrief">GenericContainer a tool for C++ programming</div>
-    </div>
-    <!-- Search -->
-    <!-- <div id="searchbox">        <div id="MSearchBox" class="MSearchBoxInactive">
-        <span class="left">
-          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
-          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
-               onfocus="searchBox.OnSearchFieldFocus(true)" 
-               onblur="searchBox.OnSearchFieldFocus(false)" 
-               onkeyup="searchBox.OnSearchFieldChange(event)"/>
-          </span><span class="right">
-            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
-          </span>
-        </div>
-</div> -->
-  </header>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><a href="../../index.html"><img alt="Logo" src="../../GC-new.jpeg"/></a></td>
+  <td id="projectalign">
+   <div id="projectname">GenericContainer<span id="projectnumber">&#160;2.0</span>
+   </div>
+   <div id="projectbrief">Heterogeneous, recursive data container for C++</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
 </div>
-<!-- Generated by Doxygen 1.17.0 -->
+<!-- end header part -->
+<!-- Generated by Doxygen 1.18.0 -->
 <script type="text/javascript">
 let searchBox = new SearchBox("searchBox", "../../search/",'.html');
 </script>
-<script type="text/javascript">
-document.addEventListener('DOMContentLoaded', codefold.init);
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "../../",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="../../menudata.js"></script>
 <script type="text/javascript" src="../../menu.js"></script>
-<script type="text/javascript">
-document.addEventListener('DOMContentLoaded', () => {
-  initMenu('../../',true);
-  init_search();
-});
-</script>
 <div id="main-nav-mobile">
 <div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
 <label class="main-menu-btn" for="main-menu-state">
 <span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
-<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+<span id="searchBoxPos1"></span>
 </div>
 </div><!-- main-nav-mobile -->
 <div id="main-nav">
   <ul class="sm sm-dox" id="main-menu">
-    <li id="searchBoxPos2" style="float:right">
+    <li id="searchBoxPos2">
         <div id="MSearchBox" class="MSearchBoxInactive">
         <span class="left">
-          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
-          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
-               onfocus="searchBox.OnSearchFieldFocus(true)" 
-               onblur="searchBox.OnSearchFieldFocus(false)" 
-               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"/>
           </span><span class="right">
             <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
           </span>
@@ -156,8 +114,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
@@ -166,10 +123,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('dc/dd9/class_g
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -198,19 +152,28 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('dc/dd9/class_g
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Methods</h2></td></tr>
+<tr class="memitem:aa40e6542d470e59ab58d3f59c15d4d11" id="r_aa40e6542d470e59ab58d3f59c15d4d11"><td class="memItemLeft">void *&#160;</td><td class="memItemRight"><a class="el" href="#aa40e6542d470e59ab58d3f59c15d4d11">state</a> () const</td></tr>
+<tr class="memdesc:aa40e6542d470e59ab58d3f59c15d4d11"><td class="mdescLeft">&#160;</td><td class="mdescRight">The raw <span class="tt">lua_State *</span> owned by this interpreter (null after a move).  <br /></td></tr>
 <tr class="memitem:a2c67dc333eb7557ae31c0548072d9215" id="r_a2c67dc333eb7557ae31c0548072d9215"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a2c67dc333eb7557ae31c0548072d9215">LuaInterpreter</a> ()</td></tr>
 <tr class="memdesc:a2c67dc333eb7557ae31c0548072d9215"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor that initializes the Lua interpreter.  <br /></td></tr>
 <tr class="memitem:a84401a9f69469a3888fdd80bf8c2f41e" id="r_a84401a9f69469a3888fdd80bf8c2f41e"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a84401a9f69469a3888fdd80bf8c2f41e">~LuaInterpreter</a> ()</td></tr>
-<tr class="memdesc:a84401a9f69469a3888fdd80bf8c2f41e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destructor that closes the Lua interpreter.  <br /></td></tr>
+<tr class="memdesc:a84401a9f69469a3888fdd80bf8c2f41e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destructor that closes the Lua interpreter (nothing to close after a move).  <br /></td></tr>
+<tr class="memitem:ac97887ebd2693ca0d670c61335af84b1" id="r_ac97887ebd2693ca0d670c61335af84b1"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ac97887ebd2693ca0d670c61335af84b1">LuaInterpreter</a> (LuaInterpreter const &amp;)=delete</td></tr>
+<tr class="memdesc:ac97887ebd2693ca0d670c61335af84b1"><td class="mdescLeft">&#160;</td><td class="mdescRight">The interpreter owns its <span class="tt">lua_State</span>: it cannot be copied (that would close it twice).  <br /></td></tr>
+<tr class="memitem:aab05ca7db5627cc814abfd3d8a5dcc35" id="r_aab05ca7db5627cc814abfd3d8a5dcc35"><td class="memItemLeft"><a class="el" href="#a2c67dc333eb7557ae31c0548072d9215">LuaInterpreter</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#aab05ca7db5627cc814abfd3d8a5dcc35">operator=</a> (<a class="el" href="#a2c67dc333eb7557ae31c0548072d9215">LuaInterpreter</a> const &amp;)=delete</td></tr>
+<tr class="memitem:ae641e5c0dbd8bbb2bf1b00364d8cd475" id="r_ae641e5c0dbd8bbb2bf1b00364d8cd475"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ae641e5c0dbd8bbb2bf1b00364d8cd475">LuaInterpreter</a> (LuaInterpreter &amp;&amp;rhs) noexcept</td></tr>
+<tr class="memdesc:ae641e5c0dbd8bbb2bf1b00364d8cd475"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move constructor: takes over the <span class="tt">lua_State</span>, the source is left empty (every method of an empty interpreter throws "lua_State invalid").  <br /></td></tr>
+<tr class="memitem:ad975b811f778e092f13d2b126f82579b" id="r_ad975b811f778e092f13d2b126f82579b"><td class="memItemLeft"><a class="el" href="#a2c67dc333eb7557ae31c0548072d9215">LuaInterpreter</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ad975b811f778e092f13d2b126f82579b">operator=</a> (<a class="el" href="#a2c67dc333eb7557ae31c0548072d9215">LuaInterpreter</a> &amp;&amp;rhs) noexcept</td></tr>
+<tr class="memdesc:ad975b811f778e092f13d2b126f82579b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move assignment: closes the current <span class="tt">lua_State</span> and takes over that of <span class="tt">rhs</span>.  <br /></td></tr>
 <tr class="memitem:aceb0cfbc2635061987f1e9059d94467c" id="r_aceb0cfbc2635061987f1e9059d94467c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aceb0cfbc2635061987f1e9059d94467c">execute</a> (char const cmd[])</td></tr>
 <tr class="memdesc:aceb0cfbc2635061987f1e9059d94467c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Execute a Lua command string.  <br /></td></tr>
-<tr class="memitem:a186148c0e5ade70406e0b8d598c3f25e" id="r_a186148c0e5ade70406e0b8d598c3f25e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a186148c0e5ade70406e0b8d598c3f25e">call</a> (<a class="el" href="../../d0/d69/class_generic_container.html">GenericContainer</a> const &amp;arguments, <a class="el" href="../../d0/d69/class_generic_container.html">GenericContainer</a> &amp;res)</td></tr>
+<tr class="memitem:a186148c0e5ade70406e0b8d598c3f25e" id="r_a186148c0e5ade70406e0b8d598c3f25e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a186148c0e5ade70406e0b8d598c3f25e">call</a> (<a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html">GenericContainer</a> const &amp;arguments, <a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html">GenericContainer</a> &amp;res)</td></tr>
 <tr class="memdesc:a186148c0e5ade70406e0b8d598c3f25e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Call a Lua function with arguments from a <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span>.  <br /></td></tr>
 <tr class="memitem:acdc77aab9959d7a61c925873730a1163" id="r_acdc77aab9959d7a61c925873730a1163"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#acdc77aab9959d7a61c925873730a1163">do_file</a> (char const fname[])</td></tr>
 <tr class="memdesc:acdc77aab9959d7a61c925873730a1163"><td class="mdescLeft">&#160;</td><td class="mdescRight">Load and execute a Lua script file.  <br /></td></tr>
-<tr class="memitem:a954f6908998c24db8a3597dd6e4c9973" id="r_a954f6908998c24db8a3597dd6e4c9973"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a954f6908998c24db8a3597dd6e4c9973">GC_to_global</a> (<a class="el" href="../../d0/d69/class_generic_container.html">GenericContainer</a> const &amp;gc, char const global_var[])</td></tr>
+<tr class="memitem:a954f6908998c24db8a3597dd6e4c9973" id="r_a954f6908998c24db8a3597dd6e4c9973"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a954f6908998c24db8a3597dd6e4c9973">GC_to_global</a> (<a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html">GenericContainer</a> const &amp;gc, char const global_var[])</td></tr>
 <tr class="memdesc:a954f6908998c24db8a3597dd6e4c9973"><td class="mdescLeft">&#160;</td><td class="mdescRight">Store a <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> as a Lua global variable.  <br /></td></tr>
-<tr class="memitem:a4b9ef737cde0975ad5ee4dbdc613c19b" id="r_a4b9ef737cde0975ad5ee4dbdc613c19b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a4b9ef737cde0975ad5ee4dbdc613c19b">global_to_GC</a> (char const var[], <a class="el" href="../../d0/d69/class_generic_container.html">GenericContainer</a> &amp;gc)</td></tr>
+<tr class="memitem:a4b9ef737cde0975ad5ee4dbdc613c19b" id="r_a4b9ef737cde0975ad5ee4dbdc613c19b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a4b9ef737cde0975ad5ee4dbdc613c19b">global_to_GC</a> (char const var[], <a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html">GenericContainer</a> &amp;gc)</td></tr>
 <tr class="memdesc:a4b9ef737cde0975ad5ee4dbdc613c19b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert a Lua global variable into a <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span>.  <br /></td></tr>
 <tr class="memitem:a49a8963a83b5e9f75826007c6eba7b91" id="r_a49a8963a83b5e9f75826007c6eba7b91"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a49a8963a83b5e9f75826007c6eba7b91">interactive</a> (int argc, char const **argv, char const **messages, char const *prompt)</td></tr>
 <tr class="memdesc:a49a8963a83b5e9f75826007c6eba7b91"><td class="mdescLeft">&#160;</td><td class="mdescRight">Launch an interactive Lua interpreter mode.  <br /></td></tr>
@@ -218,9 +181,11 @@ Public Methods</h2></td></tr>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>A class implementing a simple Lua interpreter. </p>
 <p>The <span class="tt"><a class="el" href="../../dc/dd9/class_g_c__namespace_1_1_lua_interpreter.html" title="A class implementing a simple Lua interpreter.">LuaInterpreter</a></span> class provides an interface for loading and executing Lua scripts, as well as interacting with Lua global variables using the <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span>. </p>
+
+<p class="definition">Definition at line <a class="el" href="../../db/dfe/_generic_container_interface__lua_8hh_source.html#l00108">108</a> of file <a class="el" href="../../db/dfe/_generic_container_interface__lua_8hh_source.html">GenericContainerInterface_lua.hh</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructors</h2>
 <a id="a2c67dc333eb7557ae31c0548072d9215" name="a2c67dc333eb7557ae31c0548072d9215"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2c67dc333eb7557ae31c0548072d9215">&#9670;&#160;</a></span>LuaInterpreter()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a2c67dc333eb7557ae31c0548072d9215">&#9670;&#160;</a></span>LuaInterpreter() <span class="overload">[1/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -253,11 +218,173 @@ Public Methods</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Destructor that closes the Lua interpreter. </p>
+<p>Destructor that closes the Lua interpreter (nothing to close after a move). </p>
+
+</div>
+</div>
+<a id="ac97887ebd2693ca0d670c61335af84b1" name="ac97887ebd2693ca0d670c61335af84b1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac97887ebd2693ca0d670c61335af84b1">&#9670;&#160;</a></span>LuaInterpreter() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">GC_namespace::LuaInterpreter::LuaInterpreter </td>
+          <td>(</td>
+          <td class="paramtype">LuaInterpreter const &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel delete">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The interpreter owns its <span class="tt">lua_State</span>: it cannot be copied (that would close it twice). </p>
+
+</div>
+</div>
+<a id="ae641e5c0dbd8bbb2bf1b00364d8cd475" name="ae641e5c0dbd8bbb2bf1b00364d8cd475"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae641e5c0dbd8bbb2bf1b00364d8cd475">&#9670;&#160;</a></span>LuaInterpreter() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">GC_namespace::LuaInterpreter::LuaInterpreter </td>
+          <td>(</td>
+          <td class="paramtype">LuaInterpreter &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Move constructor: takes over the <span class="tt">lua_State</span>, the source is left empty (every method of an empty interpreter throws "lua_State invalid"). </p>
 
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Functions</h2>
+<a id="aa40e6542d470e59ab58d3f59c15d4d11" name="aa40e6542d470e59ab58d3f59c15d4d11"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa40e6542d470e59ab58d3f59c15d4d11">&#9670;&#160;</a></span>state()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void * GC_namespace::LuaInterpreter::state </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The raw <span class="tt">lua_State *</span> owned by this interpreter (null after a move). </p>
+<p>It stays owned by the interpreter: do not close it. Useful to use the Lua C API directly. </p>
+
+<p class="definition">Definition at line <a class="el" href="../../db/dfe/_generic_container_interface__lua_8hh_source.html#l00116">116</a> of file <a class="el" href="../../db/dfe/_generic_container_interface__lua_8hh_source.html">GenericContainerInterface_lua.hh</a>.</p>
+
+</div>
+</div>
+<a id="aab05ca7db5627cc814abfd3d8a5dcc35" name="aab05ca7db5627cc814abfd3d8a5dcc35"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aab05ca7db5627cc814abfd3d8a5dcc35">&#9670;&#160;</a></span>operator=() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a2c67dc333eb7557ae31c0548072d9215">LuaInterpreter</a> &amp; GC_namespace::LuaInterpreter::operator= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a2c67dc333eb7557ae31c0548072d9215">LuaInterpreter</a> const &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel delete">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad975b811f778e092f13d2b126f82579b" name="ad975b811f778e092f13d2b126f82579b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad975b811f778e092f13d2b126f82579b">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a2c67dc333eb7557ae31c0548072d9215">LuaInterpreter</a> &amp; GC_namespace::LuaInterpreter::operator= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a2c67dc333eb7557ae31c0548072d9215">LuaInterpreter</a> &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Move assignment: closes the current <span class="tt">lua_State</span> and takes over that of <span class="tt">rhs</span>. </p>
+
+</div>
+</div>
+<a id="aceb0cfbc2635061987f1e9059d94467c" name="aceb0cfbc2635061987f1e9059d94467c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aceb0cfbc2635061987f1e9059d94467c">&#9670;&#160;</a></span>execute()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void GC_namespace::LuaInterpreter::execute </td>
+          <td>(</td>
+          <td class="paramtype">char const</td>          <td class="paramname"><span class="paramname"><em>cmd</em></span>[]</td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Execute a Lua command string. </p>
+<p>This function allows you to run arbitrary Lua code passed as a string.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">cmd</td><td>Lua command to execute. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="a186148c0e5ade70406e0b8d598c3f25e" name="a186148c0e5ade70406e0b8d598c3f25e"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a186148c0e5ade70406e0b8d598c3f25e">&#9670;&#160;</a></span>call()</h2>
 
@@ -267,12 +394,12 @@ Public Methods</h2></td></tr>
         <tr>
           <td class="memname">void GC_namespace::LuaInterpreter::call </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="../../d0/d69/class_generic_container.html">GenericContainer</a> const &amp;</td>          <td class="paramname"><span class="paramname"><em>arguments</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html">GenericContainer</a> const &amp;</td>          <td class="paramname"><span class="paramname"><em>arguments</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d0/d69/class_generic_container.html">GenericContainer</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>res</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html">GenericContainer</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>res</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -315,32 +442,6 @@ Public Methods</h2></td></tr>
 
 </div>
 </div>
-<a id="aceb0cfbc2635061987f1e9059d94467c" name="aceb0cfbc2635061987f1e9059d94467c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aceb0cfbc2635061987f1e9059d94467c">&#9670;&#160;</a></span>execute()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void GC_namespace::LuaInterpreter::execute </td>
-          <td>(</td>
-          <td class="paramtype">char const</td>          <td class="paramname"><span class="paramname"><em>cmd</em></span>[]</td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Execute a Lua command string. </p>
-<p>This function allows you to run arbitrary Lua code passed as a string.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">cmd</td><td>Lua command to execute. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
 <a id="a954f6908998c24db8a3597dd6e4c9973" name="a954f6908998c24db8a3597dd6e4c9973"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a954f6908998c24db8a3597dd6e4c9973">&#9670;&#160;</a></span>GC_to_global()</h2>
 
@@ -353,7 +454,7 @@ Public Methods</h2></td></tr>
         <tr>
           <td class="memname">void GC_namespace::LuaInterpreter::GC_to_global </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="../../d0/d69/class_generic_container.html">GenericContainer</a> const &amp;</td>          <td class="paramname"><span class="paramname"><em>gc</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html">GenericContainer</a> const &amp;</td>          <td class="paramname"><span class="paramname"><em>gc</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -378,6 +479,8 @@ Public Methods</h2></td></tr>
   </dd>
 </dl>
 
+<p class="definition">Definition at line <a class="el" href="../../db/dfe/_generic_container_interface__lua_8hh_source.html#l00172">172</a> of file <a class="el" href="../../db/dfe/_generic_container_interface__lua_8hh_source.html">GenericContainerInterface_lua.hh</a>.</p>
+
 </div>
 </div>
 <a id="a4b9ef737cde0975ad5ee4dbdc613c19b" name="a4b9ef737cde0975ad5ee4dbdc613c19b"></a>
@@ -397,7 +500,7 @@ Public Methods</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d0/d69/class_generic_container.html">GenericContainer</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>gc</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html">GenericContainer</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>gc</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -416,6 +519,8 @@ Public Methods</h2></td></tr>
   </table>
   </dd>
 </dl>
+
+<p class="definition">Definition at line <a class="el" href="../../db/dfe/_generic_container_interface__lua_8hh_source.html#l00185">185</a> of file <a class="el" href="../../db/dfe/_generic_container_interface__lua_8hh_source.html">GenericContainerInterface_lua.hh</a>.</p>
 
 </div>
 </div>
@@ -449,17 +554,18 @@ Public Methods</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Launch an interactive Lua interpreter mode. </p>
-<p>This function starts an interactive Lua session, allowing users to enter and execute Lua commands.</p>
+<p>This function starts an interactive Lua session, allowing users to enter and execute Lua commands. It accepts the options of the stand-alone <span class="tt">lua</span> program (<span class="tt">-e</span>, <span class="tt">-l</span>, <span class="tt">-i</span>, <span class="tt">-v</span>, <span class="tt">-E</span>, <span class="tt">--</span>, script). <span class="tt">-E</span> ignores <span class="tt">LUA_INIT</span>, <span class="tt">LUA_PATH</span> and <span class="tt">LUA_CPATH</span> (the latter two are reset to the compiled-in defaults even though the libraries of this state were already open).</p>
+<dl class="section note"><dt>Note</dt><dd>Not reentrant and not usable from two threads at once (the SIGINT handler needs process-wide state): a concurrent or nested call throws.</dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">argc</td><td>Number of arguments. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">argc</td><td>Number of arguments; only <span class="tt">argv[0..argc-1]</span> are read (<span class="tt">argv[argc]</span> need not be null, a null entry ends the list). A null <span class="tt">argv</span> means no arguments. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">argv</td><td>List of command-line arguments. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">messages</td><td>List of messages to display during the session. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">prompt</td><td>Prompt string to display for the user. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">messages</td><td>Messages printed by <span class="tt">-v</span> and at start-up: an array terminated by a null pointer, or null. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">prompt</td><td>Prompt string printed before the results (null: the default <span class="tt">"&gt; "</span>). </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Status code of the interpreter session. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">EXIT_SUCCESS</span> on success, <span class="tt">EXIT_FAILURE</span> otherwise. </dd></dl>
 
 </div>
 </div>
@@ -480,7 +586,7 @@ Public Methods</h2></td></tr>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="../../d8/d51/namespace_g_c__namespace.html">GC_namespace</a></li><li class="navelem"><a href="../../dc/dd9/class_g_c__namespace_1_1_lua_interpreter.html">LuaInterpreter</a></li>
-    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

@@ -1,0 +1,87 @@
+/*
+ * GenericContainer documentation theme: small overrides on top of
+ * doxygen-awesome.css + doxygen-awesome-sidebar-only.css.
+ */
+
+html {
+  /* Palette taken from the logo: amber body, teal screen. */
+  --primary-color: #0e7c86;
+  --primary-dark-color: #095c64;
+  --primary-light-color: #4fb3bc;
+  --side-nav-fixed-width: 335px;
+  --top-height: 150px;
+  --content-maxwidth: 1100px;
+}
+
+html.dark-mode {
+  --primary-color: #4fb3bc;
+  --primary-dark-color: #7fcdd4;
+  --primary-light-color: #0e7c86;
+}
+
+/* ---- Title area (inside the fixed sidebar) ---------------------------- */
+#projectlogo img {
+  width: 64px;
+  height: auto;
+  border-radius: 10px;
+}
+
+#projectname {
+  font-size: 1.45rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+#projectnumber {
+  font-size: 0.85rem;
+  font-weight: 500;
+  opacity: 0.65;
+}
+
+#projectbrief {
+  font-size: 0.85rem;
+  line-height: 1.3;
+  white-space: normal;
+  opacity: 0.8;
+}
+
+/* ---- Home page --------------------------------------------------------- */
+.gc-hero-img {
+  float: right;
+  width: 260px;
+  max-width: 40%;
+  height: auto;
+  margin: 0 0 1rem 1.5rem;
+  border-radius: var(--border-radius-large);
+  box-shadow: var(--box-shadow);
+}
+
+@media screen and (max-width: 767px) {
+  .gc-hero-img { float: none; display: block; margin: 0 auto 1rem auto; max-width: 70%; }
+}
+
+.gc-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 1.5rem 0;
+}
+
+.gc-card {
+  border: 1px solid var(--separator-color);
+  border-radius: var(--border-radius-medium);
+  padding: 0.8rem 1rem;
+  background: var(--side-nav-background);
+}
+
+.gc-card strong, .gc-card b {
+  display: block;
+  margin-bottom: 0.3rem;
+  color: var(--primary-color);
+}
+
+/* Tables in the manual: keep them readable on narrow screens. */
+div.contents table.markdownTable {
+  display: block;
+  overflow-x: auto;
+}

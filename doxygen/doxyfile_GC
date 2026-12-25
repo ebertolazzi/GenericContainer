@@ -1,68 +1,115 @@
+#
+# Doxygen configuration for GenericContainer.
+#
+# Usage (from this directory):
+#   make html      -> generates ./docs/html
+#   make install   -> copies ./docs/html into ../docs (the published site)
+#
+# All defaults come from the full template in `Doxyfile`; only the values
+# that differ from it are set here.
+#
 @INCLUDE = Doxyfile
 
-# Imposta il nome del progetto
+# --------------------------------------------------------------------------
+# Project identity
+# --------------------------------------------------------------------------
 PROJECT_NAME           = "GenericContainer"
-
-# Imposta la descrizione del progetto
-PROJECT_BRIEF          = "GenericContainer a tool for C++ programming"
-
-PROJECT_LOGO           = GC.png
-LOGO_WIDTH             = 100
-LOGO_HEIGHT            = 100
-# Imposta la directory in cui sono contenuti i file sorgente
-INPUT                  = chap ../src ../include/GenericContainer
-
-#../src
-USE_MDFILE_AS_MAINPAGE = main.md
-
-FILE_PATTERNS          = *.dox \
-                         *.c \
-                         *.cc \
-                         *.cpp \
-                         *.c++ \
-                         *.h \
-                         *.hh \
-                         *.hxx \
-                         *.hpp \
-                         *.md
-
-EXCLUDE                = ../include/GenericContainer.hh
-
-EXTRACT_ALL            = YES
-RECURSIVE              = YES
-
-USE_MATHJAX            = YES
-MATHJAX_EXTENSIONS     = TeX/AMSmath TeX/AMSsymbols
-
-# Imposta la directory di output per la documentazione generata
+PROJECT_NUMBER         = "2.0"
+PROJECT_BRIEF          = "Heterogeneous, recursive data container for C++"
+PROJECT_LOGO           = GC-new.jpeg
+PROJECT_ICON           = GC-new.jpeg
 OUTPUT_DIRECTORY       = ./docs
+CREATE_SUBDIRS         = YES
 
+# --------------------------------------------------------------------------
+# Input: the manual chapters and the public headers only.
+# The implementation files in ../src and ../interfaces are deliberately left
+# out: they would expose internal helpers and duplicate the API pages.
+# --------------------------------------------------------------------------
+INPUT                  = chap \
+                         ../include/GenericContainer
+FILE_PATTERNS          = *.dox \
+                         *.h \
+                         *.hh
+RECURSIVE              = YES
+# The root header only forwards to GenericContainer/GenericContainer.hh.
+EXCLUDE                = ../include/GenericContainer.hh \
+                         ../include/GenericContainer/GenericContainerLibs.hh \
+                         ../include/GenericContainer/GenericContainerConfig.hh
+EXAMPLE_PATH           = ../examples \
+                         chap/output \
+                         ../interfaces/lua/tests \
+                         ..
+EXAMPLE_PATTERNS       = *
+IMAGE_PATH             = .
+
+# --------------------------------------------------------------------------
+# Extraction and warnings
+# --------------------------------------------------------------------------
+EXTRACT_ALL            = YES
+EXTRACT_STATIC         = YES
+BUILTIN_STL_SUPPORT    = YES
+JAVADOC_AUTOBRIEF      = YES
+QT_AUTOBRIEF           = YES
+SORT_MEMBER_DOCS       = NO
+GROUP_NESTED_COMPOUNDS = YES
+INLINE_SIMPLE_STRUCTS  = YES
+TYPEDEF_HIDES_STRUCT   = YES
+WARN_NO_PARAMDOC       = YES
+WARN_IF_INCOMPLETE_DOC = YES
 PREDEFINED             = DOXYGEN_SHOULD_SKIP_THIS
-SEARCHENGINE           = YES
+ENABLE_PREPROCESSING   = YES
+MACRO_EXPANSION        = YES
+EXPAND_ONLY_PREDEF     = NO
 
-#
-# PER AWESOME
-#
-GENERATE_TREEVIEW      = YES # optional. Also works without treeview
+# --------------------------------------------------------------------------
+# Formulas
+# --------------------------------------------------------------------------
+USE_MATHJAX            = YES
+MATHJAX_VERSION        = MathJax_3
+MATHJAX_EXTENSIONS     = ams
+
+# --------------------------------------------------------------------------
+# HTML output, styled with doxygen-awesome-css (sidebar-only variant).
+# See https://jothepro.github.io/doxygen-awesome-css/ for the requirements:
+# tree view on, index enabled, full sidebar off, light base colour style.
+# --------------------------------------------------------------------------
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+GENERATE_TREEVIEW      = YES
 DISABLE_INDEX          = NO
 FULL_SIDEBAR           = NO
-HTML_EXTRA_STYLESHEET  = doxygen-awesome-css-main/doxygen-awesome.css \
-                         doxygen-awesome-css-main/doxygen-awesome-sidebar-only-darkmode-toggle.css \
-                         custom.css
-
-#                         workaround.css
-
-#HTML_EXTRA_STYLESHEET  = doxygen-awesome-css-main/doxygen-custom/custom.css
-#                         doxygen-awesome-css-main/doxygen-custom/custom-alternative.css
-
-HTML_COLORSTYLE       = LIGHT
-
-HTML_EXTRA_FILES      = doxygen-awesome/doxygen-awesome-darkmode-toggle.js \
-                        doxygen-awesome/doxygen-awesome-interactive-toc.js \
-                        doxygen-awesome/doxygen-awesome-tabs.js \
-                        doxygen-awesome/doxygen-awesome-paragraph-link.js
-
-
-CREATE_SUBDIRS         = YES
-LAYOUT_FILE            = DoxygenLayout.xml
+TREEVIEW_WIDTH         = 335
+HTML_COLORSTYLE        = LIGHT
+HTML_DYNAMIC_SECTIONS  = YES
+HTML_CODE_FOLDING      = NO
+HTML_COPY_CLIPBOARD    = NO
+SEARCHENGINE           = YES
+SERVER_BASED_SEARCH    = NO
 HTML_HEADER            = header.html
+LAYOUT_FILE            = DoxygenLayout.xml
+HTML_EXTRA_STYLESHEET  = doxygen-awesome/doxygen-awesome.css \
+                         doxygen-awesome/doxygen-awesome-sidebar-only.css \
+                         doxygen-awesome/doxygen-awesome-sidebar-only-darkmode-toggle.css \
+                         custom.css
+HTML_EXTRA_FILES       = doxygen-awesome/doxygen-awesome-darkmode-toggle.js \
+                         doxygen-awesome/doxygen-awesome-fragment-copy-button.js \
+                         doxygen-awesome/doxygen-awesome-interactive-toc.js \
+                         doxygen-awesome/doxygen-awesome-paragraph-link.js \
+                         doxygen-awesome/doxygen-awesome-tabs.js
+
+# --------------------------------------------------------------------------
+# Source pages and graphs
+# --------------------------------------------------------------------------
+SOURCE_BROWSER         = YES
+VERBATIM_HEADERS       = YES
+STRIP_CODE_COMMENTS    = NO
+HAVE_DOT               = YES
+DOT_IMAGE_FORMAT       = svg
+INTERACTIVE_SVG        = NO
+CLASS_GRAPH            = YES
+COLLABORATION_GRAPH    = NO
+INCLUDE_GRAPH          = YES
+INCLUDED_BY_GRAPH      = NO
+CALL_GRAPH             = NO
+CALLER_GRAPH           = NO

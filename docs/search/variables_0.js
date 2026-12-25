@@ -1,6 +1,4 @@
 var searchData=
 [
-  ['imag_0',['imag',['../d6/d33/structc__complex__type.html#a60cc2b4f15b1b518c75d65c1fc90cd6a',1,'c_complex_type']]],
-  ['int32_5ft_1',['int32_t',['../de/d60/_generic_container__ffi_8cc.html#afd12020da5a235dfcf0c3c748fb5baed',1,'GenericContainer_ffi.cc']]],
-  ['is_5fbox_5fv_2',['is_box_v',['../dc/d10/namespace_g_c__namespace_1_1_g_c__details.html#a90a1851773d0d698e9cff1ad08d40400',1,'GC_namespace::GC_details']]]
+  ['elements_0',['elements',['../d8/d51/namespace_g_c__namespace.html#a090b92581de438d2e14bedc190f0b0f9',1,'GC_namespace::deque::elements'],['../d8/d51/namespace_g_c__namespace.html#ac69fe575e214b796b8d9457b0c22469a',1,'GC_namespace::map::elements'],['../d3/d3d/class_g_c__namespace_1_1vector.html#a2396209900e8f592db1f0b2467f7d899',1,'GC_namespace::vector::elements']]]
 ];

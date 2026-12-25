@@ -1,147 +1,105 @@
-<!-- Modern HTML header for Doxygen 1.12.0 -->
+<!-- HTML header for doxygen 1.18, adapted for doxygen-awesome-css (sidebar-only) -->
 <!DOCTYPE html>
 <html lang="en-US">
 <head>
-  <meta charset="UTF-8"/>
-  <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
-  <meta name="generator" content="Doxygen 1.17.0"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <!-- Title -->
-  <title>GenericContainer: GenericContainer</title>
-  <!-- Favicon -->
-  <!-- Core CSS -->
-  <link href="tabs.css" rel="stylesheet" type="text/css"/>
-  <link href="doxygen.css" rel="stylesheet" type="text/css"/>
-  <link href="custom.css" rel="stylesheet" type="text/css"/>
-  <!-- Core JS -->
-  <script src="jquery.js"></script>
-  <script src="dynsections.js"></script>
-  <script src="clipboard.js"></script>
-  <link href="navtree.css" rel="stylesheet" type="text/css"/>
+<meta charset="UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>GenericContainer: GenericContainer</title>
+<link rel="icon" href="GC-new.jpeg" type="image/jpeg"/>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
 <script type="text/javascript" src="navtree.js"></script>
 <script type="text/javascript" src="cookie.js"></script>
-  <link href="search/search.css" rel="stylesheet" type="text/css"/>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
-  <script type="text/x-mathjax-config">
-MathJax.Hub.Config({
-  extensions: ["tex2jax.js", "TeX/AMSmath.js", "TeX/AMSsymbols.js"],
-  jax: ["input/TeX","output/HTML-CSS"],
-});
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/ams']
+  },
+  tex: {
+    macros: {},
+    packages: ['base','configmacros','ams']
+  }
+};
 </script>
-<script type="text/javascript" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@2/MathJax.js"></script>
-  <!-- Doxygen Awesome scripts -->
-  <script src="doxygen-awesome-darkmode-toggle.js"></script>
-  <script src="doxygen-awesome-interactive-toc.js"></script>
-  <script src="doxygen-awesome-tabs.js"></script>
-  <script src="doxygen-awesome-paragraph-link.js"></script>
-  <script>
-    DoxygenAwesomeDarkModeToggle.init();
-    DoxygenAwesomeInteractiveToc.init();
-    DoxygenAwesomeTabs.init();
-    DoxygenAwesomeParagraphLink.init();
-  </script>
-  <style>
-    /* --- Modern header styling --- */
-    #titlearea {
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
-      padding: 0.8rem 1rem;
-      background: var(--page-background);
-      border-bottom: 1px solid var(--separator-color);
-      gap: 1rem;
-    }
-    #projectlogo img {
-      max-height: 100px;
-      width: auto;
-    }
-    #projectinfo {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem; /* Aggiunge spazio tra gli elementi figli */
-    }
-    #projectname {
-      font-size: 2rem;
-      font-weight: bold;
-    }
-    #projectnumber {
-      font-size: 0.9rem;
-      margin-left: 0.4rem;
-      opacity: 0.7;
-    }
-    #projectbrief {
-      font-size: 1.2rem;
-      opacity: 0.8;
-    }
-    #searchbox {
-      margin-left: auto;
-      max-width: 260px;
-    }
-  </style>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<link href="custom.css" rel="stylesheet" type="text/css"/>
+<!-- doxygen-awesome extensions -->
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-interactive-toc.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript" src="doxygen-awesome-tabs.js"></script>
+<script type="text/javascript">
+  DoxygenAwesomeDarkModeToggle.init()
+  DoxygenAwesomeFragmentCopyButton.init()
+  DoxygenAwesomeInteractiveToc.init()
+  DoxygenAwesomeParagraphLink.init()
+  DoxygenAwesomeTabs.init()
+</script>
 </head>
 <body>
-<div id="top"><!-- do not remove -->
-  <header id="titlearea">
-    <!-- Logo -->
-    <div id="projectlogo">
-      <img alt="Logo" src="GC.png" />
-    </div>
-    <!-- Project info -->
-    <div id="projectinfo">
-      <div id="projectname">
-        GenericContainer
-      </div>
-      <div id="projectbrief">GenericContainer a tool for C++ programming</div>
-    </div>
-    <!-- Search -->
-    <!-- <div id="searchbox">        <div id="MSearchBox" class="MSearchBoxInactive">
-        <span class="left">
-          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
-          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
-               onfocus="searchBox.OnSearchFieldFocus(true)" 
-               onblur="searchBox.OnSearchFieldFocus(false)" 
-               onkeyup="searchBox.OnSearchFieldChange(event)"/>
-          </span><span class="right">
-            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
-          </span>
-        </div>
-</div> -->
-  </header>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><a href="index.html"><img alt="Logo" src="GC-new.jpeg"/></a></td>
+  <td id="projectalign">
+   <div id="projectname">GenericContainer<span id="projectnumber">&#160;2.0</span>
+   </div>
+   <div id="projectbrief">Heterogeneous, recursive data container for C++</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
 </div>
-<!-- Generated by Doxygen 1.17.0 -->
+<!-- end header part -->
+<!-- Generated by Doxygen 1.18.0 -->
 <script type="text/javascript">
 let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
-<script type="text/javascript">
-document.addEventListener('DOMContentLoaded', codefold.init);
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-document.addEventListener('DOMContentLoaded', () => {
-  initMenu('',true);
-  init_search();
-});
-</script>
 <div id="main-nav-mobile">
 <div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
 <label class="main-menu-btn" for="main-menu-state">
 <span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
-<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+<span id="searchBoxPos1"></span>
 </div>
 </div><!-- main-nav-mobile -->
 <div id="main-nav">
   <ul class="sm sm-dox" id="main-menu">
-    <li id="searchBoxPos2" style="float:right">
+    <li id="searchBoxPos2">
         <div id="MSearchBox" class="MSearchBoxInactive">
         <span class="left">
-          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
-          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
-               onfocus="searchBox.OnSearchFieldFocus(true)" 
-               onblur="searchBox.OnSearchFieldFocus(false)" 
-               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"/>
           </span><span class="right">
             <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
           </span>
@@ -156,8 +114,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
@@ -166,10 +123,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('index.html',''
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -187,44 +141,28 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('index.html',''
 </div>
 
 <div><div class="header">
-  <div class="headertitle"><div class="title"><a class="el" href="d0/d69/class_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a> </div></div>
+  <div class="headertitle"><div class="title">GenericContainer </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p>Type-safe generic container for heterogeneous data in C++  </p>
-<dl class="section author"><dt>Author</dt><dd>Enrico Bertolazzi <br  />
- Dipartimento di Ingegneria Industriale <br  />
- Università degli Studi di Trento <br  />
- <b>Contact:</b> <a href="https://e.bertolazzi.dii.unitn.it">Personal Homepage</a> <br  />
- <b>Repositoy:</b> <a href="https://github.com/ebertolazzi/GenericContainer">Github repository</a></dd></dl>
-<dl class="section copyright"><dt>Copyright</dt><dd>Copyright © 2025 Enrico Bertolazzi. All rights reserved. <br  />
- Distributed under the <b></b>[2-Clause BSD License](<a href="https://opensource.org/license/bsd-2-clause">https://opensource.org/license/bsd-2-clause</a>) <pre class="fragment"># LICENSE
-
-BSD 2-Clause License
-
-Copyright (c) 2016, Enrico Bertolazzi
-All rights reserved.
-
-Redistribution and use in source and binary forms, with or without
-modification, are permitted provided that the following conditions are met:
-
-1. Redistributions of source code must retain the above copyright notice, this
-   list of conditions and the following disclaimer.
-
-2. Redistributions in binary form must reproduce the above copyright notice,
-   this list of conditions and the following disclaimer in the documentation
-   and/or other materials provided with the distribution.
-
-THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
-AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
-IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
-DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
-FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
-DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
-SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
-CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
-OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
-OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-</pre> </dd></dl>
+<div class="textblock"><p> 
+<img class="gc-hero-img" src="GC-new.jpeg" alt="GenericContainer logo"/>
+</p>
+<p><span class="tt">GenericContainer</span> is a C++20 class that stores heterogeneous and possibly recursive data: scalars, vectors, matrices, and nested vectors and maps of other containers. It is meant for passing structured data between C++ code, configuration files (JSON, YAML, TOML) and scripting languages (Lua, MATLAB, Ruby, plain C).</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &quot;<a class="code" href="d8/d68/_generic_container_8hh.html">GenericContainer.hh</a>&quot;</span></div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="d8/d51/namespace_g_c__namespace.html">GC</a>;</div>
+<div class="line"> </div>
+<div class="line">GenericContainer gc;</div>
+<div class="line">gc[<span class="stringliteral">&quot;name&quot;</span>]   = <span class="stringliteral">&quot;solver&quot;</span>;</div>
+<div class="line">gc[<span class="stringliteral">&quot;tol&quot;</span>]    = 1e-8;</div>
+<div class="line">gc[<span class="stringliteral">&quot;iters&quot;</span>]  = 100;</div>
+<div class="line">gc[<span class="stringliteral">&quot;weights&quot;</span>].set_vec_real( { 1.0, 0.5, 0.25 } );</div>
+<div class="line">gc.print( std::cout );</div>
+<div class="ttc" id="a_generic_container_8hh_html"><div class="ttname"><a href="d8/d68/_generic_container_8hh.html">GenericContainer.hh</a></div></div>
+<div class="ttc" id="anamespace_g_c__namespace_html"><div class="ttname"><a href="d8/d51/namespace_g_c__namespace.html">GC_namespace</a></div><div class="ttdoc">Namespace for the Generic Container.</div><div class="ttdef"><b>Definition</b> <a href="d8/d68/_generic_container_8hh_source.html#l00064">GenericContainer.hh:65</a></div></div>
+</div><!-- fragment --><div style="clear: both"></div><div class="gc-cards"> <div class="gc-card"><b><a class="el" href="d4/d8e/_introduction.html" title="Introduction">Introduction</a></b> Supported types, design and a first example.</div> <div class="gc-card"><b><a class="el" href="df/d70/_install.html" title="Installation guide">Installation</a></b> Build with CMake, options, and use from your own project.</div> <div class="gc-card"><b><a class="el" href="dc/dbb/_usage.html" title="Examples">Examples</a></b> Eighteen complete programs with their real output.</div> <div class="gc-card"><b><a class="el" href="dc/d2e/_quick.html" title="Quick Reference">Quick reference</a></b> The most used member functions at a glance.</div> <div class="gc-card"><b><a class="el" href="d9/d35/class_g_c__namespace_1_1_generic_container.html" title="GC_namespace::GenericContainer">Class reference</a></b> Every member of GenericContainer.</div> <div class="gc-card"><b>Bridges</b> <a class="el" href="d3/d90/_lua.html" title="Lua Support">Lua</a>, <a class="el" href="d0/d01/_matlab.html" title="Matlab Support">MATLAB</a>, JSON, YAML and TOML (see Topics).</div> </div><dl class="section author"><dt>Author</dt><dd>Enrico Bertolazzi <br  />
+ Dipartimento di Ingegneria Industriale, Università degli Studi di Trento <br  />
+ <a href="https://e.bertolazzi.dii.unitn.it">Personal homepage</a> · <a href="https://github.com/ebertolazzi/GenericContainer">GitHub repository</a></dd></dl>
+<dl class="section copyright"><dt>Copyright</dt><dd>Copyright © 2013–2026 Enrico Bertolazzi. Distributed under the <a href="https://opensource.org/license/bsd-2-clause">BSD 2-Clause License</a>; see the <span class="tt">LICENSE.md</span> file in the repository. </dd></dl>
 </div></div><!-- PageDoc -->
 <a href="doxygen_crawl.html"></a>
 </div><!-- contents -->
@@ -233,7 +171,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

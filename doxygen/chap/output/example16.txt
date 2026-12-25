@@ -1,0 +1,11 @@
+***********************
+      example N.16     
+***********************
+
+READ JSON
+WRITE YAML
+READ YAML
+WRITE YAML
+READ YAML
+
+All done Folks!

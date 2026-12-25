@@ -1,17 +1,18 @@
 var searchData=
 [
-  ['i_20o_0',['I O',['../dc/dbb/_usage.html#autotoc_md24',1,'Example 7: File I/O'],['../dc/d2e/_quick.html#autotoc_md62',1,'I/O']]],
-  ['in_20the_20genericcontainer_1',['Setting Data in the &lt;span class=&quot;tt&quot;&gt;GenericContainer&lt;/span&gt;',['../db/de3/group___g_c.html#autotoc_md65',1,'']]],
-  ['initialization_20of_20a_20genericcontainer_2',['Initialization of a &lt;span class=&quot;tt&quot;&gt;GenericContainer&lt;/span&gt;',['../db/de3/group___g_c.html#autotoc_md64',1,'']]],
-  ['initialize_20genericcontainer_3',['Initialize GenericContainer',['../dc/d2e/_quick.html#autotoc_md44',1,'']]],
-  ['input_20stream_4',['Input Stream',['../d7/d2f/group___j_s_o_n.html#autotoc_md84',1,'Loading JSON from an Input Stream'],['../d2/ddf/group___t_o_m_l.html#autotoc_md102',1,'Loading TOML from an Input Stream'],['../d8/d2e/group___y_a_m_l.html#autotoc_md110',1,'Loading YAML from an Input Stream']]],
-  ['installation_5',['Verify the Installation',['../df/d70/_install.html#autotoc_md10',1,'']]],
-  ['installation_20guide_6',['Installation guide',['../df/d70/_install.html',1,'']]],
-  ['integer_7',['Integer',['../db/de3/group___g_c.html#autotoc_md71',1,'Retrieve an Integer'],['../db/de3/group___g_c.html#autotoc_md66',1,'Set an Integer']]],
-  ['integers_8',['Integers',['../db/de3/group___g_c.html#autotoc_md74',1,'Retrieve Elements from a Vector of Integers'],['../db/de3/group___g_c.html#autotoc_md69',1,'Set a Vector of Integers']]],
-  ['integrate_20into_20your_20project_9',['Integrate into Your Project',['../df/d70/_install.html#autotoc_md9',1,'']]],
-  ['interface_10',['Example 6: C interface',['../dc/dbb/_usage.html#autotoc_md22',1,'']]],
-  ['into_20a_20genericcontainer_11',['into a GenericContainer',['../d7/d2f/group___j_s_o_n.html#autotoc_md82',1,'Loading JSON Data into a GenericContainer'],['../d2/ddf/group___t_o_m_l.html#autotoc_md100',1,'Loading TOML Data into a GenericContainer'],['../d8/d2e/group___y_a_m_l.html#autotoc_md108',1,'Loading YAML Data into a GenericContainer']]],
-  ['into_20your_20project_12',['Integrate into Your Project',['../df/d70/_install.html#autotoc_md9',1,'']]],
-  ['introduction_13',['Introduction',['../d4/d8e/_introduction.html',1,'']]]
+  ['in_20the_20genericcontainer_0',['Setting Data in the &lt;span class=&quot;tt&quot;&gt;GenericContainer&lt;/span&gt;',['../db/de3/group___g_c.html#autotoc_md21',1,'']]],
+  ['initialization_20of_20a_20genericcontainer_1',['Initialization of a &lt;span class=&quot;tt&quot;&gt;GenericContainer&lt;/span&gt;',['../db/de3/group___g_c.html#autotoc_md20',1,'']]],
+  ['initialize_20genericcontainer_2',['Initialize GenericContainer',['../dc/d2e/_quick.html#autotoc_md0',1,'']]],
+  ['input_20stream_3',['Input Stream',['../d7/d2f/group___j_s_o_n.html#autotoc_md40',1,'Loading JSON from an Input Stream'],['../d2/ddf/group___t_o_m_l.html#autotoc_md58',1,'Loading TOML from an Input Stream'],['../d8/d2e/group___y_a_m_l.html#autotoc_md66',1,'Loading YAML from an Input Stream']]],
+  ['inside_20containers_4',['Example 5: Typed vectors inside containers',['../dc/dbb/_usage.html#usage_ex05',1,'']]],
+  ['installation_20guide_5',['Installation guide',['../df/d70/_install.html',1,'']]],
+  ['installed_20files_6',['Installed files',['../df/d70/_install.html#install_layout',1,'']]],
+  ['installed_20package_7',['With an installed package',['../df/d70/_install.html#install_findpackage',1,'']]],
+  ['integer_8',['Integer',['../db/de3/group___g_c.html#autotoc_md27',1,'Retrieve an Integer'],['../db/de3/group___g_c.html#autotoc_md22',1,'Set an Integer']]],
+  ['integers_9',['Integers',['../db/de3/group___g_c.html#autotoc_md30',1,'Retrieve Elements from a Vector of Integers'],['../db/de3/group___g_c.html#autotoc_md25',1,'Set a Vector of Integers']]],
+  ['interface_10',['Example 6: C interface',['../dc/dbb/_usage.html#usage_ex06',1,'']]],
+  ['interpreter_11',['The embedded interpreter',['../d3/d90/_lua.html#lua_interp',1,'']]],
+  ['into_20a_20genericcontainer_12',['into a GenericContainer',['../d7/d2f/group___j_s_o_n.html#autotoc_md38',1,'Loading JSON Data into a GenericContainer'],['../d2/ddf/group___t_o_m_l.html#autotoc_md56',1,'Loading TOML Data into a GenericContainer'],['../d8/d2e/group___y_a_m_l.html#autotoc_md64',1,'Loading YAML Data into a GenericContainer']]],
+  ['introduction_13',['Introduction',['../d4/d8e/_introduction.html',1,'']]],
+  ['is_14',['What GenericContainer is',['../d4/d8e/_introduction.html#intro_what',1,'']]]
 ];

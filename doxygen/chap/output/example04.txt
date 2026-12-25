@@ -1,0 +1,21 @@
+***********************
+      example N.4      
+***********************
+
+STEP1 gc: GenericContainer: No data stored
+STEP2 gc: Map
+STEP3 gc: Map
+STEP4 gc:
+Map
+a: 1
+b: 1.2
+c: true
+d: "pippo"
+e: 1
+f: 1.2
+g: true
+pointer: 0x16ddb9c70
+vec_real:
+    [ 1 2 3 4 ]
+ bad data type, expect: vector_type but data stored is of type: map_type
+ALL DONE!

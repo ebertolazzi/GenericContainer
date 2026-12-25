@@ -1,147 +1,105 @@
-<!-- Modern HTML header for Doxygen 1.12.0 -->
+<!-- HTML header for doxygen 1.18, adapted for doxygen-awesome-css (sidebar-only) -->
 <!DOCTYPE html>
 <html lang="en-US">
 <head>
-  <meta charset="UTF-8"/>
-  <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
-  <meta name="generator" content="Doxygen 1.17.0"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <!-- Title -->
-  <title>GenericContainer: GenericContainer Lua Interface</title>
-  <!-- Favicon -->
-  <!-- Core CSS -->
-  <link href="../../tabs.css" rel="stylesheet" type="text/css"/>
-  <link href="../../doxygen.css" rel="stylesheet" type="text/css"/>
-  <link href="../../custom.css" rel="stylesheet" type="text/css"/>
-  <!-- Core JS -->
-  <script src="../../jquery.js"></script>
-  <script src="../../dynsections.js"></script>
-  <script src="../../clipboard.js"></script>
-  <link href="../../navtree.css" rel="stylesheet" type="text/css"/>
+<meta charset="UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>GenericContainer: GenericContainer Lua Interface</title>
+<link rel="icon" href="../../GC-new.jpeg" type="image/jpeg"/>
+<link href="../../tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../dynsections.js"></script>
+<link href="../../navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="../../navtreedata.js"></script>
 <script type="text/javascript" src="../../navtree.js"></script>
 <script type="text/javascript" src="../../cookie.js"></script>
-  <link href="../../search/search.css" rel="stylesheet" type="text/css"/>
+<link href="../../search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="../../search/searchdata.js"></script>
 <script type="text/javascript" src="../../search/search.js"></script>
-  <script type="text/x-mathjax-config">
-MathJax.Hub.Config({
-  extensions: ["tex2jax.js", "TeX/AMSmath.js", "TeX/AMSsymbols.js"],
-  jax: ["input/TeX","output/HTML-CSS"],
-});
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/ams']
+  },
+  tex: {
+    macros: {},
+    packages: ['base','configmacros','ams']
+  }
+};
 </script>
-<script type="text/javascript" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@2/MathJax.js"></script>
-  <!-- Doxygen Awesome scripts -->
-  <script src="../../doxygen-awesome-darkmode-toggle.js"></script>
-  <script src="../../doxygen-awesome-interactive-toc.js"></script>
-  <script src="../../doxygen-awesome-tabs.js"></script>
-  <script src="../../doxygen-awesome-paragraph-link.js"></script>
-  <script>
-    DoxygenAwesomeDarkModeToggle.init();
-    DoxygenAwesomeInteractiveToc.init();
-    DoxygenAwesomeTabs.init();
-    DoxygenAwesomeParagraphLink.init();
-  </script>
-  <style>
-    /* --- Modern header styling --- */
-    #titlearea {
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
-      padding: 0.8rem 1rem;
-      background: var(--page-background);
-      border-bottom: 1px solid var(--separator-color);
-      gap: 1rem;
-    }
-    #projectlogo img {
-      max-height: 100px;
-      width: auto;
-    }
-    #projectinfo {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem; /* Aggiunge spazio tra gli elementi figli */
-    }
-    #projectname {
-      font-size: 2rem;
-      font-weight: bold;
-    }
-    #projectnumber {
-      font-size: 0.9rem;
-      margin-left: 0.4rem;
-      opacity: 0.7;
-    }
-    #projectbrief {
-      font-size: 1.2rem;
-      opacity: 0.8;
-    }
-    #searchbox {
-      margin-left: auto;
-      max-width: 260px;
-    }
-  </style>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<link href="../../doxygen.css" rel="stylesheet" type="text/css"/>
+<link href="../../doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="../../doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+<link href="../../doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<link href="../../custom.css" rel="stylesheet" type="text/css"/>
+<!-- doxygen-awesome extensions -->
+<script type="text/javascript" src="../../doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="../../doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="../../doxygen-awesome-interactive-toc.js"></script>
+<script type="text/javascript" src="../../doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript" src="../../doxygen-awesome-tabs.js"></script>
+<script type="text/javascript">
+  DoxygenAwesomeDarkModeToggle.init()
+  DoxygenAwesomeFragmentCopyButton.init()
+  DoxygenAwesomeInteractiveToc.init()
+  DoxygenAwesomeParagraphLink.init()
+  DoxygenAwesomeTabs.init()
+</script>
 </head>
 <body>
-<div id="top"><!-- do not remove -->
-  <header id="titlearea">
-    <!-- Logo -->
-    <div id="projectlogo">
-      <img alt="Logo" src="../../GC.png" />
-    </div>
-    <!-- Project info -->
-    <div id="projectinfo">
-      <div id="projectname">
-        GenericContainer
-      </div>
-      <div id="projectbrief">GenericContainer a tool for C++ programming</div>
-    </div>
-    <!-- Search -->
-    <!-- <div id="searchbox">        <div id="MSearchBox" class="MSearchBoxInactive">
-        <span class="left">
-          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
-          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
-               onfocus="searchBox.OnSearchFieldFocus(true)" 
-               onblur="searchBox.OnSearchFieldFocus(false)" 
-               onkeyup="searchBox.OnSearchFieldChange(event)"/>
-          </span><span class="right">
-            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
-          </span>
-        </div>
-</div> -->
-  </header>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><a href="../../index.html"><img alt="Logo" src="../../GC-new.jpeg"/></a></td>
+  <td id="projectalign">
+   <div id="projectname">GenericContainer<span id="projectnumber">&#160;2.0</span>
+   </div>
+   <div id="projectbrief">Heterogeneous, recursive data container for C++</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
 </div>
-<!-- Generated by Doxygen 1.17.0 -->
+<!-- end header part -->
+<!-- Generated by Doxygen 1.18.0 -->
 <script type="text/javascript">
 let searchBox = new SearchBox("searchBox", "../../search/",'.html');
 </script>
-<script type="text/javascript">
-document.addEventListener('DOMContentLoaded', codefold.init);
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "../../",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="../../menudata.js"></script>
 <script type="text/javascript" src="../../menu.js"></script>
-<script type="text/javascript">
-document.addEventListener('DOMContentLoaded', () => {
-  initMenu('../../',true);
-  init_search();
-});
-</script>
 <div id="main-nav-mobile">
 <div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
 <label class="main-menu-btn" for="main-menu-state">
 <span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
-<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+<span id="searchBoxPos1"></span>
 </div>
 </div><!-- main-nav-mobile -->
 <div id="main-nav">
   <ul class="sm sm-dox" id="main-menu">
-    <li id="searchBoxPos2" style="float:right">
+    <li id="searchBoxPos2">
         <div id="MSearchBox" class="MSearchBoxInactive">
         <span class="left">
-          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
-          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
-               onfocus="searchBox.OnSearchFieldFocus(true)" 
-               onblur="searchBox.OnSearchFieldFocus(false)" 
-               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"/>
           </span><span class="right">
             <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
           </span>
@@ -156,8 +114,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
@@ -166,10 +123,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('d0/d27/group__
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -201,49 +155,48 @@ Classes</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:ga4d12752607c583a39860c5d23caf68e4" id="r_ga4d12752607c583a39860c5d23caf68e4"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga4d12752607c583a39860c5d23caf68e4">GC_namespace::Lua_global_to_GC</a> (void *void_L, char const *global_var, <a class="el" href="../../d0/d69/class_generic_container.html">GenericContainer</a> &amp;gc)</td></tr>
+<tr class="memitem:ga4d12752607c583a39860c5d23caf68e4" id="r_ga4d12752607c583a39860c5d23caf68e4"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga4d12752607c583a39860c5d23caf68e4">GC_namespace::Lua_global_to_GC</a> (void *void_L, char const *global_var, <a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html">GenericContainer</a> &amp;gc)</td></tr>
 <tr class="memdesc:ga4d12752607c583a39860c5d23caf68e4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert a Lua global variable to a <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span>.  <br /></td></tr>
-<tr class="memitem:gace50bbb9d1173c77e0c40a1c5e3fb5db" id="r_gace50bbb9d1173c77e0c40a1c5e3fb5db"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#gace50bbb9d1173c77e0c40a1c5e3fb5db">GC_namespace::Lua_GC_to_global</a> (void *void_L, <a class="el" href="../../d0/d69/class_generic_container.html">GenericContainer</a> const &amp;gc, char const *global_var)</td></tr>
+<tr class="memitem:gace50bbb9d1173c77e0c40a1c5e3fb5db" id="r_gace50bbb9d1173c77e0c40a1c5e3fb5db"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#gace50bbb9d1173c77e0c40a1c5e3fb5db">GC_namespace::Lua_GC_to_global</a> (void *void_L, <a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html">GenericContainer</a> const &amp;gc, char const *global_var)</td></tr>
 <tr class="memdesc:gace50bbb9d1173c77e0c40a1c5e3fb5db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert a <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> to a Lua global variable.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>This module provides integration between the <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> and Lua. </p>
-<p>The <span class="tt"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html">GC_namespace</a></span> offers functionality to convert Lua global variables to and from a <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> object, as well as execute Lua scripts using the <span class="tt"><a class="el" href="../../dc/dd9/class_g_c__namespace_1_1_lua_interpreter.html" title="A class implementing a simple Lua interpreter.">LuaInterpreter</a></span> class.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md90"></a>
+<p>The <span class="tt"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html" title="Namespace for the Generic Container.">GC_namespace</a></span> offers functionality to convert Lua global variables to and from a <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> object, as well as execute Lua scripts using the <span class="tt"><a class="el" href="../../dc/dd9/class_g_c__namespace_1_1_lua_interpreter.html" title="A class implementing a simple Lua interpreter.">LuaInterpreter</a></span> class.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md46"></a>
 Overview</h2>
-<p>This tutorial explains how to use the Lua interface in the <span class="tt"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html">GC_namespace</a></span> for working with Lua global variables and <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> objects. It covers how to convert Lua global variables into a <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> object and how to set Lua global variables from a <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span>. Additionally, the tutorial introduces the <span class="tt"><a class="el" href="../../dc/dd9/class_g_c__namespace_1_1_lua_interpreter.html" title="A class implementing a simple Lua interpreter.">LuaInterpreter</a></span> class for executing Lua code from C++.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md91"></a>
+<p>This tutorial explains how to use the Lua interface in the <span class="tt"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html" title="Namespace for the Generic Container.">GC_namespace</a></span> for working with Lua global variables and <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> objects. It covers how to convert Lua global variables into a <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> object and how to set Lua global variables from a <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span>. Additionally, the tutorial introduces the <span class="tt"><a class="el" href="../../dc/dd9/class_g_c__namespace_1_1_lua_interpreter.html" title="A class implementing a simple Lua interpreter.">LuaInterpreter</a></span> class for executing Lua code from C++.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md47"></a>
 Working with Lua Global Variables and GenericContainer</h2>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md92"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md48"></a>
 Converting Lua Global Variables to GenericContainer</h3>
 <p>The function <span class="tt"><a class="el" href="#ga4d12752607c583a39860c5d23caf68e4" title="Convert a Lua global variable to a GenericContainer.">Lua_global_to_GC</a></span> allows you to retrieve a Lua global variable and convert it into a <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> object. This is useful when you want to access Lua variables in C++ and perform operations using <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span>'s versatile structure.</p>
 <div class="fragment"><div class="line"><span class="keywordtype">void</span> <a class="code hl_function" href="#ga4d12752607c583a39860c5d23caf68e4">Lua_global_to_GC</a>(</div>
 <div class="line">    <span class="keywordtype">void</span> * void_L,</div>
 <div class="line">    string_view global_var,</div>
-<div class="line">    <a class="code hl_class" href="../../d0/d69/class_generic_container.html">GenericContainer</a> &amp; gc</div>
+<div class="line">    GenericContainer &amp; gc</div>
 <div class="line">);</div>
-<div class="ttc" id="aclass_generic_container_html"><div class="ttname"><a href="../../d0/d69/class_generic_container.html">GenericContainer</a></div><div class="ttdoc">The GenericContainer class provides a flexible container for storing heterogeneous data types.</div><div class="ttdef"><b>Definition</b> GenericContainer.hh:600</div></div>
 <div class="ttc" id="agroup___l_u_a_html_ga4d12752607c583a39860c5d23caf68e4"><div class="ttname"><a href="#ga4d12752607c583a39860c5d23caf68e4">GC_namespace::Lua_global_to_GC</a></div><div class="ttdeci">void Lua_global_to_GC(void *void_L, char const *global_var, GenericContainer &amp;gc)</div><div class="ttdoc">Convert a Lua global variable to a GenericContainer.</div></div>
 </div><!-- fragment --><p>Example: </p><div class="fragment"><div class="line"><a class="code hl_class" href="../../dc/dd9/class_g_c__namespace_1_1_lua_interpreter.html">GC_namespace::LuaInterpreter</a> lua;</div>
 <div class="line">lua.<a class="code hl_function" href="../../dc/dd9/class_g_c__namespace_1_1_lua_interpreter.html#acdc77aab9959d7a61c925873730a1163">do_file</a>(<span class="stringliteral">&quot;example.lua&quot;</span>); <span class="comment">// Load a Lua script</span></div>
 <div class="line"> </div>
-<div class="line"><a class="code hl_class" href="../../d0/d69/class_generic_container.html">GenericContainer</a> gc;</div>
+<div class="line">GenericContainer gc;</div>
 <div class="line">lua.<a class="code hl_function" href="../../dc/dd9/class_g_c__namespace_1_1_lua_interpreter.html#a4b9ef737cde0975ad5ee4dbdc613c19b">global_to_GC</a>(<span class="stringliteral">&quot;someGlobalVar&quot;</span>, gc); <span class="comment">// Convert Lua global variable to GC</span></div>
 <div class="line"> </div>
 <div class="line">std::cout &lt;&lt; <span class="stringliteral">&quot;Converted Lua global variable to GenericContainer: &quot;</span> &lt;&lt; gc &lt;&lt; std::endl;</div>
-<div class="ttc" id="aclass_g_c__namespace_1_1_lua_interpreter_html"><div class="ttname"><a href="../../dc/dd9/class_g_c__namespace_1_1_lua_interpreter.html">GC_namespace::LuaInterpreter</a></div><div class="ttdoc">A class implementing a simple Lua interpreter.</div><div class="ttdef"><b>Definition</b> GenericContainerInterface_lua.hh:71</div></div>
-<div class="ttc" id="aclass_g_c__namespace_1_1_lua_interpreter_html_a4b9ef737cde0975ad5ee4dbdc613c19b"><div class="ttname"><a href="../../dc/dd9/class_g_c__namespace_1_1_lua_interpreter.html#a4b9ef737cde0975ad5ee4dbdc613c19b">GC_namespace::LuaInterpreter::global_to_GC</a></div><div class="ttdeci">void global_to_GC(char const var[], GenericContainer &amp;gc)</div><div class="ttdoc">Convert a Lua global variable into a GenericContainer.</div><div class="ttdef"><b>Definition</b> GenericContainerInterface_lua.hh:132</div></div>
+<div class="ttc" id="aclass_g_c__namespace_1_1_lua_interpreter_html"><div class="ttname"><a href="../../dc/dd9/class_g_c__namespace_1_1_lua_interpreter.html">GC_namespace::LuaInterpreter</a></div><div class="ttdoc">A class implementing a simple Lua interpreter.</div><div class="ttdef"><b>Definition</b> <a href="../../db/dfe/_generic_container_interface__lua_8hh_source.html#l00108">GenericContainerInterface_lua.hh:109</a></div></div>
+<div class="ttc" id="aclass_g_c__namespace_1_1_lua_interpreter_html_a4b9ef737cde0975ad5ee4dbdc613c19b"><div class="ttname"><a href="../../dc/dd9/class_g_c__namespace_1_1_lua_interpreter.html#a4b9ef737cde0975ad5ee4dbdc613c19b">GC_namespace::LuaInterpreter::global_to_GC</a></div><div class="ttdeci">void global_to_GC(char const var[], GenericContainer &amp;gc)</div><div class="ttdoc">Convert a Lua global variable into a GenericContainer.</div><div class="ttdef"><b>Definition</b> <a href="../../db/dfe/_generic_container_interface__lua_8hh_source.html#l00185">GenericContainerInterface_lua.hh:185</a></div></div>
 <div class="ttc" id="aclass_g_c__namespace_1_1_lua_interpreter_html_acdc77aab9959d7a61c925873730a1163"><div class="ttname"><a href="../../dc/dd9/class_g_c__namespace_1_1_lua_interpreter.html#acdc77aab9959d7a61c925873730a1163">GC_namespace::LuaInterpreter::do_file</a></div><div class="ttdeci">void do_file(char const fname[])</div><div class="ttdoc">Load and execute a Lua script file.</div></div>
-</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md93"></a>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md49"></a>
 Converting GenericContainer to Lua Global Variables</h3>
 <p>The function <span class="tt"><a class="el" href="#gace50bbb9d1173c77e0c40a1c5e3fb5db" title="Convert a GenericContainer to a Lua global variable.">Lua_GC_to_global</a></span> is the reverse operation of <span class="tt"><a class="el" href="#ga4d12752607c583a39860c5d23caf68e4" title="Convert a Lua global variable to a GenericContainer.">Lua_global_to_GC</a></span>. It allows you to take a <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> object and store its data in a Lua global variable. This is helpful when you need to pass C++ data structures into Lua.</p>
 <div class="fragment"><div class="line"><span class="keywordtype">void</span> <a class="code hl_function" href="#gace50bbb9d1173c77e0c40a1c5e3fb5db">Lua_GC_to_global</a>(</div>
 <div class="line">    <span class="keywordtype">void</span> * void_L,</div>
-<div class="line">    <a class="code hl_class" href="../../d0/d69/class_generic_container.html">GenericContainer</a> <span class="keyword">const</span> &amp; gc,</div>
+<div class="line">    GenericContainer <span class="keyword">const</span> &amp; gc,</div>
 <div class="line">    string_view global_var</div>
 <div class="line">);</div>
 <div class="ttc" id="agroup___l_u_a_html_gace50bbb9d1173c77e0c40a1c5e3fb5db"><div class="ttname"><a href="#gace50bbb9d1173c77e0c40a1c5e3fb5db">GC_namespace::Lua_GC_to_global</a></div><div class="ttdeci">void Lua_GC_to_global(void *void_L, GenericContainer const &amp;gc, char const *global_var)</div><div class="ttdoc">Convert a GenericContainer to a Lua global variable.</div></div>
-</div><!-- fragment --><p>Example: </p><div class="fragment"><div class="line"><a class="code hl_class" href="../../d0/d69/class_generic_container.html">GenericContainer</a> gc;</div>
+</div><!-- fragment --><p>Example: </p><div class="fragment"><div class="line">GenericContainer gc;</div>
 <div class="line">gc[<span class="stringliteral">&quot;key1&quot;</span>] = 42;</div>
 <div class="line">gc[<span class="stringliteral">&quot;key2&quot;</span>] = <span class="stringliteral">&quot;hello&quot;</span>;</div>
 <div class="line"> </div>
@@ -252,53 +205,109 @@ Converting GenericContainer to Lua Global Variables</h3>
 <div class="line"> </div>
 <div class="line">lua.<a class="code hl_function" href="../../dc/dd9/class_g_c__namespace_1_1_lua_interpreter.html#aceb0cfbc2635061987f1e9059d94467c">execute</a>(<span class="stringliteral">&quot;print(luaGlobalVar.key1)&quot;</span>); <span class="comment">// Outputs 42</span></div>
 <div class="line">lua.<a class="code hl_function" href="../../dc/dd9/class_g_c__namespace_1_1_lua_interpreter.html#aceb0cfbc2635061987f1e9059d94467c">execute</a>(<span class="stringliteral">&quot;print(luaGlobalVar.key2)&quot;</span>); <span class="comment">// Outputs &quot;hello&quot;</span></div>
-<div class="ttc" id="aclass_g_c__namespace_1_1_lua_interpreter_html_a954f6908998c24db8a3597dd6e4c9973"><div class="ttname"><a href="../../dc/dd9/class_g_c__namespace_1_1_lua_interpreter.html#a954f6908998c24db8a3597dd6e4c9973">GC_namespace::LuaInterpreter::GC_to_global</a></div><div class="ttdeci">void GC_to_global(GenericContainer const &amp;gc, char const global_var[])</div><div class="ttdoc">Store a GenericContainer as a Lua global variable.</div><div class="ttdef"><b>Definition</b> GenericContainerInterface_lua.hh:119</div></div>
+<div class="ttc" id="aclass_g_c__namespace_1_1_lua_interpreter_html_a954f6908998c24db8a3597dd6e4c9973"><div class="ttname"><a href="../../dc/dd9/class_g_c__namespace_1_1_lua_interpreter.html#a954f6908998c24db8a3597dd6e4c9973">GC_namespace::LuaInterpreter::GC_to_global</a></div><div class="ttdeci">void GC_to_global(GenericContainer const &amp;gc, char const global_var[])</div><div class="ttdoc">Store a GenericContainer as a Lua global variable.</div><div class="ttdef"><b>Definition</b> <a href="../../db/dfe/_generic_container_interface__lua_8hh_source.html#l00172">GenericContainerInterface_lua.hh:172</a></div></div>
 <div class="ttc" id="aclass_g_c__namespace_1_1_lua_interpreter_html_aceb0cfbc2635061987f1e9059d94467c"><div class="ttname"><a href="../../dc/dd9/class_g_c__namespace_1_1_lua_interpreter.html#aceb0cfbc2635061987f1e9059d94467c">GC_namespace::LuaInterpreter::execute</a></div><div class="ttdeci">void execute(char const cmd[])</div><div class="ttdoc">Execute a Lua command string.</div></div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md94"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md50"></a>
 Using the LuaInterpreter Class</h2>
 <p>The <span class="tt"><a class="el" href="../../dc/dd9/class_g_c__namespace_1_1_lua_interpreter.html" title="A class implementing a simple Lua interpreter.">LuaInterpreter</a></span> class provides a simple interface for interacting with Lua scripts and commands from C++. It can execute Lua commands, call Lua functions, and work with Lua global variables and <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span>.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md95"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md51"></a>
 Basic Usage of LuaInterpreter</h3>
 <p>The <span class="tt"><a class="el" href="../../dc/dd9/class_g_c__namespace_1_1_lua_interpreter.html" title="A class implementing a simple Lua interpreter.">LuaInterpreter</a></span> class manages a Lua interpreter (<span class="tt">lua_State</span>) internally. You can create an instance of this class to load Lua scripts, execute Lua commands, and access Lua variables.</p>
 <p>Example of initializing the interpreter and running Lua commands:</p>
 <div class="fragment"><div class="line"><a class="code hl_class" href="../../dc/dd9/class_g_c__namespace_1_1_lua_interpreter.html">GC_namespace::LuaInterpreter</a> lua;</div>
 <div class="line">lua.<a class="code hl_function" href="../../dc/dd9/class_g_c__namespace_1_1_lua_interpreter.html#aceb0cfbc2635061987f1e9059d94467c">execute</a>(<span class="stringliteral">&quot;print(&#39;Hello from Lua&#39;)&quot;</span>);</div>
-</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md96"></a>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md52"></a>
 Executing Lua Scripts and Commands</h3>
 <p>The <span class="tt"><a class="el" href="../../dc/dd9/class_g_c__namespace_1_1_lua_interpreter.html#aceb0cfbc2635061987f1e9059d94467c" title="Execute a Lua command string.">LuaInterpreter::execute</a></span> function allows you to execute a Lua command string. This function is useful for executing arbitrary Lua code from your C++ application.</p>
 <div class="fragment"><div class="line"><span class="keywordtype">void</span> <a class="code hl_function" href="../../dc/dd9/class_g_c__namespace_1_1_lua_interpreter.html#aceb0cfbc2635061987f1e9059d94467c">LuaInterpreter::execute</a>( <span class="keywordtype">char</span> <span class="keyword">const</span> cmd[] );</div>
 </div><!-- fragment --><p>Example: </p><div class="fragment"><div class="line"><a class="code hl_class" href="../../dc/dd9/class_g_c__namespace_1_1_lua_interpreter.html">GC_namespace::LuaInterpreter</a> lua;</div>
 <div class="line">lua.<a class="code hl_function" href="../../dc/dd9/class_g_c__namespace_1_1_lua_interpreter.html#aceb0cfbc2635061987f1e9059d94467c">execute</a>(<span class="stringliteral">&quot;x = 10&quot;</span>);</div>
 <div class="line">lua.<a class="code hl_function" href="../../dc/dd9/class_g_c__namespace_1_1_lua_interpreter.html#aceb0cfbc2635061987f1e9059d94467c">execute</a>(<span class="stringliteral">&quot;print(x)&quot;</span>); <span class="comment">// Outputs 10</span></div>
-</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md97"></a>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md53"></a>
 Executing Lua Scripts from a File</h3>
 <p>The <span class="tt"><a class="el" href="../../dc/dd9/class_g_c__namespace_1_1_lua_interpreter.html#acdc77aab9959d7a61c925873730a1163" title="Load and execute a Lua script file.">LuaInterpreter::do_file</a></span> function loads and executes a Lua script file. This is commonly used for configuration scripts or any Lua script file you want to run.</p>
 <div class="fragment"><div class="line"><span class="keywordtype">void</span> <a class="code hl_function" href="../../dc/dd9/class_g_c__namespace_1_1_lua_interpreter.html#acdc77aab9959d7a61c925873730a1163">LuaInterpreter::do_file</a>( <span class="keywordtype">char</span> <span class="keyword">const</span> fname[] );</div>
 </div><!-- fragment --><p>Example: </p><div class="fragment"><div class="line"><a class="code hl_class" href="../../dc/dd9/class_g_c__namespace_1_1_lua_interpreter.html">GC_namespace::LuaInterpreter</a> lua;</div>
 <div class="line">lua.<a class="code hl_function" href="../../dc/dd9/class_g_c__namespace_1_1_lua_interpreter.html#acdc77aab9959d7a61c925873730a1163">do_file</a>(<span class="stringliteral">&quot;config.lua&quot;</span>); <span class="comment">// Executes the Lua script in config.lua</span></div>
-</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md98"></a>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md54"></a>
 Calling Lua Functions from C++</h3>
 <p>The <span class="tt"><a class="el" href="../../dc/dd9/class_g_c__namespace_1_1_lua_interpreter.html#a186148c0e5ade70406e0b8d598c3f25e" title="Call a Lua function with arguments from a GenericContainer.">LuaInterpreter::call</a></span> function allows you to call a Lua function with arguments provided by a <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span>. The result of the Lua function is returned in another <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span>.</p>
 <p>The <span class="tt">arguments</span> container should have the following fields:</p><ul>
 <li><span class="tt">"function"</span>: A string containing the name of the Lua function to be called.</li>
 <li><span class="tt">"args"</span>: A <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> containing the function's arguments.</li>
 </ul>
-<div class="fragment"><div class="line"><span class="keywordtype">void</span> <a class="code hl_function" href="../../dc/dd9/class_g_c__namespace_1_1_lua_interpreter.html#a186148c0e5ade70406e0b8d598c3f25e">LuaInterpreter::call</a>( <a class="code hl_class" href="../../d0/d69/class_generic_container.html">GenericContainer</a> <span class="keyword">const</span> &amp; arguments, <a class="code hl_class" href="../../d0/d69/class_generic_container.html">GenericContainer</a> &amp; res );</div>
+<div class="fragment"><div class="line"><span class="keywordtype">void</span> <a class="code hl_function" href="../../dc/dd9/class_g_c__namespace_1_1_lua_interpreter.html#a186148c0e5ade70406e0b8d598c3f25e">LuaInterpreter::call</a>( GenericContainer <span class="keyword">const</span> &amp; arguments, GenericContainer &amp; res );</div>
 <div class="ttc" id="aclass_g_c__namespace_1_1_lua_interpreter_html_a186148c0e5ade70406e0b8d598c3f25e"><div class="ttname"><a href="../../dc/dd9/class_g_c__namespace_1_1_lua_interpreter.html#a186148c0e5ade70406e0b8d598c3f25e">GC_namespace::LuaInterpreter::call</a></div><div class="ttdeci">void call(GenericContainer const &amp;arguments, GenericContainer &amp;res)</div><div class="ttdoc">Call a Lua function with arguments from a GenericContainer.</div></div>
 </div><!-- fragment --><p>Example: </p><div class="fragment"><div class="line"><a class="code hl_class" href="../../dc/dd9/class_g_c__namespace_1_1_lua_interpreter.html">GC_namespace::LuaInterpreter</a> lua;</div>
 <div class="line">lua.<a class="code hl_function" href="../../dc/dd9/class_g_c__namespace_1_1_lua_interpreter.html#acdc77aab9959d7a61c925873730a1163">do_file</a>(<span class="stringliteral">&quot;math_functions.lua&quot;</span>); <span class="comment">// Contains Lua functions</span></div>
 <div class="line"> </div>
-<div class="line"><a class="code hl_class" href="../../d0/d69/class_generic_container.html">GenericContainer</a> args;</div>
+<div class="line">GenericContainer args;</div>
 <div class="line">args[<span class="stringliteral">&quot;function&quot;</span>] = <span class="stringliteral">&quot;add&quot;</span>;</div>
 <div class="line">args[<span class="stringliteral">&quot;args&quot;</span>].set_vec(2);</div>
 <div class="line">args[<span class="stringliteral">&quot;args&quot;</span>][0] = 5;</div>
 <div class="line">args[<span class="stringliteral">&quot;args&quot;</span>][1] = 3;</div>
 <div class="line"> </div>
-<div class="line"><a class="code hl_class" href="../../d0/d69/class_generic_container.html">GenericContainer</a> result;</div>
+<div class="line">GenericContainer result;</div>
 <div class="line">lua.<a class="code hl_function" href="../../dc/dd9/class_g_c__namespace_1_1_lua_interpreter.html#a186148c0e5ade70406e0b8d598c3f25e">call</a>(args, result);</div>
 <div class="line"> </div>
 <div class="line">std::cout &lt;&lt; <span class="stringliteral">&quot;Result of Lua function add(5, 3): &quot;</span> &lt;&lt; result.to_int() &lt;&lt; std::endl;</div>
-</div><!-- fragment --></div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Functions</h2>
+</div><!-- fragment --><dl class="section user"><dt>Conversion rules, Lua to GenericContainer</dt><dd><ul>
+<li>Lua integer: <span class="tt">INTEGER</span> if it fits in 32 bits, <span class="tt">LONG</span> otherwise; Lua float: <span class="tt">REAL</span> (<span class="tt">3.0</span> stays <span class="tt">REAL</span>); boolean and string (embedded zeros preserved): <span class="tt">BOOL</span> and <span class="tt">STRING</span>.</li>
+<li>A table whose keys are exactly <span class="tt">1..n</span> is a vector: <span class="tt">VEC_BOOL</span>, <span class="tt">VEC_INTEGER</span>, <span class="tt">VEC_LONG</span>, <span class="tt">VEC_REAL</span> or <span class="tt">VEC_STRING</span> when all the elements have that type (integers and floats mixed give <span class="tt">VEC_REAL</span> when every integer is exactly representable as a double), a generic <span class="tt">VECTOR</span> otherwise.</li>
+<li>Any other table (string keys, holes, key <span class="tt">0</span>, negative or fractional keys) is a <span class="tt">MAP</span>. Numeric keys become their text form (<span class="tt">"1"</span>, <span class="tt">"-5"</span>, <span class="tt">"2.5"</span>); two keys with the same text (<span class="tt">1</span> and <span class="tt">"1"</span>) are an error. An empty table is an empty <span class="tt">MAP</span>.</li>
+<li>Functions, userdata and threads nested in a table are skipped in a map and leave an empty element in a vector; a table key that is neither a number nor a string is an error.</li>
+<li>Limits (an exception is thrown, never a crash): tables nested more than 200 levels (this also catches cyclic tables) and more than 4194304 entries in one conversion (shared sub-tables such as <span class="tt">t = {t, t}</span> repeated 40 times expand exponentially).</li>
+</ul>
+</dd></dl>
+<dl class="section user"><dt>Conversion rules, GenericContainer to Lua</dt><dd><ul>
+<li><span class="tt">BOOL</span>, <span class="tt">INTEGER</span>, <span class="tt">LONG</span>, <span class="tt">REAL</span>, <span class="tt">STRING</span> become boolean, integer, integer, float, string.</li>
+<li><span class="tt">VEC_*</span> and <span class="tt">VECTOR</span> become arrays <span class="tt">1..n</span>; <span class="tt">MAP</span> becomes a table with string keys.</li>
+<li><span class="tt">COMPLEX</span> becomes <span class="tt">{re = ..., im = ...}</span>; <span class="tt">VEC_COMPLEX</span> an array of such tables.</li>
+<li><span class="tt">MAT_INTEGER</span>, <span class="tt">MAT_LONG</span>, <span class="tt">MAT_REAL</span>, <span class="tt">MAT_COMPLEX</span> become an array of ROWS: <span class="tt">m[i][j]</span> is the element in row <span class="tt">i</span>, column <span class="tt">j</span> (both 1-based) of the (column-major) matrix.</li>
+<li><span class="tt">NOTYPE</span> (nil, only as the whole value, e.g. to clear a global), <span class="tt">POINTER</span> and <span class="tt">VEC_POINTER</span> cannot be represented: nested in a vector or a map they throw <span class="tt">std::runtime_error</span> naming the path (<span class="tt">$.a[2].b</span>) instead of leaving a hole in the array or losing the key.</li>
+<li>Same nesting limit (200 levels) as the opposite direction.</li>
+</ul>
+</dd></dl>
+<dl class="section user"><dt>Round trips are not the identity</dt><dd>An empty vector comes back as an empty <span class="tt">MAP</span>. Map keys stay strings: the Lua table <span class="tt">{10, 20, x = 3}</span> becomes the <span class="tt">MAP</span> with keys <span class="tt">"1"</span>, <span class="tt">"2"</span>, <span class="tt">"x"</span>, and sending that <span class="tt">MAP</span> back to Lua gives string keys <span class="tt">"1"</span> and <span class="tt">"2"</span> (not the integers 1 and 2): converting canonical decimal keys back to integers would corrupt genuine string keys such as <span class="tt">"1"</span>, so the asymmetry is kept and documented. <span class="tt">COMPLEX</span> and matrices come back as a <span class="tt">MAP</span> <span class="tt">{re,im}</span> and as a <span class="tt">VECTOR</span> of typed vectors respectively.</dd></dl>
+<dl class="section user"><dt>Error handling</dt><dd>All the entry points run the code that can raise a Lua error (metamethods of <span class="tt">_G</span>, out of memory) in <span class="tt">lua_pcall</span>: Lua errors and C++ exceptions are reported as <span class="tt">std::runtime_error</span>, the Lua stack height is restored on exit, and the global accessors honour <span class="tt">__index</span>/<span class="tt">__newindex</span> of <span class="tt">_G</span>. Errors of Lua code carry a traceback. </dd></dl>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Functions</h2>
+<a id="ga4d12752607c583a39860c5d23caf68e4" name="ga4d12752607c583a39860c5d23caf68e4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4d12752607c583a39860c5d23caf68e4">&#9670;&#160;</a></span>Lua_global_to_GC()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void GC_namespace::Lua_global_to_GC </td>
+          <td>(</td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>void_L</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char const *</td>          <td class="paramname"><span class="paramname"><em>global_var</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html">GenericContainer</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>gc</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Convert a Lua global variable to a <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span>. </p>
+<p>This function retrieves the value of a Lua global variable and converts it into a <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> object. This allows easy access to Lua data from C++.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">void_L</td><td>Pointer to the Lua interpreter (lua_State). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">global_var</td><td>Name of the Lua global variable to convert. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">gc</td><td>The resulting <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span>. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="gace50bbb9d1173c77e0c40a1c5e3fb5db" name="gace50bbb9d1173c77e0c40a1c5e3fb5db"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#gace50bbb9d1173c77e0c40a1c5e3fb5db">&#9670;&#160;</a></span>Lua_GC_to_global()</h2>
 
@@ -313,7 +322,7 @@ Calling Lua Functions from C++</h3>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d0/d69/class_generic_container.html">GenericContainer</a> const &amp;</td>          <td class="paramname"><span class="paramname"><em>gc</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html">GenericContainer</a> const &amp;</td>          <td class="paramname"><span class="paramname"><em>gc</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -336,43 +345,6 @@ Calling Lua Functions from C++</h3>
 
 </div>
 </div>
-<a id="ga4d12752607c583a39860c5d23caf68e4" name="ga4d12752607c583a39860c5d23caf68e4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga4d12752607c583a39860c5d23caf68e4">&#9670;&#160;</a></span>Lua_global_to_GC()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void GC_namespace::Lua_global_to_GC </td>
-          <td>(</td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>void_L</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">char const *</td>          <td class="paramname"><span class="paramname"><em>global_var</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="../../d0/d69/class_generic_container.html">GenericContainer</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>gc</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Convert a Lua global variable to a <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span>. </p>
-<p>This function retrieves the value of a Lua global variable and converts it into a <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> object. This allows easy access to Lua data from C++.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">void_L</td><td>Pointer to the Lua interpreter (lua_State). </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">global_var</td><td>Name of the Lua global variable to convert. </td></tr>
-    <tr><td class="paramdir">[out]</td><td class="paramname">gc</td><td>The resulting <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span>. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
 </div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">
@@ -386,7 +358,7 @@ Calling Lua Functions from C++</h3>
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

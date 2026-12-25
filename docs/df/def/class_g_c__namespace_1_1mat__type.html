@@ -1,147 +1,105 @@
-<!-- Modern HTML header for Doxygen 1.12.0 -->
+<!-- HTML header for doxygen 1.18, adapted for doxygen-awesome-css (sidebar-only) -->
 <!DOCTYPE html>
 <html lang="en-US">
 <head>
-  <meta charset="UTF-8"/>
-  <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
-  <meta name="generator" content="Doxygen 1.17.0"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <!-- Title -->
-  <title>GenericContainer: GC_namespace::mat_type&lt; TYPE &gt; Class Template Reference</title>
-  <!-- Favicon -->
-  <!-- Core CSS -->
-  <link href="../../tabs.css" rel="stylesheet" type="text/css"/>
-  <link href="../../doxygen.css" rel="stylesheet" type="text/css"/>
-  <link href="../../custom.css" rel="stylesheet" type="text/css"/>
-  <!-- Core JS -->
-  <script src="../../jquery.js"></script>
-  <script src="../../dynsections.js"></script>
-  <script src="../../clipboard.js"></script>
-  <link href="../../navtree.css" rel="stylesheet" type="text/css"/>
+<meta charset="UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>GenericContainer: GC_namespace::mat_type&lt; TYPE &gt; Class Template Reference</title>
+<link rel="icon" href="../../GC-new.jpeg" type="image/jpeg"/>
+<link href="../../tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../dynsections.js"></script>
+<link href="../../navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="../../navtreedata.js"></script>
 <script type="text/javascript" src="../../navtree.js"></script>
 <script type="text/javascript" src="../../cookie.js"></script>
-  <link href="../../search/search.css" rel="stylesheet" type="text/css"/>
+<link href="../../search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="../../search/searchdata.js"></script>
 <script type="text/javascript" src="../../search/search.js"></script>
-  <script type="text/x-mathjax-config">
-MathJax.Hub.Config({
-  extensions: ["tex2jax.js", "TeX/AMSmath.js", "TeX/AMSsymbols.js"],
-  jax: ["input/TeX","output/HTML-CSS"],
-});
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/ams']
+  },
+  tex: {
+    macros: {},
+    packages: ['base','configmacros','ams']
+  }
+};
 </script>
-<script type="text/javascript" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@2/MathJax.js"></script>
-  <!-- Doxygen Awesome scripts -->
-  <script src="../../doxygen-awesome-darkmode-toggle.js"></script>
-  <script src="../../doxygen-awesome-interactive-toc.js"></script>
-  <script src="../../doxygen-awesome-tabs.js"></script>
-  <script src="../../doxygen-awesome-paragraph-link.js"></script>
-  <script>
-    DoxygenAwesomeDarkModeToggle.init();
-    DoxygenAwesomeInteractiveToc.init();
-    DoxygenAwesomeTabs.init();
-    DoxygenAwesomeParagraphLink.init();
-  </script>
-  <style>
-    /* --- Modern header styling --- */
-    #titlearea {
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
-      padding: 0.8rem 1rem;
-      background: var(--page-background);
-      border-bottom: 1px solid var(--separator-color);
-      gap: 1rem;
-    }
-    #projectlogo img {
-      max-height: 100px;
-      width: auto;
-    }
-    #projectinfo {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem; /* Aggiunge spazio tra gli elementi figli */
-    }
-    #projectname {
-      font-size: 2rem;
-      font-weight: bold;
-    }
-    #projectnumber {
-      font-size: 0.9rem;
-      margin-left: 0.4rem;
-      opacity: 0.7;
-    }
-    #projectbrief {
-      font-size: 1.2rem;
-      opacity: 0.8;
-    }
-    #searchbox {
-      margin-left: auto;
-      max-width: 260px;
-    }
-  </style>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<link href="../../doxygen.css" rel="stylesheet" type="text/css"/>
+<link href="../../doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="../../doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+<link href="../../doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<link href="../../custom.css" rel="stylesheet" type="text/css"/>
+<!-- doxygen-awesome extensions -->
+<script type="text/javascript" src="../../doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="../../doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="../../doxygen-awesome-interactive-toc.js"></script>
+<script type="text/javascript" src="../../doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript" src="../../doxygen-awesome-tabs.js"></script>
+<script type="text/javascript">
+  DoxygenAwesomeDarkModeToggle.init()
+  DoxygenAwesomeFragmentCopyButton.init()
+  DoxygenAwesomeInteractiveToc.init()
+  DoxygenAwesomeParagraphLink.init()
+  DoxygenAwesomeTabs.init()
+</script>
 </head>
 <body>
-<div id="top"><!-- do not remove -->
-  <header id="titlearea">
-    <!-- Logo -->
-    <div id="projectlogo">
-      <img alt="Logo" src="../../GC.png" />
-    </div>
-    <!-- Project info -->
-    <div id="projectinfo">
-      <div id="projectname">
-        GenericContainer
-      </div>
-      <div id="projectbrief">GenericContainer a tool for C++ programming</div>
-    </div>
-    <!-- Search -->
-    <!-- <div id="searchbox">        <div id="MSearchBox" class="MSearchBoxInactive">
-        <span class="left">
-          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
-          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
-               onfocus="searchBox.OnSearchFieldFocus(true)" 
-               onblur="searchBox.OnSearchFieldFocus(false)" 
-               onkeyup="searchBox.OnSearchFieldChange(event)"/>
-          </span><span class="right">
-            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
-          </span>
-        </div>
-</div> -->
-  </header>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><a href="../../index.html"><img alt="Logo" src="../../GC-new.jpeg"/></a></td>
+  <td id="projectalign">
+   <div id="projectname">GenericContainer<span id="projectnumber">&#160;2.0</span>
+   </div>
+   <div id="projectbrief">Heterogeneous, recursive data container for C++</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
 </div>
-<!-- Generated by Doxygen 1.17.0 -->
+<!-- end header part -->
+<!-- Generated by Doxygen 1.18.0 -->
 <script type="text/javascript">
 let searchBox = new SearchBox("searchBox", "../../search/",'.html');
 </script>
-<script type="text/javascript">
-document.addEventListener('DOMContentLoaded', codefold.init);
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "../../",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="../../menudata.js"></script>
 <script type="text/javascript" src="../../menu.js"></script>
-<script type="text/javascript">
-document.addEventListener('DOMContentLoaded', () => {
-  initMenu('../../',true);
-  init_search();
-});
-</script>
 <div id="main-nav-mobile">
 <div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
 <label class="main-menu-btn" for="main-menu-state">
 <span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
-<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+<span id="searchBoxPos1"></span>
 </div>
 </div><!-- main-nav-mobile -->
 <div id="main-nav">
   <ul class="sm sm-dox" id="main-menu">
-    <li id="searchBoxPos2" style="float:right">
+    <li id="searchBoxPos2">
         <div id="MSearchBox" class="MSearchBoxInactive">
         <span class="left">
-          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
-          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
-               onfocus="searchBox.OnSearchFieldFocus(true)" 
-               onblur="searchBox.OnSearchFieldFocus(false)" 
-               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"/>
           </span><span class="right">
             <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
           </span>
@@ -156,8 +114,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
@@ -166,10 +123,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('df/def/class_g
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -195,12 +149,12 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('df/def/class_g
  <a href="#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>&gt;</code></p>
-<div class="dynheader">
-Inheritance diagram for GC_namespace::mat_type&lt; TYPE &gt;:</div>
-<div class="dyncontent">
- <div class="center">
-  <img src="../../df/def/class_g_c__namespace_1_1mat__type.png" alt=""/>
- </div></div>
+<div id="dynsection-0" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Inheritance diagram for GC_namespace::mat_type&lt; TYPE &gt;:</div>
+<div id="dynsection-0-summary" class="dynsummary">
+</div>
+<div id="dynsection-0-content" class="dyncontent hidden">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="../../da/db5/class_g_c__namespace_1_1mat__type__inherit__graph.svg" width="188" height="126"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<center><span class="legend">[<a target="top" href="../../graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public Types</h2></td></tr>
@@ -229,14 +183,14 @@ Public Methods</h2></td></tr>
 <tr class="memdesc:ae06b6b034188aae861df2cf9927de07c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bounds-checked element access (throws on out-of-range indices).  <br /></td></tr>
 <tr class="memitem:ac95eb04fec85833d6278dedd6d796d13" id="r_ac95eb04fec85833d6278dedd6d796d13"><td class="memItemLeft">TYPE &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ac95eb04fec85833d6278dedd6d796d13">operator()</a> (std::size_t const i, std::size_t const j)</td></tr>
 <tr class="memdesc:ac95eb04fec85833d6278dedd6d796d13"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bounds-checked element access (throws on out-of-range indices).  <br /></td></tr>
-<tr class="memitem:abc157e9a31acb8e0d2a1af64ebb382f3" id="r_abc157e9a31acb8e0d2a1af64ebb382f3"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#abc157e9a31acb8e0d2a1af64ebb382f3">get_column</a> (std::size_t const nc, <a class="el" href="../../d3/d3d/class_g_c__namespace_1_1vector.html">vector</a>&lt; TYPE &gt; &amp;C) const</td></tr>
+<tr class="memitem:abc157e9a31acb8e0d2a1af64ebb382f3" id="r_abc157e9a31acb8e0d2a1af64ebb382f3"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#abc157e9a31acb8e0d2a1af64ebb382f3">get_column</a> (std::size_t const nc, vector&lt; TYPE &gt; &amp;C) const</td></tr>
 <tr class="memdesc:abc157e9a31acb8e0d2a1af64ebb382f3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy column <span class="tt">nc</span> into vector <span class="tt">C</span>.  <br /></td></tr>
 <tr class="memitem:a212f4ef80050d25d1dc7a1d184c3122a" id="r_a212f4ef80050d25d1dc7a1d184c3122a"><td class="memTemplParams" colspan="2">template&lt;std::integral T&gt; </td></tr>
-<tr class="memitem:a212f4ef80050d25d1dc7a1d184c3122a template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a212f4ef80050d25d1dc7a1d184c3122a">get_column</a> (T const nc, <a class="el" href="../../d3/d3d/class_g_c__namespace_1_1vector.html">vector</a>&lt; TYPE &gt; &amp;C) const</td></tr>
-<tr class="memitem:a545065e1f363da9bab1a1c4c2541fdd1" id="r_a545065e1f363da9bab1a1c4c2541fdd1"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a545065e1f363da9bab1a1c4c2541fdd1">get_row</a> (std::size_t const nr, <a class="el" href="../../d3/d3d/class_g_c__namespace_1_1vector.html">vector</a>&lt; TYPE &gt; &amp;R) const</td></tr>
+<tr class="memitem:a212f4ef80050d25d1dc7a1d184c3122a template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a212f4ef80050d25d1dc7a1d184c3122a">get_column</a> (T const nc, vector&lt; TYPE &gt; &amp;C) const</td></tr>
+<tr class="memitem:a545065e1f363da9bab1a1c4c2541fdd1" id="r_a545065e1f363da9bab1a1c4c2541fdd1"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a545065e1f363da9bab1a1c4c2541fdd1">get_row</a> (std::size_t const nr, vector&lt; TYPE &gt; &amp;R) const</td></tr>
 <tr class="memdesc:a545065e1f363da9bab1a1c4c2541fdd1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy row <span class="tt">nr</span> into vector <span class="tt">R</span>.  <br /></td></tr>
 <tr class="memitem:ac7a9dee6fa3e0f576dfef121eeadc5e9" id="r_ac7a9dee6fa3e0f576dfef121eeadc5e9"><td class="memTemplParams" colspan="2">template&lt;std::integral T&gt; </td></tr>
-<tr class="memitem:ac7a9dee6fa3e0f576dfef121eeadc5e9 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ac7a9dee6fa3e0f576dfef121eeadc5e9">get_row</a> (T const nr, <a class="el" href="../../d3/d3d/class_g_c__namespace_1_1vector.html">vector</a>&lt; TYPE &gt; &amp;R) const</td></tr>
+<tr class="memitem:ac7a9dee6fa3e0f576dfef121eeadc5e9 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ac7a9dee6fa3e0f576dfef121eeadc5e9">get_row</a> (T const nr, vector&lt; TYPE &gt; &amp;R) const</td></tr>
 <tr class="memitem:af6a631d71c3fbfab806f4b599c4199c3" id="r_af6a631d71c3fbfab806f4b599c4199c3"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#af6a631d71c3fbfab806f4b599c4199c3">get_column</a> (std::size_t const nc, TYPE *C) const</td></tr>
 <tr class="memdesc:af6a631d71c3fbfab806f4b599c4199c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy column <span class="tt">nc</span> into buffer <span class="tt">C</span> (must hold <span class="tt"><a class="el" href="#a6667b80b1788d17f008883d4d3bdb358" title="Number of rows.">num_rows()</a></span> elements).  <br /></td></tr>
 <tr class="memitem:ad6120c422b49039f0717b86d40bb37a2" id="r_ad6120c422b49039f0717b86d40bb37a2"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad6120c422b49039f0717b86d40bb37a2">get_row</a> (std::size_t const nr, TYPE *R) const</td></tr>
@@ -264,6 +218,8 @@ class GC_namespace::mat_type&lt; TYPE &gt;</div><p>Dense dynamic matrix type bac
   </table>
   </dd>
 </dl>
+
+<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00290">290</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
 </div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Typedefs</h2>
 <a id="add74a216a8dd47258ce90bd629f5e241" name="add74a216a8dd47258ce90bd629f5e241"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#add74a216a8dd47258ce90bd629f5e241">&#9670;&#160;</a></span>Base</h2>
@@ -278,6 +234,8 @@ template&lt;typename TYPE&gt; </div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00293">293</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
 
 </div>
 </div>
@@ -294,6 +252,8 @@ template&lt;typename TYPE&gt; </div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00294">294</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
 
 </div>
 </div>
@@ -324,6 +284,8 @@ template&lt;typename TYPE&gt; </div>
 </div><div class="memdoc">
 
 <p>Empty 0 x 0 matrix. </p>
+
+<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00311">311</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
 
 </div>
 </div>
@@ -358,476 +320,11 @@ template&lt;typename TYPE&gt; </div>
 
 <p><span class="tt">nr</span> x <span class="tt">nc</span> matrix with all elements zero-initialized. </p>
 
+<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00314">314</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
+
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Functions</h2>
-<a id="a8b5dac658feb05e69ab903788033fbbd" name="a8b5dac658feb05e69ab903788033fbbd"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8b5dac658feb05e69ab903788033fbbd">&#9670;&#160;</a></span>clear()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename TYPE&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void <a class="el" href="../../df/def/class_g_c__namespace_1_1mat__type.html">GC_namespace::mat_type</a>&lt; TYPE &gt;::clear </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Reset to an empty 0 x 0 matrix. </p>
-
-</div>
-</div>
-<a id="a1786d1616e1130acd6375ffee48b82be" name="a1786d1616e1130acd6375ffee48b82be"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1786d1616e1130acd6375ffee48b82be">&#9670;&#160;</a></span>empty()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename TYPE&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">bool <a class="el" href="../../df/def/class_g_c__namespace_1_1mat__type.html">GC_namespace::mat_type</a>&lt; TYPE &gt;::empty </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>True when the matrix holds no elements. </p>
-
-</div>
-</div>
-<a id="af6a631d71c3fbfab806f4b599c4199c3" name="af6a631d71c3fbfab806f4b599c4199c3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af6a631d71c3fbfab806f4b599c4199c3">&#9670;&#160;</a></span>get_column() <span class="overload">[1/3]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename TYPE&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void <a class="el" href="../../df/def/class_g_c__namespace_1_1mat__type.html">GC_namespace::mat_type</a>&lt; TYPE &gt;::get_column </td>
-          <td>(</td>
-          <td class="paramtype">std::size_t const</td>          <td class="paramname"><span class="paramname"><em>nc</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">TYPE *</td>          <td class="paramname"><span class="paramname"><em>C</em></span>&#160;) const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Copy column <span class="tt">nc</span> into buffer <span class="tt">C</span> (must hold <span class="tt"><a class="el" href="#a6667b80b1788d17f008883d4d3bdb358" title="Number of rows.">num_rows()</a></span> elements). </p>
-
-</div>
-</div>
-<a id="abc157e9a31acb8e0d2a1af64ebb382f3" name="abc157e9a31acb8e0d2a1af64ebb382f3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#abc157e9a31acb8e0d2a1af64ebb382f3">&#9670;&#160;</a></span>get_column() <span class="overload">[2/3]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename TYPE&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void <a class="el" href="../../df/def/class_g_c__namespace_1_1mat__type.html">GC_namespace::mat_type</a>&lt; TYPE &gt;::get_column </td>
-          <td>(</td>
-          <td class="paramtype">std::size_t const</td>          <td class="paramname"><span class="paramname"><em>nc</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="../../d3/d3d/class_g_c__namespace_1_1vector.html">vector</a>&lt; TYPE &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>C</em></span>&#160;) const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Copy column <span class="tt">nc</span> into vector <span class="tt">C</span>. </p>
-
-</div>
-</div>
-<a id="a212f4ef80050d25d1dc7a1d184c3122a" name="a212f4ef80050d25d1dc7a1d184c3122a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a212f4ef80050d25d1dc7a1d184c3122a">&#9670;&#160;</a></span>get_column() <span class="overload">[3/3]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename TYPE&gt; </div>
-<div class="memtemplate">
-template&lt;std::integral T&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void <a class="el" href="../../df/def/class_g_c__namespace_1_1mat__type.html">GC_namespace::mat_type</a>&lt; TYPE &gt;::get_column </td>
-          <td>(</td>
-          <td class="paramtype">T const</td>          <td class="paramname"><span class="paramname"><em>nc</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="../../d3/d3d/class_g_c__namespace_1_1vector.html">vector</a>&lt; TYPE &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>C</em></span>&#160;) const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="ad6120c422b49039f0717b86d40bb37a2" name="ad6120c422b49039f0717b86d40bb37a2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad6120c422b49039f0717b86d40bb37a2">&#9670;&#160;</a></span>get_row() <span class="overload">[1/3]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename TYPE&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void <a class="el" href="../../df/def/class_g_c__namespace_1_1mat__type.html">GC_namespace::mat_type</a>&lt; TYPE &gt;::get_row </td>
-          <td>(</td>
-          <td class="paramtype">std::size_t const</td>          <td class="paramname"><span class="paramname"><em>nr</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">TYPE *</td>          <td class="paramname"><span class="paramname"><em>R</em></span>&#160;) const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Copy row <span class="tt">nr</span> into buffer <span class="tt">R</span> (must hold <span class="tt"><a class="el" href="#a188b808e3ae54815946b2b466fb5ca0b" title="Number of columns.">num_cols()</a></span> elements). </p>
-
-</div>
-</div>
-<a id="a545065e1f363da9bab1a1c4c2541fdd1" name="a545065e1f363da9bab1a1c4c2541fdd1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a545065e1f363da9bab1a1c4c2541fdd1">&#9670;&#160;</a></span>get_row() <span class="overload">[2/3]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename TYPE&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void <a class="el" href="../../df/def/class_g_c__namespace_1_1mat__type.html">GC_namespace::mat_type</a>&lt; TYPE &gt;::get_row </td>
-          <td>(</td>
-          <td class="paramtype">std::size_t const</td>          <td class="paramname"><span class="paramname"><em>nr</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="../../d3/d3d/class_g_c__namespace_1_1vector.html">vector</a>&lt; TYPE &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>R</em></span>&#160;) const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Copy row <span class="tt">nr</span> into vector <span class="tt">R</span>. </p>
-
-</div>
-</div>
-<a id="ac7a9dee6fa3e0f576dfef121eeadc5e9" name="ac7a9dee6fa3e0f576dfef121eeadc5e9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac7a9dee6fa3e0f576dfef121eeadc5e9">&#9670;&#160;</a></span>get_row() <span class="overload">[3/3]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename TYPE&gt; </div>
-<div class="memtemplate">
-template&lt;std::integral T&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void <a class="el" href="../../df/def/class_g_c__namespace_1_1mat__type.html">GC_namespace::mat_type</a>&lt; TYPE &gt;::get_row </td>
-          <td>(</td>
-          <td class="paramtype">T const</td>          <td class="paramname"><span class="paramname"><em>nr</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="../../d3/d3d/class_g_c__namespace_1_1vector.html">vector</a>&lt; TYPE &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>R</em></span>&#160;) const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="ae713c804755b629195e7cf29ad471ebb" name="ae713c804755b629195e7cf29ad471ebb"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae713c804755b629195e7cf29ad471ebb">&#9670;&#160;</a></span>info() <span class="overload">[1/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename TYPE&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a7250c42d61e9b5d7965be75dda31a692">string_type</a> <a class="el" href="../../df/def/class_g_c__namespace_1_1mat__type.html">GC_namespace::mat_type</a>&lt; TYPE &gt;::info </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Return a short description of the matrix as a string. </p>
-
-</div>
-</div>
-<a id="a712e3e72ee4ecf43374f5ea0cfd1dd43" name="a712e3e72ee4ecf43374f5ea0cfd1dd43"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a712e3e72ee4ecf43374f5ea0cfd1dd43">&#9670;&#160;</a></span>info() <span class="overload">[2/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename TYPE&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void <a class="el" href="../../df/def/class_g_c__namespace_1_1mat__type.html">GC_namespace::mat_type</a>&lt; TYPE &gt;::info </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#aba86b1e2daf9221d49718c3eedd4c4f4">ostream_type</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>stream</em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Print a short description of the matrix to <span class="tt">stream</span>. </p>
-
-</div>
-</div>
-<a id="a188b808e3ae54815946b2b466fb5ca0b" name="a188b808e3ae54815946b2b466fb5ca0b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a188b808e3ae54815946b2b466fb5ca0b">&#9670;&#160;</a></span>num_cols()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename TYPE&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">std::size_t <a class="el" href="../../df/def/class_g_c__namespace_1_1mat__type.html">GC_namespace::mat_type</a>&lt; TYPE &gt;::num_cols </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Number of columns. </p>
-
-</div>
-</div>
-<a id="a6667b80b1788d17f008883d4d3bdb358" name="a6667b80b1788d17f008883d4d3bdb358"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6667b80b1788d17f008883d4d3bdb358">&#9670;&#160;</a></span>num_rows()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename TYPE&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">std::size_t <a class="el" href="../../df/def/class_g_c__namespace_1_1mat__type.html">GC_namespace::mat_type</a>&lt; TYPE &gt;::num_rows </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Number of rows. </p>
-
-</div>
-</div>
-<a id="ac95eb04fec85833d6278dedd6d796d13" name="ac95eb04fec85833d6278dedd6d796d13"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac95eb04fec85833d6278dedd6d796d13">&#9670;&#160;</a></span>operator()() <span class="overload">[1/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename TYPE&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">TYPE &amp; <a class="el" href="../../df/def/class_g_c__namespace_1_1mat__type.html">GC_namespace::mat_type</a>&lt; TYPE &gt;::operator() </td>
-          <td>(</td>
-          <td class="paramtype">std::size_t const</td>          <td class="paramname"><span class="paramname"><em>i</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">std::size_t const</td>          <td class="paramname"><span class="paramname"><em>j</em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Bounds-checked element access (throws on out-of-range indices). </p>
-
-</div>
-</div>
-<a id="ae06b6b034188aae861df2cf9927de07c" name="ae06b6b034188aae861df2cf9927de07c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae06b6b034188aae861df2cf9927de07c">&#9670;&#160;</a></span>operator()() <span class="overload">[2/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename TYPE&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">TYPE const  &amp; <a class="el" href="../../df/def/class_g_c__namespace_1_1mat__type.html">GC_namespace::mat_type</a>&lt; TYPE &gt;::operator() </td>
-          <td>(</td>
-          <td class="paramtype">std::size_t const</td>          <td class="paramname"><span class="paramname"><em>i</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">std::size_t const</td>          <td class="paramname"><span class="paramname"><em>j</em></span>&#160;) const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Bounds-checked element access (throws on out-of-range indices). </p>
-
-</div>
-</div>
-<a id="ab2313cfcf3d10de0eb86c0b37e8ca1e9" name="ab2313cfcf3d10de0eb86c0b37e8ca1e9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab2313cfcf3d10de0eb86c0b37e8ca1e9">&#9670;&#160;</a></span>operator==()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename TYPE&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">bool <a class="el" href="../../df/def/class_g_c__namespace_1_1mat__type.html">GC_namespace::mat_type</a>&lt; TYPE &gt;::operator== </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="#ab59f1ec2db53142a315015556f522f9a">mat_type</a>&lt; TYPE &gt; const &amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Deep element-wise equality (dimensions and values). </p>
-
-</div>
-</div>
 <a id="a5f07f6ad1dc9f517d07f8d1bfd3a4744" name="a5f07f6ad1dc9f517d07f8d1bfd3a4744"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a5f07f6ad1dc9f517d07f8d1bfd3a4744">&#9670;&#160;</a></span>resize() <span class="overload">[1/2]</span></h2>
 
@@ -858,6 +355,70 @@ template&lt;typename TYPE&gt; </div>
 </div><div class="memdoc">
 
 <p>Resize to <span class="tt">nr</span> x <span class="tt">nc</span>, zero-filling all elements (destructive, as before). </p>
+
+<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00321">321</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
+
+</div>
+</div>
+<a id="a8b5dac658feb05e69ab903788033fbbd" name="a8b5dac658feb05e69ab903788033fbbd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8b5dac658feb05e69ab903788033fbbd">&#9670;&#160;</a></span>clear()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename TYPE&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="../../df/def/class_g_c__namespace_1_1mat__type.html">GC_namespace::mat_type</a>&lt; TYPE &gt;::clear </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Reset to an empty 0 x 0 matrix. </p>
+
+<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00329">329</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
+
+</div>
+</div>
+<a id="a1786d1616e1130acd6375ffee48b82be" name="a1786d1616e1130acd6375ffee48b82be"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1786d1616e1130acd6375ffee48b82be">&#9670;&#160;</a></span>empty()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename TYPE&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="../../df/def/class_g_c__namespace_1_1mat__type.html">GC_namespace::mat_type</a>&lt; TYPE &gt;::empty </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>True when the matrix holds no elements. </p>
+
+<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00337">337</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
 
 </div>
 </div>
@@ -892,6 +453,443 @@ template&lt;std::integral T1, std::integral T2&gt; </div>
 </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00339">339</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
+
+</div>
+</div>
+<a id="a6667b80b1788d17f008883d4d3bdb358" name="a6667b80b1788d17f008883d4d3bdb358"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6667b80b1788d17f008883d4d3bdb358">&#9670;&#160;</a></span>num_rows()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename TYPE&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t <a class="el" href="../../df/def/class_g_c__namespace_1_1mat__type.html">GC_namespace::mat_type</a>&lt; TYPE &gt;::num_rows </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Number of rows. </p>
+
+<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00345">345</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
+
+</div>
+</div>
+<a id="a188b808e3ae54815946b2b466fb5ca0b" name="a188b808e3ae54815946b2b466fb5ca0b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a188b808e3ae54815946b2b466fb5ca0b">&#9670;&#160;</a></span>num_cols()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename TYPE&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t <a class="el" href="../../df/def/class_g_c__namespace_1_1mat__type.html">GC_namespace::mat_type</a>&lt; TYPE &gt;::num_cols </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Number of columns. </p>
+
+<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00347">347</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
+
+</div>
+</div>
+<a id="ae06b6b034188aae861df2cf9927de07c" name="ae06b6b034188aae861df2cf9927de07c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae06b6b034188aae861df2cf9927de07c">&#9670;&#160;</a></span>operator()() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename TYPE&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">TYPE const  &amp; <a class="el" href="../../df/def/class_g_c__namespace_1_1mat__type.html">GC_namespace::mat_type</a>&lt; TYPE &gt;::operator() </td>
+          <td>(</td>
+          <td class="paramtype">std::size_t const</td>          <td class="paramname"><span class="paramname"><em>i</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t const</td>          <td class="paramname"><span class="paramname"><em>j</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Bounds-checked element access (throws on out-of-range indices). </p>
+
+<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00350">350</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
+
+</div>
+</div>
+<a id="ac95eb04fec85833d6278dedd6d796d13" name="ac95eb04fec85833d6278dedd6d796d13"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac95eb04fec85833d6278dedd6d796d13">&#9670;&#160;</a></span>operator()() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename TYPE&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">TYPE &amp; <a class="el" href="../../df/def/class_g_c__namespace_1_1mat__type.html">GC_namespace::mat_type</a>&lt; TYPE &gt;::operator() </td>
+          <td>(</td>
+          <td class="paramtype">std::size_t const</td>          <td class="paramname"><span class="paramname"><em>i</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t const</td>          <td class="paramname"><span class="paramname"><em>j</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Bounds-checked element access (throws on out-of-range indices). </p>
+
+<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00361">361</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
+
+</div>
+</div>
+<a id="abc157e9a31acb8e0d2a1af64ebb382f3" name="abc157e9a31acb8e0d2a1af64ebb382f3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abc157e9a31acb8e0d2a1af64ebb382f3">&#9670;&#160;</a></span>get_column() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename TYPE&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="../../df/def/class_g_c__namespace_1_1mat__type.html">GC_namespace::mat_type</a>&lt; TYPE &gt;::get_column </td>
+          <td>(</td>
+          <td class="paramtype">std::size_t const</td>          <td class="paramname"><span class="paramname"><em>nc</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">vector&lt; TYPE &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>C</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Copy column <span class="tt">nc</span> into vector <span class="tt">C</span>. </p>
+
+<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00372">372</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
+
+</div>
+</div>
+<a id="a212f4ef80050d25d1dc7a1d184c3122a" name="a212f4ef80050d25d1dc7a1d184c3122a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a212f4ef80050d25d1dc7a1d184c3122a">&#9670;&#160;</a></span>get_column() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename TYPE&gt; </div>
+<div class="memtemplate">
+template&lt;std::integral T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="../../df/def/class_g_c__namespace_1_1mat__type.html">GC_namespace::mat_type</a>&lt; TYPE &gt;::get_column </td>
+          <td>(</td>
+          <td class="paramtype">T const</td>          <td class="paramname"><span class="paramname"><em>nc</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">vector&lt; TYPE &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>C</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00383">383</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
+
+</div>
+</div>
+<a id="a545065e1f363da9bab1a1c4c2541fdd1" name="a545065e1f363da9bab1a1c4c2541fdd1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a545065e1f363da9bab1a1c4c2541fdd1">&#9670;&#160;</a></span>get_row() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename TYPE&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="../../df/def/class_g_c__namespace_1_1mat__type.html">GC_namespace::mat_type</a>&lt; TYPE &gt;::get_row </td>
+          <td>(</td>
+          <td class="paramtype">std::size_t const</td>          <td class="paramname"><span class="paramname"><em>nr</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">vector&lt; TYPE &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>R</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Copy row <span class="tt">nr</span> into vector <span class="tt">R</span>. </p>
+
+<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00390">390</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
+
+</div>
+</div>
+<a id="ac7a9dee6fa3e0f576dfef121eeadc5e9" name="ac7a9dee6fa3e0f576dfef121eeadc5e9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac7a9dee6fa3e0f576dfef121eeadc5e9">&#9670;&#160;</a></span>get_row() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename TYPE&gt; </div>
+<div class="memtemplate">
+template&lt;std::integral T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="../../df/def/class_g_c__namespace_1_1mat__type.html">GC_namespace::mat_type</a>&lt; TYPE &gt;::get_row </td>
+          <td>(</td>
+          <td class="paramtype">T const</td>          <td class="paramname"><span class="paramname"><em>nr</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">vector&lt; TYPE &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>R</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00401">401</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
+
+</div>
+</div>
+<a id="af6a631d71c3fbfab806f4b599c4199c3" name="af6a631d71c3fbfab806f4b599c4199c3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af6a631d71c3fbfab806f4b599c4199c3">&#9670;&#160;</a></span>get_column() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename TYPE&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="../../df/def/class_g_c__namespace_1_1mat__type.html">GC_namespace::mat_type</a>&lt; TYPE &gt;::get_column </td>
+          <td>(</td>
+          <td class="paramtype">std::size_t const</td>          <td class="paramname"><span class="paramname"><em>nc</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">TYPE *</td>          <td class="paramname"><span class="paramname"><em>C</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Copy column <span class="tt">nc</span> into buffer <span class="tt">C</span> (must hold <span class="tt"><a class="el" href="#a6667b80b1788d17f008883d4d3bdb358" title="Number of rows.">num_rows()</a></span> elements). </p>
+
+<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00408">408</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
+
+</div>
+</div>
+<a id="ad6120c422b49039f0717b86d40bb37a2" name="ad6120c422b49039f0717b86d40bb37a2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad6120c422b49039f0717b86d40bb37a2">&#9670;&#160;</a></span>get_row() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename TYPE&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="../../df/def/class_g_c__namespace_1_1mat__type.html">GC_namespace::mat_type</a>&lt; TYPE &gt;::get_row </td>
+          <td>(</td>
+          <td class="paramtype">std::size_t const</td>          <td class="paramname"><span class="paramname"><em>nr</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">TYPE *</td>          <td class="paramname"><span class="paramname"><em>R</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Copy row <span class="tt">nr</span> into buffer <span class="tt">R</span> (must hold <span class="tt"><a class="el" href="#a188b808e3ae54815946b2b466fb5ca0b" title="Number of columns.">num_cols()</a></span> elements). </p>
+
+<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00420">420</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
+
+</div>
+</div>
+<a id="a712e3e72ee4ecf43374f5ea0cfd1dd43" name="a712e3e72ee4ecf43374f5ea0cfd1dd43"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a712e3e72ee4ecf43374f5ea0cfd1dd43">&#9670;&#160;</a></span>info() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename TYPE&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="../../df/def/class_g_c__namespace_1_1mat__type.html">GC_namespace::mat_type</a>&lt; TYPE &gt;::info </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#aba86b1e2daf9221d49718c3eedd4c4f4">ostream_type</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>stream</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Print a short description of the matrix to <span class="tt">stream</span>. </p>
+
+<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00432">432</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
+
+</div>
+</div>
+<a id="ae713c804755b629195e7cf29ad471ebb" name="ae713c804755b629195e7cf29ad471ebb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae713c804755b629195e7cf29ad471ebb">&#9670;&#160;</a></span>info() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename TYPE&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a7250c42d61e9b5d7965be75dda31a692">string_type</a> <a class="el" href="../../df/def/class_g_c__namespace_1_1mat__type.html">GC_namespace::mat_type</a>&lt; TYPE &gt;::info </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return a short description of the matrix as a string. </p>
+
+<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00438">438</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
+
+</div>
+</div>
+<a id="ab2313cfcf3d10de0eb86c0b37e8ca1e9" name="ab2313cfcf3d10de0eb86c0b37e8ca1e9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab2313cfcf3d10de0eb86c0b37e8ca1e9">&#9670;&#160;</a></span>operator==()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename TYPE&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="../../df/def/class_g_c__namespace_1_1mat__type.html">GC_namespace::mat_type</a>&lt; TYPE &gt;::operator== </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#ab59f1ec2db53142a315015556f522f9a">mat_type</a>&lt; TYPE &gt; const &amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Deep element-wise equality (dimensions and values). </p>
+
+<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00446">446</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
+
 </div>
 </div>
 <hr/>The documentation for this class was generated from the following file:<ul>
@@ -911,7 +909,7 @@ template&lt;std::integral T1, std::integral T2&gt; </div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="../../d8/d51/namespace_g_c__namespace.html">GC_namespace</a></li><li class="navelem"><a href="../../df/def/class_g_c__namespace_1_1mat__type.html">mat_type</a></li>
-    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

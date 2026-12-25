@@ -1,147 +1,105 @@
-<!-- Modern HTML header for Doxygen 1.12.0 -->
+<!-- HTML header for doxygen 1.18, adapted for doxygen-awesome-css (sidebar-only) -->
 <!DOCTYPE html>
 <html lang="en-US">
 <head>
-  <meta charset="UTF-8"/>
-  <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
-  <meta name="generator" content="Doxygen 1.17.0"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <!-- Title -->
-  <title>GenericContainer: Class List</title>
-  <!-- Favicon -->
-  <!-- Core CSS -->
-  <link href="tabs.css" rel="stylesheet" type="text/css"/>
-  <link href="doxygen.css" rel="stylesheet" type="text/css"/>
-  <link href="custom.css" rel="stylesheet" type="text/css"/>
-  <!-- Core JS -->
-  <script src="jquery.js"></script>
-  <script src="dynsections.js"></script>
-  <script src="clipboard.js"></script>
-  <link href="navtree.css" rel="stylesheet" type="text/css"/>
+<meta charset="UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>GenericContainer: Class List</title>
+<link rel="icon" href="GC-new.jpeg" type="image/jpeg"/>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
 <script type="text/javascript" src="navtree.js"></script>
 <script type="text/javascript" src="cookie.js"></script>
-  <link href="search/search.css" rel="stylesheet" type="text/css"/>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
-  <script type="text/x-mathjax-config">
-MathJax.Hub.Config({
-  extensions: ["tex2jax.js", "TeX/AMSmath.js", "TeX/AMSsymbols.js"],
-  jax: ["input/TeX","output/HTML-CSS"],
-});
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/ams']
+  },
+  tex: {
+    macros: {},
+    packages: ['base','configmacros','ams']
+  }
+};
 </script>
-<script type="text/javascript" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@2/MathJax.js"></script>
-  <!-- Doxygen Awesome scripts -->
-  <script src="doxygen-awesome-darkmode-toggle.js"></script>
-  <script src="doxygen-awesome-interactive-toc.js"></script>
-  <script src="doxygen-awesome-tabs.js"></script>
-  <script src="doxygen-awesome-paragraph-link.js"></script>
-  <script>
-    DoxygenAwesomeDarkModeToggle.init();
-    DoxygenAwesomeInteractiveToc.init();
-    DoxygenAwesomeTabs.init();
-    DoxygenAwesomeParagraphLink.init();
-  </script>
-  <style>
-    /* --- Modern header styling --- */
-    #titlearea {
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
-      padding: 0.8rem 1rem;
-      background: var(--page-background);
-      border-bottom: 1px solid var(--separator-color);
-      gap: 1rem;
-    }
-    #projectlogo img {
-      max-height: 100px;
-      width: auto;
-    }
-    #projectinfo {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem; /* Aggiunge spazio tra gli elementi figli */
-    }
-    #projectname {
-      font-size: 2rem;
-      font-weight: bold;
-    }
-    #projectnumber {
-      font-size: 0.9rem;
-      margin-left: 0.4rem;
-      opacity: 0.7;
-    }
-    #projectbrief {
-      font-size: 1.2rem;
-      opacity: 0.8;
-    }
-    #searchbox {
-      margin-left: auto;
-      max-width: 260px;
-    }
-  </style>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<link href="custom.css" rel="stylesheet" type="text/css"/>
+<!-- doxygen-awesome extensions -->
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-interactive-toc.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript" src="doxygen-awesome-tabs.js"></script>
+<script type="text/javascript">
+  DoxygenAwesomeDarkModeToggle.init()
+  DoxygenAwesomeFragmentCopyButton.init()
+  DoxygenAwesomeInteractiveToc.init()
+  DoxygenAwesomeParagraphLink.init()
+  DoxygenAwesomeTabs.init()
+</script>
 </head>
 <body>
-<div id="top"><!-- do not remove -->
-  <header id="titlearea">
-    <!-- Logo -->
-    <div id="projectlogo">
-      <img alt="Logo" src="GC.png" />
-    </div>
-    <!-- Project info -->
-    <div id="projectinfo">
-      <div id="projectname">
-        GenericContainer
-      </div>
-      <div id="projectbrief">GenericContainer a tool for C++ programming</div>
-    </div>
-    <!-- Search -->
-    <!-- <div id="searchbox">        <div id="MSearchBox" class="MSearchBoxInactive">
-        <span class="left">
-          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
-          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
-               onfocus="searchBox.OnSearchFieldFocus(true)" 
-               onblur="searchBox.OnSearchFieldFocus(false)" 
-               onkeyup="searchBox.OnSearchFieldChange(event)"/>
-          </span><span class="right">
-            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
-          </span>
-        </div>
-</div> -->
-  </header>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><a href="index.html"><img alt="Logo" src="GC-new.jpeg"/></a></td>
+  <td id="projectalign">
+   <div id="projectname">GenericContainer<span id="projectnumber">&#160;2.0</span>
+   </div>
+   <div id="projectbrief">Heterogeneous, recursive data container for C++</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
 </div>
-<!-- Generated by Doxygen 1.17.0 -->
+<!-- end header part -->
+<!-- Generated by Doxygen 1.18.0 -->
 <script type="text/javascript">
 let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
-<script type="text/javascript">
-document.addEventListener('DOMContentLoaded', codefold.init);
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-document.addEventListener('DOMContentLoaded', () => {
-  initMenu('',true);
-  init_search();
-});
-</script>
 <div id="main-nav-mobile">
 <div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
 <label class="main-menu-btn" for="main-menu-state">
 <span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
-<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+<span id="searchBoxPos1"></span>
 </div>
 </div><!-- main-nav-mobile -->
 <div id="main-nav">
   <ul class="sm sm-dox" id="main-menu">
-    <li id="searchBoxPos2" style="float:right">
+    <li id="searchBoxPos2">
         <div id="MSearchBox" class="MSearchBoxInactive">
         <span class="left">
-          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
-          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
-               onfocus="searchBox.OnSearchFieldFocus(true)" 
-               onblur="searchBox.OnSearchFieldFocus(false)" 
-               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"/>
           </span><span class="right">
             <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
           </span>
@@ -156,8 +114,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
@@ -166,10 +123,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('annotated.html
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -191,21 +145,50 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('annotated.html
 </div><!--header-->
 <div class="contents">
 <div class="textblock">Here are the classes, structs, unions and interfaces with brief descriptions:</div><div class="directory">
-<table class="directory">
-<tr id="row_0_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><span class="icona"><span class="icon">N</span></span><a class="el" href="d8/d51/namespace_g_c__namespace.html" target="_self">GC_namespace</a></td><td class="desc"></td></tr>
-<tr id="row_0_0_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><span class="icona"><span class="icon">N</span></span><a class="el" href="dc/d10/namespace_g_c__namespace_1_1_g_c__details.html" target="_self">GC_details</a></td><td class="desc"></td></tr>
-<tr id="row_0_0_0_" class="even"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><span class="icona"><span class="icon">C</span></span><a class="el" href="d3/dc9/class_g_c__namespace_1_1_g_c__details_1_1_box.html" target="_self">Box</a></td><td class="desc">Deep-copying heap box used as variant alternative </td></tr>
-<tr id="row_0_0_1_" class="odd"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><span class="icona"><span class="icon">C</span></span><a class="el" href="d8/d08/struct_g_c__namespace_1_1_g_c__details_1_1overloaded.html" target="_self">overloaded</a></td><td class="desc">Overload set builder for <span class="tt">std::visit</span> </td></tr>
-<tr id="row_0_0_2_" class="even"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><span class="icona"><span class="icon">C</span></span><a class="el" href="de/da0/struct_g_c__namespace_1_1_g_c__details_1_1is__box.html" target="_self">is_box</a></td><td class="desc"></td></tr>
-<tr id="row_0_0_3_" class="odd"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><span class="icona"><span class="icon">C</span></span><a class="el" href="d7/dd2/struct_g_c__namespace_1_1_g_c__details_1_1is__box_3_01_box_3_01_t_01_4_01_4.html" target="_self">is_box&lt; Box&lt; T &gt; &gt;</a></td><td class="desc"></td></tr>
-<tr id="row_0_1_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><span class="icona"><span class="icon">C</span></span><a class="el" href="d9/d35/class_g_c__namespace_1_1_generic_container.html" target="_self">GenericContainer</a></td><td class="desc">The <span class="tt"><a class="el" href="d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> class provides a flexible container for storing heterogeneous data types </td></tr>
-<tr id="row_0_2_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><span class="icona"><span class="icon">C</span></span><a class="el" href="dc/dd9/class_g_c__namespace_1_1_lua_interpreter.html" target="_self">LuaInterpreter</a></td><td class="desc">A class implementing a simple Lua interpreter </td></tr>
-<tr id="row_0_3_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><span class="icona"><span class="icon">C</span></span><a class="el" href="df/def/class_g_c__namespace_1_1mat__type.html" target="_self">mat_type</a></td><td class="desc">Dense dynamic matrix type backed by <span class="tt">std::vector</span> </td></tr>
-<tr id="row_0_4_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><span class="icona"><span class="icon">C</span></span><a class="el" href="d3/d3d/class_g_c__namespace_1_1vector.html" target="_self">vector</a></td><td class="desc"></td></tr>
-<tr id="row_1_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><span class="icona"><span class="icon">N</span></span><a class="el" href="d3/d9b/namespacenlohmann.html" target="_self">nlohmann</a></td><td class="desc"></td></tr>
-<tr id="row_1_0_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><span class="icona"><span class="icon">C</span></span><a class="el" href="d7/d75/structnlohmann_1_1adl__serializer_3_01_g_c__namespace_1_1_generic_container_01_4.html" target="_self">adl_serializer&lt; GC_namespace::GenericContainer &gt;</a></td><td class="desc"></td></tr>
-<tr id="row_2_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><span class="icona"><span class="icon">C</span></span><a class="el" href="d6/d33/structc__complex__type.html" target="_self">c_complex_type</a></td><td class="desc">A structure representing a complex number, with real and imaginary components </td></tr>
-<tr id="row_3_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><span class="icona"><span class="icon">C</span></span><a class="el" href="d0/d69/class_generic_container.html" target="_self">GenericContainer</a></td><td class="desc">The <span class="tt"><a class="el" href="d0/d69/class_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> class provides a flexible container for storing heterogeneous data types </td></tr>
+<div class="levels">[detail level <span class="dyn-level-1">1</span><span class="dyn-level-2">2</span><span class="dyn-level-3">3</span>]</div><table class="directory">
+<tr id="row_0_" class="even"><td class="entry"><span id="arr_0_" class="arrow"><span class="arrowhead opened"></span></span><span class="icona"><span class="icon">N</span></span><a class="el" href="d8/d51/namespace_g_c__namespace.html" target="_self">GC_namespace</a></td><td class="desc">Namespace for the Generic Container </td></tr>
+<tr id="row_0_0_" class="odd"><td class="entry"><span class="spacer">&#160;</span><span id="arr_0_0_" class="arrow"><span class="arrowhead opened"></span></span><span class="icona"><span class="icon">N</span></span><a class="el" href="dc/d10/namespace_g_c__namespace_1_1_g_c__details.html" target="_self">GC_details</a></td><td class="desc">Implementation details of the variant-based storage </td></tr>
+<tr id="row_0_0_0_" class="even"><td class="entry"><span class="spacer">&#160;</span><span class="spacer">&#160;</span><span class="spacer">&#160;</span><span class="icona"><span class="icon">C</span></span><a class="el" href="d3/dc9/class_g_c__namespace_1_1_g_c__details_1_1_box.html" target="_self">Box</a></td><td class="desc">Deep-copying heap box used as variant alternative </td></tr>
+<tr id="row_0_0_1_" class="odd"><td class="entry"><span class="spacer">&#160;</span><span class="spacer">&#160;</span><span class="spacer">&#160;</span><span class="icona"><span class="icon">C</span></span><a class="el" href="d8/d08/struct_g_c__namespace_1_1_g_c__details_1_1overloaded.html" target="_self">overloaded</a></td><td class="desc">Overload set builder for <span class="tt">std::visit</span> </td></tr>
+<tr id="row_0_0_2_" class="even"><td class="entry"><span class="spacer">&#160;</span><span class="spacer">&#160;</span><span class="spacer">&#160;</span><span class="icona"><span class="icon">C</span></span><a class="el" href="de/da0/struct_g_c__namespace_1_1_g_c__details_1_1is__box.html" target="_self">is_box</a></td><td class="desc"></td></tr>
+<tr id="row_0_0_3_" class="odd"><td class="entry"><span class="spacer">&#160;</span><span class="spacer">&#160;</span><span class="spacer">&#160;</span><span class="icona"><span class="icon">C</span></span><a class="el" href="d7/dd2/struct_g_c__namespace_1_1_g_c__details_1_1is__box_3_01_box_3_01_t_01_4_01_4.html" target="_self">is_box&lt; Box&lt; T &gt; &gt;</a></td><td class="desc"></td></tr>
+<tr id="row_0_1_" class="even"><td class="entry"><span class="spacer">&#160;</span><span class="spacer">&#160;</span><span class="icona"><span class="icon">C</span></span><a class="el" href="d8/d51/namespace_g_c__namespace.html#dc/de8/class_g_c__namespace_1_1complex" target="_self">complex</a></td><td class="desc">STL class </td></tr>
+<tr id="row_0_2_" class="odd"><td class="entry"><span class="spacer">&#160;</span><span id="arr_0_2_" class="arrow"><span class="arrowhead opened"></span></span><span class="icona"><span class="icon">C</span></span><a class="el" href="d8/d51/namespace_g_c__namespace.html#db/da4/class_g_c__namespace_1_1deque" target="_self">deque</a></td><td class="desc">STL class </td></tr>
+<tr id="row_0_2_0_" class="even"><td class="entry"><span class="spacer">&#160;</span><span class="spacer">&#160;</span><span class="spacer">&#160;</span><span class="icona"><span class="icon">C</span></span><a class="el" href="d8/d51/namespace_g_c__namespace.html#d4/d3c/class_g_c__namespace_1_1deque_1_1iterator" target="_self">iterator</a></td><td class="desc">STL iterator class </td></tr>
+<tr id="row_0_2_1_" class="odd"><td class="entry"><span class="spacer">&#160;</span><span class="spacer">&#160;</span><span class="spacer">&#160;</span><span class="icona"><span class="icon">C</span></span><a class="el" href="d8/d51/namespace_g_c__namespace.html#d9/d20/class_g_c__namespace_1_1deque_1_1const__iterator" target="_self">const_iterator</a></td><td class="desc">STL iterator class </td></tr>
+<tr id="row_0_2_2_" class="even"><td class="entry"><span class="spacer">&#160;</span><span class="spacer">&#160;</span><span class="spacer">&#160;</span><span class="icona"><span class="icon">C</span></span><a class="el" href="d8/d51/namespace_g_c__namespace.html#d6/db5/class_g_c__namespace_1_1deque_1_1reverse__iterator" target="_self">reverse_iterator</a></td><td class="desc">STL iterator class </td></tr>
+<tr id="row_0_2_3_" class="odd"><td class="entry"><span class="spacer">&#160;</span><span class="spacer">&#160;</span><span class="spacer">&#160;</span><span class="icona"><span class="icon">C</span></span><a class="el" href="d8/d51/namespace_g_c__namespace.html#d0/da6/class_g_c__namespace_1_1deque_1_1const__reverse__iterator" target="_self">const_reverse_iterator</a></td><td class="desc">STL iterator class </td></tr>
+<tr id="row_0_3_" class="even"><td class="entry"><span class="spacer">&#160;</span><span class="spacer">&#160;</span><span class="icona"><span class="icon">C</span></span><a class="el" href="d7/dcd/class_g_c__namespace_1_1exception.html" target="_self">exception</a></td><td class="desc">STL class </td></tr>
+<tr id="row_0_4_" class="odd"><td class="entry"><span class="spacer">&#160;</span><span class="spacer">&#160;</span><span class="icona"><span class="icon">C</span></span><a class="el" href="d9/d35/class_g_c__namespace_1_1_generic_container.html" target="_self">GenericContainer</a></td><td class="desc">The <span class="tt"><a class="el" href="d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> class provides a flexible container for storing heterogeneous data types </td></tr>
+<tr id="row_0_5_" class="even"><td class="entry"><span class="spacer">&#160;</span><span class="spacer">&#160;</span><span class="icona"><span class="icon">C</span></span><a class="el" href="d3/d92/class_g_c__namespace_1_1ifstream.html" target="_self">ifstream</a></td><td class="desc">STL class </td></tr>
+<tr id="row_0_6_" class="odd"><td class="entry"><span class="spacer">&#160;</span><span class="spacer">&#160;</span><span class="icona"><span class="icon">C</span></span><a class="el" href="df/d26/class_g_c__namespace_1_1istringstream.html" target="_self">istringstream</a></td><td class="desc">STL class </td></tr>
+<tr id="row_0_7_" class="even"><td class="entry"><span class="spacer">&#160;</span><span class="spacer">&#160;</span><span class="icona"><span class="icon">C</span></span><a class="el" href="dc/dd9/class_g_c__namespace_1_1_lua_interpreter.html" target="_self">LuaInterpreter</a></td><td class="desc">A class implementing a simple Lua interpreter </td></tr>
+<tr id="row_0_8_" class="odd"><td class="entry"><span class="spacer">&#160;</span><span id="arr_0_8_" class="arrow"><span class="arrowhead opened"></span></span><span class="icona"><span class="icon">C</span></span><a class="el" href="d8/d51/namespace_g_c__namespace.html#d7/d46/class_g_c__namespace_1_1map" target="_self">map</a></td><td class="desc">STL class </td></tr>
+<tr id="row_0_8_0_" class="even"><td class="entry"><span class="spacer">&#160;</span><span class="spacer">&#160;</span><span class="spacer">&#160;</span><span class="icona"><span class="icon">C</span></span><a class="el" href="d8/d51/namespace_g_c__namespace.html#dd/de1/class_g_c__namespace_1_1map_1_1iterator" target="_self">iterator</a></td><td class="desc">STL iterator class </td></tr>
+<tr id="row_0_8_1_" class="odd"><td class="entry"><span class="spacer">&#160;</span><span class="spacer">&#160;</span><span class="spacer">&#160;</span><span class="icona"><span class="icon">C</span></span><a class="el" href="d8/d51/namespace_g_c__namespace.html#d4/d92/class_g_c__namespace_1_1map_1_1const__iterator" target="_self">const_iterator</a></td><td class="desc">STL iterator class </td></tr>
+<tr id="row_0_8_2_" class="even"><td class="entry"><span class="spacer">&#160;</span><span class="spacer">&#160;</span><span class="spacer">&#160;</span><span class="icona"><span class="icon">C</span></span><a class="el" href="d8/d51/namespace_g_c__namespace.html#da/dbc/class_g_c__namespace_1_1map_1_1reverse__iterator" target="_self">reverse_iterator</a></td><td class="desc">STL iterator class </td></tr>
+<tr id="row_0_8_3_" class="odd"><td class="entry"><span class="spacer">&#160;</span><span class="spacer">&#160;</span><span class="spacer">&#160;</span><span class="icona"><span class="icon">C</span></span><a class="el" href="d8/d51/namespace_g_c__namespace.html#d1/dec/class_g_c__namespace_1_1map_1_1const__reverse__iterator" target="_self">const_reverse_iterator</a></td><td class="desc">STL iterator class </td></tr>
+<tr id="row_0_9_" class="even"><td class="entry"><span class="spacer">&#160;</span><span class="spacer">&#160;</span><span class="icona"><span class="icon">C</span></span><a class="el" href="df/def/class_g_c__namespace_1_1mat__type.html" target="_self">mat_type</a></td><td class="desc">Dense dynamic matrix type backed by <span class="tt">std::vector</span> </td></tr>
+<tr id="row_0_10_" class="odd"><td class="entry"><span class="spacer">&#160;</span><span class="spacer">&#160;</span><span class="icona"><span class="icon">C</span></span><a class="el" href="d2/d59/class_g_c__namespace_1_1ostringstream.html" target="_self">ostringstream</a></td><td class="desc">STL class </td></tr>
+<tr id="row_0_11_" class="even"><td class="entry"><span class="spacer">&#160;</span><span class="spacer">&#160;</span><span class="icona"><span class="icon">C</span></span><a class="el" href="de/d5b/class_g_c__namespace_1_1runtime__error.html" target="_self">runtime_error</a></td><td class="desc">STL class </td></tr>
+<tr id="row_0_12_" class="odd"><td class="entry"><span class="spacer">&#160;</span><span id="arr_0_12_" class="arrow"><span class="arrowhead opened"></span></span><span class="icona"><span class="icon">C</span></span><a class="el" href="d1/d12/class_g_c__namespace_1_1string.html" target="_self">string</a></td><td class="desc">STL class </td></tr>
+<tr id="row_0_12_0_" class="even"><td class="entry"><span class="spacer">&#160;</span><span class="spacer">&#160;</span><span class="spacer">&#160;</span><span class="icona"><span class="icon">C</span></span><a class="el" href="d1/d12/class_g_c__namespace_1_1string.html#dd/d02/class_g_c__namespace_1_1string_1_1iterator" target="_self">iterator</a></td><td class="desc">STL iterator class </td></tr>
+<tr id="row_0_12_1_" class="odd"><td class="entry"><span class="spacer">&#160;</span><span class="spacer">&#160;</span><span class="spacer">&#160;</span><span class="icona"><span class="icon">C</span></span><a class="el" href="d1/d12/class_g_c__namespace_1_1string.html#da/db1/class_g_c__namespace_1_1string_1_1const__iterator" target="_self">const_iterator</a></td><td class="desc">STL iterator class </td></tr>
+<tr id="row_0_12_2_" class="even"><td class="entry"><span class="spacer">&#160;</span><span class="spacer">&#160;</span><span class="spacer">&#160;</span><span class="icona"><span class="icon">C</span></span><a class="el" href="d1/d12/class_g_c__namespace_1_1string.html#dc/d62/class_g_c__namespace_1_1string_1_1reverse__iterator" target="_self">reverse_iterator</a></td><td class="desc">STL iterator class </td></tr>
+<tr id="row_0_12_3_" class="odd"><td class="entry"><span class="spacer">&#160;</span><span class="spacer">&#160;</span><span class="spacer">&#160;</span><span class="icona"><span class="icon">C</span></span><a class="el" href="d1/d12/class_g_c__namespace_1_1string.html#dc/dc2/class_g_c__namespace_1_1string_1_1const__reverse__iterator" target="_self">const_reverse_iterator</a></td><td class="desc">STL iterator class </td></tr>
+<tr id="row_0_13_" class="even"><td class="entry"><span class="spacer">&#160;</span><span id="arr_0_13_" class="arrow"><span class="arrowhead opened"></span></span><span class="icona"><span class="icon">C</span></span><a class="el" href="d7/dc9/class_g_c__namespace_1_1string__view.html" target="_self">string_view</a></td><td class="desc">STL class </td></tr>
+<tr id="row_0_13_0_" class="odd"><td class="entry"><span class="spacer">&#160;</span><span class="spacer">&#160;</span><span class="spacer">&#160;</span><span class="icona"><span class="icon">C</span></span><a class="el" href="d7/dc9/class_g_c__namespace_1_1string__view.html#df/d19/class_g_c__namespace_1_1string__view_1_1iterator" target="_self">iterator</a></td><td class="desc">STL iterator class </td></tr>
+<tr id="row_0_13_1_" class="even"><td class="entry"><span class="spacer">&#160;</span><span class="spacer">&#160;</span><span class="spacer">&#160;</span><span class="icona"><span class="icon">C</span></span><a class="el" href="d7/dc9/class_g_c__namespace_1_1string__view.html#d9/d59/class_g_c__namespace_1_1string__view_1_1const__iterator" target="_self">const_iterator</a></td><td class="desc">STL iterator class </td></tr>
+<tr id="row_0_13_2_" class="odd"><td class="entry"><span class="spacer">&#160;</span><span class="spacer">&#160;</span><span class="spacer">&#160;</span><span class="icona"><span class="icon">C</span></span><a class="el" href="d7/dc9/class_g_c__namespace_1_1string__view.html#db/d62/class_g_c__namespace_1_1string__view_1_1reverse__iterator" target="_self">reverse_iterator</a></td><td class="desc">STL iterator class </td></tr>
+<tr id="row_0_13_3_" class="even"><td class="entry"><span class="spacer">&#160;</span><span class="spacer">&#160;</span><span class="spacer">&#160;</span><span class="icona"><span class="icon">C</span></span><a class="el" href="d7/dc9/class_g_c__namespace_1_1string__view.html#db/d9d/class_g_c__namespace_1_1string__view_1_1const__reverse__iterator" target="_self">const_reverse_iterator</a></td><td class="desc">STL iterator class </td></tr>
+<tr id="row_0_14_" class="odd"><td class="entry"><span class="spacer">&#160;</span><span id="arr_0_14_" class="arrow"><span class="arrowhead opened"></span></span><span class="icona"><span class="icon">C</span></span><a class="el" href="d3/d3d/class_g_c__namespace_1_1vector.html" target="_self">vector</a></td><td class="desc">STL class </td></tr>
+<tr id="row_0_14_0_" class="even"><td class="entry"><span class="spacer">&#160;</span><span class="spacer">&#160;</span><span class="spacer">&#160;</span><span class="icona"><span class="icon">C</span></span><a class="el" href="d3/d3d/class_g_c__namespace_1_1vector.html#dd/d1c/class_g_c__namespace_1_1vector_1_1iterator" target="_self">iterator</a></td><td class="desc">STL iterator class </td></tr>
+<tr id="row_0_14_1_" class="odd"><td class="entry"><span class="spacer">&#160;</span><span class="spacer">&#160;</span><span class="spacer">&#160;</span><span class="icona"><span class="icon">C</span></span><a class="el" href="d3/d3d/class_g_c__namespace_1_1vector.html#d8/d83/class_g_c__namespace_1_1vector_1_1const__iterator" target="_self">const_iterator</a></td><td class="desc">STL iterator class </td></tr>
+<tr id="row_0_14_2_" class="even"><td class="entry"><span class="spacer">&#160;</span><span class="spacer">&#160;</span><span class="spacer">&#160;</span><span class="icona"><span class="icon">C</span></span><a class="el" href="d3/d3d/class_g_c__namespace_1_1vector.html#d5/d47/class_g_c__namespace_1_1vector_1_1reverse__iterator" target="_self">reverse_iterator</a></td><td class="desc">STL iterator class </td></tr>
+<tr id="row_0_14_3_" class="odd"><td class="entry"><span class="spacer">&#160;</span><span class="spacer">&#160;</span><span class="spacer">&#160;</span><span class="icona"><span class="icon">C</span></span><a class="el" href="d3/d3d/class_g_c__namespace_1_1vector.html#d8/d74/class_g_c__namespace_1_1vector_1_1const__reverse__iterator" target="_self">const_reverse_iterator</a></td><td class="desc">STL iterator class </td></tr>
+<tr id="row_1_" class="even"><td class="entry"><span id="arr_1_" class="arrow"><span class="arrowhead opened"></span></span><span class="icona"><span class="icon">N</span></span><a class="el" href="d3/d9b/namespacenlohmann.html" target="_self">nlohmann</a></td><td class="desc">Opt-in <span class="tt">nlohmann::json</span> support for <span class="tt">GenericContainer</span> </td></tr>
+<tr id="row_1_0_" class="odd"><td class="entry"><span class="spacer">&#160;</span><span class="spacer">&#160;</span><span class="icona"><span class="icon">C</span></span><a class="el" href="d7/d75/structnlohmann_1_1adl__serializer_3_01_g_c__namespace_1_1_generic_container_01_4.html" target="_self">adl_serializer&lt; GC_namespace::GenericContainer &gt;</a></td><td class="desc"></td></tr>
+<tr id="row_2_" class="even"><td class="entry"><span class="spacer">&#160;</span><span class="icona"><span class="icon">C</span></span><a class="el" href="db/de3/group___g_c.html#d6/d33/structc__complex__type" target="_self">c_complex_type</a></td><td class="desc">A structure representing a complex number, with real and imaginary components </td></tr>
 </table>
 </div><!-- directory -->
 </div><!-- contents -->
@@ -214,7 +197,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('annotated.html
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

@@ -50,7 +50,6 @@
     </tab>
 
     <tab type="examples"   visible="yes" title="Examples" intro=""/>
-    <tab type="index"      visible="$ALPHABETICAL_INDEX" title="Alphabetical Index"/>
   </navindex>
 
   <!-- Class page -->

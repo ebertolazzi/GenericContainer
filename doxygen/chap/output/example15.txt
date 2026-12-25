@@ -1,0 +1,11 @@
+***********************
+      example N.15     
+***********************
+
+READ JSON to GC1 0 millisecondi.
+READ JSON to GC2 0 millisecondi.
+COMPARE GC1 vs GC2: SERIALIZE [111] bytes 0 millisecondi.
+DE-SERIALIZE to GC3 [111] bytes 0 millisecondi.
+COMPARE GC1 vs GC3: 
+
+All done Folks!

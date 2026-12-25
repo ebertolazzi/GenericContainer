@@ -1,16 +1,102 @@
 /*!
 
 \page Lua Lua Support
+\tableofcontents
 
-`GenericContainer` has an interfacing to exchange data with Lua.
-To use the interface include
+The Lua bridge converts between `GenericContainer` and Lua values and embeds a
+Lua 5.4 interpreter. It is built when `GENERIC_CONTAINER_ENABLE_LUA=ON` (the
+default); link your program with the `GenericContainer::Lua` target and include
 
-\code{cpp}
-#include "GenericContainerInterface_lua.hh"
+\code{.cpp}
+#include "GenericContainer/GenericContainerInterface_lua.hh"
 \endcode
 
-compile and link with `GenericContainerInterface_lua.cc`.
-The interface contains a set of functions to convert from `GenericContainer`
-to Lua global variables and the other way around.
+\section lua_interp The embedded interpreter
+
+`GC_namespace::LuaInterpreter` owns a `lua_State` with the standard libraries
+opened. It cannot be copied; it can be moved.
+
+\code{.cpp}
+using namespace GC;
+
+LuaInterpreter lua;
+lua.do_file( "config.lua" );             // run a script
+lua.execute( "x = { a = 1, b = { 1.5, 2.5 } }" );
+
+GenericContainer gc;
+lua.global_to_GC( "x", gc );             // Lua global -> container
+gc["c"] = "added from C++";
+lua.GC_to_global( gc, "y" );             // container -> Lua global
+
+// call a global Lua function with one argument and one result
+GenericContainer io, res;
+io["function"] = "process";              // name of the global function
+io["args"]     = gc;                     // passed as its single argument
+lua.call( io, res );
+\endcode
+
+| Member | Effect |
+|--------|--------|
+| `execute(code)` | Run a string of Lua code |
+| `do_file(fname)` | Run a Lua file |
+| `global_to_GC(name, gc)` | Convert the global `name` into `gc` |
+| `GC_to_global(gc, name)` | Store `gc` in the global `name` |
+| `call(io, res)` | Call the global function `io["function"]` with `io["args"]`, store the result in `res` |
+| `state()` | The raw `lua_State *` (still owned by the interpreter) |
+| `interactive(argc, argv, messages, prompt)` | Start a REPL on the interpreter's own state, with the options of the standalone `lua` program (`-e`, `-l`, `-i`, `-v`, `-E`) |
+
+Every member throws `std::runtime_error` when Lua reports an error; the stack
+of the interpreter is left as it was. The free functions
+`Lua_global_to_GC()` and `Lua_GC_to_global()` do the same conversions on a
+`lua_State` you created yourself.
+
+\section lua_rules Conversion rules
+
+**Lua to GenericContainer**
+
+| Lua value | GenericContainer |
+|-----------|------------------|
+| `boolean` | `BOOL` |
+| integer   | `INTEGER` if it fits in 32 bits, otherwise `LONG` |
+| float     | `REAL` (`3.0` stays `REAL`) |
+| string    | `STRING` (embedded zeros preserved) |
+| table whose keys are exactly `1..n` | a typed vector when all elements share a type (`vec_bool`, `vec_int`, `vec_long`, `vec_real`, `vec_string`), otherwise `VECTOR` |
+| any other table | `MAP`; numeric keys become their text (`"1"`, `"2.5"`); an empty table is an empty `MAP` |
+
+Functions, userdata and threads cannot be converted: a global of that kind
+throws, a map entry of that kind is skipped, and an array element of that kind
+becomes an empty (`NOTYPE`) element of a `VECTOR`.
+
+**GenericContainer to Lua**
+
+| GenericContainer | Lua value |
+|------------------|-----------|
+| `BOOL`, `INTEGER`, `LONG`, `REAL`, `STRING` | boolean, integer, integer, float, string |
+| typed vectors and `VECTOR` | array table indexed from 1 |
+| `MAP` | table with string keys |
+| `COMPLEX` | `{ re = ..., im = ... }`; `VEC_COMPLEX` is an array of these |
+| `MAT_INTEGER`, `MAT_LONG`, `MAT_REAL`, `MAT_COMPLEX` | array of rows: `m[i][j]` is row `i`, column `j` (1-based) |
+| `NOTYPE` | `nil`, allowed only as the whole value (it clears the global) |
+| `POINTER`, `VEC_POINTER`, or `NOTYPE` inside a vector or map | not representable: throws, naming the path (e.g. `$.a[2].b`) |
+
+**Limits and errors.** Both directions stop at 200 levels of nesting (which
+also catches cyclic tables), and a Lua-to-container conversion stops after
+4194304 entries (shared sub-tables expand exponentially). All entry points run
+under `lua_pcall`: Lua errors (including errors raised by metamethods of `_G`)
+and C++ exceptions are reported as `std::runtime_error`, with a Lua traceback
+for errors in Lua code, and the Lua stack is left as it was.
+
+\note Round trips are not the identity: map keys stay strings (`{10, 20, x = 3}`
+becomes a map with keys `"1"`, `"2"`, `"x"`, and goes back to Lua with string
+keys), an empty vector comes back as an empty map, complex values come back as
+a map `{re, im}` and matrices as a vector of rows. The full rules are in the
+\ref LUA "Lua topic".
+
+\section lua_examples Example programs
+
+The folder `interfaces/lua/tests` contains three small programs
+(`example_lua1.cc`, `example_lua2.cc`, `example_lua3.cc`) and the Lua scripts
+they load. They are not part of the CMake build; the bridge is exercised by
+`tests/test_lua_interface.cc`.
 
 */

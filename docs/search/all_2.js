@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['2_3a_20working_20with_20vectors_0',['Example 2: Working with Vectors',['../dc/dbb/_usage.html#autotoc_md14',1,'']]]
+  ['2_3a_20assigning_20values_0',['Example 2: Assigning values',['../dc/dbb/_usage.html#usage_ex02',1,'']]]
 ];

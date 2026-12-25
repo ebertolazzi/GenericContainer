@@ -1,147 +1,105 @@
-<!-- Modern HTML header for Doxygen 1.12.0 -->
+<!-- HTML header for doxygen 1.18, adapted for doxygen-awesome-css (sidebar-only) -->
 <!DOCTYPE html>
 <html lang="en-US">
 <head>
-  <meta charset="UTF-8"/>
-  <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
-  <meta name="generator" content="Doxygen 1.17.0"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <!-- Title -->
-  <title>GenericContainer: Lua Support</title>
-  <!-- Favicon -->
-  <!-- Core CSS -->
-  <link href="../../tabs.css" rel="stylesheet" type="text/css"/>
-  <link href="../../doxygen.css" rel="stylesheet" type="text/css"/>
-  <link href="../../custom.css" rel="stylesheet" type="text/css"/>
-  <!-- Core JS -->
-  <script src="../../jquery.js"></script>
-  <script src="../../dynsections.js"></script>
-  <script src="../../clipboard.js"></script>
-  <link href="../../navtree.css" rel="stylesheet" type="text/css"/>
+<meta charset="UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>GenericContainer: Lua Support</title>
+<link rel="icon" href="../../GC-new.jpeg" type="image/jpeg"/>
+<link href="../../tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../dynsections.js"></script>
+<link href="../../navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="../../navtreedata.js"></script>
 <script type="text/javascript" src="../../navtree.js"></script>
 <script type="text/javascript" src="../../cookie.js"></script>
-  <link href="../../search/search.css" rel="stylesheet" type="text/css"/>
+<link href="../../search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="../../search/searchdata.js"></script>
 <script type="text/javascript" src="../../search/search.js"></script>
-  <script type="text/x-mathjax-config">
-MathJax.Hub.Config({
-  extensions: ["tex2jax.js", "TeX/AMSmath.js", "TeX/AMSsymbols.js"],
-  jax: ["input/TeX","output/HTML-CSS"],
-});
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/ams']
+  },
+  tex: {
+    macros: {},
+    packages: ['base','configmacros','ams']
+  }
+};
 </script>
-<script type="text/javascript" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@2/MathJax.js"></script>
-  <!-- Doxygen Awesome scripts -->
-  <script src="../../doxygen-awesome-darkmode-toggle.js"></script>
-  <script src="../../doxygen-awesome-interactive-toc.js"></script>
-  <script src="../../doxygen-awesome-tabs.js"></script>
-  <script src="../../doxygen-awesome-paragraph-link.js"></script>
-  <script>
-    DoxygenAwesomeDarkModeToggle.init();
-    DoxygenAwesomeInteractiveToc.init();
-    DoxygenAwesomeTabs.init();
-    DoxygenAwesomeParagraphLink.init();
-  </script>
-  <style>
-    /* --- Modern header styling --- */
-    #titlearea {
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
-      padding: 0.8rem 1rem;
-      background: var(--page-background);
-      border-bottom: 1px solid var(--separator-color);
-      gap: 1rem;
-    }
-    #projectlogo img {
-      max-height: 100px;
-      width: auto;
-    }
-    #projectinfo {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem; /* Aggiunge spazio tra gli elementi figli */
-    }
-    #projectname {
-      font-size: 2rem;
-      font-weight: bold;
-    }
-    #projectnumber {
-      font-size: 0.9rem;
-      margin-left: 0.4rem;
-      opacity: 0.7;
-    }
-    #projectbrief {
-      font-size: 1.2rem;
-      opacity: 0.8;
-    }
-    #searchbox {
-      margin-left: auto;
-      max-width: 260px;
-    }
-  </style>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<link href="../../doxygen.css" rel="stylesheet" type="text/css"/>
+<link href="../../doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="../../doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+<link href="../../doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<link href="../../custom.css" rel="stylesheet" type="text/css"/>
+<!-- doxygen-awesome extensions -->
+<script type="text/javascript" src="../../doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="../../doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="../../doxygen-awesome-interactive-toc.js"></script>
+<script type="text/javascript" src="../../doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript" src="../../doxygen-awesome-tabs.js"></script>
+<script type="text/javascript">
+  DoxygenAwesomeDarkModeToggle.init()
+  DoxygenAwesomeFragmentCopyButton.init()
+  DoxygenAwesomeInteractiveToc.init()
+  DoxygenAwesomeParagraphLink.init()
+  DoxygenAwesomeTabs.init()
+</script>
 </head>
 <body>
-<div id="top"><!-- do not remove -->
-  <header id="titlearea">
-    <!-- Logo -->
-    <div id="projectlogo">
-      <img alt="Logo" src="../../GC.png" />
-    </div>
-    <!-- Project info -->
-    <div id="projectinfo">
-      <div id="projectname">
-        GenericContainer
-      </div>
-      <div id="projectbrief">GenericContainer a tool for C++ programming</div>
-    </div>
-    <!-- Search -->
-    <!-- <div id="searchbox">        <div id="MSearchBox" class="MSearchBoxInactive">
-        <span class="left">
-          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
-          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
-               onfocus="searchBox.OnSearchFieldFocus(true)" 
-               onblur="searchBox.OnSearchFieldFocus(false)" 
-               onkeyup="searchBox.OnSearchFieldChange(event)"/>
-          </span><span class="right">
-            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
-          </span>
-        </div>
-</div> -->
-  </header>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><a href="../../index.html"><img alt="Logo" src="../../GC-new.jpeg"/></a></td>
+  <td id="projectalign">
+   <div id="projectname">GenericContainer<span id="projectnumber">&#160;2.0</span>
+   </div>
+   <div id="projectbrief">Heterogeneous, recursive data container for C++</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
 </div>
-<!-- Generated by Doxygen 1.17.0 -->
+<!-- end header part -->
+<!-- Generated by Doxygen 1.18.0 -->
 <script type="text/javascript">
 let searchBox = new SearchBox("searchBox", "../../search/",'.html');
 </script>
-<script type="text/javascript">
-document.addEventListener('DOMContentLoaded', codefold.init);
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "../../",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="../../menudata.js"></script>
 <script type="text/javascript" src="../../menu.js"></script>
-<script type="text/javascript">
-document.addEventListener('DOMContentLoaded', () => {
-  initMenu('../../',true);
-  init_search();
-});
-</script>
 <div id="main-nav-mobile">
 <div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
 <label class="main-menu-btn" for="main-menu-state">
 <span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
-<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+<span id="searchBoxPos1"></span>
 </div>
 </div><!-- main-nav-mobile -->
 <div id="main-nav">
   <ul class="sm sm-dox" id="main-menu">
-    <li id="searchBoxPos2" style="float:right">
+    <li id="searchBoxPos2">
         <div id="MSearchBox" class="MSearchBoxInactive">
         <span class="left">
-          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
-          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
-               onfocus="searchBox.OnSearchFieldFocus(true)" 
-               onblur="searchBox.OnSearchFieldFocus(false)" 
-               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"/>
           </span><span class="right">
             <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
           </span>
@@ -156,8 +114,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
@@ -166,10 +123,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('d3/d90/_lua.ht
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -190,18 +144,108 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('d3/d90/_lua.ht
   <div class="headertitle"><div class="title">Lua Support </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><span class="tt"><a class="el" href="../../d0/d69/class_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> has an interfacing to exchange data with Lua. To use the interface include</p>
-<div class="fragment"><div class="line"><span class="preprocessor">#include &quot;<a class="code" href="../../db/dfe/_generic_container_interface__lua_8hh.html">GenericContainerInterface_lua.hh</a>&quot;</span></div>
+<div class="textblock"><p>The Lua bridge converts between <span class="tt">GenericContainer</span> and Lua values and embeds a Lua 5.4 interpreter.</p>
+<p>It is built when <span class="tt">GENERIC_CONTAINER_ENABLE_LUA=ON</span> (the default); link your program with the <span class="tt">GenericContainer::Lua</span> target and include</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &quot;<a class="code" href="../../db/dfe/_generic_container_interface__lua_8hh.html">GenericContainer/GenericContainerInterface_lua.hh</a>&quot;</span></div>
 <div class="ttc" id="a_generic_container_interface__lua_8hh_html"><div class="ttname"><a href="../../db/dfe/_generic_container_interface__lua_8hh.html">GenericContainerInterface_lua.hh</a></div></div>
-</div><!-- fragment --><p>compile and link with <span class="tt">GenericContainerInterface_lua.cc</span>. The interface contains a set of functions to convert from <span class="tt"><a class="el" href="../../d0/d69/class_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> to Lua global variables and the other way around. </p>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="lua_interp"></a>
+The embedded interpreter</h1>
+<p><span class="tt"><a class="el" href="../../dc/dd9/class_g_c__namespace_1_1_lua_interpreter.html" title="A class implementing a simple Lua interpreter.">GC_namespace::LuaInterpreter</a></span> owns a <span class="tt">lua_State</span> with the standard libraries opened. It cannot be copied; it can be moved.</p>
+<div class="fragment"><div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="../../d8/d51/namespace_g_c__namespace.html">GC</a>;</div>
+<div class="line"> </div>
+<div class="line">LuaInterpreter lua;</div>
+<div class="line">lua.do_file( <span class="stringliteral">&quot;config.lua&quot;</span> );             <span class="comment">// run a script</span></div>
+<div class="line">lua.execute( <span class="stringliteral">&quot;x = { a = 1, b = { 1.5, 2.5 } }&quot;</span> );</div>
+<div class="line"> </div>
+<div class="line">GenericContainer gc;</div>
+<div class="line">lua.global_to_GC( <span class="stringliteral">&quot;x&quot;</span>, gc );             <span class="comment">// Lua global -&gt; container</span></div>
+<div class="line">gc[<span class="stringliteral">&quot;c&quot;</span>] = <span class="stringliteral">&quot;added from C++&quot;</span>;</div>
+<div class="line">lua.GC_to_global( gc, <span class="stringliteral">&quot;y&quot;</span> );             <span class="comment">// container -&gt; Lua global</span></div>
+<div class="line"> </div>
+<div class="line"><span class="comment">// call a global Lua function with one argument and one result</span></div>
+<div class="line">GenericContainer io, res;</div>
+<div class="line">io[<span class="stringliteral">&quot;function&quot;</span>] = <span class="stringliteral">&quot;process&quot;</span>;              <span class="comment">// name of the global function</span></div>
+<div class="line">io[<span class="stringliteral">&quot;args&quot;</span>]     = gc;                     <span class="comment">// passed as its single argument</span></div>
+<div class="line">lua.call( io, res );</div>
+<div class="ttc" id="anamespace_g_c__namespace_html"><div class="ttname"><a href="../../d8/d51/namespace_g_c__namespace.html">GC_namespace</a></div><div class="ttdoc">Namespace for the Generic Container.</div><div class="ttdef"><b>Definition</b> <a href="../../d8/d68/_generic_container_8hh_source.html#l00064">GenericContainer.hh:65</a></div></div>
+</div><!-- fragment --><table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Member  </th><th class="markdownTableHeadNone">Effect  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">execute(code)</span>  </td><td class="markdownTableBodyNone">Run a string of Lua code  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">do_file(fname)</span>  </td><td class="markdownTableBodyNone">Run a Lua file  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">global_to_GC(name, gc)</span>  </td><td class="markdownTableBodyNone">Convert the global <span class="tt">name</span> into <span class="tt">gc</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">GC_to_global(gc, name)</span>  </td><td class="markdownTableBodyNone">Store <span class="tt">gc</span> in the global <span class="tt">name</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">call(io, res)</span>  </td><td class="markdownTableBodyNone">Call the global function <span class="tt">io["function"]</span> with <span class="tt">io["args"]</span>, store the result in <span class="tt">res</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">state()</span>  </td><td class="markdownTableBodyNone">The raw <span class="tt">lua_State *</span> (still owned by the interpreter)  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">interactive(argc, argv, messages, prompt)</span>  </td><td class="markdownTableBodyNone">Start a REPL on the interpreter's own state, with the options of the standalone <span class="tt">lua</span> program (<span class="tt">-e</span>, <span class="tt">-l</span>, <span class="tt">-i</span>, <span class="tt">-v</span>, <span class="tt">-E</span>)  </td></tr>
+</table>
+<p>Every member throws <span class="tt">std::runtime_error</span> when Lua reports an error; the stack of the interpreter is left as it was. The free functions <span class="tt">Lua_global_to_GC()</span> and <span class="tt">Lua_GC_to_global()</span> do the same conversions on a <span class="tt">lua_State</span> you created yourself.</p>
+<h1 class="doxsection"><a class="anchor" id="lua_rules"></a>
+Conversion rules</h1>
+<p>Lua to GenericContainer**</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Lua value  </th><th class="markdownTableHeadNone">GenericContainer  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">boolean</span>  </td><td class="markdownTableBodyNone"><span class="tt">BOOL</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">integer  </td><td class="markdownTableBodyNone"><span class="tt">INTEGER</span> if it fits in 32 bits, otherwise <span class="tt">LONG</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">float  </td><td class="markdownTableBodyNone"><span class="tt">REAL</span> (<span class="tt">3.0</span> stays <span class="tt">REAL</span>)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">string  </td><td class="markdownTableBodyNone"><span class="tt">STRING</span> (embedded zeros preserved)  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">table whose keys are exactly <span class="tt">1..n</span>  </td><td class="markdownTableBodyNone">a typed vector when all elements share a type (<span class="tt">vec_bool</span>, <span class="tt">vec_int</span>, <span class="tt">vec_long</span>, <span class="tt">vec_real</span>, <span class="tt">vec_string</span>), otherwise <span class="tt">VECTOR</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">any other table  </td><td class="markdownTableBodyNone"><span class="tt">MAP</span>; numeric keys become their text (<span class="tt">"1"</span>, <span class="tt">"2.5"</span>); an empty table is an empty <span class="tt">MAP</span>  </td></tr>
+</table>
+<p>Functions, userdata and threads cannot be converted: a global of that kind throws, a map entry of that kind is skipped, and an array element of that kind becomes an empty (<span class="tt">NOTYPE</span>) element of a <span class="tt">VECTOR</span>.</p>
+<p>GenericContainer to Lua**</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">GenericContainer  </th><th class="markdownTableHeadNone">Lua value  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">BOOL</span>, <span class="tt">INTEGER</span>, <span class="tt">LONG</span>, <span class="tt">REAL</span>, <span class="tt">STRING</span>  </td><td class="markdownTableBodyNone">boolean, integer, integer, float, string  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">typed vectors and <span class="tt">VECTOR</span>  </td><td class="markdownTableBodyNone">array table indexed from 1  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">MAP</span>  </td><td class="markdownTableBodyNone">table with string keys  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">COMPLEX</span>  </td><td class="markdownTableBodyNone"><span class="tt">{ re = ..., im = ... }</span>; <span class="tt">VEC_COMPLEX</span> is an array of these  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">MAT_INTEGER</span>, <span class="tt">MAT_LONG</span>, <span class="tt">MAT_REAL</span>, <span class="tt">MAT_COMPLEX</span>  </td><td class="markdownTableBodyNone">array of rows: <span class="tt">m[i][j]</span> is row <span class="tt">i</span>, column <span class="tt">j</span> (1-based)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">NOTYPE</span>  </td><td class="markdownTableBodyNone"><span class="tt">nil</span>, allowed only as the whole value (it clears the global)  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">POINTER</span>, <span class="tt">VEC_POINTER</span>, or <span class="tt">NOTYPE</span> inside a vector or map  </td><td class="markdownTableBodyNone">not representable: throws, naming the path (e.g. <span class="tt">$.a[2].b</span>)  </td></tr>
+</table>
+<p>Limits and errors.** Both directions stop at 200 levels of nesting (which also catches cyclic tables), and a Lua-to-container conversion stops after 4194304 entries (shared sub-tables expand exponentially). All entry points run under <span class="tt">lua_pcall</span>: Lua errors (including errors raised by metamethods of <span class="tt">_G</span>) and C++ exceptions are reported as <span class="tt">std::runtime_error</span>, with a Lua traceback for errors in Lua code, and the Lua stack is left as it was.</p>
+<dl class="section note"><dt>Note</dt><dd>Round trips are not the identity: map keys stay strings (<span class="tt">{10, 20, x = 3}</span> becomes a map with keys <span class="tt">"1"</span>, <span class="tt">"2"</span>, <span class="tt">"x"</span>, and goes back to Lua with string keys), an empty vector comes back as an empty map, complex values come back as a map <span class="tt">{re, im}</span> and matrices as a vector of rows. The full rules are in the <a class="el" href="../../d0/d27/group___l_u_a.html" title="GenericContainer Lua Interface">Lua topic</a>.</dd></dl>
+<h1 class="doxsection"><a class="anchor" id="lua_examples"></a>
+Example programs</h1>
+<p>The folder <span class="tt">interfaces/lua/tests</span> contains three small programs (<span class="tt">example_lua1.cc</span>, <span class="tt">example_lua2.cc</span>, <span class="tt">example_lua3.cc</span>) and the Lua scripts they load. They are not part of the CMake build; the bridge is exercised by <span class="tt">tests/test_lua_interface.cc</span>. </p>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
 </div><!-- container -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

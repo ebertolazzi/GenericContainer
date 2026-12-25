@@ -1,0 +1,9 @@
+***********************
+      example N.8      
+***********************
+
+Result:
+       0        3
+       0        2
+Matrix of floating point number of size 2 x 2
+ALL DONE!

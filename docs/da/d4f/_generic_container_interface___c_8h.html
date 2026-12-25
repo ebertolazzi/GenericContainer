@@ -1,147 +1,105 @@
-<!-- Modern HTML header for Doxygen 1.12.0 -->
+<!-- HTML header for doxygen 1.18, adapted for doxygen-awesome-css (sidebar-only) -->
 <!DOCTYPE html>
 <html lang="en-US">
 <head>
-  <meta charset="UTF-8"/>
-  <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
-  <meta name="generator" content="Doxygen 1.17.0"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <!-- Title -->
-  <title>GenericContainer: /Users/enricobertolazzi/Ricerca/PINS/PINS-submodules/GC/include/GenericContainer/GenericContainerInterface_C.h File Reference</title>
-  <!-- Favicon -->
-  <!-- Core CSS -->
-  <link href="../../tabs.css" rel="stylesheet" type="text/css"/>
-  <link href="../../doxygen.css" rel="stylesheet" type="text/css"/>
-  <link href="../../custom.css" rel="stylesheet" type="text/css"/>
-  <!-- Core JS -->
-  <script src="../../jquery.js"></script>
-  <script src="../../dynsections.js"></script>
-  <script src="../../clipboard.js"></script>
-  <link href="../../navtree.css" rel="stylesheet" type="text/css"/>
+<meta charset="UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>GenericContainer: /Users/enricobertolazzi/Ricerca/PINS/PINS-submodules/GC/include/GenericContainer/GenericContainerInterface_C.h File Reference</title>
+<link rel="icon" href="../../GC-new.jpeg" type="image/jpeg"/>
+<link href="../../tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../dynsections.js"></script>
+<link href="../../navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="../../navtreedata.js"></script>
 <script type="text/javascript" src="../../navtree.js"></script>
 <script type="text/javascript" src="../../cookie.js"></script>
-  <link href="../../search/search.css" rel="stylesheet" type="text/css"/>
+<link href="../../search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="../../search/searchdata.js"></script>
 <script type="text/javascript" src="../../search/search.js"></script>
-  <script type="text/x-mathjax-config">
-MathJax.Hub.Config({
-  extensions: ["tex2jax.js", "TeX/AMSmath.js", "TeX/AMSsymbols.js"],
-  jax: ["input/TeX","output/HTML-CSS"],
-});
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/ams']
+  },
+  tex: {
+    macros: {},
+    packages: ['base','configmacros','ams']
+  }
+};
 </script>
-<script type="text/javascript" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@2/MathJax.js"></script>
-  <!-- Doxygen Awesome scripts -->
-  <script src="../../doxygen-awesome-darkmode-toggle.js"></script>
-  <script src="../../doxygen-awesome-interactive-toc.js"></script>
-  <script src="../../doxygen-awesome-tabs.js"></script>
-  <script src="../../doxygen-awesome-paragraph-link.js"></script>
-  <script>
-    DoxygenAwesomeDarkModeToggle.init();
-    DoxygenAwesomeInteractiveToc.init();
-    DoxygenAwesomeTabs.init();
-    DoxygenAwesomeParagraphLink.init();
-  </script>
-  <style>
-    /* --- Modern header styling --- */
-    #titlearea {
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
-      padding: 0.8rem 1rem;
-      background: var(--page-background);
-      border-bottom: 1px solid var(--separator-color);
-      gap: 1rem;
-    }
-    #projectlogo img {
-      max-height: 100px;
-      width: auto;
-    }
-    #projectinfo {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem; /* Aggiunge spazio tra gli elementi figli */
-    }
-    #projectname {
-      font-size: 2rem;
-      font-weight: bold;
-    }
-    #projectnumber {
-      font-size: 0.9rem;
-      margin-left: 0.4rem;
-      opacity: 0.7;
-    }
-    #projectbrief {
-      font-size: 1.2rem;
-      opacity: 0.8;
-    }
-    #searchbox {
-      margin-left: auto;
-      max-width: 260px;
-    }
-  </style>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<link href="../../doxygen.css" rel="stylesheet" type="text/css"/>
+<link href="../../doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="../../doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+<link href="../../doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<link href="../../custom.css" rel="stylesheet" type="text/css"/>
+<!-- doxygen-awesome extensions -->
+<script type="text/javascript" src="../../doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="../../doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="../../doxygen-awesome-interactive-toc.js"></script>
+<script type="text/javascript" src="../../doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript" src="../../doxygen-awesome-tabs.js"></script>
+<script type="text/javascript">
+  DoxygenAwesomeDarkModeToggle.init()
+  DoxygenAwesomeFragmentCopyButton.init()
+  DoxygenAwesomeInteractiveToc.init()
+  DoxygenAwesomeParagraphLink.init()
+  DoxygenAwesomeTabs.init()
+</script>
 </head>
 <body>
-<div id="top"><!-- do not remove -->
-  <header id="titlearea">
-    <!-- Logo -->
-    <div id="projectlogo">
-      <img alt="Logo" src="../../GC.png" />
-    </div>
-    <!-- Project info -->
-    <div id="projectinfo">
-      <div id="projectname">
-        GenericContainer
-      </div>
-      <div id="projectbrief">GenericContainer a tool for C++ programming</div>
-    </div>
-    <!-- Search -->
-    <!-- <div id="searchbox">        <div id="MSearchBox" class="MSearchBoxInactive">
-        <span class="left">
-          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
-          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
-               onfocus="searchBox.OnSearchFieldFocus(true)" 
-               onblur="searchBox.OnSearchFieldFocus(false)" 
-               onkeyup="searchBox.OnSearchFieldChange(event)"/>
-          </span><span class="right">
-            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
-          </span>
-        </div>
-</div> -->
-  </header>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><a href="../../index.html"><img alt="Logo" src="../../GC-new.jpeg"/></a></td>
+  <td id="projectalign">
+   <div id="projectname">GenericContainer<span id="projectnumber">&#160;2.0</span>
+   </div>
+   <div id="projectbrief">Heterogeneous, recursive data container for C++</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
 </div>
-<!-- Generated by Doxygen 1.17.0 -->
+<!-- end header part -->
+<!-- Generated by Doxygen 1.18.0 -->
 <script type="text/javascript">
 let searchBox = new SearchBox("searchBox", "../../search/",'.html');
 </script>
-<script type="text/javascript">
-document.addEventListener('DOMContentLoaded', codefold.init);
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "../../",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="../../menudata.js"></script>
 <script type="text/javascript" src="../../menu.js"></script>
-<script type="text/javascript">
-document.addEventListener('DOMContentLoaded', () => {
-  initMenu('../../',true);
-  init_search();
-});
-</script>
 <div id="main-nav-mobile">
 <div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
 <label class="main-menu-btn" for="main-menu-state">
 <span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
-<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+<span id="searchBoxPos1"></span>
 </div>
 </div><!-- main-nav-mobile -->
 <div id="main-nav">
   <ul class="sm sm-dox" id="main-menu">
-    <li id="searchBoxPos2" style="float:right">
+    <li id="searchBoxPos2">
         <div id="MSearchBox" class="MSearchBoxInactive">
         <span class="left">
-          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
-          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
-               onfocus="searchBox.OnSearchFieldFocus(true)" 
-               onblur="searchBox.OnSearchFieldFocus(false)" 
-               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"/>
           </span><span class="right">
             <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
           </span>
@@ -156,8 +114,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
@@ -166,10 +123,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('da/d4f/_generi
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -187,16 +141,26 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('da/d4f/_generi
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">GenericContainerInterface_C.h File Reference</div></div>
+  <div class="headertitle"><div class="title">GenericContainerInterface_C.h File Reference<div class="ingroups"><a class="el" href="../../db/de3/group___g_c.html">GenericContainer C Interface</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
+<p>Plain C interface to GenericContainer.  
+<a href="#details">More...</a></p>
+<div class="textblock"><code>#include &lt;stdint.h&gt;</code><br />
+</div><div class="textblock"><div id="dynsection-0" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Include dependency graph for GenericContainerInterface_C.h:</div>
+<div id="dynsection-0-summary" class="dynsummary">
+</div>
+<div id="dynsection-0-content" class="dyncontent hidden">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="../../d7/de7/_generic_container_interface___c_8h__incl.svg" width="227" height="155"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+</div>
 <p><a href="../../da/d4f/_generic_container_interface___c_8h_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
-<tr class="memitem:c_5Fcomplex_5Ftype" id="r_c_5Fcomplex_5Ftype"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="../../d6/d33/structc__complex__type.html">c_complex_type</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A structure representing a complex number, with real and imaginary components.  <a href="../../d6/d33/structc__complex__type.html#details">More...</a><br /></td></tr>
+<tr class="memitem:c_5Fcomplex_5Ftype_5Fd6_2Fd33_2Fstructc_5F_5Fcomplex_5F_5Ftype" id="r_c_5Fcomplex_5Ftype_5Fd6_2Fd33_2Fstructc_5F_5Fcomplex_5F_5Ftype"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#d6/d33/structc__complex__type">c_complex_type</a></td></tr>
+<tr class="memdesc:d6/d33/structc__complex__type"><td class="mdescLeft">&#160;</td><td class="mdescRight">A structure representing a complex number, with real and imaginary components.  <a href="../../db/de3/group___g_c.html#d6/d33/structc__complex__type">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
@@ -204,143 +168,206 @@ Macros</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
 Enumerations</h2></td></tr>
-<tr class="memitem:gab4ba1503f0982157c990696abbf387e5" id="r_gab4ba1503f0982157c990696abbf387e5"><td class="memItemLeft">enum &#160;</td><td class="memItemRight">{ <br />
-&#160;&#160;<a class="el" href="../../db/de3/group___g_c.html#ggab4ba1503f0982157c990696abbf387e5a10cac9643f13d14a6340fde2ffb52862">GENERIC_CONTAINER_OK</a> = 0
-, <a class="el" href="../../db/de3/group___g_c.html#ggab4ba1503f0982157c990696abbf387e5ab4c3cc98ed3d5ca75eb8e0364a73559e">GENERIC_CONTAINER_BAD_TYPE</a>
-, <a class="el" href="../../db/de3/group___g_c.html#ggab4ba1503f0982157c990696abbf387e5a818e2c729fe66ecef8c5640fdb66584e">GENERIC_CONTAINER_NO_DATA</a>
-, <a class="el" href="../../db/de3/group___g_c.html#ggab4ba1503f0982157c990696abbf387e5ac172ab4356b118118134320b824fc96c">GENERIC_CONTAINER_NOT_EMPTY</a>
+<tr class="memitem:ga3f52b9197a1e8a33a2268218b6a9083d" id="r_ga3f52b9197a1e8a33a2268218b6a9083d"><td class="memItemLeft">enum &#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga3f52b9197a1e8a33a2268218b6a9083d">GC_ErrorCodes</a> { <br />
+&#160;&#160;<a class="el" href="../../db/de3/group___g_c.html#gga3f52b9197a1e8a33a2268218b6a9083da10cac9643f13d14a6340fde2ffb52862">GENERIC_CONTAINER_OK</a> = 0
+, <a class="el" href="../../db/de3/group___g_c.html#gga3f52b9197a1e8a33a2268218b6a9083dab4c3cc98ed3d5ca75eb8e0364a73559e">GENERIC_CONTAINER_BAD_TYPE</a>
+, <a class="el" href="../../db/de3/group___g_c.html#gga3f52b9197a1e8a33a2268218b6a9083da818e2c729fe66ecef8c5640fdb66584e">GENERIC_CONTAINER_NO_DATA</a>
+, <a class="el" href="../../db/de3/group___g_c.html#gga3f52b9197a1e8a33a2268218b6a9083dac172ab4356b118118134320b824fc96c">GENERIC_CONTAINER_NOT_EMPTY</a>
 , <br />
-&#160;&#160;<a class="el" href="../../db/de3/group___g_c.html#ggab4ba1503f0982157c990696abbf387e5a3879c1942c8b331b52936300ce4d6bac">GENERIC_CONTAINER_BAD_HEAD</a>
+&#160;&#160;<a class="el" href="../../db/de3/group___g_c.html#gga3f52b9197a1e8a33a2268218b6a9083da3879c1942c8b331b52936300ce4d6bac">GENERIC_CONTAINER_BAD_HEAD</a>
 <br />
  }</td></tr>
+<tr class="memitem:gafbe63a5d6adf407f6e74dc53ab720c95" id="r_gafbe63a5d6adf407f6e74dc53ab720c95"><td class="memItemLeft">enum &#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#gafbe63a5d6adf407f6e74dc53ab720c95">GC_TypeCodes</a> { <br />
+&#160;&#160;<a class="el" href="../../db/de3/group___g_c.html#ggafbe63a5d6adf407f6e74dc53ab720c95ae157759999a161884e7cd6dc32c2927a">GC_TYPE_ERROR</a> = -1
+, <a class="el" href="../../db/de3/group___g_c.html#ggafbe63a5d6adf407f6e74dc53ab720c95ac1f2c570bea3376ea8454705a0f9c71f">GC_TYPE_NOTYPE</a> = 0
+, <a class="el" href="../../db/de3/group___g_c.html#ggafbe63a5d6adf407f6e74dc53ab720c95acf9d4e11e7495324fa3355bf617ca844">GC_TYPE_POINTER</a> = 1
+, <a class="el" href="../../db/de3/group___g_c.html#ggafbe63a5d6adf407f6e74dc53ab720c95aadf713f2b3a1d7b106b029fbed190609">GC_TYPE_BOOL</a> = 2
+, <br />
+&#160;&#160;<a class="el" href="../../db/de3/group___g_c.html#ggafbe63a5d6adf407f6e74dc53ab720c95af3e36b690bbdc73b45bfa886e8aef93c">GC_TYPE_INTEGER</a> = 3
+, <a class="el" href="../../db/de3/group___g_c.html#ggafbe63a5d6adf407f6e74dc53ab720c95a9573b08e61c1ff8d183033aeccc62c33">GC_TYPE_LONG</a> = 4
+, <a class="el" href="../../db/de3/group___g_c.html#ggafbe63a5d6adf407f6e74dc53ab720c95a4927f2227047637240b8885b394a12b9">GC_TYPE_REAL</a> = 5
+, <a class="el" href="../../db/de3/group___g_c.html#ggafbe63a5d6adf407f6e74dc53ab720c95ac088a0e39e0f61439c7ef29e64c2261b">GC_TYPE_COMPLEX</a> = 6
+, <br />
+&#160;&#160;<a class="el" href="../../db/de3/group___g_c.html#ggafbe63a5d6adf407f6e74dc53ab720c95a968597daaf9fd3f96c50b1757afb87c8">GC_TYPE_STRING</a> = 7
+, <a class="el" href="../../db/de3/group___g_c.html#ggafbe63a5d6adf407f6e74dc53ab720c95a8fc33c0bc79ddcb44aa18b29edaefc43">GC_TYPE_VEC_POINTER</a> = 8
+, <a class="el" href="../../db/de3/group___g_c.html#ggafbe63a5d6adf407f6e74dc53ab720c95a0d11753a7cfdf8e857ccc9c70c98ef36">GC_TYPE_VEC_BOOL</a> = 9
+, <a class="el" href="../../db/de3/group___g_c.html#ggafbe63a5d6adf407f6e74dc53ab720c95a0d0659a26ae7b618b64bf00ba8e695c3">GC_TYPE_VEC_INTEGER</a> = 10
+, <br />
+&#160;&#160;<a class="el" href="../../db/de3/group___g_c.html#ggafbe63a5d6adf407f6e74dc53ab720c95a4a56c26042139137cddfc60318940c86">GC_TYPE_VEC_LONG</a> = 11
+, <a class="el" href="../../db/de3/group___g_c.html#ggafbe63a5d6adf407f6e74dc53ab720c95a624251479ee43b7615bd4066ae6fbb1c">GC_TYPE_VEC_REAL</a> = 12
+, <a class="el" href="../../db/de3/group___g_c.html#ggafbe63a5d6adf407f6e74dc53ab720c95a200bf27f2b81391033f0f5ddaea77f66">GC_TYPE_VEC_COMPLEX</a> = 13
+, <a class="el" href="../../db/de3/group___g_c.html#ggafbe63a5d6adf407f6e74dc53ab720c95a9a6727af1a0b0aa4d53884621309c421">GC_TYPE_VEC_STRING</a> = 14
+, <br />
+&#160;&#160;<a class="el" href="../../db/de3/group___g_c.html#ggafbe63a5d6adf407f6e74dc53ab720c95a13b370e9d1f0bd12d139c9aa8c7cd29d">GC_TYPE_MAT_INTEGER</a> = 15
+, <a class="el" href="../../db/de3/group___g_c.html#ggafbe63a5d6adf407f6e74dc53ab720c95a3a8ca208a72d8bce1f4f29f996c46d36">GC_TYPE_MAT_LONG</a> = 16
+, <a class="el" href="../../db/de3/group___g_c.html#ggafbe63a5d6adf407f6e74dc53ab720c95a82c0066ded3167e39accffd085f88d87">GC_TYPE_MAT_REAL</a> = 17
+, <a class="el" href="../../db/de3/group___g_c.html#ggafbe63a5d6adf407f6e74dc53ab720c95a4534f8fbb0f28a716db9489ab68cd5ac">GC_TYPE_MAT_COMPLEX</a> = 18
+, <br />
+&#160;&#160;<a class="el" href="../../db/de3/group___g_c.html#ggafbe63a5d6adf407f6e74dc53ab720c95a8338aca1a3dd991f9efdd9628c7c5ffd">GC_TYPE_VECTOR</a> = 19
+, <a class="el" href="../../db/de3/group___g_c.html#ggafbe63a5d6adf407f6e74dc53ab720c95acde5fe4154cdf4d5fa2d9db164d26776">GC_TYPE_MAP</a> = 20
+<br />
+ }</td></tr>
+<tr class="memdesc:gafbe63a5d6adf407f6e74dc53ab720c95"><td class="mdescLeft">&#160;</td><td class="mdescRight">Type codes returned by <a class="el" href="../../db/de3/group___g_c.html#ga28186cbadc6c3221441e55aa99a56bc2" title="Retrieve the type of the current element pointed by the head in the GenericContainer.">GC_get_type()</a>.  <a href="../../db/de3/group___g_c.html#gafbe63a5d6adf407f6e74dc53ab720c95">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:gabc5be84dd048a37ae7b391f1a5a2f798" id="r_gabc5be84dd048a37ae7b391f1a5a2f798"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#gabc5be84dd048a37ae7b391f1a5a2f798">GC_new</a> (char const id[])</td></tr>
-<tr class="memdesc:gabc5be84dd048a37ae7b391f1a5a2f798"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create a new <a class="el" href="../../d0/d69/class_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a> object.  <br /></td></tr>
+<tr class="memdesc:gabc5be84dd048a37ae7b391f1a5a2f798"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create a new GenericContainer object and make it the active one.  <br /></td></tr>
 <tr class="memitem:ga58e721f53614a628c86aa3192a10bda5" id="r_ga58e721f53614a628c86aa3192a10bda5"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga58e721f53614a628c86aa3192a10bda5">GC_select</a> (char const id[])</td></tr>
-<tr class="memdesc:ga58e721f53614a628c86aa3192a10bda5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Select an existing <a class="el" href="../../d0/d69/class_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a> object.  <br /></td></tr>
+<tr class="memdesc:ga58e721f53614a628c86aa3192a10bda5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Select a GenericContainer object, making it the active one.  <br /></td></tr>
 <tr class="memitem:ga9ab1bd1155b5508ec3a00212ae354e2e" id="r_ga9ab1bd1155b5508ec3a00212ae354e2e"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga9ab1bd1155b5508ec3a00212ae354e2e">GC_delete</a> (char const id[])</td></tr>
-<tr class="memdesc:ga9ab1bd1155b5508ec3a00212ae354e2e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Delete a <a class="el" href="../../d0/d69/class_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a> object.  <br /></td></tr>
+<tr class="memdesc:ga9ab1bd1155b5508ec3a00212ae354e2e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Delete a GenericContainer object.  <br /></td></tr>
 <tr class="memitem:ga6f5d49dd5f593cb0ef29f3fc292a6ded" id="r_ga6f5d49dd5f593cb0ef29f3fc292a6ded"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga6f5d49dd5f593cb0ef29f3fc292a6ded">GC_fill_for_test</a> (char const id[])</td></tr>
-<tr class="memdesc:ga6f5d49dd5f593cb0ef29f3fc292a6ded"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fill a <a class="el" href="../../d0/d69/class_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a> with test data.  <br /></td></tr>
-<tr class="memitem:ga04506ce2900be0d3122e67e1c0e65b39" id="r_ga04506ce2900be0d3122e67e1c0e65b39"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga04506ce2900be0d3122e67e1c0e65b39">GC_pop_head</a> ()</td></tr>
-<tr class="memdesc:ga04506ce2900be0d3122e67e1c0e65b39"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move the head pointer up one level in the <a class="el" href="../../d0/d69/class_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a>.  <br /></td></tr>
-<tr class="memitem:ga96a0b00683696835357069a9b252cc77" id="r_ga96a0b00683696835357069a9b252cc77"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga96a0b00683696835357069a9b252cc77">GC_reset_head</a> ()</td></tr>
-<tr class="memdesc:ga96a0b00683696835357069a9b252cc77"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reset the head pointer to the first level in the <a class="el" href="../../d0/d69/class_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a>.  <br /></td></tr>
-<tr class="memitem:gab655420d208fed344ad592058e099e96" id="r_gab655420d208fed344ad592058e099e96"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#gab655420d208fed344ad592058e099e96">GC_dump</a> ()</td></tr>
-<tr class="memdesc:gab655420d208fed344ad592058e099e96"><td class="mdescLeft">&#160;</td><td class="mdescRight">Dump the contents of the current <a class="el" href="../../d0/d69/class_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a>.  <br /></td></tr>
-<tr class="memitem:gacea3914c0b3c06e635817bd4ff37252f" id="r_gacea3914c0b3c06e635817bd4ff37252f"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#gacea3914c0b3c06e635817bd4ff37252f">GC_print_content_types</a> ()</td></tr>
-<tr class="memdesc:gacea3914c0b3c06e635817bd4ff37252f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Print the content types of the current <a class="el" href="../../d0/d69/class_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a>.  <br /></td></tr>
-<tr class="memitem:ga85f3102cc4c8212ca7b4602505bb8086" id="r_ga85f3102cc4c8212ca7b4602505bb8086"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga85f3102cc4c8212ca7b4602505bb8086">GC_get_type</a> ()</td></tr>
-<tr class="memdesc:ga85f3102cc4c8212ca7b4602505bb8086"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieve the type of the current element pointed by the head in the <a class="el" href="../../d0/d69/class_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a>.  <br /></td></tr>
-<tr class="memitem:ga703f0afe3529479357ec132cb2c75ad7" id="r_ga703f0afe3529479357ec132cb2c75ad7"><td class="memItemLeft">char const *&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga703f0afe3529479357ec132cb2c75ad7">GC_get_type_name</a> ()</td></tr>
-<tr class="memdesc:ga703f0afe3529479357ec132cb2c75ad7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieve the name of the type of the current element in the <a class="el" href="../../d0/d69/class_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a>.  <br /></td></tr>
+<tr class="memdesc:ga6f5d49dd5f593cb0ef29f3fc292a6ded"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fill a GenericContainer with test data.  <br /></td></tr>
+<tr class="memitem:ga8759861ed319121cb4680f69ac606108" id="r_ga8759861ed319121cb4680f69ac606108"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga8759861ed319121cb4680f69ac606108">GC_pop_head</a> (void)</td></tr>
+<tr class="memdesc:ga8759861ed319121cb4680f69ac606108"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move the head pointer up one level in the GenericContainer.  <br /></td></tr>
+<tr class="memitem:ga0970c098632ead4d47aacff7ead0bdf1" id="r_ga0970c098632ead4d47aacff7ead0bdf1"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga0970c098632ead4d47aacff7ead0bdf1">GC_reset_head</a> (void)</td></tr>
+<tr class="memdesc:ga0970c098632ead4d47aacff7ead0bdf1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reset the head pointer to the first level in the GenericContainer.  <br /></td></tr>
+<tr class="memitem:ga8016f5e693c1157b5a1ce02a05c68de7" id="r_ga8016f5e693c1157b5a1ce02a05c68de7"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga8016f5e693c1157b5a1ce02a05c68de7">GC_dump</a> (void)</td></tr>
+<tr class="memdesc:ga8016f5e693c1157b5a1ce02a05c68de7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Dump the contents of the current GenericContainer.  <br /></td></tr>
+<tr class="memitem:gad7651cdbf64b5e41a01efb6712af379e" id="r_gad7651cdbf64b5e41a01efb6712af379e"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#gad7651cdbf64b5e41a01efb6712af379e">GC_print_content_types</a> (void)</td></tr>
+<tr class="memdesc:gad7651cdbf64b5e41a01efb6712af379e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Print the content types of the current GenericContainer.  <br /></td></tr>
+<tr class="memitem:ga28186cbadc6c3221441e55aa99a56bc2" id="r_ga28186cbadc6c3221441e55aa99a56bc2"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga28186cbadc6c3221441e55aa99a56bc2">GC_get_type</a> (void)</td></tr>
+<tr class="memdesc:ga28186cbadc6c3221441e55aa99a56bc2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieve the type of the current element pointed by the head in the GenericContainer.  <br /></td></tr>
+<tr class="memitem:gab8fa11229e879610b1d759e659226b14" id="r_gab8fa11229e879610b1d759e659226b14"><td class="memItemLeft">char const *&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#gab8fa11229e879610b1d759e659226b14">GC_last_error</a> (void)</td></tr>
+<tr class="memdesc:gab8fa11229e879610b1d759e659226b14"><td class="mdescLeft">&#160;</td><td class="mdescRight">Message of the last failure of the calling thread.  <br /></td></tr>
+<tr class="memitem:ga266d3ecc49b8e5dd722f24d5e8af2d6c" id="r_ga266d3ecc49b8e5dd722f24d5e8af2d6c"><td class="memItemLeft">char const *&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga266d3ecc49b8e5dd722f24d5e8af2d6c">GC_get_type_name</a> (void)</td></tr>
+<tr class="memdesc:ga266d3ecc49b8e5dd722f24d5e8af2d6c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieve the name of the type of the current element in the GenericContainer.  <br /></td></tr>
 <tr class="memitem:ga4a566d5451f6a76c8d065b6f1efc19f7" id="r_ga4a566d5451f6a76c8d065b6f1efc19f7"><td class="memItemLeft">void *&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga4a566d5451f6a76c8d065b6f1efc19f7">GC_mem_ptr</a> (char const id[])</td></tr>
-<tr class="memdesc:ga4a566d5451f6a76c8d065b6f1efc19f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get a pointer to the internal memory of the <a class="el" href="../../d0/d69/class_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a> object.  <br /></td></tr>
+<tr class="memdesc:ga4a566d5451f6a76c8d065b6f1efc19f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get a pointer to the internal memory of the GenericContainer object.  <br /></td></tr>
 <tr class="memitem:ga8ae675381c32aae8bc1a23c4682a4174" id="r_ga8ae675381c32aae8bc1a23c4682a4174"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga8ae675381c32aae8bc1a23c4682a4174">GC_set_bool</a> (int a)</td></tr>
+<tr class="memdesc:ga8ae675381c32aae8bc1a23c4682a4174"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set actual pointed element of <span class="tt">GenericContainer</span> to <span class="tt">bool</span> with value <span class="tt">a</span>.  <br /></td></tr>
 <tr class="memitem:gaefdbe7c4491e06d76ce6699b961055ed" id="r_gaefdbe7c4491e06d76ce6699b961055ed"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#gaefdbe7c4491e06d76ce6699b961055ed">GC_set_int</a> (int a)</td></tr>
-<tr class="memdesc:gaefdbe7c4491e06d76ce6699b961055ed"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the current element of the <span class="tt"><a class="el" href="../../d0/d69/class_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> to an integer value.  <br /></td></tr>
+<tr class="memdesc:gaefdbe7c4491e06d76ce6699b961055ed"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the current element of the <span class="tt">GenericContainer</span> to an integer value.  <br /></td></tr>
 <tr class="memitem:ga02e8daa89960a53e8d19d67e5595a3c0" id="r_ga02e8daa89960a53e8d19d67e5595a3c0"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga02e8daa89960a53e8d19d67e5595a3c0">GC_set_real</a> (double a)</td></tr>
-<tr class="memdesc:ga02e8daa89960a53e8d19d67e5595a3c0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the current element of the <span class="tt"><a class="el" href="../../d0/d69/class_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> to a real number.  <br /></td></tr>
-<tr class="memitem:ga876d695c75b7e4ada206895af4f5dbce" id="r_ga876d695c75b7e4ada206895af4f5dbce"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga876d695c75b7e4ada206895af4f5dbce">GC_set_complex</a> (<a class="el" href="../../d6/d33/structc__complex__type.html">c_complex_type</a> const *a)</td></tr>
-<tr class="memdesc:ga876d695c75b7e4ada206895af4f5dbce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the current element of the <span class="tt"><a class="el" href="../../d0/d69/class_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> to a complex number.  <br /></td></tr>
+<tr class="memdesc:ga02e8daa89960a53e8d19d67e5595a3c0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the current element of the <span class="tt">GenericContainer</span> to a real number.  <br /></td></tr>
+<tr class="memitem:ga876d695c75b7e4ada206895af4f5dbce" id="r_ga876d695c75b7e4ada206895af4f5dbce"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga876d695c75b7e4ada206895af4f5dbce">GC_set_complex</a> (<a class="el" href="../../db/de3/group___g_c.html#d6/d33/structc__complex__type">c_complex_type</a> const *a)</td></tr>
+<tr class="memdesc:ga876d695c75b7e4ada206895af4f5dbce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the current element of the <span class="tt">GenericContainer</span> to a complex number.  <br /></td></tr>
 <tr class="memitem:ga38fbe10d7dcfd37182c4a48036045a6b" id="r_ga38fbe10d7dcfd37182c4a48036045a6b"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga38fbe10d7dcfd37182c4a48036045a6b">GC_set_complex2</a> (double re, double im)</td></tr>
-<tr class="memdesc:ga38fbe10d7dcfd37182c4a48036045a6b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the current element of the <span class="tt"><a class="el" href="../../d0/d69/class_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> to a complex number using real and imaginary parts.  <br /></td></tr>
+<tr class="memdesc:ga38fbe10d7dcfd37182c4a48036045a6b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the current element of the <span class="tt">GenericContainer</span> to a complex number using real and imaginary parts.  <br /></td></tr>
 <tr class="memitem:ga620562c4b3400d365a7da44d799f1255" id="r_ga620562c4b3400d365a7da44d799f1255"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga620562c4b3400d365a7da44d799f1255">GC_set_string</a> (char const a[])</td></tr>
-<tr class="memdesc:ga620562c4b3400d365a7da44d799f1255"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the current element of the <span class="tt"><a class="el" href="../../d0/d69/class_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> to a string.  <br /></td></tr>
-<tr class="memitem:ga0d8384363f714f4778d1feaf6dfe70d4" id="r_ga0d8384363f714f4778d1feaf6dfe70d4"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga0d8384363f714f4778d1feaf6dfe70d4">GC_get_bool</a> ()</td></tr>
-<tr class="memdesc:ga0d8384363f714f4778d1feaf6dfe70d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieve the boolean value from the current element of the <span class="tt"><a class="el" href="../../d0/d69/class_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span>.  <br /></td></tr>
-<tr class="memitem:gaf0e14b5c2fd60e0a15ec4cd5394404b2" id="r_gaf0e14b5c2fd60e0a15ec4cd5394404b2"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#gaf0e14b5c2fd60e0a15ec4cd5394404b2">GC_get_int</a> ()</td></tr>
-<tr class="memdesc:gaf0e14b5c2fd60e0a15ec4cd5394404b2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieve the integer value from the current element of the <span class="tt"><a class="el" href="../../d0/d69/class_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span>.  <br /></td></tr>
-<tr class="memitem:gaa79c2c4908b94e3c215bb93ef31b77d4" id="r_gaa79c2c4908b94e3c215bb93ef31b77d4"><td class="memItemLeft">long&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#gaa79c2c4908b94e3c215bb93ef31b77d4">GC_get_long</a> ()</td></tr>
-<tr class="memdesc:gaa79c2c4908b94e3c215bb93ef31b77d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieve the long integer value from the current element of the <span class="tt"><a class="el" href="../../d0/d69/class_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span>.  <br /></td></tr>
-<tr class="memitem:ga0c9ffe201c3e1827921b02eaeee7460f" id="r_ga0c9ffe201c3e1827921b02eaeee7460f"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga0c9ffe201c3e1827921b02eaeee7460f">GC_get_real</a> ()</td></tr>
-<tr class="memdesc:ga0c9ffe201c3e1827921b02eaeee7460f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieve the real number value from the current element of the <span class="tt"><a class="el" href="../../d0/d69/class_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span>.  <br /></td></tr>
-<tr class="memitem:ga3d8fe535506f3e7a9ad2d25e0d3483ad" id="r_ga3d8fe535506f3e7a9ad2d25e0d3483ad"><td class="memItemLeft"><a class="el" href="../../d6/d33/structc__complex__type.html">c_complex_type</a>&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga3d8fe535506f3e7a9ad2d25e0d3483ad">GC_get_complex</a> ()</td></tr>
-<tr class="memdesc:ga3d8fe535506f3e7a9ad2d25e0d3483ad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieve the complex number from the current element of the <span class="tt"><a class="el" href="../../d0/d69/class_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span>.  <br /></td></tr>
-<tr class="memitem:gaefcec24004bbb7fdb8748ecc576e2307" id="r_gaefcec24004bbb7fdb8748ecc576e2307"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#gaefcec24004bbb7fdb8748ecc576e2307">GC_get_complex_re</a> ()</td></tr>
-<tr class="memdesc:gaefcec24004bbb7fdb8748ecc576e2307"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieve the real part of a complex number from the current element of the <span class="tt"><a class="el" href="../../d0/d69/class_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span>.  <br /></td></tr>
-<tr class="memitem:gaa52f6d35694c5cf331dd36ad6a7b8a63" id="r_gaa52f6d35694c5cf331dd36ad6a7b8a63"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#gaa52f6d35694c5cf331dd36ad6a7b8a63">GC_get_complex_im</a> ()</td></tr>
-<tr class="memdesc:gaa52f6d35694c5cf331dd36ad6a7b8a63"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieve the imaginary part of a complex number from the current element of the <span class="tt"><a class="el" href="../../d0/d69/class_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span>.  <br /></td></tr>
-<tr class="memitem:gac92ba0a37ac212a3b103654baa7ce3a6" id="r_gac92ba0a37ac212a3b103654baa7ce3a6"><td class="memItemLeft">char const *&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#gac92ba0a37ac212a3b103654baa7ce3a6">GC_get_string</a> ()</td></tr>
-<tr class="memdesc:gac92ba0a37ac212a3b103654baa7ce3a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieve the string from the current element of the <span class="tt"><a class="el" href="../../d0/d69/class_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span>.  <br /></td></tr>
+<tr class="memdesc:ga620562c4b3400d365a7da44d799f1255"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the current element of the <span class="tt">GenericContainer</span> to a string.  <br /></td></tr>
+<tr class="memitem:gabfbf021ca7794fbac83b5a3676be27cf" id="r_gabfbf021ca7794fbac83b5a3676be27cf"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#gabfbf021ca7794fbac83b5a3676be27cf">GC_get_bool</a> (void)</td></tr>
+<tr class="memdesc:gabfbf021ca7794fbac83b5a3676be27cf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieve the boolean value from the current element of the <span class="tt">GenericContainer</span>.  <br /></td></tr>
+<tr class="memitem:gaafba3dc8206bf2213c835c416b3dd83a" id="r_gaafba3dc8206bf2213c835c416b3dd83a"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#gaafba3dc8206bf2213c835c416b3dd83a">GC_get_int</a> (void)</td></tr>
+<tr class="memdesc:gaafba3dc8206bf2213c835c416b3dd83a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieve the integer value from the current element of the <span class="tt">GenericContainer</span>.  <br /></td></tr>
+<tr class="memitem:ga8bffec3b42f197453d73948212d07e98" id="r_ga8bffec3b42f197453d73948212d07e98"><td class="memItemLeft">long&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga8bffec3b42f197453d73948212d07e98">GC_get_long</a> (void)</td></tr>
+<tr class="memdesc:ga8bffec3b42f197453d73948212d07e98"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieve the long integer value from the current element of the <span class="tt">GenericContainer</span>.  <br /></td></tr>
+<tr class="memitem:ga135f68869574a4661f7d680360cd14a8" id="r_ga135f68869574a4661f7d680360cd14a8"><td class="memItemLeft">int64_t&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga135f68869574a4661f7d680360cd14a8">GC_get_long64</a> (void)</td></tr>
+<tr class="memdesc:ga135f68869574a4661f7d680360cd14a8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieve the integer value of the current element as <span class="tt">int64_t</span>.  <br /></td></tr>
+<tr class="memitem:gaa2d77b603b1c236d253acc78eff37444" id="r_gaa2d77b603b1c236d253acc78eff37444"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#gaa2d77b603b1c236d253acc78eff37444">GC_set_long</a> (int64_t a)</td></tr>
+<tr class="memdesc:gaa2d77b603b1c236d253acc78eff37444"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the current element to a 64 bit integer (<span class="tt">long_type</span>).  <br /></td></tr>
+<tr class="memitem:ga21199ef123600c62af2c9675d257aabf" id="r_ga21199ef123600c62af2c9675d257aabf"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga21199ef123600c62af2c9675d257aabf">GC_push_long</a> (int64_t a)</td></tr>
+<tr class="memdesc:ga21199ef123600c62af2c9675d257aabf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Append a 64 bit integer to the current vector.  <br /></td></tr>
+<tr class="memitem:ga581c1aff3632464cc71f053274560f23" id="r_ga581c1aff3632464cc71f053274560f23"><td class="memItemLeft">int64_t&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga581c1aff3632464cc71f053274560f23">GC_get_long_at_pos</a> (int pos)</td></tr>
+<tr class="memdesc:ga581c1aff3632464cc71f053274560f23"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieve element <span class="tt">pos</span> of the current vector as <span class="tt">int64_t</span>.  <br /></td></tr>
+<tr class="memitem:ga301d6bf74d7a21b8b558dd77cd09c9fb" id="r_ga301d6bf74d7a21b8b558dd77cd09c9fb"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga301d6bf74d7a21b8b558dd77cd09c9fb">GC_get_int_at_coor</a> (int i, int j)</td></tr>
+<tr class="memdesc:ga301d6bf74d7a21b8b558dd77cd09c9fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieve entry <span class="tt">(i,j)</span> of the current matrix of <span class="tt">int_type</span>.  <br /></td></tr>
+<tr class="memitem:ga43e50481e0eb99f1f6f2d81069701129" id="r_ga43e50481e0eb99f1f6f2d81069701129"><td class="memItemLeft">int64_t&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga43e50481e0eb99f1f6f2d81069701129">GC_get_long_at_coor</a> (int i, int j)</td></tr>
+<tr class="memdesc:ga43e50481e0eb99f1f6f2d81069701129"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieve entry <span class="tt">(i,j)</span> of the current matrix of <span class="tt">long_type</span> (or <span class="tt">int_type</span>) as <span class="tt">int64_t</span>.  <br /></td></tr>
+<tr class="memitem:ga1a65d824f528f9d3ed6b7a3e07dea638" id="r_ga1a65d824f528f9d3ed6b7a3e07dea638"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga1a65d824f528f9d3ed6b7a3e07dea638">GC_get_real</a> (void)</td></tr>
+<tr class="memdesc:ga1a65d824f528f9d3ed6b7a3e07dea638"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieve the real number value from the current element of the <span class="tt">GenericContainer</span>.  <br /></td></tr>
+<tr class="memitem:ga160ea1a512b763aa6581d6ee5b16d835" id="r_ga160ea1a512b763aa6581d6ee5b16d835"><td class="memItemLeft"><a class="el" href="../../db/de3/group___g_c.html#d6/d33/structc__complex__type">c_complex_type</a>&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga160ea1a512b763aa6581d6ee5b16d835">GC_get_complex</a> (void)</td></tr>
+<tr class="memdesc:ga160ea1a512b763aa6581d6ee5b16d835"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieve the complex number from the current element of the <span class="tt">GenericContainer</span>.  <br /></td></tr>
+<tr class="memitem:gae3a2b3cb5b4c8a9a25dc0c5d91b466d4" id="r_gae3a2b3cb5b4c8a9a25dc0c5d91b466d4"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#gae3a2b3cb5b4c8a9a25dc0c5d91b466d4">GC_get_complex_re</a> (void)</td></tr>
+<tr class="memdesc:gae3a2b3cb5b4c8a9a25dc0c5d91b466d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieve the real part of a complex number from the current element of the <span class="tt">GenericContainer</span>.  <br /></td></tr>
+<tr class="memitem:ga656bf2460cad9562b73264860223653b" id="r_ga656bf2460cad9562b73264860223653b"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga656bf2460cad9562b73264860223653b">GC_get_complex_im</a> (void)</td></tr>
+<tr class="memdesc:ga656bf2460cad9562b73264860223653b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieve the imaginary part of a complex number from the current element of the <span class="tt">GenericContainer</span>.  <br /></td></tr>
+<tr class="memitem:ga843ef2a3bbbcf9681d03023e072d55dc" id="r_ga843ef2a3bbbcf9681d03023e072d55dc"><td class="memItemLeft">char const *&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga843ef2a3bbbcf9681d03023e072d55dc">GC_get_string</a> (void)</td></tr>
+<tr class="memdesc:ga843ef2a3bbbcf9681d03023e072d55dc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieve the string from the current element of the <span class="tt">GenericContainer</span>.  <br /></td></tr>
 <tr class="memitem:gaa94659cae7bd1ffff7ad7f70e21f4f83" id="r_gaa94659cae7bd1ffff7ad7f70e21f4f83"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#gaa94659cae7bd1ffff7ad7f70e21f4f83">GC_push_bool</a> (int a)</td></tr>
-<tr class="memdesc:gaa94659cae7bd1ffff7ad7f70e21f4f83"><td class="mdescLeft">&#160;</td><td class="mdescRight">Append a boolean value to the currently selected vector of booleans in the <span class="tt"><a class="el" href="../../d0/d69/class_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span>.  <br /></td></tr>
+<tr class="memdesc:gaa94659cae7bd1ffff7ad7f70e21f4f83"><td class="mdescLeft">&#160;</td><td class="mdescRight">Append a boolean value to the currently selected vector of booleans in the <span class="tt">GenericContainer</span>.  <br /></td></tr>
 <tr class="memitem:ga65554caf303396820550ec43f34f5dc9" id="r_ga65554caf303396820550ec43f34f5dc9"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga65554caf303396820550ec43f34f5dc9">GC_push_int</a> (int a)</td></tr>
-<tr class="memdesc:ga65554caf303396820550ec43f34f5dc9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Append an integer value to the currently selected vector of integers in the <span class="tt"><a class="el" href="../../d0/d69/class_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span>.  <br /></td></tr>
+<tr class="memdesc:ga65554caf303396820550ec43f34f5dc9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Append an integer value to the currently selected vector of integers in the <span class="tt">GenericContainer</span>.  <br /></td></tr>
 <tr class="memitem:ga2b76609cd898d84e6a381533407d9f63" id="r_ga2b76609cd898d84e6a381533407d9f63"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga2b76609cd898d84e6a381533407d9f63">GC_push_real</a> (double a)</td></tr>
-<tr class="memdesc:ga2b76609cd898d84e6a381533407d9f63"><td class="mdescLeft">&#160;</td><td class="mdescRight">Append a floating-point value to the currently selected vector of real numbers in the <span class="tt"><a class="el" href="../../d0/d69/class_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span>.  <br /></td></tr>
-<tr class="memitem:ga94001ed7c98a02b145905f06f0594f95" id="r_ga94001ed7c98a02b145905f06f0594f95"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga94001ed7c98a02b145905f06f0594f95">GC_push_complex</a> (<a class="el" href="../../d6/d33/structc__complex__type.html">c_complex_type</a> const *a)</td></tr>
-<tr class="memdesc:ga94001ed7c98a02b145905f06f0594f95"><td class="mdescLeft">&#160;</td><td class="mdescRight">Append a complex number to the currently selected vector of complex numbers in the <span class="tt"><a class="el" href="../../d0/d69/class_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span>.  <br /></td></tr>
+<tr class="memdesc:ga2b76609cd898d84e6a381533407d9f63"><td class="mdescLeft">&#160;</td><td class="mdescRight">Append a floating-point value to the currently selected vector of real numbers in the <span class="tt">GenericContainer</span>.  <br /></td></tr>
+<tr class="memitem:ga94001ed7c98a02b145905f06f0594f95" id="r_ga94001ed7c98a02b145905f06f0594f95"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga94001ed7c98a02b145905f06f0594f95">GC_push_complex</a> (<a class="el" href="../../db/de3/group___g_c.html#d6/d33/structc__complex__type">c_complex_type</a> const *a)</td></tr>
+<tr class="memdesc:ga94001ed7c98a02b145905f06f0594f95"><td class="mdescLeft">&#160;</td><td class="mdescRight">Append a complex number to the currently selected vector of complex numbers in the <span class="tt">GenericContainer</span>.  <br /></td></tr>
 <tr class="memitem:ga17d331fdf8513fcc26ef34bd85255d88" id="r_ga17d331fdf8513fcc26ef34bd85255d88"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga17d331fdf8513fcc26ef34bd85255d88">GC_push_complex2</a> (double re, double im)</td></tr>
 <tr class="memdesc:ga17d331fdf8513fcc26ef34bd85255d88"><td class="mdescLeft">&#160;</td><td class="mdescRight">Append a complex number to the currently selected vector using real and imaginary parts.  <br /></td></tr>
 <tr class="memitem:ga3e65e06c95680394ae21d7ae14824dd7" id="r_ga3e65e06c95680394ae21d7ae14824dd7"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga3e65e06c95680394ae21d7ae14824dd7">GC_push_string</a> (char const a[])</td></tr>
-<tr class="memdesc:ga3e65e06c95680394ae21d7ae14824dd7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Append a string to the currently selected vector of strings in the <span class="tt"><a class="el" href="../../d0/d69/class_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span>.  <br /></td></tr>
+<tr class="memdesc:ga3e65e06c95680394ae21d7ae14824dd7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Append a string to the currently selected vector of strings in the <span class="tt">GenericContainer</span>.  <br /></td></tr>
 <tr class="memitem:ga63982106109a2aa082784931602998a5" id="r_ga63982106109a2aa082784931602998a5"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga63982106109a2aa082784931602998a5">GC_get_bool_at_pos</a> (int pos)</td></tr>
-<tr class="memdesc:ga63982106109a2aa082784931602998a5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieve a boolean value at a specified position from a vector of booleans in the <span class="tt"><a class="el" href="../../d0/d69/class_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span>.  <br /></td></tr>
+<tr class="memdesc:ga63982106109a2aa082784931602998a5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieve a boolean value at a specified position from a vector of booleans in the <span class="tt">GenericContainer</span>.  <br /></td></tr>
 <tr class="memitem:gaea7d09afcead1fc112a1fe24bc454fea" id="r_gaea7d09afcead1fc112a1fe24bc454fea"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#gaea7d09afcead1fc112a1fe24bc454fea">GC_get_int_at_pos</a> (int pos)</td></tr>
-<tr class="memdesc:gaea7d09afcead1fc112a1fe24bc454fea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieve an integer value at a specified position from a vector of integers in the <span class="tt"><a class="el" href="../../d0/d69/class_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span>.  <br /></td></tr>
+<tr class="memdesc:gaea7d09afcead1fc112a1fe24bc454fea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieve an integer value at a specified position from a vector of integers in the <span class="tt">GenericContainer</span>.  <br /></td></tr>
 <tr class="memitem:gacc732ec460b0f400643269883b5a5319" id="r_gacc732ec460b0f400643269883b5a5319"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#gacc732ec460b0f400643269883b5a5319">GC_get_real_at_pos</a> (int pos)</td></tr>
-<tr class="memdesc:gacc732ec460b0f400643269883b5a5319"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieve a real number at a specified position from a vector of real numbers in the <span class="tt"><a class="el" href="../../d0/d69/class_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span>.  <br /></td></tr>
-<tr class="memitem:ga94bb55c93d8ca227cc8c6b3d439e8d59" id="r_ga94bb55c93d8ca227cc8c6b3d439e8d59"><td class="memItemLeft"><a class="el" href="../../d6/d33/structc__complex__type.html">c_complex_type</a>&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga94bb55c93d8ca227cc8c6b3d439e8d59">GC_get_complex_at_pos</a> (int pos)</td></tr>
-<tr class="memdesc:ga94bb55c93d8ca227cc8c6b3d439e8d59"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieve a complex number at a specified position from a vector of complex numbers in the <span class="tt"><a class="el" href="../../d0/d69/class_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span>.  <br /></td></tr>
+<tr class="memdesc:gacc732ec460b0f400643269883b5a5319"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieve a real number at a specified position from a vector of real numbers in the <span class="tt">GenericContainer</span>.  <br /></td></tr>
+<tr class="memitem:ga94bb55c93d8ca227cc8c6b3d439e8d59" id="r_ga94bb55c93d8ca227cc8c6b3d439e8d59"><td class="memItemLeft"><a class="el" href="../../db/de3/group___g_c.html#d6/d33/structc__complex__type">c_complex_type</a>&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga94bb55c93d8ca227cc8c6b3d439e8d59">GC_get_complex_at_pos</a> (int pos)</td></tr>
+<tr class="memdesc:ga94bb55c93d8ca227cc8c6b3d439e8d59"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieve a complex number at a specified position from a vector of complex numbers in the <span class="tt">GenericContainer</span>.  <br /></td></tr>
 <tr class="memitem:gaad1ae490f3b8b0bbd8c38e08977f5103" id="r_gaad1ae490f3b8b0bbd8c38e08977f5103"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#gaad1ae490f3b8b0bbd8c38e08977f5103">GC_get_complex_real_at_pos</a> (int pos)</td></tr>
 <tr class="memdesc:gaad1ae490f3b8b0bbd8c38e08977f5103"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieve the real part of a complex number at a specified position from a vector of complex numbers.  <br /></td></tr>
 <tr class="memitem:gaea64019c8ef0d11042e411e367fcd517" id="r_gaea64019c8ef0d11042e411e367fcd517"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#gaea64019c8ef0d11042e411e367fcd517">GC_get_complex_imag_at_pos</a> (int pos)</td></tr>
 <tr class="memdesc:gaea64019c8ef0d11042e411e367fcd517"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieve the imaginary part of a complex number at a specified position from a vector of complex numbers.  <br /></td></tr>
 <tr class="memitem:ga547ef26c07df88863664ec68656bcfe0" id="r_ga547ef26c07df88863664ec68656bcfe0"><td class="memItemLeft">char const *&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga547ef26c07df88863664ec68656bcfe0">GC_get_string_at_pos</a> (int pos)</td></tr>
-<tr class="memdesc:ga547ef26c07df88863664ec68656bcfe0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieve a string at a specified position from a vector of strings in the <span class="tt"><a class="el" href="../../d0/d69/class_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span>.  <br /></td></tr>
+<tr class="memdesc:ga547ef26c07df88863664ec68656bcfe0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieve a string at a specified position from a vector of strings in the <span class="tt">GenericContainer</span>.  <br /></td></tr>
 <tr class="memitem:ga580b30b6b2cd870df70a7d63a4d1f90e" id="r_ga580b30b6b2cd870df70a7d63a4d1f90e"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga580b30b6b2cd870df70a7d63a4d1f90e">GC_get_real_at_coor</a> (int i, int j)</td></tr>
-<tr class="memdesc:ga580b30b6b2cd870df70a7d63a4d1f90e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieve a real number at the specified row and column from a matrix of real numbers in the <span class="tt"><a class="el" href="../../d0/d69/class_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span>.  <br /></td></tr>
-<tr class="memitem:ga86514ccb3da3dcf403a80631d4a09754" id="r_ga86514ccb3da3dcf403a80631d4a09754"><td class="memItemLeft"><a class="el" href="../../d6/d33/structc__complex__type.html">c_complex_type</a>&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga86514ccb3da3dcf403a80631d4a09754">GC_get_complex_at_coor</a> (int i, int j)</td></tr>
+<tr class="memdesc:ga580b30b6b2cd870df70a7d63a4d1f90e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieve a real number at the specified row and column from a matrix of real numbers in the <span class="tt">GenericContainer</span>.  <br /></td></tr>
+<tr class="memitem:ga86514ccb3da3dcf403a80631d4a09754" id="r_ga86514ccb3da3dcf403a80631d4a09754"><td class="memItemLeft"><a class="el" href="../../db/de3/group___g_c.html#d6/d33/structc__complex__type">c_complex_type</a>&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga86514ccb3da3dcf403a80631d4a09754">GC_get_complex_at_coor</a> (int i, int j)</td></tr>
 <tr class="memdesc:ga86514ccb3da3dcf403a80631d4a09754"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieve a complex number at the specified row and column from a matrix of complex numbers.  <br /></td></tr>
 <tr class="memitem:ga500e4630417332cdab4f9960177a3fe9" id="r_ga500e4630417332cdab4f9960177a3fe9"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga500e4630417332cdab4f9960177a3fe9">GC_get_complex_real_at_coor</a> (int i, int j)</td></tr>
 <tr class="memdesc:ga500e4630417332cdab4f9960177a3fe9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieve the real part of a complex number at the specified row and column from a matrix.  <br /></td></tr>
 <tr class="memitem:ga59d484ae54ce67d3b2fd028ac1db90a4" id="r_ga59d484ae54ce67d3b2fd028ac1db90a4"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga59d484ae54ce67d3b2fd028ac1db90a4">GC_get_complex_imag_at_coor</a> (int i, int j)</td></tr>
 <tr class="memdesc:ga59d484ae54ce67d3b2fd028ac1db90a4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieve the imaginary part of a complex number at the specified row and column from a matrix.  <br /></td></tr>
-<tr class="memitem:ga89e6cf707be706de926d137fb140828b" id="r_ga89e6cf707be706de926d137fb140828b"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga89e6cf707be706de926d137fb140828b">GC_set_empty_vector_of_bool</a> ()</td></tr>
-<tr class="memdesc:ga89e6cf707be706de926d137fb140828b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize the current element of the <span class="tt"><a class="el" href="../../d0/d69/class_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> to an empty vector of booleans.  <br /></td></tr>
-<tr class="memitem:gadacb4c8d6729aa59e14681eb099ab69b" id="r_gadacb4c8d6729aa59e14681eb099ab69b"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#gadacb4c8d6729aa59e14681eb099ab69b">GC_set_empty_vector_of_int</a> ()</td></tr>
-<tr class="memdesc:gadacb4c8d6729aa59e14681eb099ab69b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize the current element of the <span class="tt"><a class="el" href="../../d0/d69/class_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> to an empty vector of integers.  <br /></td></tr>
-<tr class="memitem:gacff492e97fc6dd33467002aa50c64ac6" id="r_gacff492e97fc6dd33467002aa50c64ac6"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#gacff492e97fc6dd33467002aa50c64ac6">GC_set_empty_vector_of_real</a> ()</td></tr>
-<tr class="memdesc:gacff492e97fc6dd33467002aa50c64ac6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize the current element of the <span class="tt"><a class="el" href="../../d0/d69/class_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> to an empty vector of real numbers.  <br /></td></tr>
-<tr class="memitem:ga7beef25a3a19b509c44e3df6639b2ace" id="r_ga7beef25a3a19b509c44e3df6639b2ace"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga7beef25a3a19b509c44e3df6639b2ace">GC_set_empty_vector_of_complex</a> ()</td></tr>
-<tr class="memdesc:ga7beef25a3a19b509c44e3df6639b2ace"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize the current element of the <span class="tt"><a class="el" href="../../d0/d69/class_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> to an empty vector of complex numbers.  <br /></td></tr>
-<tr class="memitem:gab5c51d363602f1cbe42142c6cebb4a32" id="r_gab5c51d363602f1cbe42142c6cebb4a32"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#gab5c51d363602f1cbe42142c6cebb4a32">GC_set_empty_vector_of_string</a> ()</td></tr>
-<tr class="memdesc:gab5c51d363602f1cbe42142c6cebb4a32"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize the current element of the <span class="tt"><a class="el" href="../../d0/d69/class_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> to an empty vector of strings.  <br /></td></tr>
+<tr class="memitem:ga9cfc7ac8b99d0a8ca1d46292ad84a16e" id="r_ga9cfc7ac8b99d0a8ca1d46292ad84a16e"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga9cfc7ac8b99d0a8ca1d46292ad84a16e">GC_set_empty_vector_of_bool</a> (void)</td></tr>
+<tr class="memdesc:ga9cfc7ac8b99d0a8ca1d46292ad84a16e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize the current element of the <span class="tt">GenericContainer</span> to an empty vector of booleans.  <br /></td></tr>
+<tr class="memitem:ga4ca661dde1efb1e7daffe72068ed06c6" id="r_ga4ca661dde1efb1e7daffe72068ed06c6"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga4ca661dde1efb1e7daffe72068ed06c6">GC_set_empty_vector_of_int</a> (void)</td></tr>
+<tr class="memdesc:ga4ca661dde1efb1e7daffe72068ed06c6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize the current element of the <span class="tt">GenericContainer</span> to an empty vector of integers.  <br /></td></tr>
+<tr class="memitem:ga0a465cc772c7a07527931c288c780093" id="r_ga0a465cc772c7a07527931c288c780093"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga0a465cc772c7a07527931c288c780093">GC_set_empty_vector_of_real</a> (void)</td></tr>
+<tr class="memdesc:ga0a465cc772c7a07527931c288c780093"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize the current element of the <span class="tt">GenericContainer</span> to an empty vector of real numbers.  <br /></td></tr>
+<tr class="memitem:ga69f114ca2a9d9c6d9aa0240a282f7834" id="r_ga69f114ca2a9d9c6d9aa0240a282f7834"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga69f114ca2a9d9c6d9aa0240a282f7834">GC_set_empty_vector_of_long</a> (void)</td></tr>
+<tr class="memdesc:ga69f114ca2a9d9c6d9aa0240a282f7834"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize the current element to an empty vector of 64 bit integers.  <br /></td></tr>
+<tr class="memitem:ga241ff5bd60ecb3a6df4d3317aafa027b" id="r_ga241ff5bd60ecb3a6df4d3317aafa027b"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga241ff5bd60ecb3a6df4d3317aafa027b">GC_set_empty_vector_of_complex</a> (void)</td></tr>
+<tr class="memdesc:ga241ff5bd60ecb3a6df4d3317aafa027b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize the current element of the <span class="tt">GenericContainer</span> to an empty vector of complex numbers.  <br /></td></tr>
+<tr class="memitem:ga1019bb258d6c3559f9550df17e8ee519" id="r_ga1019bb258d6c3559f9550df17e8ee519"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga1019bb258d6c3559f9550df17e8ee519">GC_set_empty_vector_of_string</a> (void)</td></tr>
+<tr class="memdesc:ga1019bb258d6c3559f9550df17e8ee519"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize the current element of the <span class="tt">GenericContainer</span> to an empty vector of strings.  <br /></td></tr>
 <tr class="memitem:ga168a7fb8aef6c7ed28502b664296b623" id="r_ga168a7fb8aef6c7ed28502b664296b623"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga168a7fb8aef6c7ed28502b664296b623">GC_set_vector_of_bool</a> (int const *a, int nelem)</td></tr>
-<tr class="memdesc:ga168a7fb8aef6c7ed28502b664296b623"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the current element of the <span class="tt"><a class="el" href="../../d0/d69/class_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> to a vector of booleans, and copy the provided values.  <br /></td></tr>
+<tr class="memdesc:ga168a7fb8aef6c7ed28502b664296b623"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the current element of the <span class="tt">GenericContainer</span> to a vector of booleans, and copy the provided values.  <br /></td></tr>
 <tr class="memitem:gad7de94bfd0b1509b9eb9b2d78fc23817" id="r_gad7de94bfd0b1509b9eb9b2d78fc23817"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#gad7de94bfd0b1509b9eb9b2d78fc23817">GC_set_vector_of_int</a> (int const *a, int nelem)</td></tr>
-<tr class="memdesc:gad7de94bfd0b1509b9eb9b2d78fc23817"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the current element of the <span class="tt"><a class="el" href="../../d0/d69/class_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> to a vector of integers, and copy the provided values.  <br /></td></tr>
+<tr class="memdesc:gad7de94bfd0b1509b9eb9b2d78fc23817"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the current element of the <span class="tt">GenericContainer</span> to a vector of integers, and copy the provided values.  <br /></td></tr>
+<tr class="memitem:gae2b37ac14c1ac98956746f84094cd600" id="r_gae2b37ac14c1ac98956746f84094cd600"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#gae2b37ac14c1ac98956746f84094cd600">GC_set_vector_of_long</a> (int64_t const *a, int nelem)</td></tr>
+<tr class="memdesc:gae2b37ac14c1ac98956746f84094cd600"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the current element to a vector of 64 bit integers, copying the values.  <br /></td></tr>
 <tr class="memitem:ga8b6733d7a9042172ea688e83f13f0eb0" id="r_ga8b6733d7a9042172ea688e83f13f0eb0"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga8b6733d7a9042172ea688e83f13f0eb0">GC_set_vector_of_real</a> (double const *a, int nelem)</td></tr>
-<tr class="memdesc:ga8b6733d7a9042172ea688e83f13f0eb0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the current element of the <span class="tt"><a class="el" href="../../d0/d69/class_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> to a vector of real numbers, and copy the provided values.  <br /></td></tr>
+<tr class="memdesc:ga8b6733d7a9042172ea688e83f13f0eb0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the current element of the <span class="tt">GenericContainer</span> to a vector of real numbers, and copy the provided values.  <br /></td></tr>
 <tr class="memitem:ga723e313191b8e9a33bb74aa9b4e51341" id="r_ga723e313191b8e9a33bb74aa9b4e51341"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga723e313191b8e9a33bb74aa9b4e51341">GC_set_vector_of_complex</a> (double const *re, double const *im, int nelem)</td></tr>
-<tr class="memdesc:ga723e313191b8e9a33bb74aa9b4e51341"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the current element of the <span class="tt"><a class="el" href="../../d0/d69/class_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> to a vector of complex numbers, and copy the provided values.  <br /></td></tr>
+<tr class="memdesc:ga723e313191b8e9a33bb74aa9b4e51341"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the current element of the <span class="tt">GenericContainer</span> to a vector of complex numbers, and copy the provided values.  <br /></td></tr>
 <tr class="memitem:ga4f2d146b707e27102e8cc3b775de9b9c" id="r_ga4f2d146b707e27102e8cc3b775de9b9c"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga4f2d146b707e27102e8cc3b775de9b9c">GC_set_vector_of_string</a> (char const **a, int nelem)</td></tr>
-<tr class="memdesc:ga4f2d146b707e27102e8cc3b775de9b9c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the current element of the <span class="tt"><a class="el" href="../../d0/d69/class_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> to a vector of strings, and copy the provided values.  <br /></td></tr>
+<tr class="memdesc:ga4f2d146b707e27102e8cc3b775de9b9c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the current element of the <span class="tt">GenericContainer</span> to a vector of strings, and copy the provided values.  <br /></td></tr>
 <tr class="memitem:gaf14c1be318b456d250057cb5d5acb2cc" id="r_gaf14c1be318b456d250057cb5d5acb2cc"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#gaf14c1be318b456d250057cb5d5acb2cc">GC_set_vector</a> (int nelem)</td></tr>
-<tr class="memdesc:gaf14c1be318b456d250057cb5d5acb2cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the current element of the <span class="tt"><a class="el" href="../../d0/d69/class_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> to a vector of <span class="tt"><a class="el" href="../../d0/d69/class_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> elements with the specified size.  <br /></td></tr>
-<tr class="memitem:ga9e6cda6086e95e66d82dd2f838285a60" id="r_ga9e6cda6086e95e66d82dd2f838285a60"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga9e6cda6086e95e66d82dd2f838285a60">GC_set_empty_vector</a> ()</td></tr>
-<tr class="memdesc:ga9e6cda6086e95e66d82dd2f838285a60"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the current element of the <span class="tt"><a class="el" href="../../d0/d69/class_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> to an empty vector of <span class="tt"><a class="el" href="../../d0/d69/class_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> elements.  <br /></td></tr>
-<tr class="memitem:ga654c04d499921f0065bebcdf16ced97d" id="r_ga654c04d499921f0065bebcdf16ced97d"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga654c04d499921f0065bebcdf16ced97d">GC_get_vector_size</a> ()</td></tr>
-<tr class="memdesc:ga654c04d499921f0065bebcdf16ced97d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieve the number of elements in the current vector of the <span class="tt"><a class="el" href="../../d0/d69/class_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span>.  <br /></td></tr>
-<tr class="memitem:ga2e06a7d7f7bc39fe644b726f2c39f642" id="r_ga2e06a7d7f7bc39fe644b726f2c39f642"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga2e06a7d7f7bc39fe644b726f2c39f642">GC_get_matrix_num_rows</a> ()</td></tr>
-<tr class="memdesc:ga2e06a7d7f7bc39fe644b726f2c39f642"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieve the number of rows in the current matrix of the <span class="tt"><a class="el" href="../../d0/d69/class_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span>.  <br /></td></tr>
-<tr class="memitem:gaa2d72c2e7aaf63f70b545d0998dd9767" id="r_gaa2d72c2e7aaf63f70b545d0998dd9767"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#gaa2d72c2e7aaf63f70b545d0998dd9767">GC_get_matrix_num_cols</a> ()</td></tr>
-<tr class="memdesc:gaa2d72c2e7aaf63f70b545d0998dd9767"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieve the number of columns in the current matrix of the <span class="tt"><a class="el" href="../../d0/d69/class_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span>.  <br /></td></tr>
+<tr class="memdesc:gaf14c1be318b456d250057cb5d5acb2cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the current element of the <span class="tt">GenericContainer</span> to a vector of <span class="tt">GenericContainer</span> elements with the specified size.  <br /></td></tr>
+<tr class="memitem:gae2b64cb3142f223c987a3b20ccefa438" id="r_gae2b64cb3142f223c987a3b20ccefa438"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#gae2b64cb3142f223c987a3b20ccefa438">GC_set_empty_vector</a> (void)</td></tr>
+<tr class="memdesc:gae2b64cb3142f223c987a3b20ccefa438"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the current element of the <span class="tt">GenericContainer</span> to an empty vector of <span class="tt">GenericContainer</span> elements.  <br /></td></tr>
+<tr class="memitem:gacb9977758b52238c23178af5fb57b2b2" id="r_gacb9977758b52238c23178af5fb57b2b2"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#gacb9977758b52238c23178af5fb57b2b2">GC_get_vector_size</a> (void)</td></tr>
+<tr class="memdesc:gacb9977758b52238c23178af5fb57b2b2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieve the number of elements in the current vector of the <span class="tt">GenericContainer</span>.  <br /></td></tr>
+<tr class="memitem:gaf1ce794543269553dd23df92f024ac8b" id="r_gaf1ce794543269553dd23df92f024ac8b"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#gaf1ce794543269553dd23df92f024ac8b">GC_get_matrix_num_rows</a> (void)</td></tr>
+<tr class="memdesc:gaf1ce794543269553dd23df92f024ac8b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieve the number of rows in the current matrix of the <span class="tt">GenericContainer</span>.  <br /></td></tr>
+<tr class="memitem:ga8dfeaed438885376af2811193e835068" id="r_ga8dfeaed438885376af2811193e835068"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga8dfeaed438885376af2811193e835068">GC_get_matrix_num_cols</a> (void)</td></tr>
+<tr class="memdesc:ga8dfeaed438885376af2811193e835068"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieve the number of columns in the current matrix of the <span class="tt">GenericContainer</span>.  <br /></td></tr>
 <tr class="memitem:ga446e5e057707b59033f27ddcfb8a99ac" id="r_ga446e5e057707b59033f27ddcfb8a99ac"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga446e5e057707b59033f27ddcfb8a99ac">GC_push_vector_position</a> (int pos)</td></tr>
-<tr class="memdesc:ga446e5e057707b59033f27ddcfb8a99ac"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the insertion point in the current vector of the <span class="tt"><a class="el" href="../../d0/d69/class_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span>.  <br /></td></tr>
-<tr class="memitem:gad0c3f19dcf90486ddc53116870c76d56" id="r_gad0c3f19dcf90486ddc53116870c76d56"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#gad0c3f19dcf90486ddc53116870c76d56">GC_set_map</a> ()</td></tr>
-<tr class="memdesc:gad0c3f19dcf90486ddc53116870c76d56"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize the current element of the <span class="tt"><a class="el" href="../../d0/d69/class_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> to a map.  <br /></td></tr>
-<tr class="memitem:ga05342ee80f13edc85aafe12ef9b841b3" id="r_ga05342ee80f13edc85aafe12ef9b841b3"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga05342ee80f13edc85aafe12ef9b841b3">GC_init_map_key</a> ()</td></tr>
-<tr class="memdesc:ga05342ee80f13edc85aafe12ef9b841b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize the current element as a map key in the <span class="tt"><a class="el" href="../../d0/d69/class_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span>.  <br /></td></tr>
+<tr class="memdesc:ga446e5e057707b59033f27ddcfb8a99ac"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the insertion point in the current vector of the <span class="tt">GenericContainer</span>.  <br /></td></tr>
+<tr class="memitem:ga2aba8801dff66148b42d9cca0045a19a" id="r_ga2aba8801dff66148b42d9cca0045a19a"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga2aba8801dff66148b42d9cca0045a19a">GC_set_map</a> (void)</td></tr>
+<tr class="memdesc:ga2aba8801dff66148b42d9cca0045a19a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize the current element of the <span class="tt">GenericContainer</span> to a map.  <br /></td></tr>
+<tr class="memitem:gae1c977e85af40fd21b96f0ddc958b9f9" id="r_gae1c977e85af40fd21b96f0ddc958b9f9"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#gae1c977e85af40fd21b96f0ddc958b9f9">GC_init_map_key</a> (void)</td></tr>
+<tr class="memdesc:gae1c977e85af40fd21b96f0ddc958b9f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize the current element as a map key in the <span class="tt">GenericContainer</span>.  <br /></td></tr>
 <tr class="memitem:gacde674b88c7a12d216edba8ae270c1f8" id="r_gacde674b88c7a12d216edba8ae270c1f8"><td class="memItemLeft">char const *&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#gacde674b88c7a12d216edba8ae270c1f8">GC_get_next_key</a> (void)</td></tr>
-<tr class="memdesc:gacde674b88c7a12d216edba8ae270c1f8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieve the key of the next element in a map from the <span class="tt"><a class="el" href="../../d0/d69/class_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span>.  <br /></td></tr>
+<tr class="memdesc:gacde674b88c7a12d216edba8ae270c1f8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieve the key of the next element in a map from the <span class="tt">GenericContainer</span>.  <br /></td></tr>
+<tr class="memitem:ga1f15f148358a2bda48995da50c986fd7" id="r_ga1f15f148358a2bda48995da50c986fd7"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga1f15f148358a2bda48995da50c986fd7">GC_has_next_key</a> (void)</td></tr>
+<tr class="memdesc:ga1f15f148358a2bda48995da50c986fd7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tell whether <span class="tt"><a class="el" href="../../db/de3/group___g_c.html#gacde674b88c7a12d216edba8ae270c1f8" title="Retrieve the key of the next element in a map from the GenericContainer.">GC_get_next_key()</a></span> has more keys to return.  <br /></td></tr>
+<tr class="memitem:ga41d87388ea8c63ce82aa5d9d66a9f9c7" id="r_ga41d87388ea8c63ce82aa5d9d66a9f9c7"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga41d87388ea8c63ce82aa5d9d66a9f9c7">GC_get_map_size</a> (void)</td></tr>
+<tr class="memdesc:ga41d87388ea8c63ce82aa5d9d66a9f9c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of entries of the map under the head.  <br /></td></tr>
 <tr class="memitem:ga466ad50bf43dcf4100e95d64f238900d" id="r_ga466ad50bf43dcf4100e95d64f238900d"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/de3/group___g_c.html#ga466ad50bf43dcf4100e95d64f238900d">GC_push_map_position</a> (char const pos[])</td></tr>
-<tr class="memdesc:ga466ad50bf43dcf4100e95d64f238900d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the insertion point to the specified key in the current map of the <span class="tt"><a class="el" href="../../d0/d69/class_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span>.  <br /></td></tr>
+<tr class="memdesc:ga466ad50bf43dcf4100e95d64f238900d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the insertion point to the specified key in the current map of the <span class="tt">GenericContainer</span>.  <br /></td></tr>
 </table>
-</div><!-- contents -->
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Plain C interface to GenericContainer. </p>
+<p>The functions operate on a set of named containers. One of them is the <em>active</em> container and, inside it, a <em>head</em> points to the element that the next <span class="tt">GC_get_*</span>, <span class="tt">GC_set_*</span> or <span class="tt">GC_push_*</span> call works on.</p>
+<dl class="section warning"><dt>Warning</dt><dd>The interface keeps this state in global variables (the active container, the head, the map-key iteration): it is NOT thread safe. All the calls must come from one thread at a time, or be serialized by the caller. Only the message returned by <a class="el" href="../../db/de3/group___g_c.html#gab8fa11229e879610b1d759e659226b14" title="Message of the last failure of the calling thread.">GC_last_error()</a> is per-thread.</dd></dl>
+<dl class="section user"><dt>Lifetime of returned C strings</dt><dd><span class="tt"><a class="el" href="../../db/de3/group___g_c.html#ga843ef2a3bbbcf9681d03023e072d55dc" title="Retrieve the string from the current element of the GenericContainer.">GC_get_string()</a></span>, <span class="tt"><a class="el" href="../../db/de3/group___g_c.html#ga547ef26c07df88863664ec68656bcfe0" title="Retrieve a string at a specified position from a vector of strings in the GenericContainer.">GC_get_string_at_pos()</a></span>, <span class="tt"><a class="el" href="../../db/de3/group___g_c.html#ga266d3ecc49b8e5dd722f24d5e8af2d6c" title="Retrieve the name of the type of the current element in the GenericContainer.">GC_get_type_name()</a></span>, <span class="tt"><a class="el" href="../../db/de3/group___g_c.html#gacde674b88c7a12d216edba8ae270c1f8" title="Retrieve the key of the next element in a map from the GenericContainer.">GC_get_next_key()</a></span> and <span class="tt"><a class="el" href="../../db/de3/group___g_c.html#gab8fa11229e879610b1d759e659226b14" title="Message of the last failure of the calling thread.">GC_last_error()</a></span> return pointers to storage owned by the library. Do not free them. The pointers from <span class="tt"><a class="el" href="../../db/de3/group___g_c.html#ga843ef2a3bbbcf9681d03023e072d55dc" title="Retrieve the string from the current element of the GenericContainer.">GC_get_string()</a></span> and <span class="tt"><a class="el" href="../../db/de3/group___g_c.html#ga547ef26c07df88863664ec68656bcfe0" title="Retrieve a string at a specified position from a vector of strings in the GenericContainer.">GC_get_string_at_pos()</a></span> stay valid only until the container is modified (any <span class="tt">GC_set_*</span>, <span class="tt">GC_push_*</span>, <span class="tt"><a class="el" href="../../db/de3/group___g_c.html#ga9ab1bd1155b5508ec3a00212ae354e2e" title="Delete a GenericContainer object.">GC_delete</a></span>, ...). The pointer from <span class="tt"><a class="el" href="../../db/de3/group___g_c.html#gacde674b88c7a12d216edba8ae270c1f8" title="Retrieve the key of the next element in a map from the GenericContainer.">GC_get_next_key()</a></span> is valid until the next <span class="tt"><a class="el" href="../../db/de3/group___g_c.html#gae1c977e85af40fd21b96f0ddc958b9f9" title="Initialize the current element as a map key in the GenericContainer.">GC_init_map_key()</a></span>; the one from <span class="tt"><a class="el" href="../../db/de3/group___g_c.html#gab8fa11229e879610b1d759e659226b14" title="Message of the last failure of the calling thread.">GC_last_error()</a></span> until the next failing call in the same thread; those from <span class="tt"><a class="el" href="../../db/de3/group___g_c.html#ga266d3ecc49b8e5dd722f24d5e8af2d6c" title="Retrieve the name of the type of the current element in the GenericContainer.">GC_get_type_name()</a></span> are static. Copy the string if you need it longer.</dd></dl>
+<dl class="section note"><dt>Note</dt><dd>No C++ exception crosses this interface. Functions returning an error code report failures (wrong type, negative size or index, NULL argument, ...) with a nonzero code (GENERIC_CONTAINER_NO_DATA for caught errors) and print the message on stderr. Getters report a failure by returning a neutral value: 0 for integers and booleans, NaN for reals and for both parts of a complex, "" for strings. Getters never modify the container. The message of the last failure is available with <a class="el" href="../../db/de3/group___g_c.html#gab8fa11229e879610b1d759e659226b14" title="Message of the last failure of the calling thread.">GC_last_error()</a>.</dd></dl>
+<p>Error codes returned by the GenericContainer functions. </p>
+
+<p class="definition">Definition in file <a class="el" href="../../da/d4f/_generic_container_interface___c_8h_source.html">GenericContainerInterface_C.h</a>.</p>
+</div></div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">
 <div id="page-nav-resize-handle"></div>
@@ -354,7 +381,7 @@ Functions</h2></td></tr>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="../../dir_d44c64559bbebec7f509842c48db8b23.html">include</a></li><li class="navelem"><a href="../../dir_1c909b588356f5c595c69e7be779b25d.html">GenericContainer</a></li><li class="navelem"><a href="../../da/d4f/_generic_container_interface___c_8h.html">GenericContainerInterface_C.h</a></li>
-    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

@@ -1,17 +1,53 @@
 /*!
 
-  \mainpage GenericContainer
+\mainpage GenericContainer
 
-  \brief Type-safe generic container for heterogeneous data in C++
+\htmlonly
+<img class="gc-hero-img" src="GC-new.jpeg" alt="GenericContainer logo"/>
+\endhtmlonly
 
-  \author Enrico Bertolazzi
-  \n Dipartimento di Ingegneria Industriale
-  \n Università degli Studi di Trento
-  \n \b Contact: [Personal Homepage](https://e.bertolazzi.dii.unitn.it)
-  \n \b Repositoy: [Github repository](https://github.com/ebertolazzi/GenericContainer)
+`GenericContainer` is a C++20 class that stores heterogeneous and possibly
+recursive data: scalars, vectors, matrices, and nested vectors and maps of
+other containers. It is meant for passing structured data between C++ code,
+configuration files (JSON, YAML, TOML) and scripting languages (Lua, MATLAB,
+Ruby, plain C).
 
-  \copyright Copyright © 2025 Enrico Bertolazzi. All rights reserved.
-  \n Distributed under the \b [2-Clause BSD License](https://opensource.org/license/bsd-2-clause)
-  \verbinclude "../LICENSE.md"
+\code{.cpp}
+#include "GenericContainer.hh"
+using namespace GC;
+
+GenericContainer gc;
+gc["name"]   = "solver";
+gc["tol"]    = 1e-8;
+gc["iters"]  = 100;
+gc["weights"].set_vec_real( { 1.0, 0.5, 0.25 } );
+gc.print( std::cout );
+\endcode
+
+<div style="clear: both"></div>
+
+<div class="gc-cards">
+<div class="gc-card"><strong>\ref Introduction "Introduction"</strong>
+Supported types, design and a first example.</div>
+<div class="gc-card"><strong>\ref Install "Installation"</strong>
+Build with CMake, options, and use from your own project.</div>
+<div class="gc-card"><strong>\ref Usage "Examples"</strong>
+Eighteen complete programs with their real output.</div>
+<div class="gc-card"><strong>\ref Quick "Quick reference"</strong>
+The most used member functions at a glance.</div>
+<div class="gc-card"><strong>\ref GC_namespace::GenericContainer "Class reference"</strong>
+Every member of GenericContainer.</div>
+<div class="gc-card"><strong>Bridges</strong>
+\ref Lua "Lua", \ref Matlab "MATLAB", JSON, YAML and TOML (see Topics).</div>
+</div>
+
+\author Enrico Bertolazzi
+\n Dipartimento di Ingegneria Industriale, Università degli Studi di Trento
+\n [Personal homepage](https://e.bertolazzi.dii.unitn.it) ·
+[GitHub repository](https://github.com/ebertolazzi/GenericContainer)
+
+\copyright Copyright © 2013–2026 Enrico Bertolazzi.
+Distributed under the [BSD 2-Clause License](https://opensource.org/license/bsd-2-clause);
+see the `LICENSE.md` file in the repository.
 
 */

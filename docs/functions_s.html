@@ -1,147 +1,105 @@
-<!-- Modern HTML header for Doxygen 1.12.0 -->
+<!-- HTML header for doxygen 1.18, adapted for doxygen-awesome-css (sidebar-only) -->
 <!DOCTYPE html>
 <html lang="en-US">
 <head>
-  <meta charset="UTF-8"/>
-  <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
-  <meta name="generator" content="Doxygen 1.17.0"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <!-- Title -->
-  <title>GenericContainer: Class Members</title>
-  <!-- Favicon -->
-  <!-- Core CSS -->
-  <link href="tabs.css" rel="stylesheet" type="text/css"/>
-  <link href="doxygen.css" rel="stylesheet" type="text/css"/>
-  <link href="custom.css" rel="stylesheet" type="text/css"/>
-  <!-- Core JS -->
-  <script src="jquery.js"></script>
-  <script src="dynsections.js"></script>
-  <script src="clipboard.js"></script>
-  <link href="navtree.css" rel="stylesheet" type="text/css"/>
+<meta charset="UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>GenericContainer: Class Members</title>
+<link rel="icon" href="GC-new.jpeg" type="image/jpeg"/>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
 <script type="text/javascript" src="navtree.js"></script>
 <script type="text/javascript" src="cookie.js"></script>
-  <link href="search/search.css" rel="stylesheet" type="text/css"/>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
-  <script type="text/x-mathjax-config">
-MathJax.Hub.Config({
-  extensions: ["tex2jax.js", "TeX/AMSmath.js", "TeX/AMSsymbols.js"],
-  jax: ["input/TeX","output/HTML-CSS"],
-});
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/ams']
+  },
+  tex: {
+    macros: {},
+    packages: ['base','configmacros','ams']
+  }
+};
 </script>
-<script type="text/javascript" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@2/MathJax.js"></script>
-  <!-- Doxygen Awesome scripts -->
-  <script src="doxygen-awesome-darkmode-toggle.js"></script>
-  <script src="doxygen-awesome-interactive-toc.js"></script>
-  <script src="doxygen-awesome-tabs.js"></script>
-  <script src="doxygen-awesome-paragraph-link.js"></script>
-  <script>
-    DoxygenAwesomeDarkModeToggle.init();
-    DoxygenAwesomeInteractiveToc.init();
-    DoxygenAwesomeTabs.init();
-    DoxygenAwesomeParagraphLink.init();
-  </script>
-  <style>
-    /* --- Modern header styling --- */
-    #titlearea {
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
-      padding: 0.8rem 1rem;
-      background: var(--page-background);
-      border-bottom: 1px solid var(--separator-color);
-      gap: 1rem;
-    }
-    #projectlogo img {
-      max-height: 100px;
-      width: auto;
-    }
-    #projectinfo {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem; /* Aggiunge spazio tra gli elementi figli */
-    }
-    #projectname {
-      font-size: 2rem;
-      font-weight: bold;
-    }
-    #projectnumber {
-      font-size: 0.9rem;
-      margin-left: 0.4rem;
-      opacity: 0.7;
-    }
-    #projectbrief {
-      font-size: 1.2rem;
-      opacity: 0.8;
-    }
-    #searchbox {
-      margin-left: auto;
-      max-width: 260px;
-    }
-  </style>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<link href="custom.css" rel="stylesheet" type="text/css"/>
+<!-- doxygen-awesome extensions -->
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-interactive-toc.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript" src="doxygen-awesome-tabs.js"></script>
+<script type="text/javascript">
+  DoxygenAwesomeDarkModeToggle.init()
+  DoxygenAwesomeFragmentCopyButton.init()
+  DoxygenAwesomeInteractiveToc.init()
+  DoxygenAwesomeParagraphLink.init()
+  DoxygenAwesomeTabs.init()
+</script>
 </head>
 <body>
-<div id="top"><!-- do not remove -->
-  <header id="titlearea">
-    <!-- Logo -->
-    <div id="projectlogo">
-      <img alt="Logo" src="GC.png" />
-    </div>
-    <!-- Project info -->
-    <div id="projectinfo">
-      <div id="projectname">
-        GenericContainer
-      </div>
-      <div id="projectbrief">GenericContainer a tool for C++ programming</div>
-    </div>
-    <!-- Search -->
-    <!-- <div id="searchbox">        <div id="MSearchBox" class="MSearchBoxInactive">
-        <span class="left">
-          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
-          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
-               onfocus="searchBox.OnSearchFieldFocus(true)" 
-               onblur="searchBox.OnSearchFieldFocus(false)" 
-               onkeyup="searchBox.OnSearchFieldChange(event)"/>
-          </span><span class="right">
-            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
-          </span>
-        </div>
-</div> -->
-  </header>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><a href="index.html"><img alt="Logo" src="GC-new.jpeg"/></a></td>
+  <td id="projectalign">
+   <div id="projectname">GenericContainer<span id="projectnumber">&#160;2.0</span>
+   </div>
+   <div id="projectbrief">Heterogeneous, recursive data container for C++</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
 </div>
-<!-- Generated by Doxygen 1.17.0 -->
+<!-- end header part -->
+<!-- Generated by Doxygen 1.18.0 -->
 <script type="text/javascript">
 let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
-<script type="text/javascript">
-document.addEventListener('DOMContentLoaded', codefold.init);
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-document.addEventListener('DOMContentLoaded', () => {
-  initMenu('',true);
-  init_search();
-});
-</script>
 <div id="main-nav-mobile">
 <div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
 <label class="main-menu-btn" for="main-menu-state">
 <span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
-<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+<span id="searchBoxPos1"></span>
 </div>
 </div><!-- main-nav-mobile -->
 <div id="main-nav">
   <ul class="sm sm-dox" id="main-menu">
-    <li id="searchBoxPos2" style="float:right">
+    <li id="searchBoxPos2">
         <div id="MSearchBox" class="MSearchBoxInactive">
         <span class="left">
-          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
-          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
-               onfocus="searchBox.OnSearchFieldFocus(true)" 
-               onblur="searchBox.OnSearchFieldFocus(false)" 
-               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"/>
           </span><span class="right">
             <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
           </span>
@@ -156,8 +114,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
@@ -166,10 +123,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('functions_s.ht
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -188,34 +142,35 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('functions_s.ht
 
 <div class="contents">
 <div class="textblock">Here is a list of all class members with links to the classes they belong to:</div><br/>
-<div class="qindex"><a class="qindex" href="functions.html#index_b">B</a><div class="alphasepar"></div><a class="qindex" href="functions_c.html#index_c">C</a><div class="alphasepar"></div><a class="qindex" href="functions_d.html#index_d">D</a><div class="alphasepar"></div><a class="qindex" href="functions_e.html#index_e">E</a><div class="alphasepar"></div><a class="qindex" href="functions_f.html#index_f">F</a><div class="alphasepar"></div><a class="qindex" href="functions_g.html#index_g">G</a><div class="alphasepar"></div><a class="qindex" href="functions_i.html#index_i">I</a><div class="alphasepar"></div><a class="qindex" href="functions_l.html#index_l">L</a><div class="alphasepar"></div><a class="qindex" href="functions_m.html#index_m">M</a><div class="alphasepar"></div><a class="qindex" href="functions_n.html#index_n">N</a><div class="alphasepar"></div><a class="qindex" href="functions_o.html#index_o">O</a><div class="alphasepar"></div><a class="qindex" href="functions_p.html#index_p">P</a><div class="alphasepar"></div><a class="qindex" href="functions_r.html#index_r">R</a><div class="alphasepar"></div><a class="qindex" href="functions_s.html#index_s">S</a><div class="alphasepar"></div><a class="qindex" href="functions_t.html#index_t">T</a><div class="alphasepar"></div><a class="qindex" href="functions_u.html#index_u">U</a><div class="alphasepar"></div><a class="qindex" href="functions_v.html#index_v">V</a><div class="alphasepar"></div><a class="qindex" href="functions_w.html#index_w">W</a><div class="alphasepar"></div><a class="qindex" href="functions_~.html#index_~">~</a></div>
+<div class="qindex"><a class="qindex" href="functions.html#index_b">B</a><div class="alphasepar"></div><a class="qindex" href="functions_c.html#index_c">C</a><div class="alphasepar"></div><a class="qindex" href="functions_d.html#index_d">D</a><div class="alphasepar"></div><a class="qindex" href="functions_e.html#index_e">E</a><div class="alphasepar"></div><a class="qindex" href="functions_f.html#index_f">F</a><div class="alphasepar"></div><a class="qindex" href="functions_g.html#index_g">G</a><div class="alphasepar"></div><a class="qindex" href="functions_i.html#index_i">I</a><div class="alphasepar"></div><a class="qindex" href="functions_k.html#index_k">K</a><div class="alphasepar"></div><a class="qindex" href="functions_l.html#index_l">L</a><div class="alphasepar"></div><a class="qindex" href="functions_m.html#index_m">M</a><div class="alphasepar"></div><a class="qindex" href="functions_n.html#index_n">N</a><div class="alphasepar"></div><a class="qindex" href="functions_o.html#index_o">O</a><div class="alphasepar"></div><a class="qindex" href="functions_p.html#index_p">P</a><div class="alphasepar"></div><a class="qindex" href="functions_r.html#index_r">R</a><div class="alphasepar"></div><a class="qindex" href="functions_s.html#index_s">S</a><div class="alphasepar"></div><a class="qindex" href="functions_t.html#index_t">T</a><div class="alphasepar"></div><a class="qindex" href="functions_u.html#index_u">U</a><div class="alphasepar"></div><a class="qindex" href="functions_v.html#index_v">V</a><div class="alphasepar"></div><a class="qindex" href="functions_w.html#index_w">W</a><div class="alphasepar"></div><a class="qindex" href="functions_~.html#index_~">~</a></div>
 
 
 <h3 class="doxsection"><a id="index_s" name="index_s"></a>- s -</h3><ul>
-<li>serialize()&#160;:&#160;<a class="el" href="d9/d35/class_g_c__namespace_1_1_generic_container.html#a3851f3952172ad584d6f941ffb548267">GC_namespace::GenericContainer</a>, <a class="el" href="d0/d69/class_generic_container.html#a3851f3952172ad584d6f941ffb548267">GenericContainer</a></li>
-<li>set()&#160;:&#160;<a class="el" href="d9/d35/class_g_c__namespace_1_1_generic_container.html#a51140ecdddfcefdc20886ed3329e1be2">GC_namespace::GenericContainer</a>, <a class="el" href="d0/d69/class_generic_container.html#a51140ecdddfcefdc20886ed3329e1be2">GenericContainer</a></li>
-<li>set_bool()&#160;:&#160;<a class="el" href="d9/d35/class_g_c__namespace_1_1_generic_container.html#a9725806d85094fd17c37670c412309ad">GC_namespace::GenericContainer</a>, <a class="el" href="d0/d69/class_generic_container.html#a9725806d85094fd17c37670c412309ad">GenericContainer</a></li>
-<li>set_complex()&#160;:&#160;<a class="el" href="d9/d35/class_g_c__namespace_1_1_generic_container.html#a947d714f1aa138e73298d4805897da5e">GC_namespace::GenericContainer</a>, <a class="el" href="d0/d69/class_generic_container.html#a947d714f1aa138e73298d4805897da5e">GenericContainer</a></li>
-<li>set_int()&#160;:&#160;<a class="el" href="d9/d35/class_g_c__namespace_1_1_generic_container.html#a7b40f3aa0b5fcf0319cee69c8be182e2">GC_namespace::GenericContainer</a>, <a class="el" href="d0/d69/class_generic_container.html#a7b40f3aa0b5fcf0319cee69c8be182e2">GenericContainer</a></li>
-<li>set_long()&#160;:&#160;<a class="el" href="d9/d35/class_g_c__namespace_1_1_generic_container.html#a64fdc82d799d31e8257a7f29734d7e50">GC_namespace::GenericContainer</a>, <a class="el" href="d0/d69/class_generic_container.html#a64fdc82d799d31e8257a7f29734d7e50">GenericContainer</a></li>
-<li>set_map()&#160;:&#160;<a class="el" href="d9/d35/class_g_c__namespace_1_1_generic_container.html#a937e83bc83a06f3cbc086037c7e92103">GC_namespace::GenericContainer</a>, <a class="el" href="d0/d69/class_generic_container.html#a937e83bc83a06f3cbc086037c7e92103">GenericContainer</a></li>
-<li>set_mat_complex()&#160;:&#160;<a class="el" href="d9/d35/class_g_c__namespace_1_1_generic_container.html#a468255e83e772baf588c684d136ebbf3">GC_namespace::GenericContainer</a>, <a class="el" href="d0/d69/class_generic_container.html#a468255e83e772baf588c684d136ebbf3">GenericContainer</a></li>
-<li>set_mat_int()&#160;:&#160;<a class="el" href="d9/d35/class_g_c__namespace_1_1_generic_container.html#af25fbf07da961f88ea1c7ac49989651b">GC_namespace::GenericContainer</a>, <a class="el" href="d0/d69/class_generic_container.html#af25fbf07da961f88ea1c7ac49989651b">GenericContainer</a></li>
-<li>set_mat_long()&#160;:&#160;<a class="el" href="d9/d35/class_g_c__namespace_1_1_generic_container.html#a5ee36a8d1cd9129e3da0693c1bc304f1">GC_namespace::GenericContainer</a>, <a class="el" href="d0/d69/class_generic_container.html#a5ee36a8d1cd9129e3da0693c1bc304f1">GenericContainer</a></li>
-<li>set_mat_real()&#160;:&#160;<a class="el" href="d9/d35/class_g_c__namespace_1_1_generic_container.html#a2e5ca95b04ddca74caf07d505c65014b">GC_namespace::GenericContainer</a>, <a class="el" href="d0/d69/class_generic_container.html#a2e5ca95b04ddca74caf07d505c65014b">GenericContainer</a></li>
-<li>set_pointer()&#160;:&#160;<a class="el" href="d9/d35/class_g_c__namespace_1_1_generic_container.html#afe1caa3bd75e5facdef8cac0b5352cc0">GC_namespace::GenericContainer</a>, <a class="el" href="d0/d69/class_generic_container.html#afe1caa3bd75e5facdef8cac0b5352cc0">GenericContainer</a></li>
-<li>set_real()&#160;:&#160;<a class="el" href="d9/d35/class_g_c__namespace_1_1_generic_container.html#a07035218689932cfca8040b0b3534a52">GC_namespace::GenericContainer</a>, <a class="el" href="d0/d69/class_generic_container.html#a07035218689932cfca8040b0b3534a52">GenericContainer</a></li>
-<li>set_string()&#160;:&#160;<a class="el" href="d9/d35/class_g_c__namespace_1_1_generic_container.html#a697e9ecce2fdf5cb99bdd0bb4c35f23b">GC_namespace::GenericContainer</a>, <a class="el" href="d0/d69/class_generic_container.html#a697e9ecce2fdf5cb99bdd0bb4c35f23b">GenericContainer</a></li>
-<li>set_vec_bool()&#160;:&#160;<a class="el" href="d9/d35/class_g_c__namespace_1_1_generic_container.html#ac49767a927c599953664e9d24dfade20">GC_namespace::GenericContainer</a>, <a class="el" href="d0/d69/class_generic_container.html#ac49767a927c599953664e9d24dfade20">GenericContainer</a></li>
-<li>set_vec_complex()&#160;:&#160;<a class="el" href="d9/d35/class_g_c__namespace_1_1_generic_container.html#ad6a770aeee1625b224141bf794ac864f">GC_namespace::GenericContainer</a>, <a class="el" href="d0/d69/class_generic_container.html#ad6a770aeee1625b224141bf794ac864f">GenericContainer</a></li>
-<li>set_vec_int()&#160;:&#160;<a class="el" href="d9/d35/class_g_c__namespace_1_1_generic_container.html#a07eeed4fef1e43b49fed02b19c6280e4">GC_namespace::GenericContainer</a>, <a class="el" href="d0/d69/class_generic_container.html#a07eeed4fef1e43b49fed02b19c6280e4">GenericContainer</a></li>
-<li>set_vec_long()&#160;:&#160;<a class="el" href="d9/d35/class_g_c__namespace_1_1_generic_container.html#a987a42b83aff7930815de4d7ab4e933a">GC_namespace::GenericContainer</a>, <a class="el" href="d0/d69/class_generic_container.html#a987a42b83aff7930815de4d7ab4e933a">GenericContainer</a></li>
-<li>set_vec_pointer()&#160;:&#160;<a class="el" href="d9/d35/class_g_c__namespace_1_1_generic_container.html#ae2527856ff2fdfcc00c91df43fd809da">GC_namespace::GenericContainer</a>, <a class="el" href="d0/d69/class_generic_container.html#ae2527856ff2fdfcc00c91df43fd809da">GenericContainer</a></li>
-<li>set_vec_real()&#160;:&#160;<a class="el" href="d9/d35/class_g_c__namespace_1_1_generic_container.html#a7803e2041505e5dd75e2650f2ebc84bb">GC_namespace::GenericContainer</a>, <a class="el" href="d0/d69/class_generic_container.html#a7803e2041505e5dd75e2650f2ebc84bb">GenericContainer</a></li>
-<li>set_vec_string()&#160;:&#160;<a class="el" href="d9/d35/class_g_c__namespace_1_1_generic_container.html#a8b2c3bc9d0ff67d1e21d382de39931da">GC_namespace::GenericContainer</a>, <a class="el" href="d0/d69/class_generic_container.html#a8b2c3bc9d0ff67d1e21d382de39931da">GenericContainer</a></li>
-<li>set_vector()&#160;:&#160;<a class="el" href="d9/d35/class_g_c__namespace_1_1_generic_container.html#a07b770306e8ac4b3eb41a318fbab39eb">GC_namespace::GenericContainer</a>, <a class="el" href="d0/d69/class_generic_container.html#a07b770306e8ac4b3eb41a318fbab39eb">GenericContainer</a></li>
-<li>string_type&#160;:&#160;<a class="el" href="d9/d35/class_g_c__namespace_1_1_generic_container.html#aa6861286e9da5aecb25acf14bb902ac8">GC_namespace::GenericContainer</a>, <a class="el" href="d0/d69/class_generic_container.html#aa6861286e9da5aecb25acf14bb902ac8">GenericContainer</a></li>
-<li>swap()&#160;:&#160;<a class="el" href="d9/d35/class_g_c__namespace_1_1_generic_container.html#ab7ecc50522fcab460eb0db02c1bede51">GC_namespace::GenericContainer</a>, <a class="el" href="d0/d69/class_generic_container.html#ab7ecc50522fcab460eb0db02c1bede51">GenericContainer</a></li>
+<li>serialize()&#160;:&#160;<a class="el" href="d9/d35/class_g_c__namespace_1_1_generic_container.html#a3851f3952172ad584d6f941ffb548267">GC_namespace::GenericContainer</a></li>
+<li>set()&#160;:&#160;<a class="el" href="d9/d35/class_g_c__namespace_1_1_generic_container.html#a51140ecdddfcefdc20886ed3329e1be2">GC_namespace::GenericContainer</a></li>
+<li>set_bool()&#160;:&#160;<a class="el" href="d9/d35/class_g_c__namespace_1_1_generic_container.html#a9725806d85094fd17c37670c412309ad">GC_namespace::GenericContainer</a></li>
+<li>set_complex()&#160;:&#160;<a class="el" href="d9/d35/class_g_c__namespace_1_1_generic_container.html#a947d714f1aa138e73298d4805897da5e">GC_namespace::GenericContainer</a></li>
+<li>set_int()&#160;:&#160;<a class="el" href="d9/d35/class_g_c__namespace_1_1_generic_container.html#a7b40f3aa0b5fcf0319cee69c8be182e2">GC_namespace::GenericContainer</a></li>
+<li>set_long()&#160;:&#160;<a class="el" href="d9/d35/class_g_c__namespace_1_1_generic_container.html#a64fdc82d799d31e8257a7f29734d7e50">GC_namespace::GenericContainer</a></li>
+<li>set_map()&#160;:&#160;<a class="el" href="d9/d35/class_g_c__namespace_1_1_generic_container.html#a937e83bc83a06f3cbc086037c7e92103">GC_namespace::GenericContainer</a></li>
+<li>set_mat_complex()&#160;:&#160;<a class="el" href="d9/d35/class_g_c__namespace_1_1_generic_container.html#a468255e83e772baf588c684d136ebbf3">GC_namespace::GenericContainer</a></li>
+<li>set_mat_int()&#160;:&#160;<a class="el" href="d9/d35/class_g_c__namespace_1_1_generic_container.html#af25fbf07da961f88ea1c7ac49989651b">GC_namespace::GenericContainer</a></li>
+<li>set_mat_long()&#160;:&#160;<a class="el" href="d9/d35/class_g_c__namespace_1_1_generic_container.html#a5ee36a8d1cd9129e3da0693c1bc304f1">GC_namespace::GenericContainer</a></li>
+<li>set_mat_real()&#160;:&#160;<a class="el" href="d9/d35/class_g_c__namespace_1_1_generic_container.html#a2e5ca95b04ddca74caf07d505c65014b">GC_namespace::GenericContainer</a></li>
+<li>set_pointer()&#160;:&#160;<a class="el" href="d9/d35/class_g_c__namespace_1_1_generic_container.html#afe1caa3bd75e5facdef8cac0b5352cc0">GC_namespace::GenericContainer</a></li>
+<li>set_real()&#160;:&#160;<a class="el" href="d9/d35/class_g_c__namespace_1_1_generic_container.html#a07035218689932cfca8040b0b3534a52">GC_namespace::GenericContainer</a></li>
+<li>set_string()&#160;:&#160;<a class="el" href="d9/d35/class_g_c__namespace_1_1_generic_container.html#a697e9ecce2fdf5cb99bdd0bb4c35f23b">GC_namespace::GenericContainer</a></li>
+<li>set_vec_bool()&#160;:&#160;<a class="el" href="d9/d35/class_g_c__namespace_1_1_generic_container.html#ac49767a927c599953664e9d24dfade20">GC_namespace::GenericContainer</a></li>
+<li>set_vec_complex()&#160;:&#160;<a class="el" href="d9/d35/class_g_c__namespace_1_1_generic_container.html#ad6a770aeee1625b224141bf794ac864f">GC_namespace::GenericContainer</a></li>
+<li>set_vec_int()&#160;:&#160;<a class="el" href="d9/d35/class_g_c__namespace_1_1_generic_container.html#a07eeed4fef1e43b49fed02b19c6280e4">GC_namespace::GenericContainer</a></li>
+<li>set_vec_long()&#160;:&#160;<a class="el" href="d9/d35/class_g_c__namespace_1_1_generic_container.html#a987a42b83aff7930815de4d7ab4e933a">GC_namespace::GenericContainer</a></li>
+<li>set_vec_pointer()&#160;:&#160;<a class="el" href="d9/d35/class_g_c__namespace_1_1_generic_container.html#ae2527856ff2fdfcc00c91df43fd809da">GC_namespace::GenericContainer</a></li>
+<li>set_vec_real()&#160;:&#160;<a class="el" href="d9/d35/class_g_c__namespace_1_1_generic_container.html#a7803e2041505e5dd75e2650f2ebc84bb">GC_namespace::GenericContainer</a></li>
+<li>set_vec_string()&#160;:&#160;<a class="el" href="d9/d35/class_g_c__namespace_1_1_generic_container.html#a8b2c3bc9d0ff67d1e21d382de39931da">GC_namespace::GenericContainer</a></li>
+<li>set_vector()&#160;:&#160;<a class="el" href="d9/d35/class_g_c__namespace_1_1_generic_container.html#a07b770306e8ac4b3eb41a318fbab39eb">GC_namespace::GenericContainer</a></li>
+<li>state()&#160;:&#160;<a class="el" href="dc/dd9/class_g_c__namespace_1_1_lua_interpreter.html#aa40e6542d470e59ab58d3f59c15d4d11">GC_namespace::LuaInterpreter</a></li>
+<li>string_type&#160;:&#160;<a class="el" href="d9/d35/class_g_c__namespace_1_1_generic_container.html#aa6861286e9da5aecb25acf14bb902ac8">GC_namespace::GenericContainer</a></li>
+<li>swap()&#160;:&#160;<a class="el" href="d9/d35/class_g_c__namespace_1_1_generic_container.html#ab7ecc50522fcab460eb0db02c1bede51">GC_namespace::GenericContainer</a></li>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->
@@ -223,7 +178,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('functions_s.ht
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

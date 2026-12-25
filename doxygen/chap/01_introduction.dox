@@ -1,91 +1,86 @@
 /*!
 
 \page Introduction Introduction
+\tableofcontents
 
-## Brief description of the class and features
+\section intro_what What GenericContainer is
 
-The `GenericContainer` class is a powerful and flexible data structure designed to manage a
-wide variety of data types and structures.
+`GenericContainer` (namespace `GC_namespace`, alias `GC`) is a single C++20
+class that can hold one value of any of the types listed below. Two of those
+types, the *vector of containers* and the *map of containers*, hold further
+`GenericContainer` objects, so arbitrary trees of data can be built: the same
+shape as a JSON document, a Lua table or a MATLAB structure.
 
-Its capabilities include storing **integers**, **floating-point numbers**, **strings**, **vectors**, **matrices**, **maps**, and  and **complex numbers**.
+The library is used to move structured data across boundaries:
 
-This manual is a simple guide to using the `GenericContainer` class, providing explanations, usage examples,
-and descriptions of various functionalities.
+- **files**: JSON, YAML and TOML readers and writers, plain-text tables, and a
+  compact binary serialization;
+- **languages**: a C API, a Ruby FFI binding, a Lua bridge with an embedded
+  interpreter, and MATLAB MEX conversion routines.
 
-## Features
+\section intro_types Supported types
 
-- **I/O**:            Allows reading and writing formatted data from and to files.
-- **Interfacing**:    Read and save to **JSON**, **YAML** and **TOML** files.
-                      SUpport for interfacing with **MATLAB**, **RUBY** and **PYTHON**.
-- **Serialization**:  Facilitates serialization and deserialization of the entire container.
-- **Error Handling**: Comprehensive error handling with exceptions and error codes.
-- **Flexibility**:    Supports nested containers, enabling complex data structures.
+| Category  | Types (`GC_type` tag) |
+|-----------|-----------------------|
+| empty     | `NOTYPE` |
+| scalar    | pointer (`POINTER`), boolean (`BOOL`), 32-bit integer (`INTEGER`), 64-bit integer (`LONG`), real (`REAL`), complex (`COMPLEX`), string (`STRING`) |
+| vector    | of pointer, boolean, integer, long, real, complex, string (`VEC_POINTER` … `VEC_STRING`) |
+| matrix    | of integer, long, real, complex (`MAT_INTEGER` … `MAT_COMPLEX`), stored column-major in `mat_type<T>` |
+| recursive | vector of `GenericContainer` (`VECTOR`), map from string to `GenericContainer` (`MAP`) |
 
-## Class Overview
+The C++ types behind each tag are public typedefs of the class:
+`bool_type`, `int_type` (`int32_t`), `long_type` (`int64_t`), `real_type`
+(`double`), `complex_type` (`std::complex<double>`), `string_type`,
+`vec_*_type`, `mat_*_type`, `vector_type` and `map_type`.
 
-The `GenericContainer` class is designed
-to be generic, allowing the user to store any data type.
-It provides methods to manipulate the stored data and
-to perform various operations, including:
+\section intro_rules How values are stored and read
 
-- Setting and getting values.
-- Managing collections of data with vectors and maps.
-- Read/write to string and files.
-- Serializing and deserializing of the container.
+- **Assignment sets the type.** `gc = 1` stores an `INTEGER`, `gc = 1.5` a
+  `REAL`, `gc = "text"` a `STRING`. Each `set_*` member stores the matching
+  type and returns a reference to the stored value.
+- **`get_*` checks the type.** `get_int()` on a container that holds a string
+  throws. The `get_as_*` and `get_number*` members convert between numeric
+  types when the conversion is exact.
+- **Promotion.** Some operations widen the stored type along
+  `bool → int → long → real → complex`, and from vectors to matrices
+  (`promote_to_*`). A `push_*` on a typed vector promotes it when needed.
+- **Maps and vectors are created on demand.** `gc["key"]` turns an empty
+  container into a map and inserts the key if it is missing; `gc[i]` on a
+  vector grows it when `i` is past the end. The `const` versions never
+  modify the container and throw instead.
+- **Errors are exceptions.** Failures throw `std::runtime_error` with a message
+  that names the function and, if given, the optional `where` argument.
 
-## Supported types
+\section intro_example A first example
 
-- `pointer`
-- `boolean`
-- `integer`
-- `long integer`
-- `floating point`
-- `complex floating point`
-- `string`
-- `vector` of `pointer`
-- `vector` of `boolean`
-- `vector` of `integer`
-- `vector` of `floating point`
-- `vector` of `complex floating point`
-- `vector` of `string`
-- `matrix` of `floating point`
-- `matrix` of `complex floating point`
+\code{.cpp}
+#include "GenericContainer.hh"
+#include <iostream>
 
-in addition to this data type the following two container data are avaiable
+using namespace GC;
 
--  `vector` of `GenericContainer`
--  `map` of `GenericContainer`
+int main() {
+  GenericContainer gc;
+  gc["one"]  = 1;                  // INTEGER
+  gc["two"]  = true;               // BOOL
+  gc["3"]    = 1.4;                // REAL
+  gc["four"] = "pippo";            // STRING
+  gc["five"].set_vec_int( 10 );    // vector of 10 integers
 
-this permits to build complex recursive data. The main usage of the
-class is in interchange data with scripting language like `Ruby`,
-`Lua`, `MATLAB`.
+  std::cout << gc["one"].get_int()     << '\n'
+            << gc["two"].get_bool()    << '\n'
+            << gc["3"].get_real()      << '\n'
+            << gc["four"].get_string() << '\n';
 
-## Simple Usage
+  GenericContainer::vec_int_type & v = gc["five"].get_vec_int();
+  v[1] = 42;
 
-The usage is simple, for example it can be used as an associative array
-with eterogenous data
-
-\code{cpp}
-GenericContainer gc;
-gc["one"]  = 1;             // store integer
-gc["two"]  = true;          // store a boolean
-gc["3"]    = 1.4;           // store floating point number
-gc["four"] = "pippo";       // store a string
-gc["five"].set_vec_int(10); // store a vector of integer of 10 elements
+  gc.print( std::cout );           // human-readable dump of the whole tree
+  std::cout << gc.to_yaml();       // needs the YAML bridge
+}
 \endcode
 
-and to retrieve elements
-
-\code{cpp}
-cout << gc["one"].get_int()     << '\n';
-cout << gc["two"].get_bool()    << '\n';
-cout << gc["3"].get_real()      << '\n';
-cout << gc["four"].get_string() << '\n';
-GenericContainer::vec_int_type & v = gc["five"].get_vec_int();
-cout << v[1] << '\n';
-\endcode
-
-For more complex examples and recursive data see example test files in
-the distribution or the \ref Usage "Usage" section of the manual.
+More complete programs are in \ref Usage "Examples"; the most used members are
+summarised in the \ref Quick "Quick reference".
 
 */

@@ -6,12 +6,16 @@
 To use the interface include
 
 \code{cpp}
-#include "GenericContainerInterface_matlab.hh"
+#include "GenericContainer/GenericContainerInterface_matlab.hh"
 \endcode
 
-compile and link with `GenericContainerInterface_matlab.cc`.
-The interface contains a set of functions to convert from `GenericContainer`
-to `mxArray` and the other way around.
+and compile your MEX file together with `matlab/GenericContainerInterface_matlab.cc`,
+linking the GenericContainer library. The headers need C++20.
+The interface converts an `mxArray` to a `GenericContainer`
+(`mxArray_to_GenericContainer`) and back (`GenericContainer_to_mxArray`).
+Structures become maps, cell arrays become vectors, numeric arrays become
+typed vectors or matrices, and sparse matrices become a map with the
+compressed-column arrays `ir`, `jc` and `values`.
 
 The following code stored in `mex_print_recursive.cc`
 
@@ -43,19 +47,23 @@ namespace GC_namespace {
 }
 \endcode
 
-Implement a mex command that print a Matlab structure
-recursively on the console after the conversion to a
-`mxArray_to_GenericContainer`.
+implements a MEX command that converts its argument with
+`mxArray_to_GenericContainer` and prints the resulting container.
 After the compilation
 
 \code{text}
-  > mex mex_print_recursive.cc GenericContainerInterface_matlab.cc -output print_recursive
+  >> mex -R2018a CXXFLAGS="$CXXFLAGS -std=c++20" -I<prefix>/include ...
+         mex_print_recursive.cc GenericContainerInterface_matlab.cc ...
+         -L<prefix>/lib -lGenericContainer -output print_recursive
 \endcode
 
 Produce the `Matlab` command `print_recursive`
 so that the following MATLAB code:
 
 \code{matlab}
+B.fieldA  = { 1, 2, 3, 'pippo' };
+B.fieldB  = [ 1 1 2 ];
+B.fieldC  = 'stringa';
 S         = [ 1 0 2 9; 0 0 2 3; 2 0 0 0; 1 0 -2 -2 ];
 S1        = [ 1 0 2 9; 0 0 2 3; 2+1i 0 0 0; 1 0 -2 -2 ];
 A.vector  = [1,2,3,4];

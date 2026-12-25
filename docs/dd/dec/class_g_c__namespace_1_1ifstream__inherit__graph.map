@@ -1,0 +1,11 @@
+<map id="GC_namespace::ifstream" name="GC_namespace::ifstream">
+<area shape="rect" id="Node000001" title="STL class." alt="" coords="5,330,176,356"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="24,241,157,282"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="92,296,93,330,88,328,89,300"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="26,153,155,193"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="92,206,93,241,88,240,89,211"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="13,79,168,105"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="91,118,93,153,88,152,90,123"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="41,5,140,31"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="91,44,93,79,88,78,90,49"/>
+</map>

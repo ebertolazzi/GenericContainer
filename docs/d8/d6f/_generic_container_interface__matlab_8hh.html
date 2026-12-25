@@ -1,147 +1,105 @@
-<!-- Modern HTML header for Doxygen 1.12.0 -->
+<!-- HTML header for doxygen 1.18, adapted for doxygen-awesome-css (sidebar-only) -->
 <!DOCTYPE html>
 <html lang="en-US">
 <head>
-  <meta charset="UTF-8"/>
-  <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
-  <meta name="generator" content="Doxygen 1.17.0"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <!-- Title -->
-  <title>GenericContainer: /Users/enricobertolazzi/Ricerca/PINS/PINS-submodules/GC/include/GenericContainer/GenericContainerInterface_matlab.hh File Reference</title>
-  <!-- Favicon -->
-  <!-- Core CSS -->
-  <link href="../../tabs.css" rel="stylesheet" type="text/css"/>
-  <link href="../../doxygen.css" rel="stylesheet" type="text/css"/>
-  <link href="../../custom.css" rel="stylesheet" type="text/css"/>
-  <!-- Core JS -->
-  <script src="../../jquery.js"></script>
-  <script src="../../dynsections.js"></script>
-  <script src="../../clipboard.js"></script>
-  <link href="../../navtree.css" rel="stylesheet" type="text/css"/>
+<meta charset="UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>GenericContainer: /Users/enricobertolazzi/Ricerca/PINS/PINS-submodules/GC/include/GenericContainer/GenericContainerInterface_matlab.hh File Reference</title>
+<link rel="icon" href="../../GC-new.jpeg" type="image/jpeg"/>
+<link href="../../tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../dynsections.js"></script>
+<link href="../../navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="../../navtreedata.js"></script>
 <script type="text/javascript" src="../../navtree.js"></script>
 <script type="text/javascript" src="../../cookie.js"></script>
-  <link href="../../search/search.css" rel="stylesheet" type="text/css"/>
+<link href="../../search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="../../search/searchdata.js"></script>
 <script type="text/javascript" src="../../search/search.js"></script>
-  <script type="text/x-mathjax-config">
-MathJax.Hub.Config({
-  extensions: ["tex2jax.js", "TeX/AMSmath.js", "TeX/AMSsymbols.js"],
-  jax: ["input/TeX","output/HTML-CSS"],
-});
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/ams']
+  },
+  tex: {
+    macros: {},
+    packages: ['base','configmacros','ams']
+  }
+};
 </script>
-<script type="text/javascript" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@2/MathJax.js"></script>
-  <!-- Doxygen Awesome scripts -->
-  <script src="../../doxygen-awesome-darkmode-toggle.js"></script>
-  <script src="../../doxygen-awesome-interactive-toc.js"></script>
-  <script src="../../doxygen-awesome-tabs.js"></script>
-  <script src="../../doxygen-awesome-paragraph-link.js"></script>
-  <script>
-    DoxygenAwesomeDarkModeToggle.init();
-    DoxygenAwesomeInteractiveToc.init();
-    DoxygenAwesomeTabs.init();
-    DoxygenAwesomeParagraphLink.init();
-  </script>
-  <style>
-    /* --- Modern header styling --- */
-    #titlearea {
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
-      padding: 0.8rem 1rem;
-      background: var(--page-background);
-      border-bottom: 1px solid var(--separator-color);
-      gap: 1rem;
-    }
-    #projectlogo img {
-      max-height: 100px;
-      width: auto;
-    }
-    #projectinfo {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem; /* Aggiunge spazio tra gli elementi figli */
-    }
-    #projectname {
-      font-size: 2rem;
-      font-weight: bold;
-    }
-    #projectnumber {
-      font-size: 0.9rem;
-      margin-left: 0.4rem;
-      opacity: 0.7;
-    }
-    #projectbrief {
-      font-size: 1.2rem;
-      opacity: 0.8;
-    }
-    #searchbox {
-      margin-left: auto;
-      max-width: 260px;
-    }
-  </style>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<link href="../../doxygen.css" rel="stylesheet" type="text/css"/>
+<link href="../../doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="../../doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+<link href="../../doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<link href="../../custom.css" rel="stylesheet" type="text/css"/>
+<!-- doxygen-awesome extensions -->
+<script type="text/javascript" src="../../doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="../../doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="../../doxygen-awesome-interactive-toc.js"></script>
+<script type="text/javascript" src="../../doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript" src="../../doxygen-awesome-tabs.js"></script>
+<script type="text/javascript">
+  DoxygenAwesomeDarkModeToggle.init()
+  DoxygenAwesomeFragmentCopyButton.init()
+  DoxygenAwesomeInteractiveToc.init()
+  DoxygenAwesomeParagraphLink.init()
+  DoxygenAwesomeTabs.init()
+</script>
 </head>
 <body>
-<div id="top"><!-- do not remove -->
-  <header id="titlearea">
-    <!-- Logo -->
-    <div id="projectlogo">
-      <img alt="Logo" src="../../GC.png" />
-    </div>
-    <!-- Project info -->
-    <div id="projectinfo">
-      <div id="projectname">
-        GenericContainer
-      </div>
-      <div id="projectbrief">GenericContainer a tool for C++ programming</div>
-    </div>
-    <!-- Search -->
-    <!-- <div id="searchbox">        <div id="MSearchBox" class="MSearchBoxInactive">
-        <span class="left">
-          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
-          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
-               onfocus="searchBox.OnSearchFieldFocus(true)" 
-               onblur="searchBox.OnSearchFieldFocus(false)" 
-               onkeyup="searchBox.OnSearchFieldChange(event)"/>
-          </span><span class="right">
-            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
-          </span>
-        </div>
-</div> -->
-  </header>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><a href="../../index.html"><img alt="Logo" src="../../GC-new.jpeg"/></a></td>
+  <td id="projectalign">
+   <div id="projectname">GenericContainer<span id="projectnumber">&#160;2.0</span>
+   </div>
+   <div id="projectbrief">Heterogeneous, recursive data container for C++</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
 </div>
-<!-- Generated by Doxygen 1.17.0 -->
+<!-- end header part -->
+<!-- Generated by Doxygen 1.18.0 -->
 <script type="text/javascript">
 let searchBox = new SearchBox("searchBox", "../../search/",'.html');
 </script>
-<script type="text/javascript">
-document.addEventListener('DOMContentLoaded', codefold.init);
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "../../",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="../../menudata.js"></script>
 <script type="text/javascript" src="../../menu.js"></script>
-<script type="text/javascript">
-document.addEventListener('DOMContentLoaded', () => {
-  initMenu('../../',true);
-  init_search();
-});
-</script>
 <div id="main-nav-mobile">
 <div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
 <label class="main-menu-btn" for="main-menu-state">
 <span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
-<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+<span id="searchBoxPos1"></span>
 </div>
 </div><!-- main-nav-mobile -->
 <div id="main-nav">
   <ul class="sm sm-dox" id="main-menu">
-    <li id="searchBoxPos2" style="float:right">
+    <li id="searchBoxPos2">
         <div id="MSearchBox" class="MSearchBoxInactive">
         <span class="left">
-          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
-          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
-               onfocus="searchBox.OnSearchFieldFocus(true)" 
-               onblur="searchBox.OnSearchFieldFocus(false)" 
-               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"/>
           </span><span class="right">
             <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
           </span>
@@ -156,8 +114,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
@@ -166,10 +123,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('d8/d6f/_generi
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -192,12 +146,19 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('d8/d6f/_generi
 <div class="contents">
 <div class="textblock"><code>#include &quot;<a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>&quot;</code><br />
 <code>#include &quot;mex.h&quot;</code><br />
+</div><div class="textblock"><div id="dynsection-0" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Include dependency graph for GenericContainerInterface_matlab.hh:</div>
+<div id="dynsection-0-summary" class="dynsummary">
+</div>
+<div id="dynsection-0-content" class="dyncontent hidden">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="../../df/d8a/_generic_container_interface__matlab_8hh__incl.svg" width="2044" height="230"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
 </div>
 <p><a href="../../d8/d6f/_generic_container_interface__matlab_8hh_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
 Namespaces</h2></td></tr>
 <tr class="memitem:GC_5Fnamespace" id="r_GC_5Fnamespace"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html">GC_namespace</a></td></tr>
+<tr class="memdesc:d8/d51/namespace_g_c__namespace"><td class="mdescLeft">&#160;</td><td class="mdescRight">Namespace for the Generic Container. <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
@@ -205,26 +166,48 @@ Macros</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:aa3f27a745bb26fc6841419833d940188" id="r_aa3f27a745bb26fc6841419833d940188"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#aa3f27a745bb26fc6841419833d940188">GC_namespace::mxArray_to_GenericContainer</a> (mxArray const *mx, <a class="el" href="../../d0/d69/class_generic_container.html">GenericContainer</a> &amp;gc)</td></tr>
-<tr class="memitem:a00be118805d71d19687ae48bb30e03ea" id="r_a00be118805d71d19687ae48bb30e03ea"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a00be118805d71d19687ae48bb30e03ea">GC_namespace::mxSparse_to_GenericContainer</a> (mxArray const *mx, <a class="el" href="../../d0/d69/class_generic_container.html">GenericContainer</a> &amp;gc)</td></tr>
-<tr class="memitem:abdf54671107b3746d8cae27e2348a69a" id="r_abdf54671107b3746d8cae27e2348a69a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#abdf54671107b3746d8cae27e2348a69a">GC_namespace::GenericContainer_to_mxArray</a> (<a class="el" href="../../d0/d69/class_generic_container.html">GenericContainer</a> const &amp;gc, mxArray *&amp;mx)</td></tr>
-<tr class="memitem:a3cbf87f939fa62b3e7c59e789adbd651" id="r_a3cbf87f939fa62b3e7c59e789adbd651"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a3cbf87f939fa62b3e7c59e789adbd651">GC_namespace::mexPrint</a> (<a class="el" href="../../d0/d69/class_generic_container.html">GenericContainer</a> const &amp;gc)</td></tr>
+<tr class="memitem:aa3f27a745bb26fc6841419833d940188" id="r_aa3f27a745bb26fc6841419833d940188"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#aa3f27a745bb26fc6841419833d940188">GC_namespace::mxArray_to_GenericContainer</a> (mxArray const *mx, <a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html">GenericContainer</a> &amp;gc)</td></tr>
+<tr class="memdesc:aa3f27a745bb26fc6841419833d940188"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert an <span class="tt">mxArray</span> to a <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span>.  <br /></td></tr>
+<tr class="memitem:a00be118805d71d19687ae48bb30e03ea" id="r_a00be118805d71d19687ae48bb30e03ea"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a00be118805d71d19687ae48bb30e03ea">GC_namespace::mxSparse_to_GenericContainer</a> (mxArray const *mx, <a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html">GenericContainer</a> &amp;gc)</td></tr>
+<tr class="memdesc:a00be118805d71d19687ae48bb30e03ea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert an <span class="tt">mxArray</span> containing a sparse matrix to a <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span>.  <br /></td></tr>
+<tr class="memitem:abdf54671107b3746d8cae27e2348a69a" id="r_abdf54671107b3746d8cae27e2348a69a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#abdf54671107b3746d8cae27e2348a69a">GC_namespace::GenericContainer_to_mxArray</a> (<a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html">GenericContainer</a> const &amp;gc, mxArray *&amp;mx)</td></tr>
+<tr class="memdesc:abdf54671107b3746d8cae27e2348a69a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> to an <span class="tt">mxArray</span>.  <br /></td></tr>
+<tr class="memitem:a3cbf87f939fa62b3e7c59e789adbd651" id="r_a3cbf87f939fa62b3e7c59e789adbd651"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a3cbf87f939fa62b3e7c59e789adbd651">GC_namespace::mexPrint</a> (<a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html">GenericContainer</a> const &amp;gc)</td></tr>
+<tr class="memdesc:a3cbf87f939fa62b3e7c59e789adbd651"><td class="mdescLeft">&#160;</td><td class="mdescRight">Print the contents of <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> to teh <span class="tt">MATLAB</span> console.  <br /></td></tr>
 <tr class="memitem:abf1100d578b98c73acb2cad1ca51f5f0" id="r_abf1100d578b98c73acb2cad1ca51f5f0"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#abf1100d578b98c73acb2cad1ca51f5f0">GC_namespace::to_mxArray</a> (bool const &amp;val, mxArray *&amp;mx)</td></tr>
+<tr class="memdesc:abf1100d578b98c73acb2cad1ca51f5f0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert a boolean to a <span class="tt">mxArray</span>.  <br /></td></tr>
 <tr class="memitem:a45444d64604638b4af7d78ec52f2c824" id="r_a45444d64604638b4af7d78ec52f2c824"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a45444d64604638b4af7d78ec52f2c824">GC_namespace::to_mxArray</a> (<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a776609e34ec4b5b2bd8a0b54e6d582a5">int_type</a> const &amp;val, mxArray *&amp;mx)</td></tr>
+<tr class="memdesc:a45444d64604638b4af7d78ec52f2c824"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert an integer to a <span class="tt">mxArray</span>.  <br /></td></tr>
 <tr class="memitem:a1042d27ed2fe76c30b4d3a4e9eb3ff51" id="r_a1042d27ed2fe76c30b4d3a4e9eb3ff51"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a1042d27ed2fe76c30b4d3a4e9eb3ff51">GC_namespace::to_mxArray</a> (<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a47c2a1a1a368276d4dc2582d59ddf5bf">long_type</a> const &amp;val, mxArray *&amp;mx)</td></tr>
+<tr class="memdesc:a1042d27ed2fe76c30b4d3a4e9eb3ff51"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert a long integer to a <span class="tt">mxArray</span>.  <br /></td></tr>
 <tr class="memitem:a47fb87e041f8db4a447d841fc6387e35" id="r_a47fb87e041f8db4a447d841fc6387e35"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a47fb87e041f8db4a447d841fc6387e35">GC_namespace::to_mxArray</a> (<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#aad3d5c33d82da816678e3d65a224036e">real_type</a> const &amp;val, mxArray *&amp;mx)</td></tr>
+<tr class="memdesc:a47fb87e041f8db4a447d841fc6387e35"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert a real number to a <span class="tt">mxArray</span>.  <br /></td></tr>
 <tr class="memitem:a442c11cb9bd6714bc49f3b9fa66923ae" id="r_a442c11cb9bd6714bc49f3b9fa66923ae"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a442c11cb9bd6714bc49f3b9fa66923ae">GC_namespace::to_mxArray</a> (<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a2e0eb02c625923e195bdb791b1eeb30f">complex_type</a> const &amp;val, mxArray *&amp;mx)</td></tr>
+<tr class="memdesc:a442c11cb9bd6714bc49f3b9fa66923ae"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert a complex number to a <span class="tt">mxArray</span>.  <br /></td></tr>
+<tr class="memitem:a0dcaa52a23ff5c86aa6de9a448c2fb72" id="r_a0dcaa52a23ff5c86aa6de9a448c2fb72"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a0dcaa52a23ff5c86aa6de9a448c2fb72">GC_namespace::to_mxArray</a> (char const *val, mxArray *&amp;mx)</td></tr>
+<tr class="memdesc:a0dcaa52a23ff5c86aa6de9a448c2fb72"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert a C string to a <span class="tt">mxArray</span> (without this overload a string literal would select the <span class="tt">bool</span> one).  <br /></td></tr>
 <tr class="memitem:adaaa20e7b3add97705c278ef87d644d8" id="r_adaaa20e7b3add97705c278ef87d644d8"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#adaaa20e7b3add97705c278ef87d644d8">GC_namespace::to_mxArray</a> (string_view val, mxArray *&amp;mx)</td></tr>
+<tr class="memdesc:adaaa20e7b3add97705c278ef87d644d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert a string to a <span class="tt">mxArray</span>.  <br /></td></tr>
 <tr class="memitem:a05bdeaf88752a2f8fc143eaa4c7183d1" id="r_a05bdeaf88752a2f8fc143eaa4c7183d1"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a05bdeaf88752a2f8fc143eaa4c7183d1">GC_namespace::to_mxArray</a> (<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a189eb4b54c8ae45fdd5f99a1778cc370">vec_bool_type</a> const &amp;val, mxArray *&amp;mx)</td></tr>
+<tr class="memdesc:a05bdeaf88752a2f8fc143eaa4c7183d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert a vector of boolean to a <span class="tt">mxArray</span>.  <br /></td></tr>
 <tr class="memitem:ac25af9b08f9fa753806596b49aa35aa6" id="r_ac25af9b08f9fa753806596b49aa35aa6"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#ac25af9b08f9fa753806596b49aa35aa6">GC_namespace::to_mxArray</a> (<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a16c8b4751167155f436ddce425052f65">vec_int_type</a> const &amp;val, mxArray *&amp;mx)</td></tr>
+<tr class="memdesc:ac25af9b08f9fa753806596b49aa35aa6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert a vector of integer to a <span class="tt">mxArray</span>.  <br /></td></tr>
 <tr class="memitem:a522eaedd39f6bbf7dbab80cd38febd5c" id="r_a522eaedd39f6bbf7dbab80cd38febd5c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a522eaedd39f6bbf7dbab80cd38febd5c">GC_namespace::to_mxArray</a> (<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a51b4da0bf694cc66bd2791d76668ef9f">vec_long_type</a> const &amp;val, mxArray *&amp;mx)</td></tr>
+<tr class="memdesc:a522eaedd39f6bbf7dbab80cd38febd5c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert a vector of long integer to a <span class="tt">mxArray</span>.  <br /></td></tr>
 <tr class="memitem:afe8cacdabe31239124336401ecffe2c4" id="r_afe8cacdabe31239124336401ecffe2c4"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#afe8cacdabe31239124336401ecffe2c4">GC_namespace::to_mxArray</a> (<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a16e700f5566488517a6f20bca58b7a4b">vec_real_type</a> const &amp;val, mxArray *&amp;mx)</td></tr>
+<tr class="memdesc:afe8cacdabe31239124336401ecffe2c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert a vector of real number to a <span class="tt">mxArray</span>.  <br /></td></tr>
 <tr class="memitem:a5c4b45354c084fd9de13865c7ff38c29" id="r_a5c4b45354c084fd9de13865c7ff38c29"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a5c4b45354c084fd9de13865c7ff38c29">GC_namespace::to_mxArray</a> (<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#ae506bd3caac73dd358f417624aa7e9b5">vec_complex_type</a> const &amp;val, mxArray *&amp;mx)</td></tr>
+<tr class="memdesc:a5c4b45354c084fd9de13865c7ff38c29"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert a vector of complex number to a <span class="tt">mxArray</span>.  <br /></td></tr>
 <tr class="memitem:a70d6cf0fb7b2a99f7b51606b6b7a64c3" id="r_a70d6cf0fb7b2a99f7b51606b6b7a64c3"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a70d6cf0fb7b2a99f7b51606b6b7a64c3">GC_namespace::to_mxArray</a> (<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a638017cff2286972d6a30b9a3c409077">vec_string_type</a> const &amp;val, mxArray *&amp;mx)</td></tr>
+<tr class="memdesc:a70d6cf0fb7b2a99f7b51606b6b7a64c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert a vector of string to a <span class="tt">mxArray</span>.  <br /></td></tr>
 <tr class="memitem:a2a7cd8da056c1856e1543e818e61fe69" id="r_a2a7cd8da056c1856e1543e818e61fe69"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a2a7cd8da056c1856e1543e818e61fe69">GC_namespace::to_mxArray</a> (<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a0af8d4ef7f1578c9ee717f82285a2bdd">mat_int_type</a> const &amp;val, mxArray *&amp;mx)</td></tr>
+<tr class="memdesc:a2a7cd8da056c1856e1543e818e61fe69"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert a matrix of integer to a <span class="tt">mxArray</span>.  <br /></td></tr>
 <tr class="memitem:a3a26e25a291f8670cf385d14c8b37ce9" id="r_a3a26e25a291f8670cf385d14c8b37ce9"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a3a26e25a291f8670cf385d14c8b37ce9">GC_namespace::to_mxArray</a> (<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a160b17e464aa5634213779e62efd841a">mat_long_type</a> const &amp;val, mxArray *&amp;mx)</td></tr>
+<tr class="memdesc:a3a26e25a291f8670cf385d14c8b37ce9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert a matrix of long integer to a <span class="tt">mxArray</span>.  <br /></td></tr>
 <tr class="memitem:a7ff3737f001a5978191d30e4bc90d8a8" id="r_a7ff3737f001a5978191d30e4bc90d8a8"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a7ff3737f001a5978191d30e4bc90d8a8">GC_namespace::to_mxArray</a> (<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a2e60874c678fe38416bfa3bd9866e102">mat_real_type</a> const &amp;val, mxArray *&amp;mx)</td></tr>
+<tr class="memdesc:a7ff3737f001a5978191d30e4bc90d8a8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert a matrix of real number to a <span class="tt">mxArray</span>.  <br /></td></tr>
 <tr class="memitem:a6270ec33fe7f69b938bfadf26f98186b" id="r_a6270ec33fe7f69b938bfadf26f98186b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a6270ec33fe7f69b938bfadf26f98186b">GC_namespace::to_mxArray</a> (<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a78b1dd4a53b6369660231f2aa3f39da4">mat_complex_type</a> const &amp;val, mxArray *&amp;mx)</td></tr>
+<tr class="memdesc:a6270ec33fe7f69b938bfadf26f98186b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert a matrix of complex number to a <span class="tt">mxArray</span>.  <br /></td></tr>
 </table>
 <a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macros</h2>
 <a id="a1c40e456db1847da49ec3cd5b3fad1db" name="a1c40e456db1847da49ec3cd5b3fad1db"></a>
@@ -238,6 +221,8 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../d8/d6f/_generic_container_interface__matlab_8hh_source.html#l00009">9</a> of file <a class="el" href="../../d8/d6f/_generic_container_interface__matlab_8hh_source.html">GenericContainerInterface_matlab.hh</a>.</p>
 
 </div>
 </div>
@@ -255,7 +240,7 @@ Functions</h2></td></tr>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="../../dir_d44c64559bbebec7f509842c48db8b23.html">include</a></li><li class="navelem"><a href="../../dir_1c909b588356f5c595c69e7be779b25d.html">GenericContainer</a></li><li class="navelem"><a href="../../d8/d6f/_generic_container_interface__matlab_8hh.html">GenericContainerInterface_matlab.hh</a></li>
-    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

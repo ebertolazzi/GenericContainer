@@ -1,0 +1,63 @@
+***********************
+      example N.5      
+***********************
+
+Print gc:
+0: 1
+1: [ 0 0 123 0 0 0 0 0 0 0 ]
+2:
+    aaa: "stringa1"
+    bbb: "stringa2"
+    paperino: 3
+    pippo: 13
+    pluto: 1
+3:
+    0: "string1"
+    1: "string2"
+    2: "string3"
+    3: "string4"
+4: 1.3
+5: "pippo"
+6:
+    aaa: 123
+    bbb: 3.4
+    vector:
+        [ 12 10 1 ]
+7:
+    0: 123
+    1: 3.14
+    2: "nonna papera"
+8: true
+9: null
+
+Print gc:
+null
+
+Print gc1:
+0: 1
+1: [ 0 0 123 0 0 0 0 0 0 0 ]
+2:
+    aaa: "stringa1"
+    bbb: "stringa2"
+    paperino: 3
+    pippo: 13
+    pluto: 1
+3:
+    0: "string1"
+    1: "string2"
+    2: "string3"
+    3: "string4"
+4: 1.3
+5: "pippo"
+6:
+    aaa: 123
+    bbb: 3.4
+    vector:
+        [ 12 10 1 ]
+7:
+    0: 123
+    1: 3.14
+    2: "nonna papera"
+8: true
+9: null
+ALL DONE!

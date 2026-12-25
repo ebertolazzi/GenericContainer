@@ -1,147 +1,105 @@
-<!-- Modern HTML header for Doxygen 1.12.0 -->
+<!-- HTML header for doxygen 1.18, adapted for doxygen-awesome-css (sidebar-only) -->
 <!DOCTYPE html>
 <html lang="en-US">
 <head>
-  <meta charset="UTF-8"/>
-  <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
-  <meta name="generator" content="Doxygen 1.17.0"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <!-- Title -->
-  <title>GenericContainer: Matlab Support</title>
-  <!-- Favicon -->
-  <!-- Core CSS -->
-  <link href="../../tabs.css" rel="stylesheet" type="text/css"/>
-  <link href="../../doxygen.css" rel="stylesheet" type="text/css"/>
-  <link href="../../custom.css" rel="stylesheet" type="text/css"/>
-  <!-- Core JS -->
-  <script src="../../jquery.js"></script>
-  <script src="../../dynsections.js"></script>
-  <script src="../../clipboard.js"></script>
-  <link href="../../navtree.css" rel="stylesheet" type="text/css"/>
+<meta charset="UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>GenericContainer: Matlab Support</title>
+<link rel="icon" href="../../GC-new.jpeg" type="image/jpeg"/>
+<link href="../../tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../dynsections.js"></script>
+<link href="../../navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="../../navtreedata.js"></script>
 <script type="text/javascript" src="../../navtree.js"></script>
 <script type="text/javascript" src="../../cookie.js"></script>
-  <link href="../../search/search.css" rel="stylesheet" type="text/css"/>
+<link href="../../search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="../../search/searchdata.js"></script>
 <script type="text/javascript" src="../../search/search.js"></script>
-  <script type="text/x-mathjax-config">
-MathJax.Hub.Config({
-  extensions: ["tex2jax.js", "TeX/AMSmath.js", "TeX/AMSsymbols.js"],
-  jax: ["input/TeX","output/HTML-CSS"],
-});
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/ams']
+  },
+  tex: {
+    macros: {},
+    packages: ['base','configmacros','ams']
+  }
+};
 </script>
-<script type="text/javascript" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@2/MathJax.js"></script>
-  <!-- Doxygen Awesome scripts -->
-  <script src="../../doxygen-awesome-darkmode-toggle.js"></script>
-  <script src="../../doxygen-awesome-interactive-toc.js"></script>
-  <script src="../../doxygen-awesome-tabs.js"></script>
-  <script src="../../doxygen-awesome-paragraph-link.js"></script>
-  <script>
-    DoxygenAwesomeDarkModeToggle.init();
-    DoxygenAwesomeInteractiveToc.init();
-    DoxygenAwesomeTabs.init();
-    DoxygenAwesomeParagraphLink.init();
-  </script>
-  <style>
-    /* --- Modern header styling --- */
-    #titlearea {
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
-      padding: 0.8rem 1rem;
-      background: var(--page-background);
-      border-bottom: 1px solid var(--separator-color);
-      gap: 1rem;
-    }
-    #projectlogo img {
-      max-height: 100px;
-      width: auto;
-    }
-    #projectinfo {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem; /* Aggiunge spazio tra gli elementi figli */
-    }
-    #projectname {
-      font-size: 2rem;
-      font-weight: bold;
-    }
-    #projectnumber {
-      font-size: 0.9rem;
-      margin-left: 0.4rem;
-      opacity: 0.7;
-    }
-    #projectbrief {
-      font-size: 1.2rem;
-      opacity: 0.8;
-    }
-    #searchbox {
-      margin-left: auto;
-      max-width: 260px;
-    }
-  </style>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<link href="../../doxygen.css" rel="stylesheet" type="text/css"/>
+<link href="../../doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="../../doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+<link href="../../doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<link href="../../custom.css" rel="stylesheet" type="text/css"/>
+<!-- doxygen-awesome extensions -->
+<script type="text/javascript" src="../../doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="../../doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="../../doxygen-awesome-interactive-toc.js"></script>
+<script type="text/javascript" src="../../doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript" src="../../doxygen-awesome-tabs.js"></script>
+<script type="text/javascript">
+  DoxygenAwesomeDarkModeToggle.init()
+  DoxygenAwesomeFragmentCopyButton.init()
+  DoxygenAwesomeInteractiveToc.init()
+  DoxygenAwesomeParagraphLink.init()
+  DoxygenAwesomeTabs.init()
+</script>
 </head>
 <body>
-<div id="top"><!-- do not remove -->
-  <header id="titlearea">
-    <!-- Logo -->
-    <div id="projectlogo">
-      <img alt="Logo" src="../../GC.png" />
-    </div>
-    <!-- Project info -->
-    <div id="projectinfo">
-      <div id="projectname">
-        GenericContainer
-      </div>
-      <div id="projectbrief">GenericContainer a tool for C++ programming</div>
-    </div>
-    <!-- Search -->
-    <!-- <div id="searchbox">        <div id="MSearchBox" class="MSearchBoxInactive">
-        <span class="left">
-          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
-          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
-               onfocus="searchBox.OnSearchFieldFocus(true)" 
-               onblur="searchBox.OnSearchFieldFocus(false)" 
-               onkeyup="searchBox.OnSearchFieldChange(event)"/>
-          </span><span class="right">
-            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
-          </span>
-        </div>
-</div> -->
-  </header>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><a href="../../index.html"><img alt="Logo" src="../../GC-new.jpeg"/></a></td>
+  <td id="projectalign">
+   <div id="projectname">GenericContainer<span id="projectnumber">&#160;2.0</span>
+   </div>
+   <div id="projectbrief">Heterogeneous, recursive data container for C++</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
 </div>
-<!-- Generated by Doxygen 1.17.0 -->
+<!-- end header part -->
+<!-- Generated by Doxygen 1.18.0 -->
 <script type="text/javascript">
 let searchBox = new SearchBox("searchBox", "../../search/",'.html');
 </script>
-<script type="text/javascript">
-document.addEventListener('DOMContentLoaded', codefold.init);
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "../../",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="../../menudata.js"></script>
 <script type="text/javascript" src="../../menu.js"></script>
-<script type="text/javascript">
-document.addEventListener('DOMContentLoaded', () => {
-  initMenu('../../',true);
-  init_search();
-});
-</script>
 <div id="main-nav-mobile">
 <div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
 <label class="main-menu-btn" for="main-menu-state">
 <span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
-<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+<span id="searchBoxPos1"></span>
 </div>
 </div><!-- main-nav-mobile -->
 <div id="main-nav">
   <ul class="sm sm-dox" id="main-menu">
-    <li id="searchBoxPos2" style="float:right">
+    <li id="searchBoxPos2">
         <div id="MSearchBox" class="MSearchBoxInactive">
         <span class="left">
-          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
-          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
-               onfocus="searchBox.OnSearchFieldFocus(true)" 
-               onblur="searchBox.OnSearchFieldFocus(false)" 
-               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"/>
           </span><span class="right">
             <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
           </span>
@@ -156,8 +114,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
@@ -166,10 +123,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('d0/d01/_matlab
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -190,10 +144,11 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('d0/d01/_matlab
   <div class="headertitle"><div class="title">Matlab Support </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><span class="tt"><a class="el" href="../../d0/d69/class_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> has an interfacing to exchange data with matlab. To use the interface include</p>
-<div class="fragment"><div class="line"><span class="preprocessor">#include &quot;<a class="code" href="../../d8/d6f/_generic_container_interface__matlab_8hh.html">GenericContainerInterface_matlab.hh</a>&quot;</span></div>
+<div class="textblock"><p><span class="tt">GenericContainer</span> has an interfacing to exchange data with matlab.</p>
+<p>To use the interface include</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &quot;<a class="code" href="../../d8/d6f/_generic_container_interface__matlab_8hh.html">GenericContainer/GenericContainerInterface_matlab.hh</a>&quot;</span></div>
 <div class="ttc" id="a_generic_container_interface__matlab_8hh_html"><div class="ttname"><a href="../../d8/d6f/_generic_container_interface__matlab_8hh.html">GenericContainerInterface_matlab.hh</a></div></div>
-</div><!-- fragment --><p>compile and link with <span class="tt">GenericContainerInterface_matlab.cc</span>. The interface contains a set of functions to convert from <span class="tt"><a class="el" href="../../d0/d69/class_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> to <span class="tt">mxArray</span> and the other way around.</p>
+</div><!-- fragment --><p>and compile your MEX file together with <span class="tt">matlab/GenericContainerInterface_matlab.cc</span>, linking the GenericContainer library. The headers need C++20. The interface converts an <span class="tt">mxArray</span> to a <span class="tt">GenericContainer</span> (<span class="tt">mxArray_to_GenericContainer</span>) and back (<span class="tt">GenericContainer_to_mxArray</span>). Structures become maps, cell arrays become vectors, numeric arrays become typed vectors or matrices, and sparse matrices become a map with the compressed-column arrays <span class="tt">ir</span>, <span class="tt">jc</span> and <span class="tt">values</span>.</p>
 <p>The following code stored in <span class="tt">mex_print_recursive.cc</span></p>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &quot;<a class="code" href="../../d8/d68/_generic_container_8hh.html">GenericContainer.hh</a>&quot;</span></div>
 <div class="line"><span class="preprocessor">#include &quot;<a class="code" href="../../d8/d6f/_generic_container_interface__matlab_8hh.html">GenericContainerInterface_matlab.hh</a>&quot;</span></div>
@@ -208,7 +163,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('d0/d01/_matlab
 <div class="line">  mexFunction( <span class="keywordtype">int</span> nlhs, mxArray       *plhs[],</div>
 <div class="line">               <span class="keywordtype">int</span> nrhs, mxArray <span class="keyword">const</span> *prhs[] ) {</div>
 <div class="line">    <span class="keywordflow">try</span> {</div>
-<div class="line">      <a class="code hl_class" href="../../d0/d69/class_generic_container.html">GenericContainer</a> gc;</div>
+<div class="line">      GenericContainer gc;</div>
 <div class="line">      <a class="code hl_function" href="../../d8/d51/namespace_g_c__namespace.html#aa3f27a745bb26fc6841419833d940188">mxArray_to_GenericContainer</a>( prhs[0], gc );</div>
 <div class="line">      <a class="code hl_function" href="../../d8/d51/namespace_g_c__namespace.html#a3cbf87f939fa62b3e7c59e789adbd651">mexPrint</a>(gc);</div>
 <div class="line">    }</div>
@@ -221,14 +176,18 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('d0/d01/_matlab
 <div class="line">  }</div>
 <div class="line">}</div>
 <div class="ttc" id="a_generic_container_8hh_html"><div class="ttname"><a href="../../d8/d68/_generic_container_8hh.html">GenericContainer.hh</a></div></div>
-<div class="ttc" id="aclass_generic_container_html"><div class="ttname"><a href="../../d0/d69/class_generic_container.html">GenericContainer</a></div><div class="ttdoc">The GenericContainer class provides a flexible container for storing heterogeneous data types.</div><div class="ttdef"><b>Definition</b> GenericContainer.hh:600</div></div>
-<div class="ttc" id="anamespace_g_c__namespace_html"><div class="ttname"><a href="../../d8/d51/namespace_g_c__namespace.html">GC_namespace</a></div><div class="ttdef"><b>Definition</b> GenericContainer.cc:67</div></div>
-<div class="ttc" id="anamespace_g_c__namespace_html_a3cbf87f939fa62b3e7c59e789adbd651"><div class="ttname"><a href="../../d8/d51/namespace_g_c__namespace.html#a3cbf87f939fa62b3e7c59e789adbd651">GC_namespace::mexPrint</a></div><div class="ttdeci">void mexPrint(GenericContainer const &amp;gc)</div></div>
-<div class="ttc" id="anamespace_g_c__namespace_html_aa3f27a745bb26fc6841419833d940188"><div class="ttname"><a href="../../d8/d51/namespace_g_c__namespace.html#aa3f27a745bb26fc6841419833d940188">GC_namespace::mxArray_to_GenericContainer</a></div><div class="ttdeci">void mxArray_to_GenericContainer(mxArray const *mx, GenericContainer &amp;gc)</div></div>
-</div><!-- fragment --><p>Implement a mex command that print a Matlab structure recursively on the console after the conversion to a <span class="tt">mxArray_to_GenericContainer</span>. After the compilation</p>
-<div class="fragment"><div class="line">&gt; mex mex_print_recursive.cc GenericContainerInterface_matlab.cc -output print_recursive</div>
+<div class="ttc" id="anamespace_g_c__namespace_html"><div class="ttname"><a href="../../d8/d51/namespace_g_c__namespace.html">GC_namespace</a></div><div class="ttdoc">Namespace for the Generic Container.</div><div class="ttdef"><b>Definition</b> <a href="../../d8/d68/_generic_container_8hh_source.html#l00064">GenericContainer.hh:65</a></div></div>
+<div class="ttc" id="anamespace_g_c__namespace_html_a3cbf87f939fa62b3e7c59e789adbd651"><div class="ttname"><a href="../../d8/d51/namespace_g_c__namespace.html#a3cbf87f939fa62b3e7c59e789adbd651">GC_namespace::mexPrint</a></div><div class="ttdeci">void mexPrint(GenericContainer const &amp;gc)</div><div class="ttdoc">Print the contents of GenericContainer to teh MATLAB console.</div></div>
+<div class="ttc" id="anamespace_g_c__namespace_html_aa3f27a745bb26fc6841419833d940188"><div class="ttname"><a href="../../d8/d51/namespace_g_c__namespace.html#aa3f27a745bb26fc6841419833d940188">GC_namespace::mxArray_to_GenericContainer</a></div><div class="ttdeci">void mxArray_to_GenericContainer(mxArray const *mx, GenericContainer &amp;gc)</div><div class="ttdoc">Convert an mxArray to a GenericContainer.</div></div>
+</div><!-- fragment --><p>implements a MEX command that converts its argument with <span class="tt">mxArray_to_GenericContainer</span> and prints the resulting container. After the compilation</p>
+<div class="fragment"><div class="line">&gt;&gt; mex -R2018a CXXFLAGS=&quot;$CXXFLAGS -std=c++20&quot; -I&lt;prefix&gt;/include ...</div>
+<div class="line">       mex_print_recursive.cc GenericContainerInterface_matlab.cc ...</div>
+<div class="line">       -L&lt;prefix&gt;/lib -lGenericContainer -output print_recursive</div>
 </div><!-- fragment --><p>Produce the <span class="tt">Matlab</span> command <span class="tt">print_recursive</span> so that the following MATLAB code:</p>
-<div class="fragment"><div class="line">S         = [ 1 0 2 9; 0 0 2 3; 2 0 0 0; 1 0 -2 -2 ];</div>
+<div class="fragment"><div class="line">B.fieldA  = { 1, 2, 3, &#39;pippo&#39; };</div>
+<div class="line">B.fieldB  = [ 1 1 2 ];</div>
+<div class="line">B.fieldC  = &#39;stringa&#39;;</div>
+<div class="line">S         = [ 1 0 2 9; 0 0 2 3; 2 0 0 0; 1 0 -2 -2 ];</div>
 <div class="line">S1        = [ 1 0 2 9; 0 0 2 3; 2+1i 0 0 0; 1 0 -2 -2 ];</div>
 <div class="line">A.vector  = [1,2,3,4];</div>
 <div class="line">A.string  = &#39;pippo&#39;;</div>
@@ -282,7 +241,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('d0/d01/_matlab
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

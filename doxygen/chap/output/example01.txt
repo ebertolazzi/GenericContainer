@@ -1,0 +1,11 @@
+***********************
+     example N.1       
+***********************
+
+GenericContainer simple usage
+gc1: Integer: 1
+gc2: Floating Point: 1.2
+gc3: Boolean: true
+gc4: String: pippo
+gc5: GenericContainer: No data stored
+ALL DONE!

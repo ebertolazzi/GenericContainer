@@ -602,283 +602,54 @@ gc.merge(gc1);   // make a union of gc and gc1
 ## Serialization
 
 \code{.cc}
-int32_t gc.mem_size(); // Returns the size, in bytes, required to store the serialized version of the GenericContainer.
+int32_t n = gc.mem_size();                     // bytes needed by the serialized form
+
+std::vector<uint8_t> buffer = gc.serialize();  // allocate and serialize in one call
+
+std::vector<uint8_t> buf2;
+int32_t written = gc.serialize( buf2 );        // resizes buf2 as needed
+
+uint8_t raw[1024];
+int32_t w = gc.serialize( 1024, raw );         // into a caller-owned buffer; returns bytes written
+
+GenericContainer gc2;
+int32_t read = gc2.de_serialize( buffer );     // rebuild from a buffer; returns bytes read
+gc2.de_serialize( 1024, raw );
 \endcode
 
+## Tables
+
 \code{.cc}
-int32_t buffer_dim{10000};
-uint8_t bugger[buffer_dim];
-int32_t byte_written = gc.serialize( buffer_dim, buffer ); // Serializes the GenericContainer into the provided buffer.
+// read a whitespace-separated table with a header line
+gc.read_formatted_data( "data.txt" );               // map with "headers" and "data"
+GenericContainer pars;
+gc.read_formatted_data2( "data.txt", "#%", " \t", &pars ); // one named vector per column
+
+gc.write_formatted_data( std::cout, '\t' );         // inverse of read_formatted_data
+
+// free functions
+vec_string_type headers{ "t", "x" };
+vector_type     columns;                            // one vector per column
+write_table( headers, columns, std::cout, '\t' );
+mat_real_type   mat( 10, 2 );
+write_table( headers, mat, std::cout, '\t' );
 \endcode
 
+## JSON, YAML and TOML
+
 \code{.cc}
-vector<uint8_t> buffer(10000); 
-int32_t byte_written = gc.serialize( buffer ); // Serializes the GenericContainer into the provided vector buffer.
+bool ok = gc.from_file( "config.yaml" );  // format chosen from the extension: .json, .yaml/.yml, .toml
+
+std::ifstream in( "in.yaml" );
+ok = gc.from_yaml( in );                  // also from_json( in ), from_toml( in )
+ok = gc.from_yaml( std::string( "a: 1" ) );
+
+std::ofstream out( "out.json" );
+gc.to_json( out );                        // also to_yaml( out ), to_toml( out )
+std::string text = gc.to_yaml();          // to_json() and to_toml() return strings too
 \endcode
 
-\code{.cc}
-int32_t buffer_dim{10000};
-uint8_t bugger[buffer_dim];
-int32_t byte_readed = de_serialize( buffer_dim, buffer ); // Deserializes the GenericContainer from the provided buffer.
-\endcode
-
-\code{.cc}
-vector<uint8_t> buffer(10000); 
-int32_t byte_readed = de_serialize( buffer ); // Deserializes the GenericContainer from the provided vector buffer.
-\endcode 
-
-
-## Write
-
-\code{.cc}
-
-vec_string_type headers;
-vector_type     data;
-gc.write_table( headers, data, std::cout, '\t' );
-
-mat_real_type   mat;
-gc.write_table( headers, mat, std::cout, '\t' );
-\endcode
-
-## I/O
-
-\code{.cc}
-
-bool ok = gc.from_file( "file.json" ); // Read the contents of stream from a file (YAML,JSON or TOML)
-
-ofstream file("out.yaml);
-gc.to_yaml( file ); // Print the contents of the object in YAML syntax
-file.close();
-
-string yaml = gc.to_yaml();
-
-ifstream file("in.yaml);
-bool ok = gc.from_yaml( file ); // Read the contents of stream in YAML syntax
-file.close();
-
-string data = "....";
-bool ok = gc.from_yaml( data );
-\endcode
-
-
-\code{.cc}
-ofstream file("out.json);
-gc.to_json( file ); // Print the contents of the object in JSON syntax
-file.close();
-
-string json = gc.to_json();
-
-ifstream file("in.json);
-bool ok = gc.from_json( file ); // Read the contents of stream in JSON syntax
-file.close();
-
-string data = "....";
-bool ok = gc.from_json( data ); 
-\endcode
-
-
-\code{.cc}
-ofstream file("out.toml);
-gc.to_toml( file ); // Print the contents of the object in TOML syntax
-file.close();
-
-string toml = gc.to_toml();
-
-ifstream file("in.toml);
-bool ok = gc.from_toml( file ); // Read the contents of stream in TOML syntax
-file.close();
-
-string data = "....";
-bool ok = gc.from_toml( data ); 
-\endcode
+The readers return `false` and leave a message on `std::cerr` when the input
+cannot be parsed. Each format needs its bridge to be enabled at build time.
 
 */
-
-
-    //!
-    //! Collapse heterogeneous vectors into a unified type.
-    //! Attempts to collapse nested vectors into a matrix when possible.
-    //!
-    void collapse();
-
-    //!
-    //! Write `GenericContainer` as regular formatted data to stream.
-    //!
-    //! `GenericContainer` must be a map which contains the fields:
-    //!
-    //! - "headers" this element must be a `vec_string_type` which contains
-    //!             the strings of the headers of the columns of the data
-    //!
-    //! - "data"    this element must be a `vector_type` which contais the
-    //!             vectors which are the columns of the data to be saved.
-    //!             Each column can be of type
-    //!
-    //!             1. `vec_bool_type`
-    //!             2. `vec_int_type`
-    //!             3. `vec_real_type`
-    //!
-    //!             all the vector must have the same size.
-    //!
-    //! \param stream     stream to write the output
-    //! \param delimiter  desired delimiter (optional). Default is tab.
-    //!
-    GenericContainer const &
-    write_formatted_data( ostream_type & stream, char const delimiter = '\t' ) const;
-
-    //!
-    //! \deprecated use `write_formatted_data`
-    //!
-    GenericContainer const &
-    writeFormattedData( ostream_type & stream, char const delimiter = '\t' ) const {
-      return this->write_formatted_data( stream, delimiter );
-    }
-
-    //!
-    //! Read regular formatted data from `stream` to `GenericContainer`.
-    //!
-    //! After successful read `GenericContainer` will be a map
-    //! which contains the fields:
-    //!
-    //! - "headers"  a `vec_string_type` which contains
-    //!              the strings of the headers of the columns of the data
-    //!
-    //! - "data"     a `vector_type` which contains the vectors which are the
-    //!              columns of the data red of type `vec_real_type`.
-    //!
-    //! \param stream       stream to write the output
-    //! \param commentChars lines beginning with one of this chars are treated as comments.
-    //!                     Default are `#` and `%`
-    //! \param delimiters   characters used as delimiter for headers
-    //!
-    GenericContainer &
-    read_formatted_data(
-      istream_type & stream,
-      char const commentChars[] = "#%",
-      char const delimiters[]   = " \t"
-    );
-
-    //!
-    //! \deprecated use `read_formatted_data`
-    //!
-    GenericContainer &
-    readFormattedData(
-      istream_type & stream,
-      char const commentChars[] = "#%",
-      char const delimiters[]   = " \t"
-    ) {
-      return read_formatted_data( stream, commentChars, delimiters );
-    }
-
-    //!
-    //! Read regular formatted data from file `fname` to `GenericContainer`.
-    //!
-    //! After successful read `GenericContainer` will be a map which contains the fields:
-    //!
-    //! - "headers"  a `vec_string_type` which contains
-    //!              the strings of the headers of the columns of the data
-    //!
-    //! - "data"     a `vector_type` which contains the vectors which are the
-    //!              columns of the data red of type `vec_real_type`.
-    //!
-    //! \param fname        file name to be read
-    //! \param commentChars lines beginning with one of this chars are treated as comments.
-    //!                     Default are `#` and `%`
-    //! \param delimiters   characters used as delimiter for headers
-    //!
-    GenericContainer &
-    read_formatted_data(
-      char const fname[],
-      char const commentChars[] = "#%",
-      char const delimiters[]   = " \t"
-    );
-
-    //!
-    //! \deprecated use `read_formatted_data`
-    //!
-    GenericContainer &
-    readFormattedData(
-      char const fname[],
-      char const commentChars[] = "#%",
-      char const delimiters[]   = " \t"
-    ) {
-      return read_formatted_data( fname, commentChars, delimiters );
-    }
-
-    //!
-    //! Read regular formatted data from `stream` to `GenericContainer`.
-    //!
-    //! After successful read `GenericContainer` will be a map
-    //! which contains the fields:
-    //!
-    //! - "headers"  a `vec_string_type` which contains
-    //!              the strings of the headers of the columns of the data
-    //!
-    //! - "data"     a `map_type` which contains the vectors which are the
-    //!              columns of the data red of type `vec_real_type`.
-    //!
-    //! \param stream       stream to write the output
-    //! \param commentChars lines beginning with one of this chars are treated as comments.
-    //!                     Default are `#` and `%`
-    //! \param delimiters   characters used as delimiter for headers
-    //! \param ptr_pars     pointer to a `GenericContainer` which store poarameter parsed in the comment part of the file
-    //!
-    GenericContainer &
-    read_formatted_data2(
-      istream_type   & stream,
-      char const       commentChars[] = "#%",
-      char const       delimiters[]   = " \t",
-      GenericContainer ptr_pars[]     = nullptr
-    );
-
-    //!
-    //! \deprecated use `read_formatted_data2`
-    //!
-    GenericContainer &
-    readFormattedData2(
-      istream_type   & stream,
-      char const       commentChars[] = "#%",
-      char const       delimiters[]   = " \t",
-      GenericContainer ptr_pars[]     = nullptr
-    ) {
-      return read_formatted_data2( stream, commentChars, delimiters, ptr_pars );
-    }
-
-    //!
-    //! Read regular formatted data from file `fname` to `GenericContainer`.
-    //!
-    //! After successful read `GenericContainer` will be a map which contains the fields:
-    //!
-    //! - "headers"  a `vec_string_type` which contains
-    //!              the strings of the headers of the columns of the data
-    //!
-    //! - "data"     a `map_type` which contains the vectors which are the
-    //!              columns of the data red of type `vec_real_type`.
-    //!
-    //! \param fname        file name to be read
-    //! \param commentChars lines beginning with one of this chars are treated as comments.
-    //!                     Default are `#` and `%`
-    //! \param delimiters   characters used as delimiter for headers
-    //! \param ptr_pars     pointer to a `GenericContainer` which store the parameter parsed in the comment part of the file
-    //!
-    GenericContainer &
-    read_formatted_data2(
-      char const       fname[],
-      char const       commentChars[] = "#%",
-      char const       delimiters[]   = " \t",
-      GenericContainer ptr_pars[]     = nullptr
-    );
-
-    //!
-    //! \deprecated use `read_formatted_data2`
-    //!
-    GenericContainer &
-    readFormattedData2(
-      char const       fname[],
-      char const       commentChars[] = "#%",
-      char const       delimiters[]   = " \t",
-      GenericContainer ptr_pars[]     = nullptr
-    ) {
-      return read_formatted_data2( fname, commentChars, delimiters, ptr_pars );
-    }
-    ///@}
-

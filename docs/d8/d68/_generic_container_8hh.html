@@ -1,147 +1,105 @@
-<!-- Modern HTML header for Doxygen 1.12.0 -->
+<!-- HTML header for doxygen 1.18, adapted for doxygen-awesome-css (sidebar-only) -->
 <!DOCTYPE html>
 <html lang="en-US">
 <head>
-  <meta charset="UTF-8"/>
-  <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
-  <meta name="generator" content="Doxygen 1.17.0"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <!-- Title -->
-  <title>GenericContainer: /Users/enricobertolazzi/Ricerca/PINS/PINS-submodules/GC/include/GenericContainer/GenericContainer.hh File Reference</title>
-  <!-- Favicon -->
-  <!-- Core CSS -->
-  <link href="../../tabs.css" rel="stylesheet" type="text/css"/>
-  <link href="../../doxygen.css" rel="stylesheet" type="text/css"/>
-  <link href="../../custom.css" rel="stylesheet" type="text/css"/>
-  <!-- Core JS -->
-  <script src="../../jquery.js"></script>
-  <script src="../../dynsections.js"></script>
-  <script src="../../clipboard.js"></script>
-  <link href="../../navtree.css" rel="stylesheet" type="text/css"/>
+<meta charset="UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>GenericContainer: /Users/enricobertolazzi/Ricerca/PINS/PINS-submodules/GC/include/GenericContainer/GenericContainer.hh File Reference</title>
+<link rel="icon" href="../../GC-new.jpeg" type="image/jpeg"/>
+<link href="../../tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../dynsections.js"></script>
+<link href="../../navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="../../navtreedata.js"></script>
 <script type="text/javascript" src="../../navtree.js"></script>
 <script type="text/javascript" src="../../cookie.js"></script>
-  <link href="../../search/search.css" rel="stylesheet" type="text/css"/>
+<link href="../../search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="../../search/searchdata.js"></script>
 <script type="text/javascript" src="../../search/search.js"></script>
-  <script type="text/x-mathjax-config">
-MathJax.Hub.Config({
-  extensions: ["tex2jax.js", "TeX/AMSmath.js", "TeX/AMSsymbols.js"],
-  jax: ["input/TeX","output/HTML-CSS"],
-});
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/ams']
+  },
+  tex: {
+    macros: {},
+    packages: ['base','configmacros','ams']
+  }
+};
 </script>
-<script type="text/javascript" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@2/MathJax.js"></script>
-  <!-- Doxygen Awesome scripts -->
-  <script src="../../doxygen-awesome-darkmode-toggle.js"></script>
-  <script src="../../doxygen-awesome-interactive-toc.js"></script>
-  <script src="../../doxygen-awesome-tabs.js"></script>
-  <script src="../../doxygen-awesome-paragraph-link.js"></script>
-  <script>
-    DoxygenAwesomeDarkModeToggle.init();
-    DoxygenAwesomeInteractiveToc.init();
-    DoxygenAwesomeTabs.init();
-    DoxygenAwesomeParagraphLink.init();
-  </script>
-  <style>
-    /* --- Modern header styling --- */
-    #titlearea {
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
-      padding: 0.8rem 1rem;
-      background: var(--page-background);
-      border-bottom: 1px solid var(--separator-color);
-      gap: 1rem;
-    }
-    #projectlogo img {
-      max-height: 100px;
-      width: auto;
-    }
-    #projectinfo {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem; /* Aggiunge spazio tra gli elementi figli */
-    }
-    #projectname {
-      font-size: 2rem;
-      font-weight: bold;
-    }
-    #projectnumber {
-      font-size: 0.9rem;
-      margin-left: 0.4rem;
-      opacity: 0.7;
-    }
-    #projectbrief {
-      font-size: 1.2rem;
-      opacity: 0.8;
-    }
-    #searchbox {
-      margin-left: auto;
-      max-width: 260px;
-    }
-  </style>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<link href="../../doxygen.css" rel="stylesheet" type="text/css"/>
+<link href="../../doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="../../doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+<link href="../../doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<link href="../../custom.css" rel="stylesheet" type="text/css"/>
+<!-- doxygen-awesome extensions -->
+<script type="text/javascript" src="../../doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="../../doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="../../doxygen-awesome-interactive-toc.js"></script>
+<script type="text/javascript" src="../../doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript" src="../../doxygen-awesome-tabs.js"></script>
+<script type="text/javascript">
+  DoxygenAwesomeDarkModeToggle.init()
+  DoxygenAwesomeFragmentCopyButton.init()
+  DoxygenAwesomeInteractiveToc.init()
+  DoxygenAwesomeParagraphLink.init()
+  DoxygenAwesomeTabs.init()
+</script>
 </head>
 <body>
-<div id="top"><!-- do not remove -->
-  <header id="titlearea">
-    <!-- Logo -->
-    <div id="projectlogo">
-      <img alt="Logo" src="../../GC.png" />
-    </div>
-    <!-- Project info -->
-    <div id="projectinfo">
-      <div id="projectname">
-        GenericContainer
-      </div>
-      <div id="projectbrief">GenericContainer a tool for C++ programming</div>
-    </div>
-    <!-- Search -->
-    <!-- <div id="searchbox">        <div id="MSearchBox" class="MSearchBoxInactive">
-        <span class="left">
-          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
-          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
-               onfocus="searchBox.OnSearchFieldFocus(true)" 
-               onblur="searchBox.OnSearchFieldFocus(false)" 
-               onkeyup="searchBox.OnSearchFieldChange(event)"/>
-          </span><span class="right">
-            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
-          </span>
-        </div>
-</div> -->
-  </header>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><a href="../../index.html"><img alt="Logo" src="../../GC-new.jpeg"/></a></td>
+  <td id="projectalign">
+   <div id="projectname">GenericContainer<span id="projectnumber">&#160;2.0</span>
+   </div>
+   <div id="projectbrief">Heterogeneous, recursive data container for C++</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
 </div>
-<!-- Generated by Doxygen 1.17.0 -->
+<!-- end header part -->
+<!-- Generated by Doxygen 1.18.0 -->
 <script type="text/javascript">
 let searchBox = new SearchBox("searchBox", "../../search/",'.html');
 </script>
-<script type="text/javascript">
-document.addEventListener('DOMContentLoaded', codefold.init);
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "../../",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="../../menudata.js"></script>
 <script type="text/javascript" src="../../menu.js"></script>
-<script type="text/javascript">
-document.addEventListener('DOMContentLoaded', () => {
-  initMenu('../../',true);
-  init_search();
-});
-</script>
 <div id="main-nav-mobile">
 <div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
 <label class="main-menu-btn" for="main-menu-state">
 <span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
-<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+<span id="searchBoxPos1"></span>
 </div>
 </div><!-- main-nav-mobile -->
 <div id="main-nav">
   <ul class="sm sm-dox" id="main-menu">
-    <li id="searchBoxPos2" style="float:right">
+    <li id="searchBoxPos2">
         <div id="MSearchBox" class="MSearchBoxInactive">
         <span class="left">
-          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
-          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
-               onfocus="searchBox.OnSearchFieldFocus(true)" 
-               onblur="searchBox.OnSearchFieldFocus(false)" 
-               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"/>
           </span><span class="right">
             <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
           </span>
@@ -156,8 +114,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
@@ -166,10 +123,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('d8/d68/_generi
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -194,6 +148,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('d8/d68/_generi
 <code>#include &lt;algorithm&gt;</code><br />
 <code>#include &lt;string&gt;</code><br />
 <code>#include &lt;string_view&gt;</code><br />
+<code>#include &lt;cstddef&gt;</code><br />
 <code>#include &lt;complex&gt;</code><br />
 <code>#include &lt;concepts&gt;</code><br />
 <code>#include &lt;map&gt;</code><br />
@@ -208,7 +163,15 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('d8/d68/_generi
 <code>#include &lt;cmath&gt;</code><br />
 <code>#include &lt;limits&gt;</code><br />
 <code>#include &lt;stdexcept&gt;</code><br />
-<code>#include &quot;<a class="el" href="../../d4/db2/_generic_container_config_8hh_source.html">GenericContainerConfig.hh</a>&quot;</code><br />
+<code>#include &lt;type_traits&gt;</code><br />
+<code>#include &lt;format&gt;</code><br />
+<code>#include &quot;GenericContainerConfig.hh&quot;</code><br />
+</div><div class="textblock"><div id="dynsection-0" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Include dependency graph for GenericContainer.hh:</div>
+<div id="dynsection-0-summary" class="dynsummary">
+</div>
+<div id="dynsection-0-content" class="dyncontent hidden">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="../../de/dbc/_generic_container_8hh__incl.svg" width="2044" height="155"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
 </div>
 <p><a href="../../d8/d68/_generic_container_8hh_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
@@ -224,11 +187,38 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Dense dynamic matrix type backed by <span class="tt">std::vector</span>.  <a href="../../df/def/class_g_c__namespace_1_1mat__type.html#details">More...</a><br /></td></tr>
 <tr class="memitem:GC_5Fnamespace_3A_3AGenericContainer" id="r_GC_5Fnamespace_3A_3AGenericContainer"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html">GC_namespace::GenericContainer</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> class provides a flexible container for storing heterogeneous data types.  <a href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html#details">More...</a><br /></td></tr>
+<tr class="memitem:GC_5Fnamespace_3A_3Acomplex_5Fdc_2Fde8_2Fclass_5Fg_5Fc_5F_5Fnamespace_5F1_5F1complex" id="r_GC_5Fnamespace_3A_3Acomplex_5Fdc_2Fde8_2Fclass_5Fg_5Fc_5F_5Fnamespace_5F1_5F1complex"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#dc/de8/class_g_c__namespace_1_1complex">GC_namespace::complex</a></td></tr>
+<tr class="memdesc:dc/de8/class_g_c__namespace_1_1complex"><td class="mdescLeft">&#160;</td><td class="mdescRight">STL class.  <a href="../../d8/d51/namespace_g_c__namespace.html#dc/de8/class_g_c__namespace_1_1complex">More...</a><br /></td></tr>
+<tr class="memitem:GC_5Fnamespace_3A_3Adeque_3C_20T_20_3E_5Fdb_2Fda4_2Fclass_5Fg_5Fc_5F_5Fnamespace_5F1_5F1deque" id="r_GC_5Fnamespace_3A_3Adeque_3C_20T_20_3E_5Fdb_2Fda4_2Fclass_5Fg_5Fc_5F_5Fnamespace_5F1_5F1deque"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#db/da4/class_g_c__namespace_1_1deque">GC_namespace::deque&lt; T &gt;</a></td></tr>
+<tr class="memdesc:db/da4/class_g_c__namespace_1_1deque"><td class="mdescLeft">&#160;</td><td class="mdescRight">STL class.  <a href="../../d8/d51/namespace_g_c__namespace.html#db/da4/class_g_c__namespace_1_1deque">More...</a><br /></td></tr>
+<tr class="memitem:GC_5Fnamespace_3A_3Aexception" id="r_GC_5Fnamespace_3A_3Aexception"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="../../d7/dcd/class_g_c__namespace_1_1exception.html">GC_namespace::exception</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">STL class.  <a href="../../d7/dcd/class_g_c__namespace_1_1exception.html#details">More...</a><br /></td></tr>
+<tr class="memitem:GC_5Fnamespace_3A_3Aistringstream" id="r_GC_5Fnamespace_3A_3Aistringstream"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="../../df/d26/class_g_c__namespace_1_1istringstream.html">GC_namespace::istringstream</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">STL class.  <a href="../../df/d26/class_g_c__namespace_1_1istringstream.html#details">More...</a><br /></td></tr>
+<tr class="memitem:GC_5Fnamespace_3A_3Amap_3C_20K_2C_20T_20_3E_5Fd7_2Fd46_2Fclass_5Fg_5Fc_5F_5Fnamespace_5F1_5F1map" id="r_GC_5Fnamespace_3A_3Amap_3C_20K_2C_20T_20_3E_5Fd7_2Fd46_2Fclass_5Fg_5Fc_5F_5Fnamespace_5F1_5F1map"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#d7/d46/class_g_c__namespace_1_1map">GC_namespace::map&lt; K, T &gt;</a></td></tr>
+<tr class="memdesc:d7/d46/class_g_c__namespace_1_1map"><td class="mdescLeft">&#160;</td><td class="mdescRight">STL class.  <a href="../../d8/d51/namespace_g_c__namespace.html#d7/d46/class_g_c__namespace_1_1map">More...</a><br /></td></tr>
+<tr class="memitem:GC_5Fnamespace_3A_3Aostringstream" id="r_GC_5Fnamespace_3A_3Aostringstream"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="../../d2/d59/class_g_c__namespace_1_1ostringstream.html">GC_namespace::ostringstream</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">STL class.  <a href="../../d2/d59/class_g_c__namespace_1_1ostringstream.html#details">More...</a><br /></td></tr>
+<tr class="memitem:GC_5Fnamespace_3A_3Aruntime_5Ferror" id="r_GC_5Fnamespace_3A_3Aruntime_5Ferror"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="../../de/d5b/class_g_c__namespace_1_1runtime__error.html">GC_namespace::runtime_error</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">STL class.  <a href="../../de/d5b/class_g_c__namespace_1_1runtime__error.html#details">More...</a><br /></td></tr>
+<tr class="memitem:GC_5Fnamespace_3A_3Astring" id="r_GC_5Fnamespace_3A_3Astring"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="../../d1/d12/class_g_c__namespace_1_1string.html">GC_namespace::string</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">STL class.  <a href="../../d1/d12/class_g_c__namespace_1_1string.html#details">More...</a><br /></td></tr>
+<tr class="memitem:GC_5Fnamespace_3A_3Astring_5Fview" id="r_GC_5Fnamespace_3A_3Astring_5Fview"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="../../d7/dc9/class_g_c__namespace_1_1string__view.html">GC_namespace::string_view</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">STL class.  <a href="../../d7/dc9/class_g_c__namespace_1_1string__view.html#details">More...</a><br /></td></tr>
+<tr class="memitem:GC_5Fnamespace_3A_3Avector_3C_20T_20_3E" id="r_GC_5Fnamespace_3A_3Avector_3C_20T_20_3E"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="../../d3/d3d/class_g_c__namespace_1_1vector.html">GC_namespace::vector&lt; T &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">STL class.  <a href="../../d3/d3d/class_g_c__namespace_1_1vector.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
 Namespaces</h2></td></tr>
 <tr class="memitem:GC_5Fnamespace" id="r_GC_5Fnamespace"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html">GC_namespace</a></td></tr>
+<tr class="memdesc:d8/d51/namespace_g_c__namespace"><td class="mdescLeft">&#160;</td><td class="mdescRight">Namespace for the Generic Container. <br /></td></tr>
 <tr class="memitem:GC_5Fnamespace_3A_3AGC_5Fdetails" id="r_GC_5Fnamespace_3A_3AGC_5Fdetails"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="../../dc/d10/namespace_g_c__namespace_1_1_g_c__details.html">GC_namespace::GC_details</a></td></tr>
+<tr class="memdesc:dc/d10/namespace_g_c__namespace_1_1_g_c__details"><td class="mdescLeft">&#160;</td><td class="mdescRight">Implementation details of the variant-based storage. <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-concepts" class="groupheader"><a id="concepts" name="concepts"></a>
+Concepts</h2></td></tr>
+<tr class="memitem:GC_5Fnamespace_3A_3AGC_5Fdetails_3A_3Agc_5Fextra_5Finteger" id="r_GC_5Fnamespace_3A_3AGC_5Fdetails_3A_3Agc_5Fextra_5Finteger"><td class="memItemLeft">concept &#160;</td><td class="memItemRight"><a class="el" href="../../d3/d3b/concept_g_c__namespace_1_1_g_c__details_1_1gc__extra__integer.html">GC_namespace::GC_details::gc_extra_integer</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Any other integer type (<span class="tt">long</span>, <span class="tt">long long</span>, <span class="tt">unsigned long</span>, <span class="tt">size_t</span>, <span class="tt">ptrdiff_t</span>, <span class="tt">short</span>, <span class="tt">char</span>, ...), <span class="tt">bool</span> excluded. <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
@@ -242,24 +232,24 @@ Typedefs</h2></td></tr>
 <tr class="memdesc:afc3dff4f02db495ebc457f02e89bc7de"><td class="mdescLeft">&#160;</td><td class="mdescRight">Alias for a character-based input stream.  <br /></td></tr>
 <tr class="memitem:a183bd19d082ef86973be5505fd40896d" id="r_a183bd19d082ef86973be5505fd40896d"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a183bd19d082ef86973be5505fd40896d">GC_namespace::pointer_type</a> = void *</td></tr>
 <tr class="memitem:a702bc5f477d8672279092b44a8b82d35" id="r_a702bc5f477d8672279092b44a8b82d35"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a702bc5f477d8672279092b44a8b82d35">GC_namespace::bool_type</a> = bool</td></tr>
-<tr class="memitem:a776609e34ec4b5b2bd8a0b54e6d582a5" id="r_a776609e34ec4b5b2bd8a0b54e6d582a5"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a776609e34ec4b5b2bd8a0b54e6d582a5">GC_namespace::int_type</a> = <a class="el" href="../../de/d60/_generic_container__ffi_8cc.html#afd12020da5a235dfcf0c3c748fb5baed">int32_t</a></td></tr>
+<tr class="memitem:a776609e34ec4b5b2bd8a0b54e6d582a5" id="r_a776609e34ec4b5b2bd8a0b54e6d582a5"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a776609e34ec4b5b2bd8a0b54e6d582a5">GC_namespace::int_type</a> = int32_t</td></tr>
 <tr class="memitem:a47c2a1a1a368276d4dc2582d59ddf5bf" id="r_a47c2a1a1a368276d4dc2582d59ddf5bf"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a47c2a1a1a368276d4dc2582d59ddf5bf">GC_namespace::long_type</a> = int64_t</td></tr>
 <tr class="memitem:a9b07f1c236354ea9a0c7a4d0c2bda05e" id="r_a9b07f1c236354ea9a0c7a4d0c2bda05e"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a9b07f1c236354ea9a0c7a4d0c2bda05e">GC_namespace::uint_type</a> = uint32_t</td></tr>
 <tr class="memitem:ae6b9c14d8919e7a030d7fffa853a2b77" id="r_ae6b9c14d8919e7a030d7fffa853a2b77"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#ae6b9c14d8919e7a030d7fffa853a2b77">GC_namespace::ulong_type</a> = uint64_t</td></tr>
 <tr class="memitem:aad3d5c33d82da816678e3d65a224036e" id="r_aad3d5c33d82da816678e3d65a224036e"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#aad3d5c33d82da816678e3d65a224036e">GC_namespace::real_type</a> = double</td></tr>
 <tr class="memitem:a2e0eb02c625923e195bdb791b1eeb30f" id="r_a2e0eb02c625923e195bdb791b1eeb30f"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a2e0eb02c625923e195bdb791b1eeb30f">GC_namespace::complex_type</a> = complex&lt;<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#aad3d5c33d82da816678e3d65a224036e">real_type</a>&gt;</td></tr>
 <tr class="memitem:a7250c42d61e9b5d7965be75dda31a692" id="r_a7250c42d61e9b5d7965be75dda31a692"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a7250c42d61e9b5d7965be75dda31a692">GC_namespace::string_type</a> = string</td></tr>
-<tr class="memitem:a6dedd7a0538734446230f286aadb29a3" id="r_a6dedd7a0538734446230f286aadb29a3"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a6dedd7a0538734446230f286aadb29a3">GC_namespace::vec_pointer_type</a> = <a class="el" href="../../d3/d3d/class_g_c__namespace_1_1vector.html">vector</a>&lt;<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a183bd19d082ef86973be5505fd40896d">pointer_type</a>&gt;</td></tr>
-<tr class="memitem:a189eb4b54c8ae45fdd5f99a1778cc370" id="r_a189eb4b54c8ae45fdd5f99a1778cc370"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a189eb4b54c8ae45fdd5f99a1778cc370">GC_namespace::vec_bool_type</a> = <a class="el" href="../../d3/d3d/class_g_c__namespace_1_1vector.html">vector</a>&lt;<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a702bc5f477d8672279092b44a8b82d35">bool_type</a>&gt;</td></tr>
-<tr class="memitem:a16c8b4751167155f436ddce425052f65" id="r_a16c8b4751167155f436ddce425052f65"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a16c8b4751167155f436ddce425052f65">GC_namespace::vec_int_type</a> = <a class="el" href="../../d3/d3d/class_g_c__namespace_1_1vector.html">vector</a>&lt;<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a776609e34ec4b5b2bd8a0b54e6d582a5">int_type</a>&gt;</td></tr>
-<tr class="memitem:a51b4da0bf694cc66bd2791d76668ef9f" id="r_a51b4da0bf694cc66bd2791d76668ef9f"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a51b4da0bf694cc66bd2791d76668ef9f">GC_namespace::vec_long_type</a> = <a class="el" href="../../d3/d3d/class_g_c__namespace_1_1vector.html">vector</a>&lt;<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a47c2a1a1a368276d4dc2582d59ddf5bf">long_type</a>&gt;</td></tr>
-<tr class="memitem:a16e700f5566488517a6f20bca58b7a4b" id="r_a16e700f5566488517a6f20bca58b7a4b"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a16e700f5566488517a6f20bca58b7a4b">GC_namespace::vec_real_type</a> = <a class="el" href="../../d3/d3d/class_g_c__namespace_1_1vector.html">vector</a>&lt;<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#aad3d5c33d82da816678e3d65a224036e">real_type</a>&gt;</td></tr>
-<tr class="memitem:ae506bd3caac73dd358f417624aa7e9b5" id="r_ae506bd3caac73dd358f417624aa7e9b5"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#ae506bd3caac73dd358f417624aa7e9b5">GC_namespace::vec_complex_type</a> = <a class="el" href="../../d3/d3d/class_g_c__namespace_1_1vector.html">vector</a>&lt;<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a2e0eb02c625923e195bdb791b1eeb30f">complex_type</a>&gt;</td></tr>
-<tr class="memitem:a638017cff2286972d6a30b9a3c409077" id="r_a638017cff2286972d6a30b9a3c409077"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a638017cff2286972d6a30b9a3c409077">GC_namespace::vec_string_type</a> = <a class="el" href="../../d3/d3d/class_g_c__namespace_1_1vector.html">vector</a>&lt;<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a7250c42d61e9b5d7965be75dda31a692">string_type</a>&gt;</td></tr>
-<tr class="memitem:a4c342d98838e0de6d258851e5813511a" id="r_a4c342d98838e0de6d258851e5813511a"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a4c342d98838e0de6d258851e5813511a">GC_namespace::vector_type</a> = <a class="el" href="../../d3/d3d/class_g_c__namespace_1_1vector.html">vector</a>&lt;<a class="el" href="../../d0/d69/class_generic_container.html">GenericContainer</a>&gt;</td></tr>
-<tr class="memitem:a532d15045bcdf7b58fdc7409e58447c7" id="r_a532d15045bcdf7b58fdc7409e58447c7"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a532d15045bcdf7b58fdc7409e58447c7">GC_namespace::map_type</a> = map&lt;<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a7250c42d61e9b5d7965be75dda31a692">string_type</a>, <a class="el" href="../../d0/d69/class_generic_container.html">GenericContainer</a>&gt;</td></tr>
-<tr class="memitem:aa63ea8d4c7f1a933426b17e80a56c6e5" id="r_aa63ea8d4c7f1a933426b17e80a56c6e5"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#aa63ea8d4c7f1a933426b17e80a56c6e5">GC_namespace::vec_uint_type</a> = <a class="el" href="../../d3/d3d/class_g_c__namespace_1_1vector.html">vector</a>&lt;<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a9b07f1c236354ea9a0c7a4d0c2bda05e">uint_type</a>&gt;</td></tr>
-<tr class="memitem:a7b63543945a8c54fe71ed365074fa7e8" id="r_a7b63543945a8c54fe71ed365074fa7e8"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a7b63543945a8c54fe71ed365074fa7e8">GC_namespace::vec_ulong_type</a> = <a class="el" href="../../d3/d3d/class_g_c__namespace_1_1vector.html">vector</a>&lt;<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#ae6b9c14d8919e7a030d7fffa853a2b77">ulong_type</a>&gt;</td></tr>
+<tr class="memitem:a6dedd7a0538734446230f286aadb29a3" id="r_a6dedd7a0538734446230f286aadb29a3"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a6dedd7a0538734446230f286aadb29a3">GC_namespace::vec_pointer_type</a> = vector&lt;<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a183bd19d082ef86973be5505fd40896d">pointer_type</a>&gt;</td></tr>
+<tr class="memitem:a189eb4b54c8ae45fdd5f99a1778cc370" id="r_a189eb4b54c8ae45fdd5f99a1778cc370"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a189eb4b54c8ae45fdd5f99a1778cc370">GC_namespace::vec_bool_type</a> = vector&lt;<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a702bc5f477d8672279092b44a8b82d35">bool_type</a>&gt;</td></tr>
+<tr class="memitem:a16c8b4751167155f436ddce425052f65" id="r_a16c8b4751167155f436ddce425052f65"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a16c8b4751167155f436ddce425052f65">GC_namespace::vec_int_type</a> = vector&lt;<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a776609e34ec4b5b2bd8a0b54e6d582a5">int_type</a>&gt;</td></tr>
+<tr class="memitem:a51b4da0bf694cc66bd2791d76668ef9f" id="r_a51b4da0bf694cc66bd2791d76668ef9f"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a51b4da0bf694cc66bd2791d76668ef9f">GC_namespace::vec_long_type</a> = vector&lt;<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a47c2a1a1a368276d4dc2582d59ddf5bf">long_type</a>&gt;</td></tr>
+<tr class="memitem:a16e700f5566488517a6f20bca58b7a4b" id="r_a16e700f5566488517a6f20bca58b7a4b"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a16e700f5566488517a6f20bca58b7a4b">GC_namespace::vec_real_type</a> = vector&lt;<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#aad3d5c33d82da816678e3d65a224036e">real_type</a>&gt;</td></tr>
+<tr class="memitem:ae506bd3caac73dd358f417624aa7e9b5" id="r_ae506bd3caac73dd358f417624aa7e9b5"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#ae506bd3caac73dd358f417624aa7e9b5">GC_namespace::vec_complex_type</a> = vector&lt;<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a2e0eb02c625923e195bdb791b1eeb30f">complex_type</a>&gt;</td></tr>
+<tr class="memitem:a638017cff2286972d6a30b9a3c409077" id="r_a638017cff2286972d6a30b9a3c409077"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a638017cff2286972d6a30b9a3c409077">GC_namespace::vec_string_type</a> = vector&lt;<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a7250c42d61e9b5d7965be75dda31a692">string_type</a>&gt;</td></tr>
+<tr class="memitem:a4c342d98838e0de6d258851e5813511a" id="r_a4c342d98838e0de6d258851e5813511a"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a4c342d98838e0de6d258851e5813511a">GC_namespace::vector_type</a> = vector&lt;<a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html">GenericContainer</a>&gt;</td></tr>
+<tr class="memitem:a532d15045bcdf7b58fdc7409e58447c7" id="r_a532d15045bcdf7b58fdc7409e58447c7"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a532d15045bcdf7b58fdc7409e58447c7">GC_namespace::map_type</a> = map&lt;<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a7250c42d61e9b5d7965be75dda31a692">string_type</a>, <a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html">GenericContainer</a>&gt;</td></tr>
+<tr class="memitem:aa63ea8d4c7f1a933426b17e80a56c6e5" id="r_aa63ea8d4c7f1a933426b17e80a56c6e5"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#aa63ea8d4c7f1a933426b17e80a56c6e5">GC_namespace::vec_uint_type</a> = vector&lt;<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a9b07f1c236354ea9a0c7a4d0c2bda05e">uint_type</a>&gt;</td></tr>
+<tr class="memitem:a7b63543945a8c54fe71ed365074fa7e8" id="r_a7b63543945a8c54fe71ed365074fa7e8"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a7b63543945a8c54fe71ed365074fa7e8">GC_namespace::vec_ulong_type</a> = vector&lt;<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#ae6b9c14d8919e7a030d7fffa853a2b77">ulong_type</a>&gt;</td></tr>
 <tr class="memitem:a0af8d4ef7f1578c9ee717f82285a2bdd" id="r_a0af8d4ef7f1578c9ee717f82285a2bdd"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a0af8d4ef7f1578c9ee717f82285a2bdd">GC_namespace::mat_int_type</a> = <a class="el" href="../../df/def/class_g_c__namespace_1_1mat__type.html">mat_type</a>&lt;<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a776609e34ec4b5b2bd8a0b54e6d582a5">int_type</a>&gt;</td></tr>
 <tr class="memitem:a160b17e464aa5634213779e62efd841a" id="r_a160b17e464aa5634213779e62efd841a"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a160b17e464aa5634213779e62efd841a">GC_namespace::mat_long_type</a> = <a class="el" href="../../df/def/class_g_c__namespace_1_1mat__type.html">mat_type</a>&lt;<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a47c2a1a1a368276d4dc2582d59ddf5bf">long_type</a>&gt;</td></tr>
 <tr class="memitem:a2e60874c678fe38416bfa3bd9866e102" id="r_a2e60874c678fe38416bfa3bd9866e102"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a2e60874c678fe38416bfa3bd9866e102">GC_namespace::mat_real_type</a> = <a class="el" href="../../df/def/class_g_c__namespace_1_1mat__type.html">mat_type</a>&lt;<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#aad3d5c33d82da816678e3d65a224036e">real_type</a>&gt;</td></tr>
@@ -327,24 +317,42 @@ Functions</h2></td></tr>
 <tr class="memdesc:aae78af0f1e3f8ef5336cefd2b81e6184"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when <span class="tt">x</span> holds an integral value (NaN and infinities fail).  <br /></td></tr>
 <tr class="memitem:ab92bbcd292890493cd03379690e0e4d4" id="r_ab92bbcd292890493cd03379690e0e4d4"><td class="memTemplParams" colspan="2">template&lt;std::integral To&gt; </td></tr>
 <tr class="memitem:ab92bbcd292890493cd03379690e0e4d4 template"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="../../dc/d10/namespace_g_c__namespace_1_1_g_c__details.html#ab92bbcd292890493cd03379690e0e4d4">GC_namespace::GC_details::real_fits_integral</a> (<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#aad3d5c33d82da816678e3d65a224036e">real_type</a> const x)</td></tr>
+<tr class="memdesc:ab92bbcd292890493cd03379690e0e4d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when the real <span class="tt">x</span> holds an integral value exactly representable in the integer type <span class="tt">To</span>.  <br /></td></tr>
 <tr class="memitem:a7a3af8625af37072df975e081dd5dfbb" id="r_a7a3af8625af37072df975e081dd5dfbb"><td class="memItemLeft">string&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a7a3af8625af37072df975e081dd5dfbb">GC_namespace::to_string</a> (<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a2e0eb02c625923e195bdb791b1eeb30f">complex_type</a> const &amp;v)</td></tr>
 <tr class="memitem:adb52384432cec67442ece53d305df98a" id="r_adb52384432cec67442ece53d305df98a"><td class="memTemplParams" colspan="2">template&lt;typename TYPE&gt; </td></tr>
-<tr class="memitem:adb52384432cec67442ece53d305df98a template"><td class="memItemLeft"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#aba86b1e2daf9221d49718c3eedd4c4f4">ostream_type</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#adb52384432cec67442ece53d305df98a">GC_namespace::operator&lt;&lt;</a> (<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#aba86b1e2daf9221d49718c3eedd4c4f4">ostream_type</a> &amp;s, <a class="el" href="../../d3/d3d/class_g_c__namespace_1_1vector.html">vector</a>&lt; TYPE &gt; const &amp;v)</td></tr>
+<tr class="memitem:adb52384432cec67442ece53d305df98a template"><td class="memItemLeft"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#aba86b1e2daf9221d49718c3eedd4c4f4">ostream_type</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#adb52384432cec67442ece53d305df98a">GC_namespace::operator&lt;&lt;</a> (<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#aba86b1e2daf9221d49718c3eedd4c4f4">ostream_type</a> &amp;s, vector&lt; TYPE &gt; const &amp;v)</td></tr>
 <tr class="memdesc:adb52384432cec67442ece53d305df98a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Overload of the <span class="tt">operator&lt;&lt;</span> for printing a vector of elements of a generic type.  <br /></td></tr>
 <tr class="memitem:a1837b74911be99dc67fe2fff570d7a4c" id="r_a1837b74911be99dc67fe2fff570d7a4c"><td class="memTemplParams" colspan="2">template&lt;typename TYPE&gt; </td></tr>
 <tr class="memitem:a1837b74911be99dc67fe2fff570d7a4c template"><td class="memItemLeft"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#aba86b1e2daf9221d49718c3eedd4c4f4">ostream_type</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a1837b74911be99dc67fe2fff570d7a4c">GC_namespace::operator&lt;&lt;</a> (<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#aba86b1e2daf9221d49718c3eedd4c4f4">ostream_type</a> &amp;s, <a class="el" href="../../df/def/class_g_c__namespace_1_1mat__type.html">mat_type</a>&lt; TYPE &gt; const &amp;mat)</td></tr>
 <tr class="memdesc:a1837b74911be99dc67fe2fff570d7a4c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Overload of the <span class="tt">operator&lt;&lt;</span> for printing a matrix of elements of a generic type.  <br /></td></tr>
+<tr class="memitem:a038c55f015fb6733479ba0f0ef629fd9" id="r_a038c55f015fb6733479ba0f0ef629fd9"><td class="memItemLeft">template&lt;&gt; </td></tr>
+<tr class="memitem:a038c55f015fb6733479ba0f0ef629fd9 template"><td class="memItemLeft"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#aba86b1e2daf9221d49718c3eedd4c4f4">ostream_type</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a038c55f015fb6733479ba0f0ef629fd9">GC_namespace::operator&lt;&lt;</a> (<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#aba86b1e2daf9221d49718c3eedd4c4f4">ostream_type</a> &amp;s, <a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a189eb4b54c8ae45fdd5f99a1778cc370">vec_bool_type</a> const &amp;v)</td></tr>
+<tr class="memitem:a3d3ad9ba9f9326610837aeb440f55c4a" id="r_a3d3ad9ba9f9326610837aeb440f55c4a"><td class="memItemLeft">template&lt;&gt; </td></tr>
+<tr class="memitem:a3d3ad9ba9f9326610837aeb440f55c4a template"><td class="memItemLeft"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#aba86b1e2daf9221d49718c3eedd4c4f4">ostream_type</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a3d3ad9ba9f9326610837aeb440f55c4a">GC_namespace::operator&lt;&lt;</a> (<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#aba86b1e2daf9221d49718c3eedd4c4f4">ostream_type</a> &amp;s, <a class="el" href="../../d8/d51/namespace_g_c__namespace.html#ae506bd3caac73dd358f417624aa7e9b5">vec_complex_type</a> const &amp;v)</td></tr>
+<tr class="memitem:adc42c3ffb6a9ec702f570aa075c4226e" id="r_adc42c3ffb6a9ec702f570aa075c4226e"><td class="memItemLeft">template&lt;&gt; </td></tr>
+<tr class="memitem:adc42c3ffb6a9ec702f570aa075c4226e template"><td class="memItemLeft"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#aba86b1e2daf9221d49718c3eedd4c4f4">ostream_type</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#adc42c3ffb6a9ec702f570aa075c4226e">GC_namespace::operator&lt;&lt;</a> (<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#aba86b1e2daf9221d49718c3eedd4c4f4">ostream_type</a> &amp;s, <a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a78b1dd4a53b6369660231f2aa3f39da4">mat_complex_type</a> const &amp;m)</td></tr>
+<tr class="memitem:ab437c4defa8696b0e2ebf7e20a3723cd" id="r_ab437c4defa8696b0e2ebf7e20a3723cd"><td class="memItemLeft">template <a class="el" href="../../d8/d51/namespace_g_c__namespace.html#aba86b1e2daf9221d49718c3eedd4c4f4">ostream_type</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#ab437c4defa8696b0e2ebf7e20a3723cd">GC_namespace::operator&lt;&lt;</a> (<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#aba86b1e2daf9221d49718c3eedd4c4f4">ostream_type</a> &amp;s, <a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a16c8b4751167155f436ddce425052f65">vec_int_type</a> const &amp;v)</td></tr>
+<tr class="memitem:a1861a9a4f4ceaf13be1e67d4d0b02498" id="r_a1861a9a4f4ceaf13be1e67d4d0b02498"><td class="memItemLeft">template <a class="el" href="../../d8/d51/namespace_g_c__namespace.html#aba86b1e2daf9221d49718c3eedd4c4f4">ostream_type</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a1861a9a4f4ceaf13be1e67d4d0b02498">GC_namespace::operator&lt;&lt;</a> (<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#aba86b1e2daf9221d49718c3eedd4c4f4">ostream_type</a> &amp;s, <a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a51b4da0bf694cc66bd2791d76668ef9f">vec_long_type</a> const &amp;v)</td></tr>
+<tr class="memitem:a900f831b5ebc1903e9e7fd850f7a9846" id="r_a900f831b5ebc1903e9e7fd850f7a9846"><td class="memItemLeft">template <a class="el" href="../../d8/d51/namespace_g_c__namespace.html#aba86b1e2daf9221d49718c3eedd4c4f4">ostream_type</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a900f831b5ebc1903e9e7fd850f7a9846">GC_namespace::operator&lt;&lt;</a> (<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#aba86b1e2daf9221d49718c3eedd4c4f4">ostream_type</a> &amp;s, <a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a16e700f5566488517a6f20bca58b7a4b">vec_real_type</a> const &amp;v)</td></tr>
+<tr class="memitem:a538696803d815f24b521bfc3bdb16e2d" id="r_a538696803d815f24b521bfc3bdb16e2d"><td class="memItemLeft">template <a class="el" href="../../d8/d51/namespace_g_c__namespace.html#aba86b1e2daf9221d49718c3eedd4c4f4">ostream_type</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a538696803d815f24b521bfc3bdb16e2d">GC_namespace::operator&lt;&lt;</a> (<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#aba86b1e2daf9221d49718c3eedd4c4f4">ostream_type</a> &amp;s, <a class="el" href="../../df/def/class_g_c__namespace_1_1mat__type.html">mat_type</a>&lt; <a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a776609e34ec4b5b2bd8a0b54e6d582a5">int_type</a> &gt; const &amp;m)</td></tr>
+<tr class="memitem:a0c3b0e6a0542930b8b5c1cb2b6732dcc" id="r_a0c3b0e6a0542930b8b5c1cb2b6732dcc"><td class="memItemLeft">template <a class="el" href="../../d8/d51/namespace_g_c__namespace.html#aba86b1e2daf9221d49718c3eedd4c4f4">ostream_type</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a0c3b0e6a0542930b8b5c1cb2b6732dcc">GC_namespace::operator&lt;&lt;</a> (<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#aba86b1e2daf9221d49718c3eedd4c4f4">ostream_type</a> &amp;s, <a class="el" href="../../df/def/class_g_c__namespace_1_1mat__type.html">mat_type</a>&lt; <a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a47c2a1a1a368276d4dc2582d59ddf5bf">long_type</a> &gt; const &amp;m)</td></tr>
+<tr class="memitem:a093c66e820674c15bedac867882c44c3" id="r_a093c66e820674c15bedac867882c44c3"><td class="memItemLeft">template <a class="el" href="../../d8/d51/namespace_g_c__namespace.html#aba86b1e2daf9221d49718c3eedd4c4f4">ostream_type</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a093c66e820674c15bedac867882c44c3">GC_namespace::operator&lt;&lt;</a> (<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#aba86b1e2daf9221d49718c3eedd4c4f4">ostream_type</a> &amp;s, <a class="el" href="../../df/def/class_g_c__namespace_1_1mat__type.html">mat_type</a>&lt; <a class="el" href="../../d8/d51/namespace_g_c__namespace.html#aad3d5c33d82da816678e3d65a224036e">real_type</a> &gt; const &amp;m)</td></tr>
 <tr class="memitem:ad28eef5594cd3168d0785d1fcee8c847" id="r_ad28eef5594cd3168d0785d1fcee8c847"><td class="memItemLeft">constexpr string_view&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#ad28eef5594cd3168d0785d1fcee8c847">GC_namespace::to_string</a> (<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a70084c68182ff58891e286be9907a9bd">GC_type</a> const s) noexcept</td></tr>
 <tr class="memdesc:ad28eef5594cd3168d0785d1fcee8c847"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts the <span class="tt"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a70084c68182ff58891e286be9907a9bd" title="Enum class representing types allowed for the GenericContainer.">GC_type</a></span> enum value to a string representation.  <br /></td></tr>
 <tr class="memitem:adb34d906e8b6bccf217ac35136a4f0f6" id="r_adb34d906e8b6bccf217ac35136a4f0f6"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#adb34d906e8b6bccf217ac35136a4f0f6">GC_namespace::write_table</a> (<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a638017cff2286972d6a30b9a3c409077">vec_string_type</a> const &amp;headers, <a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a4c342d98838e0de6d258851e5813511a">vector_type</a> const &amp;data, <a class="el" href="../../d8/d51/namespace_g_c__namespace.html#aba86b1e2daf9221d49718c3eedd4c4f4">ostream_type</a> &amp;stream, char delimiter='\t')</td></tr>
+<tr class="memdesc:adb34d906e8b6bccf217ac35136a4f0f6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write data as a table.  <br /></td></tr>
 <tr class="memitem:a785fc031ffe7df58e202320a1df062d0" id="r_a785fc031ffe7df58e202320a1df062d0"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a785fc031ffe7df58e202320a1df062d0">GC_namespace::writeTable</a> (<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a638017cff2286972d6a30b9a3c409077">vec_string_type</a> const &amp;headers, <a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a4c342d98838e0de6d258851e5813511a">vector_type</a> const &amp;data, <a class="el" href="../../d8/d51/namespace_g_c__namespace.html#aba86b1e2daf9221d49718c3eedd4c4f4">ostream_type</a> &amp;stream, char delimiter='\t')</td></tr>
 <tr class="memitem:a4b4a3b32d8509066157342fdbc051ef2" id="r_a4b4a3b32d8509066157342fdbc051ef2"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a4b4a3b32d8509066157342fdbc051ef2">GC_namespace::write_table</a> (<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a638017cff2286972d6a30b9a3c409077">vec_string_type</a> const &amp;headers, <a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a2e60874c678fe38416bfa3bd9866e102">mat_real_type</a> const &amp;data, <a class="el" href="../../d8/d51/namespace_g_c__namespace.html#aba86b1e2daf9221d49718c3eedd4c4f4">ostream_type</a> &amp;stream, char delimiter='\t')</td></tr>
+<tr class="memdesc:a4b4a3b32d8509066157342fdbc051ef2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write data as a table.  <br /></td></tr>
 <tr class="memitem:a42e8f5a719b11d5289a8b4102cc92741" id="r_a42e8f5a719b11d5289a8b4102cc92741"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a42e8f5a719b11d5289a8b4102cc92741">GC_namespace::writeTable</a> (<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a638017cff2286972d6a30b9a3c409077">vec_string_type</a> const &amp;headers, <a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a2e60874c678fe38416bfa3bd9866e102">mat_real_type</a> const &amp;data, <a class="el" href="../../d8/d51/namespace_g_c__namespace.html#aba86b1e2daf9221d49718c3eedd4c4f4">ostream_type</a> &amp;stream, char delimiter='\t')</td></tr>
 <tr class="memitem:ae514a48d2611d4d10891f6e811efc9a3" id="r_ae514a48d2611d4d10891f6e811efc9a3"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#ae514a48d2611d4d10891f6e811efc9a3">GC_namespace::write_table_formatted</a> (<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a638017cff2286972d6a30b9a3c409077">vec_string_type</a> const &amp;headers, <a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a4c342d98838e0de6d258851e5813511a">vector_type</a> const &amp;data, <a class="el" href="../../d8/d51/namespace_g_c__namespace.html#aba86b1e2daf9221d49718c3eedd4c4f4">ostream_type</a> &amp;stream)</td></tr>
+<tr class="memdesc:ae514a48d2611d4d10891f6e811efc9a3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write data as a table.  <br /></td></tr>
 <tr class="memitem:ad7555973321ded648b809576e2eb5128" id="r_ad7555973321ded648b809576e2eb5128"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#ad7555973321ded648b809576e2eb5128">GC_namespace::writeTableFormatted</a> (<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a638017cff2286972d6a30b9a3c409077">vec_string_type</a> const &amp;headers, <a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a4c342d98838e0de6d258851e5813511a">vector_type</a> const &amp;data, <a class="el" href="../../d8/d51/namespace_g_c__namespace.html#aba86b1e2daf9221d49718c3eedd4c4f4">ostream_type</a> &amp;stream)</td></tr>
 <tr class="memitem:a122012a8f0ca23a02f49d2dc508f407b" id="r_a122012a8f0ca23a02f49d2dc508f407b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a122012a8f0ca23a02f49d2dc508f407b">GC_namespace::write_table_formatted</a> (<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a638017cff2286972d6a30b9a3c409077">vec_string_type</a> const &amp;headers, <a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a2e60874c678fe38416bfa3bd9866e102">mat_real_type</a> const &amp;data, <a class="el" href="../../d8/d51/namespace_g_c__namespace.html#aba86b1e2daf9221d49718c3eedd4c4f4">ostream_type</a> &amp;stream)</td></tr>
+<tr class="memdesc:a122012a8f0ca23a02f49d2dc508f407b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write data as a table.  <br /></td></tr>
 <tr class="memitem:a14b4cdaae994249f488dba2b2181a5ef" id="r_a14b4cdaae994249f488dba2b2181a5ef"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a14b4cdaae994249f488dba2b2181a5ef">GC_namespace::writeTableFormatted</a> (<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a638017cff2286972d6a30b9a3c409077">vec_string_type</a> const &amp;headers, <a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a2e60874c678fe38416bfa3bd9866e102">mat_real_type</a> const &amp;data, <a class="el" href="../../d8/d51/namespace_g_c__namespace.html#aba86b1e2daf9221d49718c3eedd4c4f4">ostream_type</a> &amp;stream)</td></tr>
 <tr class="memitem:a5c3e9ed47725b5ae6865587230e78404" id="r_a5c3e9ed47725b5ae6865587230e78404"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#a5c3e9ed47725b5ae6865587230e78404">GC_namespace::string_escape</a> (<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#aba86b1e2daf9221d49718c3eedd4c4f4">ostream_type</a> &amp;stream, string const &amp;s)</td></tr>
+<tr class="memdesc:a5c3e9ed47725b5ae6865587230e78404"><td class="mdescLeft">&#160;</td><td class="mdescRight">Utrility to write sctring escaping non printable.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
@@ -352,7 +360,80 @@ Variables</h2></td></tr>
 <tr class="memdesc:a62bbd2c86f991d348fadfbd4fd1c38a3"><td class="mdescLeft">&#160;</td><td class="mdescRight">digits used when printing floating point values  <br /></td></tr>
 <tr class="memitem:a90a1851773d0d698e9cff1ad08d40400" id="r_a90a1851773d0d698e9cff1ad08d40400"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:a90a1851773d0d698e9cff1ad08d40400 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="../../dc/d10/namespace_g_c__namespace_1_1_g_c__details.html#a90a1851773d0d698e9cff1ad08d40400">GC_namespace::GC_details::is_box_v</a> = <a class="el" href="../../de/da0/struct_g_c__namespace_1_1_g_c__details_1_1is__box.html">is_box</a>&lt;T&gt;::value</td></tr>
+<tr class="memitem:aecfc044c3f087ce1099f87231a59b66c" id="r_aecfc044c3f087ce1099f87231a59b66c"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:aecfc044c3f087ce1099f87231a59b66c template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="../../dc/d10/namespace_g_c__namespace_1_1_g_c__details.html#aecfc044c3f087ce1099f87231a59b66c">GC_namespace::GC_details::is_gc_exact_integer_v</a></td></tr>
+<tr class="memdesc:aecfc044c3f087ce1099f87231a59b66c"><td class="mdescLeft">&#160;</td><td class="mdescRight">True for the four integer types the container natively stores or converts (exact overloads).  <br /></td></tr>
 </table>
+<hr/><h2 id="header-inline_5Fclasses" class="groupheader">Class Documentation</h2>
+<a name="dc/de8/class_g_c__namespace_1_1complex" id="dc/de8/class_g_c__namespace_1_1complex"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#dc/de8/class_g_c__namespace_1_1complex">&#9670;&#160;</a></span>GC_namespace::complex</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">class GC_namespace::complex</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>STL class. </p>
+</div>
+</div>
+</div>
+<a name="db/da4/class_g_c__namespace_1_1deque" id="db/da4/class_g_c__namespace_1_1deque"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#db/da4/class_g_c__namespace_1_1deque">&#9670;&#160;</a></span>GC_namespace::deque</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">class GC_namespace::deque</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>STL class. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Class Members</th></tr>
+<tr><td class="fieldtype">
+<a id="a090b92581de438d2e14bedc190f0b0f9" name="a090b92581de438d2e14bedc190f0b0f9"></a>T</td>
+<td class="fieldname">
+elements</td>
+<td class="fielddoc">
+STL member. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="d7/d46/class_g_c__namespace_1_1map" id="d7/d46/class_g_c__namespace_1_1map"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#d7/d46/class_g_c__namespace_1_1map">&#9670;&#160;</a></span>GC_namespace::map</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">class GC_namespace::map</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>STL class. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Class Members</th></tr>
+<tr><td class="fieldtype">
+<a id="a8dc2b3ed44acf51fb2bd3eb30b237269" name="a8dc2b3ed44acf51fb2bd3eb30b237269"></a>K</td>
+<td class="fieldname">
+keys</td>
+<td class="fielddoc">
+STL member. </td></tr>
+<tr><td class="fieldtype">
+<a id="ac69fe575e214b796b8d9457b0c22469a" name="ac69fe575e214b796b8d9457b0c22469a"></a>T</td>
+<td class="fieldname">
+elements</td>
+<td class="fielddoc">
+STL member. </td></tr>
+</table>
+
+</div>
+</div>
 <a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macros</h2>
 <a id="a8ee5315e7fcf3bf154c29b6a5451351a" name="a8ee5315e7fcf3bf154c29b6a5451351a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a8ee5315e7fcf3bf154c29b6a5451351a">&#9670;&#160;</a></span>GENERIC_CONTAINER_HH</h2>
@@ -365,6 +446,8 @@ Variables</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../d8/d68/_generic_container_8hh_source.html#l00027">27</a> of file <a class="el" href="../../d8/d68/_generic_container_8hh_source.html">GenericContainer.hh</a>.</p>
 
 </div>
 </div>
@@ -382,7 +465,7 @@ Variables</h2></td></tr>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="../../dir_d44c64559bbebec7f509842c48db8b23.html">include</a></li><li class="navelem"><a href="../../dir_1c909b588356f5c595c69e7be779b25d.html">GenericContainer</a></li><li class="navelem"><a href="../../d8/d68/_generic_container_8hh.html">GenericContainer.hh</a></li>
-    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

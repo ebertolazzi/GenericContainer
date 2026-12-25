@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['9_3a_20advanced_20serialization_0',['Example 9: Advanced Serialization',['../dc/dbb/_usage.html#autotoc_md29',1,'']]]
+  ['9_3a_20binary_20serialization_0',['Example 9: Binary serialization',['../dc/dbb/_usage.html#usage_ex09',1,'']]]
 ];

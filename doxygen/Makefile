@@ -1,15 +1,22 @@
+# Build the GenericContainer HTML manual.
+#   make html     -> ./docs/html
+#   make install  -> copies ./docs/html into ../docs (published site)
+#   make clean    -> removes ./docs
+
 DOXYFILE = doxyfile_GC
 
-.PHONY: help clean html doxygen doxysphinx sphinx
+.PHONY: all html install clean
 
-clean:
-	@rm -rf docs*
+all: html
 
 html:
 	@doxygen $(DOXYFILE)
 
-install:
-	@rm -rf ../docs*
-	@mkdir ../docs
-	@cp -r docs/html/* ../docs
+install: html
+	@rm -rf ../docs
+	@mkdir -p ../docs
+	@cp -R docs/html/. ../docs/
 	@touch ../docs/.nojekyll
+
+clean:
+	@rm -rf docs

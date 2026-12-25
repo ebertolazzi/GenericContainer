@@ -1,88 +1,163 @@
 /*!
-  \page Install Installation guide
+\page Install Installation guide
+\tableofcontents
 
-  ## Compile the Library
+\section install_req Requirements
 
-  To compile the library, you'll need:
-  - A C++20 compiler (e.g., GCC, Clang, or MSVC)
-  - [cmake](https://cmake.org) for the compilation
-  - [Rake](https://ruby.github.io/rake/), a build automation tool (optional)
-  
-  ### Using cmake
-  
-  Open a terminal in the project's root directory and run the following command:
+- A C++20 compiler: GCC 11+, Clang 14+, Apple Clang 15+ or MSVC 19.30+
+  (the headers use `<format>`, `<span>` and concepts).
+- [CMake](https://cmake.org) 3.28 or newer.
+- Optional: [Rake](https://ruby.github.io/rake/) for the shortcut tasks,
+  [Doxygen](https://www.doxygen.nl) and Graphviz to build this manual.
 
-  \code{.bash}
-  cmake -S . -B build
-  cmake --build build
-  cmake --install build --prefix lib
-  \endcode
-  
-  after that you should find something like this
-  
-  \code{.bash}
-  lib
-    ├── include
-    │   ├── GenericContainer
-    │   │   ├── GenericContainer.hh
-    │   │   ├── GenericContainerConfig.hh
-    │   │   ├── GenericContainerInterface_C.h
-    │   │   ├── GenericContainerInterface_json.hh
-    │   │   ├── GenericContainerInterface_lua.hh
-    │   │   ├── GenericContainerInterface_matlab.hh
-    │   │   ├── GenericContainerInterface_toml.hh
-    │   │   ├── GenericContainerInterface_yaml.hh
-    │   │   └── GenericContainerLibs.hh
-    │   ├── GenericContainer.hh
-    └── lib
-        ├── libGenericContainer.a
-        ├── libLua.a
-        ├── libGenericContainer_<platform>.a
-        ├── libLua_<platform>.a
-        └── cmake
-  \endcode
-  
-  which contains the generated libraries and headers.
-  
-  To test the libray do
-  
-  \code{.bash}
-  ctest --test-dir build --output-on-failure -L unit
-  \endcode
-  
-  ### Using rake + cmake
+The optional bridges depend on third-party libraries, found next to the
+source tree or fetched by CMake:
 
-  Open a terminal in the project's root directory and run the following command:
+| Bridge | Library | CMake option |
+|--------|---------|--------------|
+| JSON | [nlohmann::json](https://github.com/nlohmann/json) | `GENERIC_CONTAINER_ENABLE_JSON` |
+| YAML | [fkYAML](https://github.com/fktn-k/fkYAML) | `GENERIC_CONTAINER_ENABLE_YAML` |
+| TOML | [toml++](https://github.com/marzer/tomlplusplus) | `GENERIC_CONTAINER_ENABLE_TOML` |
+| Lua  | [Lua 5.4](https://www.lua.org) | `GENERIC_CONTAINER_ENABLE_LUA` |
 
-  \code{.bash}
-  rake
-  \endcode
+\section install_build Building with CMake
 
-  This configures, builds, copies libraries and headers into `lib/`, and
-  generates the runnable executables from `examples/` into `bin/`.
+\code{.bash}
+cmake -S . -B build                             # configure (Release by default)
+cmake --build build -j                          # build
+ctest --test-dir build --output-on-failure      # unit tests and examples
+cmake --install build --prefix /path/to/prefix  # install headers, libraries, CMake package
+\endcode
 
-  ## check the library
+\subsection install_deps Where the dependencies come from
 
-  To run the tests
+For each enabled bridge, CMake first looks for a local checkout: the sibling
+directories `../json`, `../fkYAML`, `../tomlplusplus` and `../lua`, or the
+paths given with `FETCHCONTENT_SOURCE_DIR_<NAME>`. Downloads are disabled by
+default; if a dependency is missing, either point CMake at it or allow the
+download:
 
-  \code{.bash}
-  rake tests     # unit tests from tests/
-  rake run       # runnable examples from examples/
-  \endcode
+\code{.bash}
+cmake -S . -B build -DGENERIC_CONTAINER_ALLOW_NETWORK_FETCH=ON
+\endcode
 
-  ## Integrate into Your Project
+Downloaded sources are cached in `.cache/cmake-deps`, so later configures work
+offline. Turning a bridge off skips its dependency entirely:
 
-  - **Include Headers**: Add the `include/` directory to your project's include path.
-    \code{.bash}
-    g++ -I/path/to/lib/include your_project.cpp -o your_project
-    \endcode
+\code{.bash}
+cmake -S . -B build -DGENERIC_CONTAINER_ENABLE_LUA=OFF -DGENERIC_CONTAINER_ENABLE_YAML=OFF
+\endcode
 
-  - **Link the Library**: Use the `-L` and `-l` flags to link against the library:
-    \code{.bash}
-    g++ -L/path/to/lib/lib -lyourlibrary your_project.cpp -o your_project
-    \endcode
+\subsection install_options Configure options
 
-  ### Verify the Installation
+| Option | Default | Effect |
+|--------|---------|--------|
+| `BUILD_SHARED_LIBS` | `OFF` | Build a shared library instead of a static one |
+| `BUILD_TESTING` | `ON` | Build the Catch2 unit tests (top-level builds only) |
+| `GENERIC_CONTAINER_BUILD_EXAMPLES` | top-level | Build the programs in `examples/` into `bin/` |
+| `GENERIC_CONTAINER_INSTALL` | top-level | Generate install, export and package rules |
+| `GENERIC_CONTAINER_ENABLE_JSON` / `_YAML` / `_TOML` / `_LUA` | `ON` | Enable each bridge |
+| `GENERIC_CONTAINER_ALLOW_NETWORK_FETCH` | `OFF` | Let FetchContent download missing dependencies |
+| `GENERIC_CONTAINER_ENABLE_LTO` | `OFF` | Interprocedural optimization |
+| `GENERIC_CONTAINER_USE_NATIVE_ARCH` | `OFF` | Optimize Release builds for the build machine's CPU |
+| `GENERIC_CONTAINER_UNROLL_LOOPS` | `OFF` | Explicit loop unrolling in Release builds |
+| `GENERIC_CONTAINER_ENABLE_FAST_MATH` | `OFF` | Aggressive floating-point optimizations (changes IEEE-754 semantics) |
+| `UTILS_BUILD_FAT` | `ON` on Apple | Build universal binaries for `UTILS_FAT_ARCHITECTURES` (default `arm64;x86_64`) |
 
-  Compile and run your project to verify that it works with the newly linked library.
+\subsection install_layout Installed files
+
+\code{.text}
+<prefix>
+├── include
+│   ├── GenericContainer.hh                  (forwards to GenericContainer/GenericContainer.hh)
+│   └── GenericContainer
+│       ├── GenericContainer.hh
+│       ├── GenericContainerInterface_C.h
+│       ├── GenericContainer_ffi.h
+│       ├── GenericContainerInterface_json.hh
+│       ├── GenericContainerInterface_nlohmann.hh
+│       ├── GenericContainerInterface_yaml.hh
+│       ├── GenericContainerInterface_toml.hh
+│       ├── GenericContainerInterface_lua.hh
+│       ├── GenericContainerInterface_matlab.hh
+│       └── ...
+└── lib
+    ├── libGenericContainer_<platform>.a     (real file; libGenericContainer.a is an alias)
+    ├── libLua_<platform>.a                  (when the Lua bridge is enabled)
+    └── cmake/GenericContainer/              (CMake package files)
+\endcode
+
+\section install_rake Using Rake
+
+| Task | Effect |
+|------|--------|
+| `rake` / `rake build` | Configure, build and install into `lib/` |
+| `rake tests` | Build and run the unit tests (`ctest -L unit`) |
+| `rake examples` (alias `rake run`) | Build the programs in `examples/` into `bin/` and run them |
+| `rake check` | Build everything and run the whole CTest suite |
+| `rake test_all` | `check` followed by `asan`: everything that can be tested |
+| `rake asan` | Debug build with AddressSanitizer and UBSan in `build-asan/`, then run the unit tests |
+| `rake install PREFIX=<dir>` | Install headers, libraries and the CMake package (default `lib/`) |
+| `rake cpack` | Build source and binary packages |
+| `rake doc` | Generate this manual into `doxygen/docs/html` |
+| `rake doc_examples` | Run the examples and refresh the Examples chapter |
+| `rake doc_install` | Generate the manual and copy it into `docs/` |
+| `rake doc_open` | Open the manual in the browser |
+| `rake doc_clean` / `rake clean` | Remove the generated manual / the build folders |
+
+Switches are passed as environment variables, for example
+`rake tests BUILD_TYPE=Debug SHARED=1 LUA=0 NETWORK_FETCH=0`
+(`JSON`, `YAML`, `TOML`, `LUA`, `EXAMPLES`, `NETWORK_FETCH`).
+
+The `build.sh` (Unix) and `build.ps1` (Windows) scripts wrap the same CMake
+commands in a single call.
+
+\section install_use Using the library from your project
+
+\subsection install_fetch With FetchContent
+
+\code{.cmake}
+include( FetchContent )
+FetchContent_Declare(
+  GenericContainer
+  GIT_REPOSITORY https://github.com/ebertolazzi/GenericContainer.git
+  GIT_TAG        <commit-or-tag>     # pin it for reproducible builds
+)
+set( BUILD_TESTING OFF )
+FetchContent_MakeAvailable( GenericContainer )
+
+target_link_libraries( my_app PRIVATE
+  GenericContainer::GenericContainer
+  GenericContainer::Toml             # optional: one target per bridge you use
+)
+\endcode
+
+\subsection install_findpackage With an installed package
+
+\code{.cmake}
+find_package( GenericContainer REQUIRED )   # add -DCMAKE_PREFIX_PATH=<prefix> if needed
+target_link_libraries( my_app PRIVATE GenericContainer::GenericContainer GenericContainer::Yaml )
+\endcode
+
+The bridge targets are `GenericContainer::Json`, `GenericContainer::Yaml`,
+`GenericContainer::Toml` and `GenericContainer::Lua`. JSON, YAML and TOML are
+compiled into the main library; the bridge targets only record that the
+feature is wanted. Lua is linked as the separate runtime library
+`GenericContainer::LuaVM`.
+
+\subsection install_manual Without CMake
+
+\code{.bash}
+c++ -std=c++20 -I<prefix>/include my_app.cc -L<prefix>/lib -lGenericContainer -o my_app
+\endcode
+
+Add `-lLua` when the Lua bridge was built.
+
+\section install_docs Building this manual
+
+\code{.bash}
+rake doc            # or: cd doxygen && make html   -> doxygen/docs/html
+rake doc_install    # or: cd doxygen && make install -> docs/ (the published site)
+\endcode
+
 */

@@ -1,147 +1,105 @@
-<!-- Modern HTML header for Doxygen 1.12.0 -->
+<!-- HTML header for doxygen 1.18, adapted for doxygen-awesome-css (sidebar-only) -->
 <!DOCTYPE html>
 <html lang="en-US">
 <head>
-  <meta charset="UTF-8"/>
-  <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
-  <meta name="generator" content="Doxygen 1.17.0"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <!-- Title -->
-  <title>GenericContainer: GenericContainer TOML Interface</title>
-  <!-- Favicon -->
-  <!-- Core CSS -->
-  <link href="../../tabs.css" rel="stylesheet" type="text/css"/>
-  <link href="../../doxygen.css" rel="stylesheet" type="text/css"/>
-  <link href="../../custom.css" rel="stylesheet" type="text/css"/>
-  <!-- Core JS -->
-  <script src="../../jquery.js"></script>
-  <script src="../../dynsections.js"></script>
-  <script src="../../clipboard.js"></script>
-  <link href="../../navtree.css" rel="stylesheet" type="text/css"/>
+<meta charset="UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>GenericContainer: GenericContainer TOML Interface</title>
+<link rel="icon" href="../../GC-new.jpeg" type="image/jpeg"/>
+<link href="../../tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../dynsections.js"></script>
+<link href="../../navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="../../navtreedata.js"></script>
 <script type="text/javascript" src="../../navtree.js"></script>
 <script type="text/javascript" src="../../cookie.js"></script>
-  <link href="../../search/search.css" rel="stylesheet" type="text/css"/>
+<link href="../../search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="../../search/searchdata.js"></script>
 <script type="text/javascript" src="../../search/search.js"></script>
-  <script type="text/x-mathjax-config">
-MathJax.Hub.Config({
-  extensions: ["tex2jax.js", "TeX/AMSmath.js", "TeX/AMSsymbols.js"],
-  jax: ["input/TeX","output/HTML-CSS"],
-});
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/ams']
+  },
+  tex: {
+    macros: {},
+    packages: ['base','configmacros','ams']
+  }
+};
 </script>
-<script type="text/javascript" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@2/MathJax.js"></script>
-  <!-- Doxygen Awesome scripts -->
-  <script src="../../doxygen-awesome-darkmode-toggle.js"></script>
-  <script src="../../doxygen-awesome-interactive-toc.js"></script>
-  <script src="../../doxygen-awesome-tabs.js"></script>
-  <script src="../../doxygen-awesome-paragraph-link.js"></script>
-  <script>
-    DoxygenAwesomeDarkModeToggle.init();
-    DoxygenAwesomeInteractiveToc.init();
-    DoxygenAwesomeTabs.init();
-    DoxygenAwesomeParagraphLink.init();
-  </script>
-  <style>
-    /* --- Modern header styling --- */
-    #titlearea {
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
-      padding: 0.8rem 1rem;
-      background: var(--page-background);
-      border-bottom: 1px solid var(--separator-color);
-      gap: 1rem;
-    }
-    #projectlogo img {
-      max-height: 100px;
-      width: auto;
-    }
-    #projectinfo {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem; /* Aggiunge spazio tra gli elementi figli */
-    }
-    #projectname {
-      font-size: 2rem;
-      font-weight: bold;
-    }
-    #projectnumber {
-      font-size: 0.9rem;
-      margin-left: 0.4rem;
-      opacity: 0.7;
-    }
-    #projectbrief {
-      font-size: 1.2rem;
-      opacity: 0.8;
-    }
-    #searchbox {
-      margin-left: auto;
-      max-width: 260px;
-    }
-  </style>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<link href="../../doxygen.css" rel="stylesheet" type="text/css"/>
+<link href="../../doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="../../doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+<link href="../../doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<link href="../../custom.css" rel="stylesheet" type="text/css"/>
+<!-- doxygen-awesome extensions -->
+<script type="text/javascript" src="../../doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="../../doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="../../doxygen-awesome-interactive-toc.js"></script>
+<script type="text/javascript" src="../../doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript" src="../../doxygen-awesome-tabs.js"></script>
+<script type="text/javascript">
+  DoxygenAwesomeDarkModeToggle.init()
+  DoxygenAwesomeFragmentCopyButton.init()
+  DoxygenAwesomeInteractiveToc.init()
+  DoxygenAwesomeParagraphLink.init()
+  DoxygenAwesomeTabs.init()
+</script>
 </head>
 <body>
-<div id="top"><!-- do not remove -->
-  <header id="titlearea">
-    <!-- Logo -->
-    <div id="projectlogo">
-      <img alt="Logo" src="../../GC.png" />
-    </div>
-    <!-- Project info -->
-    <div id="projectinfo">
-      <div id="projectname">
-        GenericContainer
-      </div>
-      <div id="projectbrief">GenericContainer a tool for C++ programming</div>
-    </div>
-    <!-- Search -->
-    <!-- <div id="searchbox">        <div id="MSearchBox" class="MSearchBoxInactive">
-        <span class="left">
-          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
-          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
-               onfocus="searchBox.OnSearchFieldFocus(true)" 
-               onblur="searchBox.OnSearchFieldFocus(false)" 
-               onkeyup="searchBox.OnSearchFieldChange(event)"/>
-          </span><span class="right">
-            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
-          </span>
-        </div>
-</div> -->
-  </header>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><a href="../../index.html"><img alt="Logo" src="../../GC-new.jpeg"/></a></td>
+  <td id="projectalign">
+   <div id="projectname">GenericContainer<span id="projectnumber">&#160;2.0</span>
+   </div>
+   <div id="projectbrief">Heterogeneous, recursive data container for C++</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
 </div>
-<!-- Generated by Doxygen 1.17.0 -->
+<!-- end header part -->
+<!-- Generated by Doxygen 1.18.0 -->
 <script type="text/javascript">
 let searchBox = new SearchBox("searchBox", "../../search/",'.html');
 </script>
-<script type="text/javascript">
-document.addEventListener('DOMContentLoaded', codefold.init);
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "../../",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="../../menudata.js"></script>
 <script type="text/javascript" src="../../menu.js"></script>
-<script type="text/javascript">
-document.addEventListener('DOMContentLoaded', () => {
-  initMenu('../../',true);
-  init_search();
-});
-</script>
 <div id="main-nav-mobile">
 <div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
 <label class="main-menu-btn" for="main-menu-state">
 <span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
-<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+<span id="searchBoxPos1"></span>
 </div>
 </div><!-- main-nav-mobile -->
 <div id="main-nav">
   <ul class="sm sm-dox" id="main-menu">
-    <li id="searchBoxPos2" style="float:right">
+    <li id="searchBoxPos2">
         <div id="MSearchBox" class="MSearchBoxInactive">
         <span class="left">
-          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
-          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
-               onfocus="searchBox.OnSearchFieldFocus(true)" 
-               onblur="searchBox.OnSearchFieldFocus(false)" 
-               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"/>
           </span><span class="right">
             <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
           </span>
@@ -156,8 +114,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
@@ -166,10 +123,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('d2/ddf/group__
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -196,30 +150,34 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('d2/ddf/group__
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:ga3ea6e1a2ce20dc535b889b4ebc4e5936" id="r_ga3ea6e1a2ce20dc535b889b4ebc4e5936"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ga3ea6e1a2ce20dc535b889b4ebc4e5936">GC_namespace::file_TOML_to_GC</a> (string_view file_name, <a class="el" href="../../d0/d69/class_generic_container.html">GenericContainer</a> &amp;gc)</td></tr>
-<tr class="memitem:gab7d007e1bd923171902d6dc06801fc51" id="r_gab7d007e1bd923171902d6dc06801fc51"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#gab7d007e1bd923171902d6dc06801fc51">GC_namespace::TOML_to_GC</a> (<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#afc3dff4f02db495ebc457f02e89bc7de">istream_type</a> &amp;stream, <a class="el" href="../../d0/d69/class_generic_container.html">GenericContainer</a> &amp;gc)</td></tr>
-<tr class="memitem:ga6b8a9d6b00bb52ce232e14c7f73f9c52" id="r_ga6b8a9d6b00bb52ce232e14c7f73f9c52"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ga6b8a9d6b00bb52ce232e14c7f73f9c52">GC_namespace::TOML_to_GC</a> (string const &amp;DATA, <a class="el" href="../../d0/d69/class_generic_container.html">GenericContainer</a> &amp;gc)</td></tr>
-<tr class="memitem:gacdde28e58ddbd4c0a55466ba33d32376" id="r_gacdde28e58ddbd4c0a55466ba33d32376"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#gacdde28e58ddbd4c0a55466ba33d32376">GC_namespace::GC_to_TOML</a> (<a class="el" href="../../d0/d69/class_generic_container.html">GenericContainer</a> const &amp;gc, std::string &amp;res)</td></tr>
-<tr class="memitem:ga64576cb11c543b9178ca7d2ea8d08009" id="r_ga64576cb11c543b9178ca7d2ea8d08009"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga64576cb11c543b9178ca7d2ea8d08009">GC_namespace::GC_to_TOML</a> (<a class="el" href="../../d0/d69/class_generic_container.html">GenericContainer</a> const &amp;gc, <a class="el" href="../../d8/d51/namespace_g_c__namespace.html#aba86b1e2daf9221d49718c3eedd4c4f4">ostream_type</a> &amp;stream)</td></tr>
+<tr class="memitem:ga3ea6e1a2ce20dc535b889b4ebc4e5936" id="r_ga3ea6e1a2ce20dc535b889b4ebc4e5936"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ga3ea6e1a2ce20dc535b889b4ebc4e5936">GC_namespace::file_TOML_to_GC</a> (string_view file_name, <a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html">GenericContainer</a> &amp;gc)</td></tr>
+<tr class="memdesc:ga3ea6e1a2ce20dc535b889b4ebc4e5936"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert a TOML file to a <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span>.  <br /></td></tr>
+<tr class="memitem:gab7d007e1bd923171902d6dc06801fc51" id="r_gab7d007e1bd923171902d6dc06801fc51"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#gab7d007e1bd923171902d6dc06801fc51">GC_namespace::TOML_to_GC</a> (<a class="el" href="../../d8/d51/namespace_g_c__namespace.html#afc3dff4f02db495ebc457f02e89bc7de">istream_type</a> &amp;stream, <a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html">GenericContainer</a> &amp;gc)</td></tr>
+<tr class="memdesc:gab7d007e1bd923171902d6dc06801fc51"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert a TOML file stream to a <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span>.  <br /></td></tr>
+<tr class="memitem:ga6b8a9d6b00bb52ce232e14c7f73f9c52" id="r_ga6b8a9d6b00bb52ce232e14c7f73f9c52"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ga6b8a9d6b00bb52ce232e14c7f73f9c52">GC_namespace::TOML_to_GC</a> (<a class="el" href="../../d1/d12/class_g_c__namespace_1_1string.html">string</a> const &amp;DATA, <a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html">GenericContainer</a> &amp;gc)</td></tr>
+<tr class="memdesc:ga6b8a9d6b00bb52ce232e14c7f73f9c52"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert a TOML string to a <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span>.  <br /></td></tr>
+<tr class="memitem:ga2ad1dc8500f6ee203dfcd29b2a5fadbc" id="r_ga2ad1dc8500f6ee203dfcd29b2a5fadbc"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ga2ad1dc8500f6ee203dfcd29b2a5fadbc">GC_namespace::GC_to_TOML</a> (<a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html">GenericContainer</a> const &amp;gc, std::string &amp;res)</td></tr>
+<tr class="memdesc:ga2ad1dc8500f6ee203dfcd29b2a5fadbc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert a <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> to a TOML string.  <br /></td></tr>
+<tr class="memitem:ga02ad52fb785ddad4d62e0b33e3da949b" id="r_ga02ad52fb785ddad4d62e0b33e3da949b"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ga02ad52fb785ddad4d62e0b33e3da949b">GC_namespace::GC_to_TOML</a> (<a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html">GenericContainer</a> const &amp;gc, <a class="el" href="../../d8/d51/namespace_g_c__namespace.html#aba86b1e2daf9221d49718c3eedd4c4f4">ostream_type</a> &amp;stream)</td></tr>
+<tr class="memdesc:ga02ad52fb785ddad4d62e0b33e3da949b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert a <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> to a TOML file stream.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>This module provides interface with TOML files. </p>
 <p>The <a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a> (GC) module offers a flexible container for storing various data types such as booleans, integers, floating-point numbers, complex numbers, and strings. It also supports structured data types such as vectors and maps. The C++ interface allows for seamless interaction with the container, enabling users to perform operations like adding elements, retrieving data, and managing hierarchical structures.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md99"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md55"></a>
 Overview</h2>
 <p>This tutorial explains how to use the <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> TOML interface for converting between TOML data and the <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> object.</p>
 <p>The <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> is a flexible structure that can store various data types like booleans, integers, floating-point numbers, complex numbers, strings, vectors, and maps. The interface provides multiple ways to convert TOML files, streams, or strings into <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> objects and vice versa.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md100"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md56"></a>
 Loading TOML Data into a GenericContainer</h2>
 <p>There are several ways to load TOML data into a <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span>.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md101"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md57"></a>
 Loading TOML from a File</h3>
-<p>The <span class="tt"><a class="el" href="#ga3ea6e1a2ce20dc535b889b4ebc4e5936">file_TOML_to_GC</a></span> function reads TOML data from a file and populates a <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span>. This is useful for handling configuration files or other data stored in TOML format.</p>
-<div class="fragment"><div class="line"><span class="keywordtype">bool</span> <a class="code hl_function" href="#ga3ea6e1a2ce20dc535b889b4ebc4e5936">file_TOML_to_GC</a>( std::string <span class="keyword">const</span> &amp; file_name_TOML, <a class="code hl_class" href="../../d0/d69/class_generic_container.html">GenericContainer</a> &amp; gc );</div>
-<div class="ttc" id="aclass_generic_container_html"><div class="ttname"><a href="../../d0/d69/class_generic_container.html">GenericContainer</a></div><div class="ttdoc">The GenericContainer class provides a flexible container for storing heterogeneous data types.</div><div class="ttdef"><b>Definition</b> GenericContainer.hh:600</div></div>
-<div class="ttc" id="agroup___t_o_m_l_html_ga3ea6e1a2ce20dc535b889b4ebc4e5936"><div class="ttname"><a href="#ga3ea6e1a2ce20dc535b889b4ebc4e5936">GC_namespace::file_TOML_to_GC</a></div><div class="ttdeci">bool file_TOML_to_GC(string_view file_name, GenericContainer &amp;gc)</div><div class="ttdef"><b>Definition</b> GenericContainerInterface_toml.hh:53</div></div>
+<p>The <span class="tt"><a class="el" href="#ga3ea6e1a2ce20dc535b889b4ebc4e5936" title="Convert a TOML file to a GenericContainer.">file_TOML_to_GC</a></span> function reads TOML data from a file and populates a <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span>. This is useful for handling configuration files or other data stored in TOML format.</p>
+<div class="fragment"><div class="line"><span class="keywordtype">bool</span> <a class="code hl_function" href="#ga3ea6e1a2ce20dc535b889b4ebc4e5936">file_TOML_to_GC</a>( std::string <span class="keyword">const</span> &amp; file_name_TOML, GenericContainer &amp; gc );</div>
+<div class="ttc" id="agroup___t_o_m_l_html_ga3ea6e1a2ce20dc535b889b4ebc4e5936"><div class="ttname"><a href="#ga3ea6e1a2ce20dc535b889b4ebc4e5936">GC_namespace::file_TOML_to_GC</a></div><div class="ttdeci">bool file_TOML_to_GC(string_view file_name, GenericContainer &amp;gc)</div><div class="ttdoc">Convert a TOML file to a GenericContainer.</div><div class="ttdef"><b>Definition</b> <a href="../../d0/dcf/_generic_container_interface__toml_8hh_source.html#l00053">GenericContainerInterface_toml.hh:53</a></div></div>
 </div><!-- fragment --><p>Example:</p>
-<div class="fragment"><div class="line"><a class="code hl_class" href="../../d0/d69/class_generic_container.html">GenericContainer</a> gc;</div>
+<div class="fragment"><div class="line">GenericContainer gc;</div>
 <div class="line">std::string file_name = <span class="stringliteral">&quot;config.toml&quot;</span>;</div>
 <div class="line"> </div>
 <div class="line"><span class="keywordflow">if</span> (<a class="code hl_function" href="#ga3ea6e1a2ce20dc535b889b4ebc4e5936">file_TOML_to_GC</a>(file_name, gc)) {</div>
@@ -227,13 +185,13 @@ Loading TOML from a File</h3>
 <div class="line">} <span class="keywordflow">else</span> {</div>
 <div class="line">  std::cerr &lt;&lt; <span class="stringliteral">&quot;Failed to load TOML file.&quot;</span> &lt;&lt; std::endl;</div>
 <div class="line">}</div>
-</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md102"></a>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md58"></a>
 Loading TOML from an Input Stream</h3>
-<p>The <span class="tt"><a class="el" href="#gab7d007e1bd923171902d6dc06801fc51">TOML_to_GC</a></span> function allows loading TOML data from an input stream, such as a file stream or a string stream.</p>
-<div class="fragment"><div class="line"><span class="keywordtype">bool</span> <a class="code hl_function" href="#gab7d007e1bd923171902d6dc06801fc51">TOML_to_GC</a>( <a class="code hl_typedef" href="../../d8/d51/namespace_g_c__namespace.html#afc3dff4f02db495ebc457f02e89bc7de">istream_type</a> &amp; file_TOML, <a class="code hl_class" href="../../d0/d69/class_generic_container.html">GenericContainer</a> &amp; gc );</div>
-<div class="ttc" id="agroup___t_o_m_l_html_gab7d007e1bd923171902d6dc06801fc51"><div class="ttname"><a href="#gab7d007e1bd923171902d6dc06801fc51">GC_namespace::TOML_to_GC</a></div><div class="ttdeci">bool TOML_to_GC(istream_type &amp;stream, GenericContainer &amp;gc)</div><div class="ttdef"><b>Definition</b> GenericContainerInterface_toml.hh:70</div></div>
-<div class="ttc" id="anamespace_g_c__namespace_html_afc3dff4f02db495ebc457f02e89bc7de"><div class="ttname"><a href="../../d8/d51/namespace_g_c__namespace.html#afc3dff4f02db495ebc457f02e89bc7de">GC_namespace::istream_type</a></div><div class="ttdeci">std::basic_istream&lt; char &gt; istream_type</div><div class="ttdoc">Alias for a character-based input stream.</div><div class="ttdef"><b>Definition</b> GenericContainer.hh:130</div></div>
-</div><!-- fragment --><p>Example: </p><div class="fragment"><div class="line"><a class="code hl_class" href="../../d0/d69/class_generic_container.html">GenericContainer</a> gc;</div>
+<p>The <span class="tt"><a class="el" href="#gab7d007e1bd923171902d6dc06801fc51" title="Convert a TOML file stream to a GenericContainer.">TOML_to_GC</a></span> function allows loading TOML data from an input stream, such as a file stream or a string stream.</p>
+<div class="fragment"><div class="line"><span class="keywordtype">bool</span> <a class="code hl_function" href="#gab7d007e1bd923171902d6dc06801fc51">TOML_to_GC</a>( <a class="code hl_typedef" href="../../d8/d51/namespace_g_c__namespace.html#afc3dff4f02db495ebc457f02e89bc7de">istream_type</a> &amp; file_TOML, GenericContainer &amp; gc );</div>
+<div class="ttc" id="agroup___t_o_m_l_html_gab7d007e1bd923171902d6dc06801fc51"><div class="ttname"><a href="#gab7d007e1bd923171902d6dc06801fc51">GC_namespace::TOML_to_GC</a></div><div class="ttdeci">bool TOML_to_GC(istream_type &amp;stream, GenericContainer &amp;gc)</div><div class="ttdoc">Convert a TOML file stream to a GenericContainer.</div><div class="ttdef"><b>Definition</b> <a href="../../d0/dcf/_generic_container_interface__toml_8hh_source.html#l00071">GenericContainerInterface_toml.hh:71</a></div></div>
+<div class="ttc" id="anamespace_g_c__namespace_html_afc3dff4f02db495ebc457f02e89bc7de"><div class="ttname"><a href="../../d8/d51/namespace_g_c__namespace.html#afc3dff4f02db495ebc457f02e89bc7de">GC_namespace::istream_type</a></div><div class="ttdeci">std::basic_istream&lt; char &gt; istream_type</div><div class="ttdoc">Alias for a character-based input stream.</div><div class="ttdef"><b>Definition</b> <a href="../../d8/d68/_generic_container_8hh_source.html#l00133">GenericContainer.hh:133</a></div></div>
+</div><!-- fragment --><p>Example: </p><div class="fragment"><div class="line">GenericContainer gc;</div>
 <div class="line">std::ifstream file_stream(<span class="stringliteral">&quot;config.toml&quot;</span>);</div>
 <div class="line"> </div>
 <div class="line"><span class="keywordflow">if</span> (<a class="code hl_function" href="#gab7d007e1bd923171902d6dc06801fc51">TOML_to_GC</a>(file_stream, gc)) {</div>
@@ -241,11 +199,11 @@ Loading TOML from an Input Stream</h3>
 <div class="line">} <span class="keywordflow">else</span> {</div>
 <div class="line">  std::cerr &lt;&lt; <span class="stringliteral">&quot;Failed to load TOML stream.&quot;</span> &lt;&lt; std::endl;</div>
 <div class="line">}</div>
-</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md103"></a>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md59"></a>
 Loading TOML from a String</h3>
-<p>You can convert a TOML string directly into a <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> using the <span class="tt"><a class="el" href="#gab7d007e1bd923171902d6dc06801fc51">TOML_to_GC</a></span> function.</p>
-<div class="fragment"><div class="line"><span class="keywordtype">bool</span> <a class="code hl_function" href="#gab7d007e1bd923171902d6dc06801fc51">TOML_to_GC</a>( std::string <span class="keyword">const</span> &amp; TOML, <a class="code hl_class" href="../../d0/d69/class_generic_container.html">GenericContainer</a> &amp; gc );</div>
-</div><!-- fragment --><p>Example: </p><div class="fragment"><div class="line"><a class="code hl_class" href="../../d0/d69/class_generic_container.html">GenericContainer</a> gc;</div>
+<p>You can convert a TOML string directly into a <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> using the <span class="tt"><a class="el" href="#gab7d007e1bd923171902d6dc06801fc51" title="Convert a TOML file stream to a GenericContainer.">TOML_to_GC</a></span> function.</p>
+<div class="fragment"><div class="line"><span class="keywordtype">bool</span> <a class="code hl_function" href="#gab7d007e1bd923171902d6dc06801fc51">TOML_to_GC</a>( std::string <span class="keyword">const</span> &amp; TOML, GenericContainer &amp; gc );</div>
+</div><!-- fragment --><p>Example: </p><div class="fragment"><div class="line">GenericContainer gc;</div>
 <div class="line">std::string toml_data = R<span class="stringliteral">&quot;(</span></div>
 <div class="line"><span class="stringliteral">    key1: value1</span></div>
 <div class="line"><span class="stringliteral">    key2: 42</span></div>
@@ -260,11 +218,11 @@ Loading TOML from a String</h3>
 <div class="line">} <span class="keywordflow">else</span> {</div>
 <div class="line">  std::cerr &lt;&lt; <span class="stringliteral">&quot;Failed to load TOML string.&quot;</span> &lt;&lt; std::endl;</div>
 <div class="line">}</div>
-</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md104"></a>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md60"></a>
 Loading TOML from a Vector of Strings</h3>
-<p>If you have multiple TOML strings in a vector, you can load them into a <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> using the <span class="tt"><a class="el" href="#gab7d007e1bd923171902d6dc06801fc51">TOML_to_GC</a></span> function.</p>
-<div class="fragment"><div class="line"><span class="keywordtype">bool</span> <a class="code hl_function" href="#gab7d007e1bd923171902d6dc06801fc51">TOML_to_GC</a>( std::vector&lt;std::string&gt; <span class="keyword">const</span> &amp; TOML, <a class="code hl_class" href="../../d0/d69/class_generic_container.html">GenericContainer</a> &amp; gc );</div>
-</div><!-- fragment --><p>Example: </p><div class="fragment"><div class="line"><a class="code hl_class" href="../../d0/d69/class_generic_container.html">GenericContainer</a> gc;</div>
+<p>If you have multiple TOML strings in a vector, you can load them into a <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> using the <span class="tt"><a class="el" href="#gab7d007e1bd923171902d6dc06801fc51" title="Convert a TOML file stream to a GenericContainer.">TOML_to_GC</a></span> function.</p>
+<div class="fragment"><div class="line"><span class="keywordtype">bool</span> <a class="code hl_function" href="#gab7d007e1bd923171902d6dc06801fc51">TOML_to_GC</a>( std::vector&lt;std::string&gt; <span class="keyword">const</span> &amp; TOML, GenericContainer &amp; gc );</div>
+</div><!-- fragment --><p>Example: </p><div class="fragment"><div class="line">GenericContainer gc;</div>
 <div class="line">std::vector&lt;std::string&gt; toml_fragments = {</div>
 <div class="line">  <span class="stringliteral">&quot;key1 = \&quot;value1\&quot;&quot;</span>,</div>
 <div class="line">  <span class="stringliteral">&quot;key2 = 42&quot;</span>,</div>
@@ -276,24 +234,24 @@ Loading TOML from a Vector of Strings</h3>
 <div class="line">} <span class="keywordflow">else</span> {</div>
 <div class="line">  std::cerr &lt;&lt; <span class="stringliteral">&quot;Failed to load TOML fragments.&quot;</span> &lt;&lt; std::endl;</div>
 <div class="line">}</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md105"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md61"></a>
 Converting a GenericContainer to TOML</h2>
 <p>You can also convert a <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> back to TOML format.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md106"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md62"></a>
 Converting to a TOML File Stream</h3>
-<p>You can write the contents of a <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> to an output stream (e.g., a file) in TOML format using the <span class="tt"><a class="el" href="#gacdde28e58ddbd4c0a55466ba33d32376">GC_to_TOML</a></span> function.</p>
-<div class="fragment"><div class="line"><span class="keywordtype">void</span> <a class="code hl_function" href="#gacdde28e58ddbd4c0a55466ba33d32376">GC_to_TOML</a>( <a class="code hl_class" href="../../d0/d69/class_generic_container.html">GenericContainer</a> <span class="keyword">const</span> &amp; gc, <a class="code hl_typedef" href="../../d8/d51/namespace_g_c__namespace.html#aba86b1e2daf9221d49718c3eedd4c4f4">ostream_type</a> &amp; file_TOML );</div>
-<div class="ttc" id="agroup___t_o_m_l_html_gacdde28e58ddbd4c0a55466ba33d32376"><div class="ttname"><a href="#gacdde28e58ddbd4c0a55466ba33d32376">GC_namespace::GC_to_TOML</a></div><div class="ttdeci">void GC_to_TOML(GenericContainer const &amp;gc, std::string &amp;res)</div><div class="ttdef"><b>Definition</b> GenericContainerInterface_toml.hh:103</div></div>
-<div class="ttc" id="anamespace_g_c__namespace_html_aba86b1e2daf9221d49718c3eedd4c4f4"><div class="ttname"><a href="../../d8/d51/namespace_g_c__namespace.html#aba86b1e2daf9221d49718c3eedd4c4f4">GC_namespace::ostream_type</a></div><div class="ttdeci">std::basic_ostream&lt; char &gt; ostream_type</div><div class="ttdoc">Alias for a character-based output stream.</div><div class="ttdef"><b>Definition</b> GenericContainer.hh:121</div></div>
-</div><!-- fragment --><p>Example: </p><div class="fragment"><div class="line"><a class="code hl_class" href="../../d0/d69/class_generic_container.html">GenericContainer</a> gc;</div>
+<p>You can write the contents of a <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> to an output stream (e.g., a file) in TOML format using the <span class="tt"><a class="el" href="#ga2ad1dc8500f6ee203dfcd29b2a5fadbc" title="Convert a GenericContainer to a TOML string.">GC_to_TOML</a></span> function.</p>
+<div class="fragment"><div class="line"><span class="keywordtype">void</span> <a class="code hl_function" href="#ga2ad1dc8500f6ee203dfcd29b2a5fadbc">GC_to_TOML</a>( GenericContainer <span class="keyword">const</span> &amp; gc, <a class="code hl_typedef" href="../../d8/d51/namespace_g_c__namespace.html#aba86b1e2daf9221d49718c3eedd4c4f4">ostream_type</a> &amp; file_TOML );</div>
+<div class="ttc" id="agroup___t_o_m_l_html_ga2ad1dc8500f6ee203dfcd29b2a5fadbc"><div class="ttname"><a href="#ga2ad1dc8500f6ee203dfcd29b2a5fadbc">GC_namespace::GC_to_TOML</a></div><div class="ttdeci">bool GC_to_TOML(GenericContainer const &amp;gc, std::string &amp;res)</div><div class="ttdoc">Convert a GenericContainer to a TOML string.</div><div class="ttdef"><b>Definition</b> <a href="../../d0/dcf/_generic_container_interface__toml_8hh_source.html#l00102">GenericContainerInterface_toml.hh:102</a></div></div>
+<div class="ttc" id="anamespace_g_c__namespace_html_aba86b1e2daf9221d49718c3eedd4c4f4"><div class="ttname"><a href="../../d8/d51/namespace_g_c__namespace.html#aba86b1e2daf9221d49718c3eedd4c4f4">GC_namespace::ostream_type</a></div><div class="ttdeci">std::basic_ostream&lt; char &gt; ostream_type</div><div class="ttdoc">Alias for a character-based output stream.</div><div class="ttdef"><b>Definition</b> <a href="../../d8/d68/_generic_container_8hh_source.html#l00124">GenericContainer.hh:124</a></div></div>
+</div><!-- fragment --><p>Example: </p><div class="fragment"><div class="line">GenericContainer gc;</div>
 <div class="line">gc[<span class="stringliteral">&quot;key1&quot;</span>] = <span class="stringliteral">&quot;value1&quot;</span>;</div>
 <div class="line">gc[<span class="stringliteral">&quot;key2&quot;</span>] = 42;</div>
 <div class="line"> </div>
 <div class="line">std::ofstream file_stream(<span class="stringliteral">&quot;output.toml&quot;</span>);</div>
-<div class="line"><a class="code hl_function" href="#gacdde28e58ddbd4c0a55466ba33d32376">GC_to_TOML</a>(gc, file_stream);</div>
+<div class="line"><a class="code hl_function" href="#ga2ad1dc8500f6ee203dfcd29b2a5fadbc">GC_to_TOML</a>(gc, file_stream);</div>
 <div class="line"> </div>
 <div class="line">std::cout &lt;&lt; <span class="stringliteral">&quot;TOML data written to output.toml&quot;</span> &lt;&lt; std::endl;</div>
-</div><!-- fragment --></div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Functions</h2>
+</div><!-- fragment --> </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Functions</h2>
 <a id="ga3ea6e1a2ce20dc535b889b4ebc4e5936" name="ga3ea6e1a2ce20dc535b889b4ebc4e5936"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga3ea6e1a2ce20dc535b889b4ebc4e5936">&#9670;&#160;</a></span>file_TOML_to_GC()</h2>
 
@@ -311,7 +269,7 @@ Converting to a TOML File Stream</h3>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d0/d69/class_generic_container.html">GenericContainer</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>gc</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html">GenericContainer</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>gc</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -320,7 +278,8 @@ Converting to a TOML File Stream</h3>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Convert a TOML file to a <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span>.</p>
+
+<p>Convert a TOML file to a <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span>. </p>
 <p>This function reads TOML data from the provided input stream and populates the given <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> with the parsed data.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -331,81 +290,7 @@ Converting to a TOML File Stream</h3>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true if the conversion was successful, false otherwise. </dd></dl>
 
-</div>
-</div>
-<a id="ga64576cb11c543b9178ca7d2ea8d08009" name="ga64576cb11c543b9178ca7d2ea8d08009"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga64576cb11c543b9178ca7d2ea8d08009">&#9670;&#160;</a></span>GC_to_TOML() <span class="overload">[1/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void GC_namespace::GC_to_TOML </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="../../d0/d69/class_generic_container.html">GenericContainer</a> const &amp;</td>          <td class="paramname"><span class="paramname"><em>gc</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#aba86b1e2daf9221d49718c3eedd4c4f4">ostream_type</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>stream</em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<p>Convert a <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> to a TOML file stream.</p>
-<p>This function converts the contents of the provided <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> into TOML format and writes it to the specified output stream.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">gc</td><td>The <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> to convert. </td></tr>
-    <tr><td class="paramdir">[out]</td><td class="paramname">stream</td><td>Output stream to write the TOML data. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
-<a id="gacdde28e58ddbd4c0a55466ba33d32376" name="gacdde28e58ddbd4c0a55466ba33d32376"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#gacdde28e58ddbd4c0a55466ba33d32376">&#9670;&#160;</a></span>GC_to_TOML() <span class="overload">[2/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void GC_namespace::GC_to_TOML </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="../../d0/d69/class_generic_container.html">GenericContainer</a> const &amp;</td>          <td class="paramname"><span class="paramname"><em>gc</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>res</em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<p>Convert a vector of TOML strings to a <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span>.</p>
-<p>This function parses each string in the given vector as TOML and populates the specified <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> with the resulting data.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">gc</td><td>The <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> to convert. </td></tr>
-    <tr><td class="paramdir">[out]</td><td class="paramname">DATA</td><td>String to store the TOML encoded <a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a>. </td></tr>
-  </table>
-  </dd>
-</dl>
+<p class="definition">Definition at line <a class="el" href="../../d0/dcf/_generic_container_interface__toml_8hh_source.html#l00053">53</a> of file <a class="el" href="../../d0/dcf/_generic_container_interface__toml_8hh_source.html">GenericContainerInterface_toml.hh</a>.</p>
 
 </div>
 </div>
@@ -426,7 +311,7 @@ Converting to a TOML File Stream</h3>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d0/d69/class_generic_container.html">GenericContainer</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>gc</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html">GenericContainer</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>gc</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -435,7 +320,8 @@ Converting to a TOML File Stream</h3>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Convert a TOML file stream to a <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span>.</p>
+
+<p>Convert a TOML file stream to a <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span>. </p>
 <p>This function reads TOML data from the provided input stream and populates the given <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> with the parsed data.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -445,6 +331,8 @@ Converting to a TOML File Stream</h3>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true if the conversion was successful, false otherwise. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="../../d0/dcf/_generic_container_interface__toml_8hh_source.html#l00071">71</a> of file <a class="el" href="../../d0/dcf/_generic_container_interface__toml_8hh_source.html">GenericContainerInterface_toml.hh</a>.</p>
 
 </div>
 </div>
@@ -460,12 +348,12 @@ Converting to a TOML File Stream</h3>
         <tr>
           <td class="memname">bool GC_namespace::TOML_to_GC </td>
           <td>(</td>
-          <td class="paramtype">string const &amp;</td>          <td class="paramname"><span class="paramname"><em>DATA</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d1/d12/class_g_c__namespace_1_1string.html">string</a> const &amp;</td>          <td class="paramname"><span class="paramname"><em>DATA</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d0/d69/class_generic_container.html">GenericContainer</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>gc</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html">GenericContainer</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>gc</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -474,7 +362,8 @@ Converting to a TOML File Stream</h3>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Convert a TOML string to a <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span>.</p>
+
+<p>Convert a TOML string to a <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span>. </p>
 <p>This function parses the given TOML string and populates the specified <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> with the resulting data.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -484,6 +373,91 @@ Converting to a TOML File Stream</h3>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true if the conversion was successful, false otherwise. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="../../d0/dcf/_generic_container_interface__toml_8hh_source.html#l00087">87</a> of file <a class="el" href="../../d0/dcf/_generic_container_interface__toml_8hh_source.html">GenericContainerInterface_toml.hh</a>.</p>
+
+</div>
+</div>
+<a id="ga2ad1dc8500f6ee203dfcd29b2a5fadbc" name="ga2ad1dc8500f6ee203dfcd29b2a5fadbc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2ad1dc8500f6ee203dfcd29b2a5fadbc">&#9670;&#160;</a></span>GC_to_TOML() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool GC_namespace::GC_to_TOML </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html">GenericContainer</a> const &amp;</td>          <td class="paramname"><span class="paramname"><em>gc</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>res</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Convert a <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> to a TOML string. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">gc</td><td>The <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> to convert. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">res</td><td>String that receives the TOML text (empty on failure). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> on success, <span class="tt">false</span> if the container has no TOML representation (see <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html#a06da5c5ed56ed58214a58a5899ba72b9" title="Serializes the contents of the GenericContainer into TOML format and writes it to the provided output...">GenericContainer::to_toml</a></span>); <span class="tt">res</span> is then empty. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="../../d0/dcf/_generic_container_interface__toml_8hh_source.html#l00102">102</a> of file <a class="el" href="../../d0/dcf/_generic_container_interface__toml_8hh_source.html">GenericContainerInterface_toml.hh</a>.</p>
+
+</div>
+</div>
+<a id="ga02ad52fb785ddad4d62e0b33e3da949b" name="ga02ad52fb785ddad4d62e0b33e3da949b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga02ad52fb785ddad4d62e0b33e3da949b">&#9670;&#160;</a></span>GC_to_TOML() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool GC_namespace::GC_to_TOML </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html">GenericContainer</a> const &amp;</td>          <td class="paramname"><span class="paramname"><em>gc</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="../../d8/d51/namespace_g_c__namespace.html#aba86b1e2daf9221d49718c3eedd4c4f4">ostream_type</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>stream</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Convert a <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> to a TOML file stream. </p>
+<p>This function converts the contents of the provided <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> into TOML format and writes it to the specified output stream.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">gc</td><td>The <span class="tt"><a class="el" href="../../d9/d35/class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> to convert. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">stream</td><td>Output stream to write the TOML data. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> on success, <span class="tt">false</span> if the container has no TOML representation (nothing is written to <span class="tt">stream</span> in that case). </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="../../d0/dcf/_generic_container_interface__toml_8hh_source.html#l00121">121</a> of file <a class="el" href="../../d0/dcf/_generic_container_interface__toml_8hh_source.html">GenericContainerInterface_toml.hh</a>.</p>
 
 </div>
 </div>
@@ -500,7 +474,7 @@ Converting to a TOML File Stream</h3>
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

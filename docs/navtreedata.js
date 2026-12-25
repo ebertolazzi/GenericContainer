@@ -25,12 +25,54 @@
 var NAVTREE =
 [
   [ "GenericContainer", "index.html", [
-    [ "Introduction", "d4/d8e/_introduction.html", null ],
-    [ "Installation guide", "df/d70/_install.html", null ],
-    [ "Usage", "dc/dbb/_usage.html", null ],
+    [ "Introduction", "d4/d8e/_introduction.html", [
+      [ "What GenericContainer is", "d4/d8e/_introduction.html#intro_what", null ],
+      [ "Supported types", "d4/d8e/_introduction.html#intro_types", null ],
+      [ "How values are stored and read", "d4/d8e/_introduction.html#intro_rules", null ],
+      [ "A first example", "d4/d8e/_introduction.html#intro_example", null ]
+    ] ],
+    [ "Installation guide", "df/d70/_install.html", [
+      [ "Requirements", "df/d70/_install.html#install_req", null ],
+      [ "Building with CMake", "df/d70/_install.html#install_build", [
+        [ "Where the dependencies come from", "df/d70/_install.html#install_deps", null ],
+        [ "Configure options", "df/d70/_install.html#install_options", null ],
+        [ "Installed files", "df/d70/_install.html#install_layout", null ]
+      ] ],
+      [ "Using Rake", "df/d70/_install.html#install_rake", null ],
+      [ "Using the library from your project", "df/d70/_install.html#install_use", [
+        [ "With FetchContent", "df/d70/_install.html#install_fetch", null ],
+        [ "With an installed package", "df/d70/_install.html#install_findpackage", null ],
+        [ "Without CMake", "df/d70/_install.html#install_manual", null ]
+      ] ],
+      [ "Building this manual", "df/d70/_install.html#install_docs", null ]
+    ] ],
+    [ "Examples", "dc/dbb/_usage.html", [
+      [ "Example 1: Basic scalars", "dc/dbb/_usage.html#usage_ex01", null ],
+      [ "Example 2: Assigning values", "dc/dbb/_usage.html#usage_ex02", null ],
+      [ "Example 3: Maps", "dc/dbb/_usage.html#usage_ex03", null ],
+      [ "Example 4: Nested containers", "dc/dbb/_usage.html#usage_ex04", null ],
+      [ "Example 5: Typed vectors inside containers", "dc/dbb/_usage.html#usage_ex05", null ],
+      [ "Example 6: C interface", "dc/dbb/_usage.html#usage_ex06", null ],
+      [ "Example 7: Reading tabular data", "dc/dbb/_usage.html#usage_ex07", null ],
+      [ "Example 8: Matrices", "dc/dbb/_usage.html#usage_ex08", null ],
+      [ "Example 9: Binary serialization", "dc/dbb/_usage.html#usage_ex09", null ],
+      [ "Example 10: Two ways to read a table", "dc/dbb/_usage.html#usage_ex10", null ],
+      [ "Example 11: Reading YAML", "dc/dbb/_usage.html#usage_ex11", null ],
+      [ "Example 12: Writing YAML", "dc/dbb/_usage.html#usage_ex12", null ],
+      [ "Example 13: JSON and YAML", "dc/dbb/_usage.html#usage_ex13", null ],
+      [ "Example 14: Parsing JSON from strings", "dc/dbb/_usage.html#usage_ex14", null ],
+      [ "Example 15: JSON and binary round trip", "dc/dbb/_usage.html#usage_ex15", null ],
+      [ "Example 16: JSON to YAML on files", "dc/dbb/_usage.html#usage_ex16", null ],
+      [ "Example 17: Lookup with alternative keys", "dc/dbb/_usage.html#usage_ex17", null ],
+      [ "Example 18: TOML", "dc/dbb/_usage.html#usage_ex18", null ]
+    ] ],
     [ "Quick Reference", "dc/d2e/_quick.html", null ],
     [ "Matlab Support", "d0/d01/_matlab.html", null ],
-    [ "Lua Support", "d3/d90/_lua.html", null ],
+    [ "Lua Support", "d3/d90/_lua.html", [
+      [ "The embedded interpreter", "d3/d90/_lua.html#lua_interp", null ],
+      [ "Conversion rules", "d3/d90/_lua.html#lua_rules", null ],
+      [ "Example programs", "d3/d90/_lua.html#lua_examples", null ]
+    ] ],
     [ "Deprecated List", "da/d58/deprecated.html", null ],
     [ "Topics", "topics.html", "topics" ],
     [ "Namespaces", "namespaces.html", [
@@ -43,6 +85,7 @@ var NAVTREE =
         [ "Enumerations", "namespacemembers_enum.html", null ]
       ] ]
     ] ],
+    [ "Concepts", "concepts.html", "concepts" ],
     [ "Classes", "annotated.html", [
       [ "Class List", "annotated.html", "annotated_dup" ],
       [ "Class Index", "classes.html", null ],
@@ -59,8 +102,8 @@ var NAVTREE =
       [ "Globals", "globals.html", [
         [ "All", "globals.html", null ],
         [ "Functions", "globals_func.html", null ],
-        [ "Variables", "globals_vars.html", null ],
         [ "Typedefs", "globals_type.html", null ],
+        [ "Enumerations", "globals_enum.html", null ],
         [ "Enumerator", "globals_eval.html", null ],
         [ "Macros", "globals_defs.html", null ]
       ] ]
@@ -71,11 +114,11 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "annotated.html",
-"d0/d69/class_generic_container.html#abbf75ebe2b15cc6b125a0118f30b70b7",
-"d8/d51/namespace_g_c__namespace.html#aad3d5c33d82da816678e3d65a224036e",
-"d9/d35/class_g_c__namespace_1_1_generic_container.html#a54ea70bc4bb5e79647c37b2dde9cf78b",
-"d9/d35/class_g_c__namespace_1_1_generic_container.html#ab7b95bb934b3f0cd37af2404abee6b23",
-"db/de3/group___g_c.html#ga8b6733d7a9042172ea688e83f13f0eb0"
+"d9/d35/class_g_c__namespace_1_1_generic_container.html#a001bbf9cc5646f2c2c1194f8d3667ffe",
+"d9/d35/class_g_c__namespace_1_1_generic_container.html#a609406ab230fb89f0c7a647d0cd659fb",
+"d9/d35/class_g_c__namespace_1_1_generic_container.html#ab711579604034908315e1043ad6627a7",
+"db/de3/group___g_c.html#ga580b30b6b2cd870df70a7d63a4d1f90e",
+"namespacemembers_type.html"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

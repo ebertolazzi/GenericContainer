@@ -1,0 +1,20 @@
+***********************
+      example N.12     
+***********************
+
+YAML
+
+matrix_complex: 
+  - [ { $complex: [ 4.0, 5.0 ] }, { $complex: [ 0.0, 0.0 ] }, { $complex: [ 0.0, 0.0 ] }, { $complex: [ 0.0, 0.0 ] } ]
+  - [ { $complex: [ 0.0, 0.0 ] }, { $complex: [ 0.0, 0.0 ] }, { $complex: [ 1.0, 0.0 ] }, { $complex: [ 0.0, 0.0 ] } ]
+matrix_int: 
+  - [ 0, 0, 0 ]
+  - [ 0, 0, 4 ]
+  - [ 0, 0, 0 ]
+  - [ 0, 0, 0 ]
+matrix_real: 
+  - [ 0.0, 0.0, 0.0 ]
+  - [ 0.0, 0.0, 2.0 ]
+vector_complex: [ { $complex: [ 1.0, 0.0 ] }, { $complex: [ 55.0, 1.0 ] }, { $complex: [ 0.0, -2.0 ] } ]
+
+ALL DONE!

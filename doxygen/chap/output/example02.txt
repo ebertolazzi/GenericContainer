@@ -1,0 +1,17 @@
+***********************
+      example N.2      
+***********************
+
+GenericContainer simple usage
+gc1: GenericContainer: No data stored
+gc2: GenericContainer: No data stored
+gc3: GenericContainer: No data stored
+gc4: GenericContainer: No data stored
+gc5: GenericContainer: No data stored
+After initialization
+gc1: Integer: 1
+gc2: Floating Point: 1.2
+gc3: Boolean: true
+gc4: String: pippo
+gc5: GenericContainer: No data stored
+ALL DONE!

@@ -1,0 +1,35 @@
+***********************
+      example N.9      
+***********************
+
+Size: 242
+Size1: 242
+--------------------------
+paperino: "pippo"
+pippo:
+   22323     4443
+     432      433
+pluto:
+    0: "nonna"
+    1: "papera"
+vector:
+    0: 1.234
+    1: true
+    2: [ 1 -1 2 4 ]
+    3: "superkaly"
+    4: 1+2i
+--------------------------
+paperino: "pippo"
+pippo:
+   22323     4443
+     432      433
+pluto:
+    0: "nonna"
+    1: "papera"
+vector:
+    0: 1.234
+    1: true
+    2: [ 1 -1 2 4 ]
+    3: "superkaly"
+    4: 1+2i
+ALL DONE!
