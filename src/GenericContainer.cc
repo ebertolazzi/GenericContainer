@@ -99,7 +99,18 @@ namespace GC_namespace
       else if ( c == '\v' ) { stream << "\\v"; }
       else if ( c == '\b' ) { stream << "\\b"; }
       else if ( c == '\a' ) { stream << "\\a"; }
+      else if ( c == '\f' ) { stream << "\\f"; }
+      else if ( c == '\x1b' ) { stream << "\\e"; }
       else if ( c == '\\' ) { stream << "\\\\"; }
+      else if ( static_cast<unsigned char>( c ) < 0x20 || static_cast<unsigned char>( c ) == 0x7F )
+      {
+        // remaining control characters (including NUL and DEL): \xNN, a YAML
+        // double-quoted escape (\0 is valid YAML too but not accepted by fkYAML)
+        static char const   hex[] = "0123456789ABCDEF";
+        unsigned char const u{ static_cast<unsigned char>( c ) };
+        char const          buf[5]{ '\\', 'x', hex[u >> 4], hex[u & 0xF], '\0' };
+        stream << buf;
+      }
       else
         stream << c;
     }

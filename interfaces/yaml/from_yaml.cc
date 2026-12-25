@@ -43,6 +43,8 @@
 #include <regex>
 #include <limits>
 #include <cstdlib>
+#include <cmath>
+#include <charconv>
 
 // #include "yaml-cpp/yaml.h"
 // fkYAML/node.hpp is vendored third-party code; it's included with a quoted
@@ -76,9 +78,80 @@ namespace GC_namespace
   using std::strtoll;
   using std::strtoull;
 
-  static bool YAML_to_GC( fkyaml::node const & node, GenericContainer & gc )
+  //! Resource limits applied by from_yaml to untrusted input.
+  //! fkYAML resolves an alias lazily (it shares the anchored node), but converting
+  //! the document materialises every alias occurrence as a full copy, so a few
+  //! nested aliases ("billion laughs") expand exponentially: the total number of
+  //! materialised nodes is therefore capped, as is the nesting depth (recursion).
+  //! Exceeding either limit makes from_yaml fail cleanly (return false).
+  static constexpr std::size_t yaml_max_depth = 512;
+  static constexpr std::size_t yaml_max_nodes = std::size_t( 1 ) << 22;  // 4'194'304
+
+  //! Cheap pre-scan of the raw text: true if the nesting of flow brackets `[` `{` exceeds
+  //! yaml_max_depth. fkYAML itself overflows the stack (SIGSEGV) on ~10^5 nested
+  //! brackets, before any check on the node tree can run, so the limit must also be
+  //! enforced on the text. Quoted scalars and comments are skipped; the scan can only
+  //! under-estimate the depth (never reject a document whose real depth is within the limit).
+  static bool yaml_text_too_deep( string const & text )
   {
-    // Controlla il tipo di nodo
+    std::size_t depth{ 0 };
+    std::size_t const n{ text.size() };
+    for ( std::size_t i{ 0 }; i < n; ++i )
+    {
+      char const c{ text[i] };
+      if ( c == '[' || c == '{' )
+      {
+        if ( ++depth > yaml_max_depth ) return true;
+      }
+      else if ( ( c == ']' || c == '}' ) && depth > 0 ) { --depth; }
+      else if ( c == '"' )
+      {
+        for ( ++i; i < n && text[i] != '"'; ++i )
+          if ( text[i] == '\\' ) ++i;
+      }
+      else if ( c == '\'' )
+      {
+        for ( ++i; i < n && text[i] != '\''; ++i ) {}
+      }
+      else if ( c == '#' && ( i == 0 || text[i - 1] == ' ' || text[i - 1] == '\t' || text[i - 1] == '\n' ) )
+      {
+        while ( i < n && text[i] != '\n' ) ++i;
+      }
+    }
+    return false;
+  }
+
+  //! Text of a scalar mapping key (GenericContainer map keys are strings).
+  //! Returns false for non scalar keys (sequence / mapping).
+  static bool yaml_key_text( fkyaml::node const & key, string & text )
+  {
+    switch ( key.get_type() )
+    {
+      case fkyaml::node_type::STRING: text = key.get_value<string>(); return true;
+      case fkyaml::node_type::BOOLEAN: text = key.get_value<bool>() ? "true" : "false"; return true;
+      case fkyaml::node_type::INTEGER: text = std::to_string( key.get_value<std::int64_t>() ); return true;
+      case fkyaml::node_type::NULL_OBJECT: text = "null"; return true;
+      case fkyaml::node_type::FLOAT:
+      {
+        double const x{ key.get_value<double>() };
+        if ( std::isnan( x ) ) { text = ".nan"; return true; }
+        if ( std::isinf( x ) ) { text = x < 0 ? "-.inf" : ".inf"; return true; }
+        char       buf[64];
+        auto const res{ std::to_chars( buf, buf + sizeof( buf ), x ) };
+        text.assign( buf, res.ptr );
+        return true;
+      }
+      default: return false;
+    }
+  }
+
+  static bool YAML_to_GC( fkyaml::node const & node, GenericContainer & gc, std::size_t const depth, std::size_t & nodes )
+  {
+    if ( depth > yaml_max_depth || ++nodes > yaml_max_nodes )
+    {
+      std::cerr << "GenericContainer::from_yaml: document too deeply nested or too large (aliases expanded)\n";
+      return false;
+    }
     bool ok{ true };
     switch ( node.get_type() )
     {
@@ -119,7 +192,7 @@ namespace GC_namespace
       {
         size_t        N{ node.size() };
         vector_type & V{ gc.set_vector( static_cast<unsigned>( N ) ) };
-        for ( size_t i{ 0 }; ok && i < N; ++i ) ok = YAML_to_GC( node[i], V[i] );
+        for ( size_t i{ 0 }; ok && i < N; ++i ) ok = YAML_to_GC( node[i], V[i], depth + 1, nodes );
         break;
       }
       case fkyaml::node_type::MAPPING:
@@ -148,8 +221,15 @@ namespace GC_namespace
         map_type & M{ gc.set_map() };
         for ( auto const it : node.map_items() )
         {
-          GenericContainer & gcm = M[it.key().get_value<string>()];
-          ok                     = YAML_to_GC( it.value(), gcm );
+          string key;
+          ok = yaml_key_text( it.key(), key );
+          if ( !ok )
+          {
+            std::cerr << "GenericContainer::from_yaml: mapping key is not a scalar\n";
+            break;
+          }
+          GenericContainer & gcm = M[key];
+          ok                     = YAML_to_GC( it.value(), gcm, depth + 1, nodes );
           if ( !ok ) break;
         }
         break;
@@ -164,9 +244,24 @@ namespace GC_namespace
     try
     {
       // deserialize the loaded file contents.
-      fkyaml::node root = fkyaml::node::deserialize( stream );
-      ok                = YAML_to_GC( root, *this );
-      if ( ok ) this->collapse();
+      // The document replaces the content (like from_json): it is converted into
+      // a local container, moved into *this only on success, so on failure *this
+      // is left untouched.
+      string const text{ istreambuf_iterator<char>( stream ), istreambuf_iterator<char>() };
+      if ( yaml_text_too_deep( text ) )
+      {
+        std::cerr << "GenericContainer::from_yaml: document too deeply nested\n";
+        return false;
+      }
+      fkyaml::node     root = fkyaml::node::deserialize( text );
+      GenericContainer tmp;
+      std::size_t      nodes{ 0 };
+      ok = YAML_to_GC( root, tmp, 0, nodes );
+      if ( ok )
+      {
+        tmp.collapse();
+        *this = std::move( tmp );
+      }
     }
     catch ( std::exception const & e )
     {

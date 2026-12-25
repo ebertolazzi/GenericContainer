@@ -63,7 +63,16 @@ namespace GC_namespace
 #define NEW_UNIQUE2( T, V1, V2 ) std::make_unique<T>( T{ V1, V2 } )
 #define DEF_UNIQUE( T ) std::unique_ptr<T> node( std::make_unique<T>( T{} ) )
 
-  static std::unique_ptr<toml::node> GC_to_TOML( GenericContainer const & gc )
+  //! Conversion of a GenericContainer into a toml++ node tree.
+  //!
+  //! Encodings that have no native TOML type (tag tables, `$`-prefixed single-key tables):
+  //!   COMPLEX      { "$complex" = [ re, im ] }
+  //!   VEC_COMPLEX  { "$vec_complex" = { "$data_real" = [ ... ], "$data_imag" = [ ... ] } }
+  //!   MAT_*        { "$mat_<type>" = { "$nrows", "$ncols", "$data" ( or $data_real / $data_imag ) } }
+  //! TOML has no null: a NOTYPE value returns nullptr. The caller skips it when it is
+  //! a map value (the key is simply absent) and sets `ok = false` when it is a vector
+  //! element (skipping it would shift the indices of the following elements).
+  static std::unique_ptr<toml::node> GC_to_TOML( GenericContainer const & gc, bool & ok )
   {
     std::unique_ptr<toml::array> empty;
     switch ( gc.get_type() )
@@ -77,7 +86,9 @@ namespace GC_namespace
       {
         real_type re, im;
         gc.get_complex_number( re, im );
-        return NEW_UNIQUE2( toml::array, re, im );
+        DEF_UNIQUE( toml::table );
+        node->as_table()->insert( "$complex", toml::array{ re, im } );
+        return node;
       }
       case GC_type::STRING: return NEW_UNIQUE( toml::value<std::string>, gc.get_string() );
       case GC_type::VEC_BOOL:
@@ -107,8 +118,18 @@ namespace GC_namespace
       }
       case GC_type::VEC_COMPLEX:
       {
-        DEF_UNIQUE( toml::array );
-        for ( auto vi : gc.get_vec_complex() ) node->as_array()->push_back( toml::array{ vi.real(), vi.imag() } );
+        toml::array data_real;
+        toml::array data_imag;
+        for ( auto vi : gc.get_vec_complex() )
+        {
+          data_real.push_back( vi.real() );
+          data_imag.push_back( vi.imag() );
+        }
+        toml::table vec_complex;
+        vec_complex.insert( "$data_real", std::move( data_real ) );
+        vec_complex.insert( "$data_imag", std::move( data_imag ) );
+        DEF_UNIQUE( toml::table );
+        node->as_table()->insert( "$vec_complex", std::move( vec_complex ) );
         return node;
       }
       case GC_type::VEC_STRING:
@@ -122,9 +143,9 @@ namespace GC_namespace
         DEF_UNIQUE( toml::array );
         for ( auto const & vi : gc.get_vector() )
         {
-          // TOML has no null: NOTYPE elements are skipped
-          std::unique_ptr<toml::node> child{ GC_to_TOML( vi ) };
+          std::unique_ptr<toml::node> child{ GC_to_TOML( vi, ok ) };
           if ( child ) node->as_array()->push_back( std::move( *child ) );
+          else ok = false;  // TOML has no null and skipping an element would shift the indices
         }
         return node;
       }
@@ -133,8 +154,8 @@ namespace GC_namespace
         DEF_UNIQUE( toml::table );
         for ( auto const & im : gc.get_map() )
         {
-          // TOML has no null: NOTYPE values are skipped
-          std::unique_ptr<toml::node> child{ GC_to_TOML( im.second ) };
+          // TOML has no null: NOTYPE map values are skipped (the key is absent)
+          std::unique_ptr<toml::node> child{ GC_to_TOML( im.second, ok ) };
           if ( child ) node->as_table()->insert( im.first, std::move( *child ) );
         }
         return node;
@@ -216,15 +237,38 @@ namespace GC_namespace
     return empty;
   }
 
+  //! Writes the container as a TOML document, replacing nothing on failure: the
+  //! document is built in a local buffer and copied to `stream` only on success.
+  //! Returns false (nothing written) when the container has no TOML representation:
+  //!  - the root is not a MAP (a TOML document is a table; an empty NOTYPE root
+  //!    is written as the empty document);
+  //!  - an empty (NOTYPE) value is an element of a VECTOR (TOML has no null).
+  //! NOTYPE map values are omitted. Strings are written on a single line
+  //! (multi-line strings are disabled: they do not round-trip).
   bool GenericContainer::to_toml( ostream_type & stream ) const
   {
     bool ok{ true };
     try
     {
-      // deserialize the loaded file contents.
-      // an empty (NOTYPE) container has no TOML representation: write nothing
-      std::unique_ptr<toml::node> root{ GC_to_TOML( *this ) };
-      if ( root ) stream << toml::toml_formatter( *root );
+      if ( get_type() == GC_type::NOTYPE ) return true;
+      if ( get_type() != GC_type::MAP )
+      {
+        std::cerr << "GenericContainer::to_toml: the root must be a map\n";
+        return false;
+      }
+      std::unique_ptr<toml::node> root{ GC_to_TOML( *this, ok ) };
+      if ( !ok )
+      {
+        std::cerr << "GenericContainer::to_toml: an empty value inside a vector cannot be represented in TOML\n";
+        return false;
+      }
+      std::ostringstream buffer;
+      if ( root )
+      {
+        auto const flags{ toml::toml_formatter::default_flags & ~toml::format_flags::allow_multi_line_strings };
+        buffer << toml::toml_formatter( *root, flags );
+      }
+      stream << buffer.str();
     }
     catch ( std::exception const & e )
     {

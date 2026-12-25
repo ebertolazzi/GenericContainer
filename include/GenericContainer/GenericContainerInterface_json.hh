@@ -33,7 +33,9 @@ namespace GC_namespace
 
   inline bool file_JSON_to_GC( string_view file_name, GenericContainer & gc )
   {
-    ifstream stream( file_name.data() );
+    // a string_view need not be NUL-terminated: never pass data() as a C string
+    ifstream stream{ std::string( file_name ) };
+    if ( !stream ) return false;
     gc.clear();
     return gc.from_json( stream );
   }

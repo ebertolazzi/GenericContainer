@@ -87,6 +87,20 @@ namespace GC_namespace
   static void yaml_item( ostream_type & stream, double const v ) { yaml_write_real( stream, v ); }
   static void yaml_item( ostream_type & stream, complex_type const & v ) { yaml_write_complex( stream, v ); }
 
+  //! Flow sequence `[ a, b, c ]` of n items, `[]` when n == 0 (the brackets must be
+  //! printed outside the item loop: an empty sequence is `[]`, never ` ]`).
+  template <typename F> static void yaml_flow_sequence( ostream_type & stream, std::size_t const n, F && item )
+  {
+    if ( n == 0 ) { stream << "[]"; return; }
+    stream << "[ ";
+    for ( std::size_t i{ 0 }; i < n; ++i )
+    {
+      if ( i > 0 ) stream << ", ";
+      item( i );
+    }
+    stream << " ]";
+  }
+
   //! Map keys are written plain only when that is unambiguous; otherwise quoted.
   static void yaml_write_key( ostream_type & stream, string const & key )
   {
@@ -112,11 +126,13 @@ namespace GC_namespace
     else string_escape( stream, key );
   }
 
-  static string yaml_pointer( void const * p )
+  //! Pointers are written as a quoted string "0x..." (never a bare 0x... token, which
+  //! reads back as an integer); like the JSON and TOML bridges they read back as STRING.
+  static void yaml_write_pointer( ostream_type & stream, void const * p )
   {
     std::ostringstream ss;
     ss << std::hex << std::showbase << reinterpret_cast<std::uintptr_t>( p );
-    return ss.str();
+    string_escape( stream, ss.str() );
   }
 
   /*
@@ -145,24 +161,13 @@ namespace GC_namespace
       case GC_type::VEC_BOOL:
       {
         vec_bool_type const & v{ _v_b() };
-        char const *          pre = "[ ";
-        for ( bool vi : v )
-        {
-          stream << pre << ( vi ? "true" : "false" );
-          pre = ", ";
-        }
-        stream << " ]\n";
+        yaml_flow_sequence( stream, v.size(), [&]( std::size_t i ) { stream << ( v[i] ? "true" : "false" ); } );
+        stream << '\n';
         break;
       }
-#define GC_PRINT_VECTOR       \
-  char const * pre = "[ ";    \
-  for ( auto const & vi : v ) \
-  {                           \
-    stream << pre;            \
-    yaml_item( stream, vi );  \
-    pre = ", ";               \
-  }                           \
-  stream << " ]\n"
+#define GC_PRINT_VECTOR                                                                     \
+  yaml_flow_sequence( stream, v.size(), [&]( std::size_t i ) { yaml_item( stream, v[i] ); }); \
+  stream << '\n'
       case GC_type::VEC_INTEGER:
       {
         vec_int_type const & v{ _v_i() };
@@ -190,14 +195,8 @@ namespace GC_namespace
       case GC_type::VEC_STRING:
       {
         vec_string_type const & v{ _v_s() };
-        char const *            pre = "[ ";
-        for ( auto const & vi : v )
-        {
-          stream << pre;
-          string_escape( stream, vi );
-          pre = ", ";
-        }
-        stream << " ]\n";
+        yaml_flow_sequence( stream, v.size(), [&]( std::size_t i ) { string_escape( stream, v[i] ); } );
+        stream << '\n';
         break;
       }
       case GC_type::VECTOR:
@@ -205,7 +204,7 @@ namespace GC_namespace
         vector_type const & v{ _v() };
         string              prefix2{ prefix };
         prefix2 += "  ";
-        if ( v.empty() ) { stream << "null\n"; }
+        if ( v.empty() ) { stream << "[]\n"; }
         else
         {
           stream << '\n';
@@ -220,7 +219,7 @@ namespace GC_namespace
       case GC_type::MAP:
       {
         map_type const & m{ _m() };
-        if ( m.empty() ) { stream << "null\n"; }
+        if ( m.empty() ) { stream << "{}\n"; }
         else
         {
           stream << '\n';
@@ -236,21 +235,16 @@ namespace GC_namespace
         }
         break;
       }
-#define GC_PRINT_MATRIX                  \
-  std::size_t NR{ M.num_rows() };           \
-  std::size_t NC{ M.num_cols() };           \
-  stream << '\n';                        \
-  for ( std::size_t j{ 0 }; j < NC; ++j )   \
-  {                                      \
-    stream << prefix;                    \
-    char const * pre = "- [ ";           \
-    for ( std::size_t i{ 0 }; i < NR; ++i ) \
-    {                                    \
-      stream << pre;                     \
-      yaml_item( stream, M( i, j ) );    \
-      pre = ", ";                        \
-    }                                    \
-    stream << " ]\n";                    \
+#define GC_PRINT_MATRIX                                                                              \
+  std::size_t NR{ M.num_rows() };                                                                    \
+  std::size_t NC{ M.num_cols() };                                                                    \
+  if ( NC == 0 ) { stream << "[]\n"; break; }                                                        \
+  stream << '\n';                                                                                    \
+  for ( std::size_t j{ 0 }; j < NC; ++j )                                                            \
+  {                                                                                                  \
+    stream << prefix << "- ";                                                                        \
+    yaml_flow_sequence( stream, NR, [&]( std::size_t i ) { yaml_item( stream, M( i, j ) ); } );      \
+    stream << '\n';                                                                                  \
   }
 
 #define GC_PRINT_MATRIXT                                 \
@@ -293,15 +287,19 @@ namespace GC_namespace
         break;
       }
       case GC_type::POINTER:
-        stream << yaml_pointer( _p() ) << '\n';
+        yaml_write_pointer( stream, _p() );
+        stream << '\n';
         break;
       case GC_type::VEC_POINTER:
       {
         vec_pointer_type const & V = this->get_vec_pointer( "" );
+        if ( V.empty() ) { stream << "[]\n"; break; }
         stream << '\n';
         for ( auto const & vi : V )
         {
-          stream << prefix << "- " << yaml_pointer( vi ) << '\n';
+          stream << prefix << "- ";
+          yaml_write_pointer( stream, vi );
+          stream << '\n';
         }
         break;
       }

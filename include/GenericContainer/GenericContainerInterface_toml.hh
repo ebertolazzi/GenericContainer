@@ -52,8 +52,9 @@ namespace GC_namespace
   //!
   inline bool file_TOML_to_GC( string_view file_name, GenericContainer & gc )
   {
-    ifstream stream( file_name.data() );
+    ifstream stream{ std::string( file_name ) };
     gc.clear();
+    if ( !stream ) return false;  // cannot open the file (an empty stream is not a valid document here)
     return gc.from_toml( stream );
   }
 

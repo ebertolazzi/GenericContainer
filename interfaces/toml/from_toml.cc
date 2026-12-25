@@ -179,6 +179,40 @@ namespace GC_namespace
     return false;
   }
 
+  // Decoder of the tag tables written by to_toml for complex values:
+  //   { "$complex" = [ re, im ] }
+  //   { "$vec_complex" = { "$data_real" = [ ... ], "$data_imag" = [ ... ] } }
+  // Returns false (leaving gc untouched) if the table is not a well formed complex table.
+  static bool TOML_to_complex( toml::table const & tbl, GenericContainer & gc )
+  {
+    if ( tbl.size() != 1 ) return false;
+    auto const         it{ tbl.begin() };
+    std::string_view const tag{ it->first.str() };
+    if ( tag == "$complex" )
+    {
+      toml::array const * a{ it->second.as_array() };
+      std::vector<double> ri;
+      if ( a == nullptr || a->size() != 2 || !array_to_reals( *a, ri ) ) return false;
+      gc.set_complex( ri[0], ri[1] );
+      return true;
+    }
+    if ( tag == "$vec_complex" )
+    {
+      toml::table const * m{ it->second.as_table() };
+      if ( m == nullptr || m->size() != 2 ) return false;
+      toml::array const * ar{ get_array( *m, "$data_real" ) };
+      toml::array const * ai{ get_array( *m, "$data_imag" ) };
+      std::vector<double> re, im;
+      if ( ar == nullptr || ai == nullptr || ar->size() != ai->size() ) return false;
+      if ( !array_to_reals( *ar, re ) || !array_to_reals( *ai, im ) ) return false;
+      GC::vec_complex_type & V{ gc.set_vec_complex() };
+      V.reserve( re.size() );
+      for ( std::size_t i{ 0 }; i < re.size(); ++i ) V.emplace_back( re[i], im[i] );
+      return true;
+    }
+    return false;
+  }
+
   static bool TOML_to_GC( toml::node const & node, GenericContainer & gc )
   {
     // Controlla il tipo di nodo
@@ -217,9 +251,9 @@ namespace GC_namespace
       oss << node.as_date_time()->get();
       gc["$date_time"] = oss.str();
     }
-    else if ( node.is_table() && TOML_to_matrix( *node.as_table(), gc ) )
+    else if ( node.is_table() && ( TOML_to_matrix( *node.as_table(), gc ) || TOML_to_complex( *node.as_table(), gc ) ) )
     {
-      // matrix table written by to_toml: gc already set
+      // matrix / complex tag table written by to_toml: gc already set
     }
     else if ( node.is_table() )
     {
@@ -255,7 +289,14 @@ namespace GC_namespace
         if ( !value.is_floating_point() ) is_float_array = false;
       }
       size_t N{ ary->size() };
-      if ( is_string_array )
+      if ( N == 0 )
+      {
+        // no element to infer the type from: an empty array is an empty (generic) VECTOR,
+        // not an empty VEC_STRING (so an empty VEC_REAL/VEC_INT/... written by to_toml
+        // reads back as an empty VECTOR)
+        gc.set_vector( 0 );
+      }
+      else if ( is_string_array )
       {
         GC::vec_string_type & V{ gc.set_vec_string() };
         V.reserve( N );
@@ -309,9 +350,16 @@ namespace GC_namespace
     bool ok{ true };
     try
     {
-      // deserialize the loaded file contents.
-      ok = TOML_to_GC( toml::parse( stream ), *this );
-      if ( ok ) this->collapse();
+      // The document replaces the content (like from_json): it is converted into
+      // a local container, moved into *this only on success, so on failure *this
+      // is left untouched.
+      GenericContainer tmp;
+      ok = TOML_to_GC( toml::parse( stream ), tmp );
+      if ( ok )
+      {
+        tmp.collapse();
+        *this = std::move( tmp );
+      }
     }
     catch ( std::exception const & e )
     {
