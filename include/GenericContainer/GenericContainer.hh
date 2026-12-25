@@ -52,6 +52,8 @@
 #include <iomanip>
 #include <cmath>
 #include <limits>
+#include <exception>
+#include <initializer_list>
 #include <stdexcept>
 #include <type_traits>
 #include <format>
