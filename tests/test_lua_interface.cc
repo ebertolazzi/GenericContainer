@@ -13,15 +13,21 @@
 
 #include <catch2/catch_test_macros.hpp>
 
+#ifdef USE_SYSTEM_LUA
+#include <lua.hpp>
+#else
 extern "C"
 {
 #include "lua.h"
 #include "lauxlib.h"
 #include "lualib.h"
 }
+#endif
 
+#include <chrono>
 #include <cmath>
 #include <cstdint>
+#include <cstdlib>
 #include <cstring>
 #include <limits>
 #include <stdexcept>
@@ -34,14 +40,24 @@ using gc_test::gc_equal;
 
 namespace
 {
-  // The lua_State owned by a LuaInterpreter (its only data member).
-  lua_State * state_of( LuaInterpreter & lua )
+  // The lua_State owned by a LuaInterpreter.
+  lua_State * state_of( LuaInterpreter const & lua ) { return static_cast<lua_State *>( lua.state() ); }
+
+  // Message of the exception thrown by f (empty if none).
+  template <class F> std::string error_of( F && f )
   {
-    static_assert( sizeof( LuaInterpreter ) == sizeof( void * ) );
-    void * p;
-    std::memcpy( &p, &lua, sizeof p );
-    return static_cast<lua_State *>( p );
+    try
+    {
+      f();
+    }
+    catch ( std::exception const & e )
+    {
+      return e.what();
+    }
+    return {};
   }
+
+  bool contains( std::string const & s, char const * sub ) { return s.find( sub ) != std::string::npos; }
 
   struct RawState
   {
@@ -288,15 +304,144 @@ TEST_CASE( "lua: nested map round trip", "[lua][roundtrip]" )
   REQUIRE( gc_equal( round_trip( a ), a ) );
 }
 
-TEST_CASE( "lua: types without a Lua counterpart become nil", "[lua][roundtrip]" )
+TEST_CASE( "lua: complex numbers and matrices are represented, not dropped", "[lua][roundtrip][represent]" )
 {
-  LuaInterpreter   lua;
+  LuaInterpreter lua;
+
+  SECTION( "COMPLEX is {re, im}" )
+  {
+    GenericContainer a;
+    a.set_complex( complex_type( 1.0, -2.5 ) );
+    lua.GC_to_global( a, "c" );
+    run( lua, "assert(type(c) == 'table' and c.re == 1.0 and c.im == -2.5 and math.type(c.re) == 'float')" );
+    GenericContainer r = fetch( lua, "c" );  // comes back as a MAP {re, im} (documented)
+    REQUIRE( r.get_type() == GC_type::MAP );
+    REQUIRE( r["re"].get_real() == 1.0 );
+    REQUIRE( r["im"].get_real() == -2.5 );
+  }
+  SECTION( "VEC_COMPLEX is an array of {re, im}" )
+  {
+    GenericContainer a;
+    auto &           v = a.set_vec_complex( 2 );
+    v[0] = complex_type( 1, 2 );
+    v[1] = complex_type( 3, 4 );
+    lua.GC_to_global( a, "vc" );
+    run( lua, "assert(#vc == 2 and vc[1].re == 1 and vc[1].im == 2 and vc[2].re == 3 and vc[2].im == 4)" );
+  }
+  SECTION( "matrices are arrays of rows, m[i][j] = row i, column j" )
+  {
+    GenericContainer a;
+    a.set_map();
+    auto & mr = a["mr"].set_mat_real( 2, 3 );
+    for ( std::size_t i = 0; i < 2; ++i )
+      for ( std::size_t j = 0; j < 3; ++j ) mr( i, j ) = real_type( 10 * ( i + 1 ) + ( j + 1 ) );
+    auto & mi = a["mi"].set_mat_int( 2, 2 );
+    mi( 0, 0 ) = 1; mi( 0, 1 ) = 2; mi( 1, 0 ) = 3; mi( 1, 1 ) = 4;
+    auto & ml = a["ml"].set_mat_long( 1, 2 );
+    ml( 0, 0 ) = std::numeric_limits<long_type>::max(); ml( 0, 1 ) = -1;
+    auto & mc = a["mc"].set_mat_complex( 1, 1 );
+    mc( 0, 0 ) = complex_type( 7, 8 );
+    lua.GC_to_global( a, "g" );
+    run( lua,
+         "assert(#g.mr == 2 and #g.mr[1] == 3 and g.mr[1][1] == 11 and g.mr[1][3] == 13 and g.mr[2][1] == 21 and g.mr[2][3] == 23)\n"
+         "assert(g.mi[1][2] == 2 and g.mi[2][1] == 3 and math.type(g.mi[2][2]) == 'integer')\n"
+         "assert(g.ml[1][1] == math.maxinteger and g.ml[1][2] == -1)\n"
+         "assert(g.mc[1][1].re == 7 and g.mc[1][1].im == 8)\n" );
+    GenericContainer r = fetch( lua, "g" );
+    REQUIRE( r["mr"].get_type() == GC_type::VECTOR );
+    REQUIRE( r["mr"][1].get_vec_real()[2] == 23.0 );
+  }
+  SECTION( "complex/matrix inside a vector keep their position (no hole, no shift)" )
+  {
+    GenericContainer a;
+    a.set_vector( 3 );
+    a[0].set_int( 1 );
+    a[1].set_complex( complex_type( 5, 6 ) );
+    a[2].set_int( 3 );
+    lua.GC_to_global( a, "v" );
+    run( lua, "assert(#v == 3 and v[1] == 1 and v[2].re == 5 and v[3] == 3)" );
+  }
+}
+
+TEST_CASE( "lua: NOTYPE/POINTER cannot be represented in a table: error naming the path", "[lua][roundtrip][represent]" )
+{
+  LuaInterpreter lua;
+  int            dummy = 0;
+
+  SECTION( "NOTYPE inside a vector (it used to punch a hole)" )
+  {
+    GenericContainer a;
+    a.set_vector( 3 );
+    a[0].set_int( 1 );
+    a[2].set_int( 3 );
+    std::string const msg = error_of( [&] { lua.GC_to_global( a, "v" ); } );
+    REQUIRE( contains( msg, "$[1]" ) );
+    REQUIRE( contains( msg, "cannot be represented" ) );
+    run( lua, "assert(v == nil)" );  // nothing was stored
+  }
+  SECTION( "trailing NOTYPE no longer loses an element" )
+  {
+    GenericContainer a;
+    a.set_vector( 3 );
+    a[0].set_int( 1 );
+    a[1].set_int( 2 );
+    REQUIRE_THROWS( lua.GC_to_global( a, "v" ) );
+  }
+  SECTION( "NOTYPE, POINTER and VEC_POINTER as map values, nested path" )
+  {
+    GenericContainer a;
+    a.set_map();
+    a["outer"].set_map();
+    a["outer"]["items"].set_vector( 2 );
+    a["outer"]["items"][0].set_int( 1 );
+    std::string msg = error_of( [&] { lua.GC_to_global( a, "m" ); } );
+    REQUIRE( contains( msg, "$.outer.items[1]" ) );
+
+    a["outer"]["items"][1].set_pointer( &dummy );
+    msg = error_of( [&] { lua.GC_to_global( a, "m" ); } );
+    REQUIRE( contains( msg, "$.outer.items[1]" ) );
+    REQUIRE( contains( msg, "pointer" ) );
+
+    a["outer"]["items"][1].set_vec_pointer( 1 );
+    REQUIRE_THROWS( lua.GC_to_global( a, "m" ) );
+  }
+  SECTION( "top-level NOTYPE clears the global; top-level POINTER throws" )
+  {
+    run( lua, "g = 5" );
+    GenericContainer n;
+    REQUIRE_NOTHROW( lua.GC_to_global( n, "g" ) );
+    run( lua, "assert(g == nil)" );
+    GenericContainer p;
+    p.set_pointer( &dummy );
+    REQUIRE_THROWS( lua.GC_to_global( p, "g" ) );
+  }
+  SECTION( "the stack is balanced after the error" )
+  {
+    lua_State * L    = state_of( lua );
+    int const   top0 = lua_gettop( L );
+    GenericContainer a;
+    a.set_vector( 2 );
+    a[0].set_int( 1 );
+    REQUIRE_THROWS( lua.GC_to_global( a, "v" ) );
+    REQUIRE( lua_gettop( L ) == top0 );
+  }
+}
+
+TEST_CASE( "lua: map keys stay strings in the GC -> Lua direction (documented asymmetry)", "[lua][roundtrip][keys]" )
+{
+  LuaInterpreter lua;
+  run( lua, "t = {10, 20, x = 3}" );
+  GenericContainer r = fetch( lua, "t" );
+  REQUIRE( r.get_type() == GC_type::MAP );
+  REQUIRE( r["1"].get_int() == 10 );
+  lua.GC_to_global( r, "u" );
+  run( lua, "assert(u['1'] == 10 and u['2'] == 20 and u.x == 3 and u[1] == nil)" );
+  // a genuine string key "1" is not confused with the integer 1
   GenericContainer a;
-  a.set_complex( complex_type( 1.0, 2.0 ) );
-  lua.GC_to_global( a, "c" );
-  run( lua, "assert(c == nil)" );
-  GenericContainer r;
-  REQUIRE_THROWS( lua.global_to_GC( "c", r ) );
+  a.set_map();
+  a["1"].set_string( "one" );
+  lua.GC_to_global( a, "s" );
+  run( lua, "assert(s['1'] == 'one' and s[1] == nil)" );
 }
 
 // ---------------------------------------------------------------------------
@@ -673,8 +818,141 @@ TEST_CASE( "lua: stack height is unchanged by the entry points", "[lua][stack]" 
     catch ( std::exception const & e )
     {
       REQUIRE( std::string( e.what() ).find( "kaboom" ) != std::string::npos );
+      REQUIRE( std::string( e.what() ).find( "stack traceback" ) != std::string::npos );
     }
   }
+  SECTION( "call: a result without counterpart throws, like global_to_GC" )
+  {
+    run( lua, "function retf(a) return print end\nfunction retnil(a) return nil end\nnotfun = 3" );
+    GenericContainer in;
+    in.set_map();
+    in["function"].set_string( "retf" );
+    in["args"].set_map();
+    REQUIRE_THROWS( lua.call( in, gc ) );
+    REQUIRE_THROWS( lua.global_to_GC( "print", gc ) );
+    in["function"].set_string( "retnil" );
+    REQUIRE_NOTHROW( lua.call( in, gc ) );
+    REQUIRE( gc.get_type() == GC_type::NOTYPE );
+    in["function"].set_string( "notfun" );
+    REQUIRE( contains( error_of( [&] { lua.call( in, gc ); } ), "not a function" ) );
+    REQUIRE( lua_gettop( L ) == top0 );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Protected mode: Lua errors never escape as a panic / abort
+// ---------------------------------------------------------------------------
+
+TEST_CASE( "lua: errors raised by metamethods of _G are exceptions, not an abort", "[lua][protected]" )
+{
+  LuaInterpreter lua;
+  lua_State *    L = state_of( lua );
+  run( lua, "setmetatable(_G, {__index = function(_, k) error('undef ' .. k) end,\n"
+            "                  __newindex = function(_, k, v) error('readonly ' .. k) end})" );
+  int const        top0 = lua_gettop( L );
+  GenericContainer gc;
+
+  std::string msg = error_of( [&] { lua.global_to_GC( "missing", gc ); } );
+  REQUIRE( contains( msg, "undef missing" ) );
+  REQUIRE( lua_gettop( L ) == top0 );
+
+  gc.set_int( 1 );
+  msg = error_of( [&] { lua.GC_to_global( gc, "newvar" ); } );
+  REQUIRE( contains( msg, "readonly newvar" ) );
+  REQUIRE( lua_gettop( L ) == top0 );
+
+  GenericContainer in;
+  in.set_map();
+  in["function"].set_string( "nofunc" );
+  in["args"].set_map();
+  msg = error_of( [&] { lua.call( in, gc ); } );
+  REQUIRE( contains( msg, "undef nofunc" ) );
+  REQUIRE( lua_gettop( L ) == top0 );
+
+  // the interpreter is still usable once the metatable is removed
+  run( lua, "setmetatable(_G, nil)" );
+  lua.GC_to_global( gc, "newvar" );
+  REQUIRE( fetch( lua, "newvar" ).get_int() == 1 );
+}
+
+namespace
+{
+  // Calls the free functions from inside a lua_CFunction: a Lua error must come
+  // back as a C++ exception caught here, never as a longjmp through this frame.
+  int cfun_calls_bridge( lua_State * L )
+  {
+    GenericContainer gc;
+    try
+    {
+      Lua_global_to_GC( L, "missing", gc );
+      lua_pushstring( L, "no exception" );
+    }
+    catch ( std::exception const & e )
+    {
+      lua_pushstring( L, e.what() );
+    }
+    return 1;
+  }
+}  // namespace
+
+TEST_CASE( "lua: free functions called from a lua_CFunction", "[lua][protected]" )
+{
+  RawState rs;
+  lua_State * L = rs.L;
+  luaL_dostring( L, "setmetatable(_G, {__index = function(_, k) error('undef ' .. k) end})" );
+  lua_pushcfunction( L, &cfun_calls_bridge );
+  REQUIRE( lua_pcall( L, 0, 1, 0 ) == LUA_OK );
+  REQUIRE( contains( lua_tostring( L, -1 ), "undef missing" ) );
+  lua_pop( L, 1 );
+}
+
+TEST_CASE( "lua: Lua -> GC node cap", "[lua][limits]" )
+{
+  LuaInterpreter lua;
+  run( lua, "t = {}\nfor i = 1, 40 do t = {t, t} end" );  // 2^40 leaves through shared tables
+  GenericContainer gc;
+  auto const       t0  = std::chrono::steady_clock::now();
+  std::string const msg = error_of( [&] { lua.global_to_GC( "t", gc ); } );
+  auto const       dt  = std::chrono::duration<double>( std::chrono::steady_clock::now() - t0 ).count();
+  REQUIRE( contains( msg, "entries" ) );
+  REQUIRE( dt < 60.0 );
+  REQUIRE( gc.get_type() == GC_type::NOTYPE );  // result untouched on failure
+
+  // a big but legitimate table is still fine
+  run( lua, "big = {}\nfor i = 1, 100000 do big[i] = i end" );
+  REQUIRE( fetch( lua, "big" ).get_vec_int().size() == 100000 );
+  run( lua, "bigm = {}\nfor i = 1, 50000 do bigm['k' .. i] = {i} end" );
+  REQUIRE( fetch( lua, "bigm" ).get_map().size() == 50000 );
+}
+
+TEST_CASE( "lua: GC -> Lua depth limit matches Lua -> GC", "[lua][limits]" )
+{
+  LuaInterpreter lua;
+  auto           nested = []( int levels )
+  {
+    GenericContainer gc;
+    gc.set_vector( 1 );
+    GenericContainer * cur = &gc;
+    for ( int k = 1; k < levels; ++k )
+    {
+      cur->get_vector()[0].set_vector( 1 );
+      cur = &cur->get_vector()[0];
+    }
+    cur->get_vector()[0].set_string( "leaf" );  // makes the innermost a VEC_STRING-like VECTOR level
+    return gc;
+  };
+  GenericContainer ok = nested( 200 );
+  REQUIRE_NOTHROW( lua.GC_to_global( ok, "deep" ) );
+  REQUIRE_NOTHROW( fetch( lua, "deep" ) );  // 200 levels convert back too
+  GenericContainer too_deep = nested( 201 );
+  std::string const msg = error_of( [&] { lua.GC_to_global( too_deep, "deeper" ); } );
+  REQUIRE( contains( msg, "deeper than" ) );
+  REQUIRE( state_of( lua ) != nullptr );
+  run( lua, "assert(deeper == nil)" );
+  // Lua -> GC refuses 201 nested tables
+  run( lua, "d = {}\nlocal p = d\nfor i = 1, 200 do p[1] = {}; p = p[1] end" );
+  GenericContainer r;
+  REQUIRE_THROWS( lua.global_to_GC( "d", r ) );
 }
 
 TEST_CASE( "lua: free functions on a raw lua_State balance the stack", "[lua][stack]" )
@@ -745,6 +1023,7 @@ TEST_CASE( "lua: LuaInterpreter is move-only", "[lua][move]" )
     run( a, "keep = 123" );
     LuaInterpreter b( std::move( a ) );
     REQUIRE( state_of( a ) == nullptr );
+    REQUIRE( a.state() == nullptr );
     REQUIRE( fetch( b, "keep" ).get_int() == 123 );
     GenericContainer gc;
     REQUIRE_THROWS( a.execute( "x = 1" ) );
@@ -805,5 +1084,71 @@ TEST_CASE( "lua: interactive() works on the state of the instance", "[lua][inter
   // and the interpreter is still usable afterwards
   run( lua, "assert(seed == 41)" );
 }
+
+TEST_CASE( "lua: interactive() input checks", "[lua][interactive]" )
+{
+  LuaInterpreter lua;
+  lua_State *    L    = state_of( lua );
+  int const      top0 = lua_gettop( L );
+
+  SECTION( "argv without a terminating null (bounded by argc)" )
+  {
+    char const * argv[] = { "lua", "-e", "nonull = 1" };  // argv[3] does not exist
+    REQUIRE( lua.interactive( 3, argv, nullptr, nullptr ) == 0 );
+    REQUIRE( fetch( lua, "nonull" ).get_int() == 1 );
+  }
+  SECTION( "option missing its argument at the end of argv" )
+  {
+    char const * argv[] = { "lua", "-e" };
+    REQUIRE( lua.interactive( 2, argv, nullptr, "> " ) != 0 );
+    char const * argv2[] = { "lua", "-l" };
+    REQUIRE( lua.interactive( 2, argv2, nullptr, "> " ) != 0 );
+  }
+  SECTION( "null messages with -v and null prompt" )
+  {
+    char const * argv[] = { "lua", "-v", "-e", "vflag = true", nullptr };
+    REQUIRE( lua.interactive( 4, argv, nullptr, nullptr ) == 0 );
+    REQUIRE( fetch( lua, "vflag" ).get_bool() );
+  }
+  SECTION( "a null entry inside argv ends the list" )
+  {
+    char const * argv[] = { "lua", "-e", "early = 1", nullptr, "-e", "late = 1" };
+    REQUIRE( lua.interactive( 6, argv, nullptr, "> " ) == 0 );
+    REQUIRE( fetch( lua, "early" ).get_int() == 1 );
+    GenericContainer gc;
+    REQUIRE_THROWS( lua.global_to_GC( "late", gc ) );
+  }
+  REQUIRE( lua_gettop( L ) == top0 );
+}
+
+#ifndef _WIN32
+TEST_CASE( "lua: interactive() -E resets package.path and package.cpath", "[lua][interactive]" )
+{
+  char const * old_path   = std::getenv( "LUA_PATH" );
+  char const * old_cpath  = std::getenv( "LUA_CPATH" );
+  bool const   had_path   = old_path != nullptr;
+  bool const   had_cpath  = old_cpath != nullptr;
+  std::string  save_path  = had_path ? old_path : "";
+  std::string  save_cpath = had_cpath ? old_cpath : "";
+  setenv( "LUA_PATH", "/gc_test_env_path/?.lua", 1 );
+  setenv( "LUA_CPATH", "/gc_test_env_cpath/?.so", 1 );
+  {
+    LuaInterpreter lua;  // libraries opened now: package.path comes from the environment
+    run( lua, "assert(package.path == '/gc_test_env_path/?.lua' and package.cpath == '/gc_test_env_cpath/?.so')" );
+
+    char const * argv_plain[] = { "lua", "-e", "p0 = package.path", nullptr };
+    REQUIRE( lua.interactive( 3, argv_plain, nullptr, "> " ) == 0 );
+    REQUIRE( fetch( lua, "p0" ).get_string() == "/gc_test_env_path/?.lua" );  // without -E: environment kept
+
+    char const * argv_E[] = { "lua", "-E", "-e", "p1 = package.path; c1 = package.cpath", nullptr };
+    REQUIRE( lua.interactive( 4, argv_E, nullptr, "> " ) == 0 );
+    REQUIRE( !contains( fetch( lua, "p1" ).get_string(), "gc_test_env_path" ) );
+    REQUIRE( !contains( fetch( lua, "c1" ).get_string(), "gc_test_env_cpath" ) );
+    REQUIRE( contains( fetch( lua, "p1" ).get_string(), "?.lua" ) );
+  }
+  if ( had_path ) setenv( "LUA_PATH", save_path.c_str(), 1 ); else unsetenv( "LUA_PATH" );
+  if ( had_cpath ) setenv( "LUA_CPATH", save_cpath.c_str(), 1 ); else unsetenv( "LUA_CPATH" );
+}
+#endif
 
 #endif  // GENERIC_CONTAINER_TEST_HAS_LUA

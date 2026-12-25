@@ -72,6 +72,8 @@ extern "C"
 #include <stdlib.h>
 #include <string.h>
 
+#include <atomic>
+
 
 #if !defined( LUA_PROMPT )
 #define LUA_PROMPT "> "
@@ -158,9 +160,15 @@ extern "C"
 #endif /* } */
 
 
+// Process-wide state of the stand-alone interpreter (the SIGINT handler needs
+// it): LuaInterpreter::interactive() is therefore neither reentrant nor safe to
+// run from two threads at once; a second concurrent call fails with an error
+// (see 'interactive_busy' below). 'progname' is restored when it returns.
 static lua_State * globalL = nullptr;
 
 static const char * progname = LUA_PROGNAME;
+
+static std::atomic<bool> interactive_busy{ false };
 
 
 /*
@@ -273,7 +281,9 @@ static void print_version( char const ** messages )
   lua_writestring( LUA_COPYRIGHT, strlen( LUA_COPYRIGHT ) );
   lua_writeline();
   lua_writeline();
-  for ( char const ** msg = messages; *msg != nullptr; ++msg ) l_message( progname, *msg );
+  /* 'messages' is optional; when present it is terminated by a null pointer */
+  if ( messages != nullptr )
+    for ( char const ** msg = messages; *msg != nullptr; ++msg ) l_message( progname, *msg );
   lua_writeline();
 }
 
@@ -526,16 +536,17 @@ static int handle_script( lua_State * L, char ** argv )
 #define has_E 16    /* -E */
 
 /*
-** Traverses all arguments from 'argv', returning a mask with those
-** needed before running any Lua code (or an error code if it finds
+** Traverses all arguments from 'argv' (only the first 'argc' entries are
+** looked at, argv[argc] is not required to be null), returning a mask with
+** those needed before running any Lua code (or an error code if it finds
 ** any invalid argument). 'first' returns the first not-handled argument
 ** (either the script name or a bad argument in case of error).
 */
-static int collectargs( char ** argv, int * first )
+static int collectargs( char ** argv, int argc, int * first )
 {
   int args = 0;
   int i;
-  for ( i = 1; argv[i] != nullptr; i++ )
+  for ( i = 1; i < argc; i++ )
   {
     *first = i;
     if ( argv[i][0] != '-' ) /* not an option? */
@@ -564,7 +575,7 @@ static int collectargs( char ** argv, int * first )
         if ( argv[i][2] == '\0' )
         {      /* no concatenated argument? */
           i++; /* try next 'argv' */
-          if ( argv[i] == nullptr || argv[i][0] == '-' )
+          if ( i >= argc || argv[i][0] == '-' )
             return has_error; /* no next argument or it is another option */
         }
         break;
@@ -596,6 +607,26 @@ static int runargs( lua_State * L, char ** argv, int n )
     }
   }
   return 1;
+}
+
+/*
+** The state of a LuaInterpreter has its libraries already open when '-E'
+** is parsed, so 'package.path' and 'package.cpath' were built from LUA_PATH and
+** LUA_CPATH: put the compiled-in defaults back (what luaopen_package does with
+** LUA_NOENV set). (On Windows the '!' marker of the defaults is left as is.)
+*/
+static void reset_package_paths( lua_State * L )
+{
+  luaL_getsubtable( L, LUA_REGISTRYINDEX, LUA_LOADED_TABLE );
+  lua_getfield( L, -1, LUA_LOADLIBNAME );
+  if ( lua_istable( L, -1 ) )
+  {
+    lua_pushstring( L, LUA_PATH_DEFAULT );
+    lua_setfield( L, -2, "path" );
+    lua_pushstring( L, LUA_CPATH_DEFAULT );
+    lua_setfield( L, -2, "cpath" );
+  }
+  lua_pop( L, 2 ); /* package, _LOADED */
 }
 
 static int handle_luainit( lua_State * L )
@@ -643,9 +674,10 @@ static int pmain( lua_State * L )
   char **       argv     = static_cast<char **>( lua_touserdata( L, 2 ) );
   char const ** messages = static_cast<char const **>( lua_touserdata( L, 3 ) );
   char const *  prompt   = lua_tostring( L, 4 );
+  if ( prompt == nullptr ) prompt = LUA_PROMPT;
 
   int script;
-  int args = collectargs( argv, &script );
+  int args = collectargs( argv, argc, &script );
   luaL_checkversion( L ); /* check that interpreter has correct version */
   if ( argv[0] && argv[0][0] ) progname = argv[0];
   if ( args == has_error )
@@ -661,6 +693,8 @@ static int pmain( lua_State * L )
     lua_setfield( L, LUA_REGISTRYINDEX, "LUA_NOENV" );
   }
   luaL_openlibs( L );                      /* open standard libraries */
+  if ( args & has_E )
+    reset_package_paths( L ); /* the libraries of this state were opened before -E could be seen */
   createargtable( L, argv, argc, script ); /* create table 'arg' */
   if ( !( args & has_E ) )
   {                                      /* no option '-E'? */
@@ -696,13 +730,43 @@ namespace GC_namespace
   {
     lua_State * L = static_cast<lua_State *>( void_L ); /* the state of this interpreter */
     GC_assert( L != nullptr, "LuaInterpreter::interactive, lua_State invalid" );
+    GC_assert( !interactive_busy.exchange( true ), "LuaInterpreter::interactive is not reentrant (it uses process-wide state)" );
+    struct Busy
+    {
+      char const * saved;
+      ~Busy()
+      {
+        progname = saved; /* do not keep a pointer into the caller's argv */
+        globalL  = nullptr;
+        interactive_busy.store( false );
+      }
+    } busy{ progname };
+
+    /* only argv[0..argc-1] are trusted: stop at the first null entry; no argv -> no arguments */
+    char const * no_args[] = { nullptr, nullptr };
+    if ( argv == nullptr || argc < 1 )
+      argc = 0;
+    else
+      for ( int i = 0; i < argc; ++i )
+        if ( argv[i] == nullptr )
+        {
+          argc = i;
+          break;
+        }
+    if ( argc == 0 )
+    {
+      argv = no_args;
+      argc = 1;
+    }
+
+    GC_assert( lua_checkstack( L, 8 ) != 0, "LuaInterpreter::interactive, Lua stack overflow" );
     int const top = lua_gettop( L );
     /* call 'pmain' in protected mode */
     lua_pushcfunction( L, &pmain );
     lua_pushinteger( L, argc );           /* 1st argument */
     lua_pushlightuserdata( L, argv );     /* 2nd argument */
-    lua_pushlightuserdata( L, messages ); /* 4nd argument */
-    lua_pushstring( L, prompt );          /* 5nd argument */
+    lua_pushlightuserdata( L, messages ); /* 3rd argument */
+    lua_pushstring( L, prompt );          /* 4th argument (nil if prompt is null) */
 
     int status = lua_pcall( L, 4, 1, 0 );
     int result = lua_toboolean( L, -1 ); /* get result */
