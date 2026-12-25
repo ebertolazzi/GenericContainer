@@ -187,9 +187,11 @@ static void lstop( lua_State * L, lua_Debug * /* unused arg. */ )
 ** this function only sets a hook that, when called, will stop the
 ** interpreter.
 */
+static void ( *prev_sigint )( int ) = SIG_DFL; /* handler in force before 'docall' (restored by it and by 'laction') */
+
 static void laction( int i )
 {
-  signal( i, SIG_DFL ); /* if another SIGINT happens, terminate process */
+  signal( i, prev_sigint ); /* if another SIGINT happens, the previous handler (default: terminate) runs */
   lua_sethook( globalL, lstop, LUA_MASKCALL | LUA_MASKRET | LUA_MASKCOUNT, 1 );
 }
 
@@ -269,10 +271,12 @@ static int docall( lua_State * L, int narg, int nres )
   lua_pushcfunction( L, msghandler ); /* push message handler */
   lua_insert( L, base );              /* put it under function and args */
   globalL = L;                        /* to be available to 'laction' */
-  signal( SIGINT, laction );          /* set C-signal handler */
-  int status = lua_pcall( L, narg, nres, base );
-  signal( SIGINT, SIG_DFL ); /* reset C-signal handler */
-  lua_remove( L, base );     /* remove message handler from the stack */
+  prev_sigint = signal( SIGINT, laction ); /* set C-signal handler, remember the previous one */
+  if ( prev_sigint == SIG_ERR ) prev_sigint = SIG_DFL;
+  void ( *const saved )( int ) = prev_sigint;
+  int status                   = lua_pcall( L, narg, nres, base );
+  signal( SIGINT, saved ); /* restore the previous C-signal handler */
+  lua_remove( L, base );   /* remove message handler from the stack */
   return status;
 }
 
@@ -673,7 +677,8 @@ static int pmain( lua_State * L )
   int           argc     = static_cast<int>( lua_tointeger( L, 1 ) );
   char **       argv     = static_cast<char **>( lua_touserdata( L, 2 ) );
   char const ** messages = static_cast<char const **>( lua_touserdata( L, 3 ) );
-  char const *  prompt   = lua_tostring( L, 4 );
+  /* the prompt is a light userdata (not a Lua string): the REPL clears the stack, a string could be collected */
+  char const * prompt = static_cast<char const *>( lua_touserdata( L, 4 ) );
   if ( prompt == nullptr ) prompt = LUA_PROMPT;
 
   int script;
@@ -766,7 +771,7 @@ namespace GC_namespace
     lua_pushinteger( L, argc );           /* 1st argument */
     lua_pushlightuserdata( L, argv );     /* 2nd argument */
     lua_pushlightuserdata( L, messages ); /* 3rd argument */
-    lua_pushstring( L, prompt );          /* 4th argument (nil if prompt is null) */
+    lua_pushlightuserdata( L, const_cast<char *>( prompt ) ); /* 4th argument (null -> default prompt); no allocation */
 
     int status = lua_pcall( L, 4, 1, 0 );
     int result = lua_toboolean( L, -1 ); /* get result */

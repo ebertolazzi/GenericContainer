@@ -185,6 +185,14 @@ namespace GC_namespace
         ctx->msg.clear();
       }
     }
+    catch ( void * )
+    {
+      // If Lua is compiled as C++ (e.g. USE_SYSTEM_LUA, LUAI_THROW = throw) its own
+      // error is a thrown object pointer (lua_longjmp *): it must reach lua_pcall's
+      // handler, so it is not swallowed here. This library never throws raw pointers.
+      // The bundled Lua is built as C (longjmp): this handler is never entered.
+      throw;
+    }
     catch ( ... )
     {
       ctx->failed = true;

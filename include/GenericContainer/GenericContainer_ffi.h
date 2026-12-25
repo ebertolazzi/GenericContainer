@@ -59,32 +59,100 @@ typedef void * gc_handle_t;
 //  Lifecycle
 // -----------------------------------------------------------------------------
 
-//! Create a new, empty `GenericContainer`. Returns NULL on allocation failure.
+//!
+//! \brief Create a new, empty `GenericContainer`.
+//!
+//! \return The new handle, or NULL on allocation failure (see gc_last_error()).
+//!
 gc_handle_t gc_new( void );
 
-//! Destroy a `GenericContainer` created by gc_new(). NULL is a safe no-op.
+//!
+//! \brief Destroy a `GenericContainer` created by gc_new(). NULL is a safe no-op.
+//!
+//! \param[in] h Handle returned by gc_new(), or NULL.
+//!
 void gc_free( gc_handle_t h );
 
 // -----------------------------------------------------------------------------
 //  Scalar convenience accessors
 // -----------------------------------------------------------------------------
 
+//!
+//! \brief Store a boolean in `h` (any nonzero `v` stores true).
+//!
+//! \param[in] h Container handle. A NULL handle sets the last error and does nothing.
+//! \param[in] v Value to store.
+//!
 void gc_set_bool( gc_handle_t h, int v );
+
+//!
+//! \brief Store a 32 bit integer in `h`.
+//!
+//! \param[in] h Container handle. A NULL handle sets the last error and does nothing.
+//! \param[in] v Value to store.
+//!
 void gc_set_int32( gc_handle_t h, int32_t v );
+
+//!
+//! \brief Store a 64 bit integer in `h`.
+//!
+//! \param[in] h Container handle. A NULL handle sets the last error and does nothing.
+//! \param[in] v Value to store.
+//!
 void gc_set_int64( gc_handle_t h, int64_t v );
+
+//!
+//! \brief Store a real number in `h`.
+//!
+//! \param[in] h Container handle. A NULL handle sets the last error and does nothing.
+//! \param[in] v Value to store.
+//!
 void gc_set_real( gc_handle_t h, double v );
+
+//!
+//! \brief Store a copy of a C string in `h`.
+//!
 //! A NULL string is an error (last error set, container unchanged), not an empty string.
+//!
+//! \param[in] h Container handle. A NULL handle sets the last error and does nothing.
+//! \param[in] v Null-terminated string to copy.
+//!
 void gc_set_string( gc_handle_t h, char const * v );
 
-//! \return The stored value, or 0/0.0 on type mismatch or NULL handle.
+//!
+//! \brief Read the boolean stored in `h`.
+//!
+//! \param[in] h Container handle.
+//! \return The stored value, or 0 on type mismatch or NULL handle.
+//!
 int gc_get_bool( gc_handle_t h );
+//!
+//! \brief Read the 32 bit integer stored in `h`.
+//!
+//! \param[in] h Container handle.
 //! \return The stored value, or 0 on type mismatch or NULL handle.
+//!
 int32_t gc_get_int32( gc_handle_t h );
+//!
+//! \brief Read the integer stored in `h` as 64 bits.
+//!
+//! The element must be a 64 bit or a 32 bit integer (the latter is widened).
+//!
+//! \param[in] h Container handle.
 //! \return The stored value, or 0 on type mismatch or NULL handle.
+//!
 int64_t gc_get_int64( gc_handle_t h );
+//!
+//! \brief Read the real number stored in `h`.
+//!
+//! \param[in] h Container handle.
 //! \return The stored value, or 0.0 on type mismatch or NULL handle.
+//!
 double gc_get_real( gc_handle_t h );
 //!
+//! \brief Read the string stored in `h`.
+//!
+//! \param[in] h Container handle.
 //! \return The stored string, borrowed -- valid until the next call made on
 //!         `h`, do not free it. Empty string on type mismatch or NULL handle.
 //!
@@ -94,10 +162,20 @@ char const * gc_get_string( gc_handle_t h );
 //  Introspection
 // -----------------------------------------------------------------------------
 
+//!
+//! \brief Type of the value stored in `h`.
+//!
+//! \param[in] h Container handle.
 //! \return The numeric GC_type of the value stored in `h` (see GC_namespace::GC_type), or -1 on a NULL handle.
+//!
 int gc_type( gc_handle_t h );
 
+//!
+//! \brief Name of the type of the value stored in `h`.
+//!
+//! \param[in] h Container handle.
 //! \return The name of the GC_type of the value stored in `h` (e.g. "int_type", "map_type"), or "" on a NULL handle.
+//!
 char const * gc_type_name( gc_handle_t h );
 
 // -----------------------------------------------------------------------------

@@ -373,52 +373,55 @@ module GenericContainer
   #   \____|\____|___|_| |_|  \___/|_| |_| |_|___|_| |_|\__,_|___/_| |_|
   #             |_____|                     |_____|
   #
+  # Largest magnitude such that every Integer converts to Float exactly
+  EXACT_FLOAT_INT = 2**53
+
+  # Choose the typed vector from ALL the elements (not only the first one):
+  #   all bool                      -> vector of bool
+  #   all Integer                   -> vector of int (long if needed)
+  #   Integer + Float, every Integer exactly representable as a Float
+  #                                 -> vector of real
+  #   all String/Symbol             -> vector of string
+  #   anything else (also empty)    -> generic vector (fromVector), nothing lost
   def self.addToVector(vec)
-    # empty vectors
-    if vec[0].kind_of?(TrueClass) or vec[0].kind_of?(FalseClass) then
-      ok = self.GC_set_empty_vector_of_bool
-      self.check_error ok
-    elsif vec[0].kind_of?(Integer) then
-      ok = self.GC_set_empty_vector_of_int
-      self.check_error ok
-    elsif vec[0].kind_of?(Float) then
-      ok = self.GC_set_empty_vector_of_real
-      self.check_error ok
-    elsif vec[0].kind_of?(String) then
-      ok = self.GC_set_empty_vector_of_string
-      self.check_error ok
-    elsif vec[0].kind_of?(Symbol) then
-      ok = self.GC_set_empty_vector_of_string
-      self.check_error ok
+    if vec.all? { |v| v.kind_of?(TrueClass) or v.kind_of?(FalseClass) } and not vec.empty? then
+      kind = :bool
+    elsif vec.all? { |v| v.kind_of?(Integer) } and not vec.empty? then
+      kind = :int
+    elsif vec.all? { |v| v.kind_of?(Float) or v.kind_of?(Integer) } and vec.any? { |v| v.kind_of?(Float) } and
+          vec.all? { |v| !v.kind_of?(Integer) or v.abs <= EXACT_FLOAT_INT } then
+      kind = :real
+    elsif vec.all? { |v| v.kind_of?(String) or v.kind_of?(Symbol) } and not vec.empty? then
+      kind = :string
     else
       self.fromVector vec
-      return;
+      return
     end
+    case kind
+    when :bool
+      ok = self.GC_set_empty_vector_of_bool
+    when :int
+      ok = self.GC_set_empty_vector_of_int
+    when :real
+      ok = self.GC_set_empty_vector_of_real
+    else
+      ok = self.GC_set_empty_vector_of_string
+    end
+    self.check_error ok
     # add elements
     vec.each { |var|
-      if var.kind_of?(TrueClass) then
-        ok = self.GC_push_bool 1
-        self.check_error ok
-      elsif var.kind_of?(FalseClass) then
-        ok = self.GC_push_bool 0
-        self.check_error ok
-      elsif var.kind_of?(Integer) then
+      case kind
+      when :bool
+        ok = self.GC_push_bool(var ? 1 : 0)
+      when :int
         # GC_push_long promotes a vector of int to a vector of long
         ok = self.pushInteger var
-        self.check_error ok
-      elsif var.kind_of?(Float) then
-        ok = self.GC_push_real var
-        self.check_error ok
-      elsif var.kind_of?(String) then
-        ok = self.GC_push_string var
-        self.check_error ok
-      elsif var.kind_of?(Symbol) then
-        ok = self.GC_push_string var.to_s
-        self.check_error ok
+      when :real
+        ok = self.GC_push_real var.to_f
       else
-        self.fromVector vec
-        return;
+        ok = self.GC_push_string var.to_s
       end
+      self.check_error ok
     }
   end
 

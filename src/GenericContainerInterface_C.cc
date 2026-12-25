@@ -548,7 +548,7 @@ extern "C"
   char const * GC_get_type_name()
   {
     static char const * empty{ "" };
-    if ( gc_active == nullptr ) return empty;
+    if ( gc_active == nullptr ) return gc_no_active( empty );
     GC_TRY_RET( return gc_active->top()->get_type_name().data(), empty );
   }
 

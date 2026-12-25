@@ -68,13 +68,16 @@ extern "C" {
 //! strings. Getters never modify the container.
 //! The message of the last failure is available with GC_last_error().
 //!
+
+//!
 //! \brief Error codes returned by the GenericContainer functions.
+//!
 enum GC_ErrorCodes {
-  GENERIC_CONTAINER_OK = 0,
-  GENERIC_CONTAINER_BAD_TYPE,
-  GENERIC_CONTAINER_NO_DATA,
-  GENERIC_CONTAINER_NOT_EMPTY,
-  GENERIC_CONTAINER_BAD_HEAD
+  GENERIC_CONTAINER_OK = 0,     //!< success
+  GENERIC_CONTAINER_BAD_TYPE,   //!< the element under the head has the wrong type
+  GENERIC_CONTAINER_NO_DATA,    //!< no data under the head, or an error was caught (bad argument, ...); see GC_last_error()
+  GENERIC_CONTAINER_NOT_EMPTY,  //!< the element under the head already holds a value of a different type
+  GENERIC_CONTAINER_BAD_HEAD    //!< empty head stack or no active container
 };
 
 //!
@@ -197,8 +200,7 @@ int GC_get_type( void );
 //! argument, negative size or index, wrong head type, ...) stores a short
 //! message, in addition to the one printed on stderr for caught exceptions.
 //! Successful calls do not clear it (like `errno`), so read it right after a
-//! failure. Failures of the getters that return a `c_complex_type`, and of the
-//! complex-part getters when no container is active, are not recorded.
+//! failure.
 //!
 //! \return The message, or an empty string if nothing failed yet. Never NULL.
 //!         Valid until the next failing call in the same thread.
@@ -207,7 +209,8 @@ char const * GC_last_error( void );
 
 //!
 //! \brief Retrieve the name of the type of the current element in the GenericContainer.
-//! \return The type name as a string (static storage); "" if no container is active.
+//! \return The type name as a string (static storage); "" if no container is active
+//!         (the error "no active container" is then recorded, see GC_last_error()).
 //!
 char const * GC_get_type_name( void );
 
@@ -383,6 +386,8 @@ int64_t GC_get_long_at_pos( int pos );
 //!
 //! \brief Retrieve entry `(i,j)` of the current matrix of `int_type`.
 //!
+//! \param[in] i Row index (0-based).
+//! \param[in] j Column index (0-based).
 //! \return The value; 0 on failure (see GC_last_error()).
 //!
 int GC_get_int_at_coor( int i, int j );
@@ -390,6 +395,8 @@ int GC_get_int_at_coor( int i, int j );
 //!
 //! \brief Retrieve entry `(i,j)` of the current matrix of `long_type` (or `int_type`) as `int64_t`.
 //!
+//! \param[in] i Row index (0-based).
+//! \param[in] j Column index (0-based).
 //! \return The value; 0 on failure (see GC_last_error()).
 //!
 int64_t GC_get_long_at_coor( int i, int j );

@@ -9,6 +9,7 @@
 #include <cstdint>
 #include <limits>
 #include <set>
+#include <stdexcept>
 #include <string>
 #include <type_traits>
 #include <vector>
@@ -211,9 +212,62 @@ namespace GC_namespace
 
   // ===========================================================================
 
+  // Append the code point `cp` to `out` encoded as UTF-8.
+  static void append_utf8( std::string & out, char32_t cp )
+  {
+    if ( cp < 0x80 ) { out.push_back( static_cast<char>( cp ) ); }
+    else if ( cp < 0x800 )
+    {
+      out.push_back( static_cast<char>( 0xC0 | ( cp >> 6 ) ) );
+      out.push_back( static_cast<char>( 0x80 | ( cp & 0x3F ) ) );
+    }
+    else if ( cp < 0x10000 )
+    {
+      out.push_back( static_cast<char>( 0xE0 | ( cp >> 12 ) ) );
+      out.push_back( static_cast<char>( 0x80 | ( ( cp >> 6 ) & 0x3F ) ) );
+      out.push_back( static_cast<char>( 0x80 | ( cp & 0x3F ) ) );
+    }
+    else
+    {
+      out.push_back( static_cast<char>( 0xF0 | ( cp >> 18 ) ) );
+      out.push_back( static_cast<char>( 0x80 | ( ( cp >> 12 ) & 0x3F ) ) );
+      out.push_back( static_cast<char>( 0x80 | ( ( cp >> 6 ) & 0x3F ) ) );
+      out.push_back( static_cast<char>( 0x80 | ( cp & 0x3F ) ) );
+    }
+  }
+
+  // Row `i` of a char matrix (column-major UTF-16 code units) as a UTF-8 string;
+  // surrogate pairs are combined, an unpaired surrogate becomes U+FFFD.
+  static std::string mx_char_row_to_utf8( mxChar const * chars, std::size_t rows, std::size_t cols, std::size_t i )
+  {
+    std::string out;
+    out.reserve( cols );
+    for ( std::size_t j{ 0 }; j < cols; ++j )
+    {
+      char32_t cu{ static_cast<char16_t>( chars[i + j * rows] ) };
+      if ( cu >= 0xD800 && cu <= 0xDBFF )
+      {
+        char32_t lo{ j + 1 < cols ? static_cast<char32_t>( static_cast<char16_t>( chars[i + ( j + 1 ) * rows] ) ) : 0 };
+        if ( lo >= 0xDC00 && lo <= 0xDFFF )
+        {
+          cu = 0x10000 + ( ( cu - 0xD800 ) << 10 ) + ( lo - 0xDC00 );
+          ++j;
+        }
+        else
+          cu = 0xFFFD;
+      }
+      else if ( cu >= 0xDC00 && cu <= 0xDFFF )
+        cu = 0xFFFD;
+      append_utf8( out, cu );
+    }
+    return out;
+  }
+
   // A char array with at most one row becomes a string; a char matrix with
   // several rows becomes a vec_string_type, one string per row (the padding of
-  // the rows is kept). mxArrayToString would read a matrix in column-major order.
+  // the rows is kept). Both are UTF-8 encoded (the strings of the library are
+  // UTF-8; mxArrayToString would truncate to the system encoding and would read
+  // a matrix in column-major order).
   static void mx_char_to_gc( mxArray const * mx, GenericContainer & gc )
   {
     GC_assert(
@@ -224,9 +278,18 @@ namespace GC_namespace
     std::size_t const rows{ mxGetM( mx ) };
     if ( rows <= 1 )
     {
-      char * s{ mxArrayToString( mx ) };
+      char * s{ mxArrayToUTF8String( mx ) };
       GC_assert( s != nullptr, "mxArray_to_GenericContainer: cannot convert char array to string" );
-      std::string tmp( s );
+      std::string tmp;
+      try
+      {
+        tmp = s;
+      }
+      catch ( ... )
+      {
+        mxFree( s );
+        throw;
+      }
       mxFree( s );
       gc = tmp;
     }
@@ -235,11 +298,7 @@ namespace GC_namespace
       std::size_t const cols{ mxGetN( mx ) };
       mxChar const *    chars{ mxGetChars( mx ) };
       vec_string_type & vec{ gc.set_vec_string( rows ) };
-      for ( std::size_t i{ 0 }; i < rows; ++i )
-      {
-        vec[i].reserve( cols );
-        for ( std::size_t j{ 0 }; j < cols; ++j ) vec[i].push_back( static_cast<char>( chars[i + j * rows] ) );
-      }
+      for ( std::size_t i{ 0 }; i < rows; ++i ) vec[i] = mx_char_row_to_utf8( chars, rows, cols, i );
     }
   }
 
@@ -355,10 +414,14 @@ namespace GC_namespace
       // use Matlab call to convert it to char array
       mxArray * string_class[1] = { const_cast<mxArray *>( mx ) };
       mxArray * char_array[1]   = { nullptr };
-      GC_assert(
-        mexCallMATLAB( 1, char_array, 1, string_class, "char" ) == 0 && char_array[0] != nullptr,
-        "mxArray_to_GenericContainer: cannot convert a string object to char"
-      );
+      // mexCallMATLAB would abort the MEX file on error: trap the MException instead
+      mxArray * ME{ mexCallMATLABWithTrap( 1, char_array, 1, string_class, "char" ) };
+      if ( ME != nullptr )
+      {
+        mxDestroyArray( ME );
+        throw std::runtime_error( "mxArray_to_GenericContainer: cannot convert a string object to char (MATLAB error)" );
+      }
+      GC_assert( char_array[0] != nullptr, "mxArray_to_GenericContainer: cannot convert a string object to char" );
       try
       {
         mx_char_to_gc( char_array[0], gc );

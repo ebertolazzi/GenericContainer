@@ -113,6 +113,9 @@ namespace GC_namespace
   public:
     //! The raw `lua_State *` owned by this interpreter (null after a move). It stays owned by
     //! the interpreter: do not close it. Useful to use the Lua C API directly.
+    //!
+    //! \return The `lua_State *` (as `void *`), or null after a move.
+    //!
     void * state() const { return void_L; }
 
     //! Constructor that initializes the Lua interpreter.
@@ -123,13 +126,25 @@ namespace GC_namespace
 
     //! The interpreter owns its `lua_State`: it cannot be copied (that would close it twice).
     LuaInterpreter( LuaInterpreter const & )             = delete;
+
+    //! Copy assignment (deleted, see the copy constructor).
+    //!
+    //! \return Not applicable (deleted).
+    //!
     LuaInterpreter & operator=( LuaInterpreter const & ) = delete;
 
     //! Move constructor: takes over the `lua_State`, the source is left empty (every method of
     //! an empty interpreter throws "lua_State invalid").
+    //!
+    //! \param[in,out] rhs Interpreter to take the state from.
+    //!
     LuaInterpreter( LuaInterpreter && rhs ) noexcept;
 
     //! Move assignment: closes the current `lua_State` and takes over that of `rhs`.
+    //!
+    //! \param[in,out] rhs Interpreter to take the state from.
+    //! \return `*this`.
+    //!
     LuaInterpreter & operator=( LuaInterpreter && rhs ) noexcept;
 
     //!

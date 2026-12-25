@@ -138,7 +138,11 @@ GC_FFI_SET( gc_set_string, char const *, if ( !v ) throw std::invalid_argument( 
 
 GC_FFI_GET( gc_get_bool, int, 0, std::as_const( *as_gc( h ) ).get_bool() ? 1 : 0 )
 GC_FFI_GET( gc_get_int32, int32_t, 0, std::as_const( *as_gc( h ) ).get_int() )
-GC_FFI_GET( gc_get_int64, int64_t, 0, std::as_const( *as_gc( h ) ).get_long() )
+// like GC_get_long64(): a 32 bit INTEGER is widened losslessly
+GC_FFI_GET( gc_get_int64, int64_t, 0,
+            ( std::as_const( *as_gc( h ) ).get_type() == GC_namespace::GC_type::INTEGER
+                ? static_cast<int64_t>( std::as_const( *as_gc( h ) ).get_int() )
+                : static_cast<int64_t>( std::as_const( *as_gc( h ) ).get_long() ) ) )
 GC_FFI_GET( gc_get_real, double, 0.0, std::as_const( *as_gc( h ) ).get_real() )
 GC_FFI_GET( gc_get_string, char const *, "", std::as_const( *as_gc( h ) ).get_string().c_str() )
 

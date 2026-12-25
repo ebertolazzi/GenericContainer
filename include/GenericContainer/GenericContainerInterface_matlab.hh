@@ -32,6 +32,9 @@ namespace GC_namespace
   //! kept). A cell array becomes a generic vector, a struct a map (a struct
   //! array becomes a vector of the field values, element by element).
   //!
+  //! \param[in]  mx `mxArray` to convert.
+  //! \param[out] gc Container receiving the converted data.
+  //!
   void mxArray_to_GenericContainer( mxArray const * mx, GenericContainer & gc );
 
   //!
@@ -44,6 +47,9 @@ namespace GC_namespace
   //! - "values" vector of real (or complex) numbers with nonzeros of the matrix
   //!   (a logical sparse matrix is stored with values 1.0)
   //! - "nrows", "ncols" number of rows and columns of the matrix
+  //!
+  //! \param[in]  mx Sparse `mxArray` to convert.
+  //! \param[out] gc Container receiving the map.
   //!
   void mxSparse_to_GenericContainer( mxArray const * mx, GenericContainer & gc );
 
@@ -59,10 +65,15 @@ namespace GC_namespace
   //! prefixed if the first one is not a letter, at most 63 characters, unique).
   //! Throws `std::runtime_error` if a stored value cannot be read as its type.
   //!
+  //! \param[in]  gc Container to convert.
+  //! \param[out] mx Newly created `mxArray`.
+  //!
   void GenericContainer_to_mxArray( GenericContainer const & gc, mxArray *& mx );
 
   //!
-  //! Print the contents of `GenericContainer` to teh `MATLAB` console
+  //! Print the contents of `GenericContainer` to the `MATLAB` console
+  //!
+  //! \param[in] gc Container to print.
   //!
   void mexPrint( GenericContainer const & gc );
 
@@ -71,25 +82,40 @@ namespace GC_namespace
   //!
   //! Convert a boolean to a `mxArray`
   //!
+  //! \param[in]  val Value to convert.
+  //! \param[out] mx  Newly created `mxArray`.
+  //!
   void to_mxArray( bool const & val, mxArray *& mx );
 
   //!
   //! Convert an integer to a `mxArray`
+  //!
+  //! \param[in]  val Value to convert.
+  //! \param[out] mx  Newly created `mxArray`.
   //!
   void to_mxArray( int_type const & val, mxArray *& mx );
 
   //!
   //! Convert a long integer to a `mxArray`
   //!
+  //! \param[in]  val Value to convert.
+  //! \param[out] mx  Newly created `mxArray`.
+  //!
   void to_mxArray( long_type const & val, mxArray *& mx );
 
   //!
   //! Convert a real number to a `mxArray`
   //!
+  //! \param[in]  val Value to convert.
+  //! \param[out] mx  Newly created `mxArray`.
+  //!
   void to_mxArray( real_type const & val, mxArray *& mx );
 
   //!
   //! Convert a complex number to a `mxArray`
+  //!
+  //! \param[in]  val Value to convert.
+  //! \param[out] mx  Newly created `mxArray`.
   //!
   void to_mxArray( complex_type const & val, mxArray *& mx );
 
@@ -97,35 +123,56 @@ namespace GC_namespace
   //! Convert a C string to a `mxArray` (without this overload a string
   //! literal would select the `bool` one)
   //!
+  //! \param[in]  val Value to convert.
+  //! \param[out] mx  Newly created `mxArray`.
+  //!
   void to_mxArray( char const * val, mxArray *& mx );
 
   //!
   //! Convert a string to a `mxArray`
+  //!
+  //! \param[in]  val Value to convert.
+  //! \param[out] mx  Newly created `mxArray`.
   //!
   void to_mxArray( string_view val, mxArray *& mx );
 
   //!
   //! Convert a vector of boolean to a `mxArray`
   //!
+  //! \param[in]  val Value to convert.
+  //! \param[out] mx  Newly created `mxArray`.
+  //!
   void to_mxArray( vec_bool_type const & val, mxArray *& mx );
 
   //!
   //! Convert a vector of integer to a `mxArray`
+  //!
+  //! \param[in]  val Value to convert.
+  //! \param[out] mx  Newly created `mxArray`.
   //!
   void to_mxArray( vec_int_type const & val, mxArray *& mx );
 
   //!
   //! Convert a vector of long integer to a `mxArray`
   //!
+  //! \param[in]  val Value to convert.
+  //! \param[out] mx  Newly created `mxArray`.
+  //!
   void to_mxArray( vec_long_type const & val, mxArray *& mx );
 
   //!
   //! Convert a vector of real number to a `mxArray`
   //!
+  //! \param[in]  val Value to convert.
+  //! \param[out] mx  Newly created `mxArray`.
+  //!
   void to_mxArray( vec_real_type const & val, mxArray *& mx );
 
   //!
   //! Convert a vector of complex number to a `mxArray`
+  //!
+  //! \param[in]  val Value to convert.
+  //! \param[out] mx  Newly created `mxArray`.
   //!
   void to_mxArray( vec_complex_type const & val, mxArray *& mx );
 
@@ -133,25 +180,40 @@ namespace GC_namespace
   //! Convert a vector of string to a `mxArray`.
   //! The data will be a cell array.
   //!
+  //! \param[in]  val Value to convert.
+  //! \param[out] mx  Newly created `mxArray`.
+  //!
   void to_mxArray( vec_string_type const & val, mxArray *& mx );
 
   //!
   //! Convert a matrix of integer to a `mxArray`
+  //!
+  //! \param[in]  val Value to convert.
+  //! \param[out] mx  Newly created `mxArray`.
   //!
   void to_mxArray( mat_int_type const & val, mxArray *& mx );
 
   //!
   //! Convert a matrix of long integer to a `mxArray`
   //!
+  //! \param[in]  val Value to convert.
+  //! \param[out] mx  Newly created `mxArray`.
+  //!
   void to_mxArray( mat_long_type const & val, mxArray *& mx );
 
   //!
   //! Convert a matrix of real number to a `mxArray`
   //!
+  //! \param[in]  val Value to convert.
+  //! \param[out] mx  Newly created `mxArray`.
+  //!
   void to_mxArray( mat_real_type const & val, mxArray *& mx );
 
   //!
   //! Convert a matrix of complex number to a `mxArray`
+  //!
+  //! \param[in]  val Value to convert.
+  //! \param[out] mx  Newly created `mxArray`.
   //!
   void to_mxArray( mat_complex_type const & val, mxArray *& mx );
 
