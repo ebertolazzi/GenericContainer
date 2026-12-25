@@ -29,6 +29,7 @@
 #include <charconv>
 #include <iomanip>
 #include <fstream>
+#include <clocale>
 #include <cstdlib>
 #include <set>
 
@@ -185,15 +186,57 @@ namespace GC_namespace
     return string_view::npos;
   }
 
+  // Value of a decimal token that std::from_chars reported as result_out_of_range.
+  // Overflow gives +-inf, underflow gives the correctly signed zero or the
+  // subnormal value (some standard libraries, e.g. older libstdc++, also report
+  // result_out_of_range for subnormal results).  The token has already been
+  // accepted by the std::from_chars syntax (plain decimal, no hex, no locale
+  // dependent characters), so strtod is only used as the rounding engine; the
+  // locale decimal point is substituted first, which makes the result independent
+  // of the current C locale.
+  static bool parse_real_out_of_range( string_view const tok, double & value )
+  {
+    string_type buf{ tok };
+    if ( std::lconv const * const lc{ std::localeconv() }; lc != nullptr && lc->decimal_point != nullptr )
+    {
+      string_view const dp{ lc->decimal_point };
+      if ( dp != "." )
+        if ( auto const pos{ buf.find( '.' ) }; pos != string_type::npos ) buf.replace( pos, 1, dp );
+    }
+    char * end{ nullptr };
+    value = std::strtod( buf.c_str(), &end );
+    return end == buf.c_str() + buf.size();
+  }
+
   // Parse a real number: the whole token must be consumed (no locale involved).
   // Accepts what std::from_chars accepts ("nan", "inf", "infinity", exponents)
-  // plus an optional leading '+'.
+  // plus an optional leading '+'.  A finite token whose magnitude is out of the
+  // range of double is not an error: it reads as +-inf (overflow) or as the
+  // correctly signed 0 / subnormal value (underflow).
   static bool parse_real( string_view tok, double & value )
   {
     if ( tok.size() > 1 && tok[0] == '+' && tok[1] != '+' && tok[1] != '-' ) tok.remove_prefix( 1 );
     if ( tok.empty() ) return false;
     auto const res{ std::from_chars( tok.data(), tok.data() + tok.size(), value ) };
+    if ( res.ec == std::errc::result_out_of_range ) return parse_real_out_of_range( tok, value );
     return res.ec == std::errc() && res.ptr == tok.data() + tok.size();
+  }
+
+  // Remove spaces and tabs around every token and drop the tokens that are
+  // empty after that (`1, 2` with delimiter "," reads as the tokens `1` and `2`).
+  static void trim_tokens( vec_string_type & tokens )
+  {
+    std::size_t k{ 0 };
+    for ( auto & t : tokens )
+    {
+      std::size_t const first{ t.find_first_not_of( " \t" ) };
+      if ( first == string_type::npos ) continue;
+      std::size_t const last{ t.find_last_not_of( " \t" ) };
+      if ( first != 0 || last + 1 != t.size() ) t = t.substr( first, last + 1 - first );
+      if ( &tokens[k] != &t ) tokens[k] = std::move( t );
+      ++k;
+    }
+    tokens.resize( k );
   }
 
   static double
@@ -296,16 +339,20 @@ namespace GC_namespace
     // read a line
     string_type line;
 
-    this->set_map();
-    GenericContainer & tmp     = ( *this )["headers"];
+    // everything is parsed into a temporary and moved into *this only on success
+    // (strong guarantee: on a parse error *this is left untouched)
+    GenericContainer result;
+    result.set_map();
+    GenericContainer & tmp     = result["headers"];
     vec_string_type &  headers = tmp.set_vec_string();
 
     // reading header line
     std::size_t nline{ get_line_and_skip_comments( stream, line, commentChars ) };  // read  line
     tokenizeString( line, headers, delimiters );                                 // tokenize line
+    trim_tokens( headers );
     std::size_t const ncol{ static_cast<std::size_t>( headers.size() ) };
 
-    vector_type & data{ ( *this )["data"].set_vector( ncol ) };
+    vector_type & data{ result["data"].set_vector( ncol ) };
     for ( std::size_t icol{ 0 }; icol < ncol; ++icol ) data[icol].set_vec_real();
 
     // read data by line
@@ -317,6 +364,7 @@ namespace GC_namespace
 
       // read line and convert into vector of strings
       tokenizeString( line, tokens, delimiters );
+      trim_tokens( tokens );
       if ( tokens.empty() ) continue;  // line made only of delimiters
 
       GC_assert(
@@ -329,6 +377,7 @@ namespace GC_namespace
       for ( std::size_t icol = 0; icol < ncol; ++icol )
         data[icol].get_vec_real().push_back( parse_real_or_throw( tokens[icol], "read_formatted_data", nline ) );
     }
+    *this = std::move( result );
     return *this;
   }
 
@@ -343,13 +392,18 @@ namespace GC_namespace
     // read a line
     string_type line;
 
-    this->set_map();
-    GenericContainer & tmp     = ( *this )["headers"];
+    // everything (table and `#!name = value` parameters) is parsed into temporaries
+    // and moved into *this and *ptr_pars only on success (strong guarantee)
+    GenericContainer result;
+    GenericContainer pars;
+    result.set_map();
+    GenericContainer & tmp     = result["headers"];
     vec_string_type &  headers = tmp.set_vec_string();
 
     // reading header line
-    auto nline{ get_line_and_skip_comments2( stream, line, commentChars, ptr_pars ) };  // read  line
+    auto nline{ get_line_and_skip_comments2( stream, line, commentChars, ptr_pars != nullptr ? &pars : nullptr ) };  // read  line
     tokenizeString( line, headers, delimiters );                                        // tokenize line
+    trim_tokens( headers );
     auto const ncol{ static_cast<std::size_t>( headers.size() ) };
 
     {
@@ -364,7 +418,7 @@ namespace GC_namespace
 
     vector<vec_real_type *> pcolumns( ncol );
 
-    GenericContainer & data = ( *this )["data"];
+    GenericContainer & data = result["data"];
     for ( std::size_t icol = 0; icol < ncol; ++icol )
     {
       GenericContainer & ICOL = data[headers[icol]];
@@ -375,12 +429,13 @@ namespace GC_namespace
     // read data by line
     std::size_t        nread;
     vec_string_type tokens;
-    while ( ( nread = get_line_and_skip_comments2( stream, line, commentChars, ptr_pars ) ) > 0 )
+    while ( ( nread = get_line_and_skip_comments2( stream, line, commentChars, ptr_pars != nullptr ? &pars : nullptr ) ) > 0 )
     {
       nline += nread;
 
       // read line and convert into vector of strings
       tokenizeString( line, tokens, delimiters );
+      trim_tokens( tokens );
       if ( tokens.empty() ) continue;  // line made only of delimiters
 
       GC_assert(
@@ -393,6 +448,16 @@ namespace GC_namespace
       for ( std::size_t icol = 0; icol < ncol; ++icol )
         pcolumns[icol]->push_back( parse_real_or_throw( tokens[icol], "read_formatted_data2", nline ) );
     }
+
+    // success: publish the parameters (merged into a copy first, so that a failure
+    // in the merge leaves *ptr_pars untouched) and then the table
+    if ( ptr_pars != nullptr && pars.get_type() == GC_type::MAP )
+    {
+      GenericContainer merged{ *ptr_pars };
+      for ( auto & kv : pars.get_map() ) merged[kv.first] = std::move( kv.second );
+      *ptr_pars = std::move( merged );
+    }
+    *this = std::move( result );
     return *this;
   }
 

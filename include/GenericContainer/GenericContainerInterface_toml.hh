@@ -38,6 +38,19 @@ namespace GC_namespace
   //!
   //! \addtogroup TOML
   //!
+  //! \par Round trip notes
+  //! - TOML has a single integer type: integers that fit in 32 bits are read as `INTEGER`, the
+  //!   others as `LONG`. A `LONG` / `VEC_LONG` / `MAT_LONG` whose values all fit in 32 bits
+  //!   therefore comes back as `INTEGER` / `VEC_INTEGER` / `MAT_INTEGER` (same numeric values).
+  //! - A table with the single key `$complex` (`[ re, im ]`), `$vec_complex`
+  //!   (`{ $data_real, $data_imag }`) or `$mat_integer`, `$mat_long`, `$mat_real`, `$mat_complex`
+  //!   (`{ $nrows, $ncols, $data... }`) is decoded as the tagged value, because that is how those
+  //!   values are written. This holds at any level and also for the document root (a document
+  //!   made of the single key `$complex` is read as a complex number): a GC map that happens to have
+  //!   exactly such a key reads back as the tagged value; a malformed tag is read as an ordinary
+  //!   map. (`$real` is a JSON-only tag, TOML has native `nan` / `inf`.) TOML has no null: a
+  //!   `NOTYPE` map value is omitted.
+  //!
   //! @{
 
   //!

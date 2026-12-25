@@ -38,6 +38,24 @@ namespace GC_namespace
   //!
   //! \addtogroup YAML
   //!
+  //! \par Round trip notes
+  //! - YAML has a single integer type: integers that fit in 32 bits are read as `INTEGER`, the
+  //!   others as `LONG`. A `LONG` / `VEC_LONG` / `MAT_LONG` whose values all fit in 32 bits
+  //!   therefore comes back as `INTEGER` / `VEC_INTEGER` / `MAT_INTEGER` (same numeric values).
+  //! - A map with the single key `$complex` (a pair of numbers) or `$mat_integer`, `$mat_long`,
+  //!   `$mat_real`, `$mat_complex` (`[ nrows, ncols ]` with a zero dimension) is decoded as the
+  //!   tagged value (complex number, matrix without entries), because that is how those values are
+  //!   written: a GC map that happens to have exactly such a key reads back as the tagged value.
+  //!   (`$real` is a JSON-only tag, YAML writes `.nan`, `.inf` natively.)
+  //! - Strings that are not valid UTF-8 are written by `to_yaml` with every invalid byte sequence
+  //!   replaced by U+FFFD (lossy, like the JSON bridge); the input of `from_yaml` must be valid UTF-8
+  //!   without NUL bytes (UTF-16/32 are rejected).
+  //! - `from_yaml` accepts a single document: an input with several documents (`---` separated)
+  //!   fails (`false` and a message on `std::cerr`) instead of silently dropping the others.
+  //! - `from_yaml` limits untrusted input: nesting depth 512, 4194304 materialised nodes and 256 MiB
+  //!   of materialised scalar bytes (aliases are expanded when converting, so a "billion laughs"
+  //!   document is rejected); on failure the target is left untouched.
+  //!
   //! @{
 
   //!

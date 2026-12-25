@@ -20,10 +20,23 @@
 //
 // file: to_yaml.cc
 //
+// GenericContainer -> YAML text. Notes on what does not round trip exactly
+// (see also GenericContainerInterface_yaml.hh):
+//  - LONG / VEC_LONG / MAT_LONG whose values fit in 32 bits are read back by from_yaml as
+//    INTEGER / VEC_INTEGER / MAT_INTEGER (YAML has a single integer type);
+//  - a map with the single key `$complex` (or `$mat_integer`, `$mat_long`, `$mat_real`,
+//    `$mat_complex`) is read back as the tagged value (complex number / empty matrix), because
+//    that is how those values are written;
+//  - strings (values and keys) that are not valid UTF-8 are written with every invalid byte
+//    sequence replaced by U+FFFD (lossy, like the JSON bridge), because a YAML document must be UTF-8
+//    and from_yaml rejects invalid UTF-8;
+//  - POINTER / VEC_POINTER are written as the strings "0x..." and read back as STRING.
+//
 
 #include "GenericContainer/GenericContainer.hh"
 #include <iomanip>
 #include <cmath>
+#include <locale>
 
 #ifdef __clang__
 #pragma clang diagnostic ignored "-Wc++98-compat"
@@ -101,6 +114,59 @@ namespace GC_namespace
     stream << " ]";
   }
 
+  //! Replaces every invalid UTF-8 sequence of `s` by U+FFFD (one replacement per maximal invalid
+  //! subpart, as in the Unicode "substitution of maximal subparts" practice). Valid text is returned
+  //! unchanged (strict UTF-8: no overlong forms, no surrogates, at most U+10FFFF).
+  static string yaml_utf8_sanitize( string const & s )
+  {
+    std::size_t const n{ s.size() };
+    string            r;
+    r.reserve( n );
+    auto const u{ [&]( std::size_t const k ) { return static_cast<unsigned char>( s[k] ); } };
+    std::size_t i{ 0 };
+    while ( i < n )
+    {
+      unsigned char const c{ u( i ) };
+      if ( c < 0x80 ) { r += s[i++]; continue; }
+      // length of the sequence and range of the second byte
+      std::size_t   len{ 0 };
+      unsigned char lo{ 0x80 }, hi{ 0xBF };
+      if ( c >= 0xC2 && c <= 0xDF ) len = 2;
+      else if ( c >= 0xE0 && c <= 0xEF )
+      {
+        len = 3;
+        if ( c == 0xE0 ) lo = 0xA0;
+        if ( c == 0xED ) hi = 0x9F;
+      }
+      else if ( c >= 0xF0 && c <= 0xF4 )
+      {
+        len = 4;
+        if ( c == 0xF0 ) lo = 0x90;
+        if ( c == 0xF4 ) hi = 0x8F;
+      }
+      std::size_t k{ 1 };  // number of valid bytes of the sequence
+      if ( len > 0 )
+      {
+        while ( k < len && i + k < n )
+        {
+          unsigned char const b{ u( i + k ) };
+          if ( k == 1 ? ( b < lo || b > hi ) : ( b < 0x80 || b > 0xBF ) ) break;
+          ++k;
+        }
+      }
+      if ( len > 0 && k == len ) r.append( s, i, len );
+      else r += "\xEF\xBF\xBD";
+      i += k;
+    }
+    return r;
+  }
+
+  //! Double quoted YAML string, with invalid UTF-8 replaced by U+FFFD.
+  static void yaml_write_string( ostream_type & stream, string const & s )
+  {
+    string_escape( stream, yaml_utf8_sanitize( s ) );
+  }
+
   //! Map keys are written plain only when that is unambiguous; otherwise quoted.
   static void yaml_write_key( ostream_type & stream, string const & key )
   {
@@ -123,7 +189,7 @@ namespace GC_namespace
         if ( low == w ) { plain = false; break; }
     }
     if ( plain ) stream << key;
-    else string_escape( stream, key );
+    else yaml_write_string( stream, key );
   }
 
   //! Pointers are written as a quoted string "0x..." (never a bare 0x... token, which
@@ -131,6 +197,7 @@ namespace GC_namespace
   static void yaml_write_pointer( ostream_type & stream, void const * p )
   {
     std::ostringstream ss;
+    ss.imbue( std::locale::classic() );
     ss << std::hex << std::showbase << reinterpret_cast<std::uintptr_t>( p );
     string_escape( stream, ss.str() );
   }
@@ -155,7 +222,7 @@ namespace GC_namespace
       case GC_type::REAL: yaml_item( stream, _r() ); stream << '\n'; break;
       case GC_type::COMPLEX: yaml_item( stream, _c() ); stream << '\n'; break;
       case GC_type::STRING:
-        string_escape( stream, _s() );
+        yaml_write_string( stream, _s() );
         stream << '\n';
         break;
       case GC_type::VEC_BOOL:
@@ -195,7 +262,7 @@ namespace GC_namespace
       case GC_type::VEC_STRING:
       {
         vec_string_type const & v{ _v_s() };
-        yaml_flow_sequence( stream, v.size(), [&]( std::size_t i ) { string_escape( stream, v[i] ); } );
+        yaml_flow_sequence( stream, v.size(), [&]( std::size_t i ) { yaml_write_string( stream, v[i] ); } );
         stream << '\n';
         break;
       }
@@ -242,7 +309,7 @@ namespace GC_namespace
   std::size_t NC{ M.num_cols() };                                                                    \
   if ( NR == 0 || NC == 0 )                                                                          \
   {                                                                                                  \
-    stream << "{ " TAG ": [ " << NR << ", " << NC << " ] }\n";                                       \
+    stream << "{ " TAG ": [ " << std::to_string( NR ) << ", " << std::to_string( NC ) << " ] }\n";    \
     break;                                                                                           \
   }                                                                                                  \
   stream << '\n';                                                                                    \

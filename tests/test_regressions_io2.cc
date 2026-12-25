@@ -322,13 +322,16 @@ TEST_CASE( "comment characters only start a comment at word boundaries", "[regre
     "3 4%\n"  // '%' glued to the token: not a comment -> invalid number
   };
   {
-    // everything up to the glued '%' parses; header keeps its '%'
+    // the glued '%' is reported with its line; on failure the container is
+    // left untouched (strong guarantee)
     std::istringstream in( text );
     GenericContainer   gc;
+    gc[ "keep" ] = 1;
     std::string const  msg{ message_of( [&] { gc.read_formatted_data( in ); } ) };
     CHECK( contains( msg, "4%" ) );
     CHECK( contains( msg, "line 7" ) );
-    CHECK( std::as_const( gc )( "headers" ).get_vec_string() == vec_string_type{ "eff%", "rate" } );
+    CHECK( std::as_const( gc ).exists( "keep" ) );
+    CHECK( !std::as_const( gc ).exists( "headers" ) );
   }
   std::string const good{
     "# leading comment\n"

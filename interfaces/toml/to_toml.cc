@@ -20,6 +20,13 @@
 //
 // file: to_toml.cc
 //
+//
+// Round trip notes: TOML has a single integer type, so a LONG / VEC_LONG / MAT_LONG whose values
+// fit in 32 bits is read back as INTEGER / VEC_INTEGER / MAT_INTEGER. A table with the single key
+// `$complex`, `$vec_complex` or `$mat_integer` / `$mat_long` / `$mat_real` / `$mat_complex` is
+// decoded as the tagged value at any level and also at the document root, so a GC map with exactly
+// such a key reads back as the tagged value. No format change.
+//
 
 #ifdef _MSC_VER
 #pragma warning( disable : 4267 )

@@ -72,6 +72,12 @@
 //! that happens to consist of exactly one of these tag keys is therefore read
 //! back as the tagged value.
 //!
+//! \par Integer types
+//! JSON has a single integer type: integers that fit in 32 bits are read as INTEGER, the
+//! others as LONG. A LONG / VEC_LONG / MAT_LONG whose values all fit in 32 bits therefore
+//! comes back as INTEGER / VEC_INTEGER / MAT_INTEGER (the same holds for the YAML and TOML
+//! bridges); the numeric values are preserved.
+//!
 //! \par Limits
 //! `from_json` rejects documents nested deeper than `max_nesting_depth` (512)
 //! levels by throwing `std::runtime_error` (the member
@@ -95,15 +101,31 @@ namespace nlohmann
   //!
   //! @{
 
+  //!
+  //! \brief `nlohmann::adl_serializer` specialization for `GenericContainer`.
+  //!
+  //! It lets `nlohmann::json j = gc;` and `j.get<GenericContainer>()` convert
+  //! between a `GenericContainer` and a `nlohmann::json` value (see the notes
+  //! above for the mapping of non finite reals, complex numbers, pointers and
+  //! matrices).
+  //!
   template <>
   struct adl_serializer<GC_namespace::GenericContainer>
   {
+    //! Shorthand for `GC_namespace::GenericContainer`.
     using GenericContainer = GC_namespace::GenericContainer;
+    //! Shorthand for `GC_namespace::GC_type`.
     using GC_type          = GC_namespace::GC_type;
 
     //! Maximum nesting depth accepted by `from_json` (same limit as the YAML bridge).
     static constexpr std::size_t max_nesting_depth{ 512 };
 
+    //!
+    //! \brief Convert a `GenericContainer` to a `nlohmann::json` value.
+    //!
+    //! \param[out] j  JSON value receiving the result.
+    //! \param[in]  gc Container to convert.
+    //!
     static void
     to_json( json & j, GenericContainer const & gc )
     {
@@ -173,6 +195,16 @@ namespace nlohmann
       }
     }
 
+    //!
+    //! \brief Convert a `nlohmann::json` value to a `GenericContainer`.
+    //!
+    //! The container is cleared first and the result is collapsed (homogeneous
+    //! arrays become typed vectors or matrices). Nesting deeper than
+    //! `max_nesting_depth` is rejected.
+    //!
+    //! \param[in]  j  JSON value to convert.
+    //! \param[out] gc Container receiving the result.
+    //!
     static void
     from_json( json const & j, GenericContainer & gc )
     {

@@ -125,6 +125,34 @@ namespace GC_namespace
     );
   }
 
+  // The headers written by write_table must be read back by read_formatted_data /
+  // read_formatted_data2 as the same columns.  The reader splits the header line at
+  // the delimiters, trims blanks and drops empty tokens, and strips comments (default
+  // comment characters `#` and `%`: a comment starts at such a character which is
+  // first on the line or preceded by a blank).  Therefore a header is rejected if it is
+  // empty, if it contains the delimiter, a white space (space, tab, newline, ...) or a
+  // `#`, or if it starts with `%` (it would be read as a comment or split in several
+  // columns).  A `%` inside a word (`eff%`) is not a comment and is accepted.
+  static void check_table_headers( vec_string_type const & headers, char const delimiter, string_view const who )
+  {
+    std::size_t icol{ 0 };
+    for ( auto const & h : headers )
+    {
+      GC_assert( !h.empty(), "{}: header {} is empty", who, icol );
+      for ( char const ch : h )
+      {
+        bool const white{ ch == ' ' || ch == '\t' || ch == '\n' || ch == '\r' || ch == '\v' || ch == '\f' };
+        GC_assert(
+          ch != delimiter && !white && ch != '#',
+          "{}: header {} (`{}') contains the delimiter, a white space or `#' and would not be read back as a single column",
+          who, icol, h
+        );
+      }
+      GC_assert( h[0] != '%', "{}: header {} (`{}') starts with the comment character `%'", who, icol, h );
+      ++icol;
+    }
+  }
+
   void write_table(
     vec_string_type const & headers,
     vector_type const &     data,
@@ -132,6 +160,7 @@ namespace GC_namespace
     char const              delimiter )
   {
     auto const nrow{ check_table_columns( headers, data, "write_table" ) };
+    check_table_headers( headers, delimiter, "write_table" );
     auto const ncol{ static_cast<std::size_t>( headers.size() ) };
 
     if ( ncol == 0 ) return;
@@ -159,6 +188,7 @@ namespace GC_namespace
     char const              delimiter )
   {
     check_table_columns( headers, data, "write_table" );
+    check_table_headers( headers, delimiter, "write_table" );
     auto const ncol{ ( data.num_cols() ) };
     auto const nrow{ ( data.num_rows() ) };
 
