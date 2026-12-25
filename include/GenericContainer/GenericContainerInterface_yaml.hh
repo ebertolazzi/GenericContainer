@@ -92,20 +92,26 @@ namespace GC_namespace
   }
 
   //!
-  //! Convert a vector of YAML strings to a `GenericContainer`.
+  //! Convert a `GenericContainer` to a YAML string.
   //!
-  //! This function parses each string in the given vector as YAML
-  //! and populates the specified `GenericContainer` with the resulting
-  //! data.
+  //! \param[in]  gc  The `GenericContainer` to convert.
+  //! \param[out] res String that receives the YAML text (empty on failure).
+  //! \return `true` on success, `false` if the conversion failed (`res` is then empty).
   //!
-  //! \param[in]  gc   The `GenericContainer` to convert.
-  //! \param[out] DATA String to store the YAML encoded GenericContainer.
-  //!
-  inline void GC_to_YAML( GenericContainer const & gc, std::string & res )
+  inline bool GC_to_YAML( GenericContainer const & gc, std::string & res )
   {
-    ostringstream stream;
-    gc.to_yaml( stream );
-    res = stream.str();
+    try
+    {
+      ostringstream stream;
+      gc.to_yaml( stream );
+      res = stream.str();
+      return true;
+    }
+    catch ( ... )
+    {
+      res.clear();
+      return false;
+    }
   }
 
   //!
@@ -116,10 +122,12 @@ namespace GC_namespace
   //!
   //! \param[in]  gc     The `GenericContainer` to convert.
   //! \param[out] stream Output stream to write the YAML data.
+  //! \return `true` if the stream is still in a good state after the write.
   //!
-  inline void GC_to_YAML( GenericContainer const & gc, ostream_type & stream )
+  inline bool GC_to_YAML( GenericContainer const & gc, ostream_type & stream )
   {
     gc.to_yaml( stream );
+    return static_cast<bool>( stream );
   }
 
   //!

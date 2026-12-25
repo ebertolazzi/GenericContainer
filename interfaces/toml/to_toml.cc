@@ -217,7 +217,6 @@ namespace GC_namespace
       }
       case GC_type::POINTER:
       {
-        DEF_UNIQUE( toml::array );
         std::ostringstream ostr;
         ostr << std::hex << gc.get_pointer<void *>();
         return NEW_UNIQUE( toml::value<std::string>, ostr.str() );

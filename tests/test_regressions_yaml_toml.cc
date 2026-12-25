@@ -103,8 +103,13 @@ TEST_CASE( "YAML matrix with zero rows or zero columns gives a parsable document
   INFO( y );
   REQUIRE( r.from_yaml( y ) );
   CHECK( at( r, "x" ).get_int() == 1 );
-  CHECK( at( r, "m0r" ).get_num_elements() == 3 );
-  CHECK( is_empty_vector( at( r, "m0c" ) ) );
+  // the shape of a matrix without entries is kept by the `{ $mat_real: [ nrows, ncols ] }` tag
+  REQUIRE( at( r, "m0r" ).get_type() == GC_type::MAT_REAL );
+  CHECK( at( r, "m0r" ).num_rows() == 0 );
+  CHECK( at( r, "m0r" ).num_cols() == 3 );
+  REQUIRE( at( r, "m0c" ).get_type() == GC_type::MAT_REAL );
+  CHECK( at( r, "m0c" ).num_rows() == 3 );
+  CHECK( at( r, "m0c" ).num_cols() == 0 );
 }
 
 // 2 ------------------------------------------------------------------------

@@ -92,20 +92,19 @@ namespace GC_namespace
   }
 
   //!
-  //! Convert a vector of TOML strings to a `GenericContainer`.
+  //! Convert a `GenericContainer` to a TOML string.
   //!
-  //! This function parses each string in the given vector as TOML
-  //! and populates the specified `GenericContainer` with the resulting
-  //! data.
+  //! \param[in]  gc  The `GenericContainer` to convert.
+  //! \param[out] res String that receives the TOML text (empty on failure).
+  //! \return `true` on success, `false` if the container has no TOML representation
+  //!         (see `GenericContainer::to_toml`); `res` is then empty.
   //!
-  //! \param[in]  gc   The `GenericContainer` to convert.
-  //! \param[out] DATA String to store the TOML encoded GenericContainer.
-  //!
-  inline void GC_to_TOML( GenericContainer const & gc, std::string & res )
+  inline bool GC_to_TOML( GenericContainer const & gc, std::string & res )
   {
     ostringstream stream;
-    gc.to_toml( stream );
-    res = stream.str();
+    bool const    ok{ gc.to_toml( stream ) };
+    res = ok ? stream.str() : std::string();
+    return ok;
   }
 
   //!
@@ -116,10 +115,12 @@ namespace GC_namespace
   //!
   //! \param[in]  gc     The `GenericContainer` to convert.
   //! \param[out] stream Output stream to write the TOML data.
+  //! \return `true` on success, `false` if the container has no TOML representation
+  //!         (nothing is written to `stream` in that case).
   //!
-  inline void GC_to_TOML( GenericContainer const & gc, ostream_type & stream )
+  inline bool GC_to_TOML( GenericContainer const & gc, ostream_type & stream )
   {
-    gc.to_toml( stream );
+    return gc.to_toml( stream );
   }
 
   //!

@@ -213,9 +213,17 @@ namespace GC_namespace
     return false;
   }
 
-  static bool TOML_to_GC( toml::node const & node, GenericContainer & gc )
+  //! Maximum nesting depth accepted by from_toml (same limit as the YAML bridge): the
+  //! conversion recurses once per level, whatever the limits of the TOML parser are.
+  static constexpr std::size_t toml_max_depth = 512;
+
+  static bool TOML_to_GC( toml::node const & node, GenericContainer & gc, std::size_t const depth )
   {
-    // Controlla il tipo di nodo
+    if ( depth > toml_max_depth )
+    {
+      std::cerr << "GenericContainer::from_toml: document nested deeper than " << toml_max_depth << " levels\n";
+      return false;
+    }
     bool ok{ true };
 
     if ( node.is_string() ) { gc.set_string( node.as_string()->get() ); }
@@ -261,7 +269,7 @@ namespace GC_namespace
       for ( const auto & [key, value] : *node.as_table() )
       {
         GenericContainer & gc1{ gc_map[std::string( key.str() )] };
-        ok = TOML_to_GC( value, gc1 );
+        ok = TOML_to_GC( value, gc1, depth + 1 );
         if ( !ok ) break;
       }
     }
@@ -271,7 +279,7 @@ namespace GC_namespace
       std::size_t i{ 0 };
       for ( const auto & value : *node.as_array() )
       {
-        ok = TOML_to_GC( value, gc[i++] );
+        ok = TOML_to_GC( value, gc[i++], depth + 1 );
         if ( !ok ) break;
       }
     }
@@ -332,7 +340,7 @@ namespace GC_namespace
         std::size_t i{ 0 };
         for ( const auto & value : *ary )
         {
-          ok = TOML_to_GC( value, gc[i++] );
+          ok = TOML_to_GC( value, gc[i++], depth + 1 );
           if ( !ok ) break;
         }
       }
@@ -354,7 +362,7 @@ namespace GC_namespace
       // a local container, moved into *this only on success, so on failure *this
       // is left untouched.
       GenericContainer tmp;
-      ok = TOML_to_GC( toml::parse( stream ), tmp );
+      ok = TOML_to_GC( toml::parse( stream ), tmp, 0 );
       if ( ok )
       {
         tmp.collapse();

@@ -45,6 +45,7 @@
 #include <cstdlib>
 #include <cmath>
 #include <charconv>
+#include <vector>
 
 // #include "yaml-cpp/yaml.h"
 // fkYAML/node.hpp is vendored third-party code; it's included with a quoted
@@ -87,35 +88,161 @@ namespace GC_namespace
   static constexpr std::size_t yaml_max_depth = 512;
   static constexpr std::size_t yaml_max_nodes = std::size_t( 1 ) << 22;  // 4'194'304
 
-  //! Cheap pre-scan of the raw text: true if the nesting of flow brackets `[` `{` exceeds
-  //! yaml_max_depth. fkYAML itself overflows the stack (SIGSEGV) on ~10^5 nested
-  //! brackets, before any check on the node tree can run, so the limit must also be
-  //! enforced on the text. Quoted scalars and comments are skipped; the scan can only
-  //! under-estimate the depth (never reject a document whose real depth is within the limit).
+  //! Cheap pre-scan of the raw text: true if the nesting of the document exceeds
+  //! yaml_max_depth, either as flow brackets `[` `{` or as block indentation
+  //! (`a:\n  a:\n    a:` ..., `- - - ...`). fkYAML itself overflows the stack (SIGSEGV)
+  //! on ~10^4..10^5 nested levels, before any check on the node tree can run, so the
+  //! limit must also be enforced on the text. This is not a YAML parser: it is written
+  //! so that every approximation can only OVER-estimate the depth (a document whose real
+  //! depth is above the limit is never accepted); the price is that a few exotic
+  //! documents (hundreds of unbalanced `[` at the start of literal block-scalar lines)
+  //! are rejected.
+  //!  - Block depth: number of distinct nested indentation columns (plus the `- `/`? `
+  //!    indicators of one line), counted on every line, ignoring quotes.
+  //!  - Flow depth: `[`/`{` count only where a token can start (line start, after `: `,
+  //!    `- `, `? `, `,` and inside flow brackets); in block context a `[` in the middle of a
+  //!    plain scalar (`a: x[[[`) is text. A quote opens a quoted scalar only at a token start
+  //!    (`a: it's` is a plain scalar) and only a quoted scalar closed on the same line is
+  //!    skipped; a quote left open at the end of the line switches to a mode that counts
+  //!    openers, never closers, and ignores comments, until the quote is closed.
   static bool yaml_text_too_deep( string const & text )
   {
-    std::size_t depth{ 0 };
     std::size_t const n{ text.size() };
+    auto const        is_blank{ []( char const ch ) { return ch == ' ' || ch == '\t'; } };
+    auto const        ends_token{ [&]( std::size_t const k ) { return k >= n || is_blank( text[k] ) || text[k] == '\n' || text[k] == '\r'; } };
+
+    // ---- block depth, from the indentation (quote blind) ----
+    {
+      std::vector<std::size_t> cols;
+      std::size_t              i{ 0 };
+      while ( i < n )
+      {
+        std::size_t eol{ text.find( '\n', i ) };
+        if ( eol == string::npos ) eol = n;
+        std::size_t p{ i };
+        while ( p < eol && text[p] == ' ' ) ++p;
+        if ( p < eol && text[p] != '#' && text[p] != '\r' )
+        {
+          std::size_t col{ p - i };
+          while ( !cols.empty() && cols.back() > col ) cols.pop_back();
+          if ( cols.empty() || col > cols.back() ) cols.push_back( col );
+          while ( p < eol && ( text[p] == '-' || text[p] == '?' ) && ends_token( p + 1 ) )
+          {
+            ++p;
+            while ( p < eol && is_blank( text[p] ) ) ++p;
+            if ( p >= eol || text[p] == '#' || text[p] == '\r' ) break;
+            col = p - i;
+            if ( col > cols.back() ) cols.push_back( col );
+          }
+          if ( cols.size() > yaml_max_depth ) return true;
+        }
+        i = eol + 1;
+      }
+    }
+
+    // ---- flow depth ----
+    std::size_t depth{ 0 };
+    bool        tok{ true };  // a token (scalar, collection, quoted scalar) can start here
+    bool        adj{ false }; // previous token was a quoted scalar or a flow collection (JSON-like `"k":v`)
+    char        mlq{ 0 };     // quote of an unterminated (multi-line) quoted scalar
     for ( std::size_t i{ 0 }; i < n; ++i )
     {
       char const c{ text[i] };
-      if ( c == '[' || c == '{' )
+      if ( mlq != 0 )
       {
-        if ( ++depth > yaml_max_depth ) return true;
+        if ( mlq == '"' && c == '\\' ) ++i;
+        else if ( c == mlq )
+        {
+          if ( mlq == '\'' && i + 1 < n && text[i + 1] == '\'' ) ++i;
+          else { mlq = 0; tok = false; adj = true; }
+        }
+        else if ( ( c == '[' || c == '{' ) && ++depth > yaml_max_depth ) return true;
+        continue;
       }
-      else if ( ( c == ']' || c == '}' ) && depth > 0 ) { --depth; }
-      else if ( c == '"' )
+      switch ( c )
       {
-        for ( ++i; i < n && text[i] != '"'; ++i )
-          if ( text[i] == '\\' ) ++i;
-      }
-      else if ( c == '\'' )
-      {
-        for ( ++i; i < n && text[i] != '\''; ++i ) {}
-      }
-      else if ( c == '#' && ( i == 0 || text[i - 1] == ' ' || text[i - 1] == '\t' || text[i - 1] == '\n' ) )
-      {
-        while ( i < n && text[i] != '\n' ) ++i;
+        case '\n':
+          if ( depth == 0 ) { tok = true; adj = false; }
+          break;
+        case ' ':
+        case '\t':
+        case '\r': break;
+        case '#':
+          if ( i == 0 || is_blank( text[i - 1] ) || text[i - 1] == '\n' || text[i - 1] == '\r' )
+          {
+            while ( i + 1 < n && text[i + 1] != '\n' ) ++i;
+          }
+          else { tok = false; adj = false; }
+          break;
+        case '"':
+        case '\'':
+          if ( tok )
+          {
+            std::size_t j{ i + 1 };
+            bool        closed{ false };
+            while ( j < n && text[j] != '\n' )
+            {
+              if ( c == '"' && text[j] == '\\' ) { j += 2; continue; }
+              if ( text[j] == c )
+              {
+                if ( c == '\'' && j + 1 < n && text[j + 1] == '\'' ) { j += 2; continue; }
+                closed = true;
+                break;
+              }
+              ++j;
+            }
+            if ( closed ) { i = j; adj = true; }
+            else { mlq = c; adj = false; }
+          }
+          else { adj = false; }
+          tok = false;
+          break;
+        case '[':
+        case '{':
+          if ( depth > 0 || tok )
+          {
+            if ( ++depth > yaml_max_depth ) return true;
+            tok = true;
+          }
+          else { tok = false; }
+          adj = false;
+          break;
+        case ']':
+        case '}':
+          if ( depth > 0 ) { --depth; adj = true; }
+          else adj = false;
+          tok = false;
+          break;
+        case ',':
+          tok = depth > 0;
+          adj = false;
+          break;
+        case ':':
+          if ( ends_token( i + 1 ) || ( depth > 0 && ( adj || text[i + 1] == ',' || text[i + 1] == '[' || text[i + 1] == ']' ||
+                                                      text[i + 1] == '{' || text[i + 1] == '}' ) ) )
+            tok = true;
+          else tok = false;
+          adj = false;
+          break;
+        case '-':
+        case '?':
+          if ( !( tok && ends_token( i + 1 ) ) ) tok = false;  // else: block indicator, a token can follow
+          adj = false;
+          break;
+        case '&':
+        case '!':
+          if ( tok )  // anchor / tag: properties of the token that follows
+          {
+            while ( i + 1 < n && !ends_token( i + 1 ) && ( depth == 0 || ( text[i + 1] != ',' && text[i + 1] != ']' && text[i + 1] != '}' ) ) )
+              ++i;
+          }
+          else tok = false;
+          adj = false;
+          break;
+        default:
+          tok = false;
+          adj = false;
+          break;
       }
     }
     return false;
@@ -143,6 +270,32 @@ namespace GC_namespace
       }
       default: return false;
     }
+  }
+
+  //! Decoder of `{ $mat_integer|$mat_long|$mat_real|$mat_complex: [ nrows, ncols ] }` with
+  //! nrows * ncols == 0. Returns false (gc untouched) for anything else.
+  static bool yaml_empty_matrix( fkyaml::node const & node, GenericContainer & gc )
+  {
+    for ( auto const it : node.map_items() )
+    {
+      if ( !it.key().is_string() ) return false;
+      string const tag{ it.key().get_value<string>() };
+      if ( tag != "$mat_integer" && tag != "$mat_long" && tag != "$mat_real" && tag != "$mat_complex" ) return false;
+      fkyaml::node const & d{ it.value() };
+      if ( !d.is_sequence() || d.size() != 2 || !d[0].is_integer() || !d[1].is_integer() ) return false;
+      std::int64_t const nr{ d[0].get_value<std::int64_t>() };
+      std::int64_t const nc{ d[1].get_value<std::int64_t>() };
+      constexpr std::int64_t dim_max{ std::numeric_limits<std::uint32_t>::max() };
+      if ( nr < 0 || nc < 0 || nr > dim_max || nc > dim_max || ( nr != 0 && nc != 0 ) ) return false;
+      auto const r{ static_cast<std::size_t>( nr ) };
+      auto const c{ static_cast<std::size_t>( nc ) };
+      if ( tag == "$mat_integer" ) gc.set_mat_int( r, c );
+      else if ( tag == "$mat_long" ) gc.set_mat_long( r, c );
+      else if ( tag == "$mat_real" ) gc.set_mat_real( r, c );
+      else gc.set_mat_complex( r, c );
+      return true;
+    }
+    return false;
   }
 
   static bool YAML_to_GC( fkyaml::node const & node, GenericContainer & gc, std::size_t const depth, std::size_t & nodes )
@@ -218,6 +371,9 @@ namespace GC_namespace
             }
           }
         }
+        // `{ $mat_<type>: [ nrows, ncols ] }` is the representation written by to_yaml for a matrix
+        // without entries (0 rows or 0 columns), which a sequence of columns cannot represent
+        if ( node.size() == 1 && yaml_empty_matrix( node, gc ) ) break;
         map_type & M{ gc.set_map() };
         for ( auto const it : node.map_items() )
         {
@@ -228,8 +384,16 @@ namespace GC_namespace
             std::cerr << "GenericContainer::from_yaml: mapping key is not a scalar\n";
             break;
           }
-          GenericContainer & gcm = M[key];
-          ok                     = YAML_to_GC( it.value(), gcm, depth + 1, nodes );
+          // keys of different YAML types can collapse to the same text ({1: a, 1.0: b} is not
+          // a duplicate for YAML, but it is for a string keyed map): never overwrite silently
+          auto [pos, inserted] = M.try_emplace( key );
+          if ( !inserted )
+          {
+            std::cerr << "GenericContainer::from_yaml: duplicate mapping key \"" << key << "\"\n";
+            ok = false;
+            break;
+          }
+          ok = YAML_to_GC( it.value(), pos->second, depth + 1, nodes );
           if ( !ok ) break;
         }
         break;

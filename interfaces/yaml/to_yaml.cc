@@ -235,10 +235,16 @@ namespace GC_namespace
         }
         break;
       }
-#define GC_PRINT_MATRIX                                                                              \
+// A matrix without entries (0 rows or 0 columns) is written as `{ $mat_<type>: [ nrows, ncols ] }`
+// (a sequence of columns would lose the shape); from_yaml decodes the tag back to the matrix.
+#define GC_PRINT_MATRIX( TAG )                                                                       \
   std::size_t NR{ M.num_rows() };                                                                    \
   std::size_t NC{ M.num_cols() };                                                                    \
-  if ( NC == 0 ) { stream << "[]\n"; break; }                                                        \
+  if ( NR == 0 || NC == 0 )                                                                          \
+  {                                                                                                  \
+    stream << "{ " TAG ": [ " << NR << ", " << NC << " ] }\n";                                       \
+    break;                                                                                           \
+  }                                                                                                  \
   stream << '\n';                                                                                    \
   for ( std::size_t j{ 0 }; j < NC; ++j )                                                            \
   {                                                                                                  \
@@ -247,43 +253,28 @@ namespace GC_namespace
     stream << '\n';                                                                                  \
   }
 
-#define GC_PRINT_MATRIXT                                 \
-  std::size_t NR{ M.num_rows() };                           \
-  std::size_t NC{ M.num_cols() };                           \
-  stream << '\n';                                        \
-  for ( std::size_t i{ 0 }; i < NR; ++i ) stream << prefix; \
-  char const * pre = "- [ ";                             \
-  for ( std::size_t j{ 0 }; j < NC; ++j )                   \
-  {                                                      \
-    {                                                    \
-      stream << pre << M( i, j );                        \
-      pre = ", ";                                        \
-    }                                                    \
-    stream << " ]\n";                                    \
-  }
-
       case GC_type::MAT_INTEGER:
       {
         mat_int_type const & M{ _m_i() };
-        GC_PRINT_MATRIX;
+        GC_PRINT_MATRIX( "$mat_integer" );
         break;
       }
       case GC_type::MAT_LONG:
       {
         mat_long_type const & M{ _m_l() };
-        GC_PRINT_MATRIX;
+        GC_PRINT_MATRIX( "$mat_long" );
         break;
       }
       case GC_type::MAT_REAL:
       {
         mat_real_type const & M{ _m_r() };
-        GC_PRINT_MATRIX;
+        GC_PRINT_MATRIX( "$mat_real" );
         break;
       }
       case GC_type::MAT_COMPLEX:
       {
         mat_complex_type const & M{ _m_c() };
-        GC_PRINT_MATRIX;
+        GC_PRINT_MATRIX( "$mat_complex" );
         break;
       }
       case GC_type::POINTER:

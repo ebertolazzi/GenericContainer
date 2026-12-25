@@ -27,7 +27,9 @@ namespace GC_namespace
   void GenericContainer::to_json( ostream_type & stream, string_view prefix ) const
   {
     nlohmann::json const json = *this;
-    string_type          text = json.dump( 2 );
+    // invalid UTF-8 in a string or a key must not escape as nlohmann::type_error 316:
+    // the offending bytes are replaced by U+FFFD (documented loss)
+    string_type text = json.dump( 2, ' ', false, nlohmann::json::error_handler_t::replace );
     if ( prefix.empty() )
     {
       stream << text;
