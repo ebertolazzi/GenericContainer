@@ -1439,6 +1439,11 @@ if ( BUILD_TESTING AND PROJECT_IS_TOP_LEVEL )
     nlohmann_json::nlohmann_json
     Catch2::Catch2WithMain
   )
+  # The Lua bridge reaches the tests through GenericContainer's PUBLIC link to
+  # the Lua runtime target; this define only enables tests/test_lua_interface.cc.
+  if ( GENERIC_CONTAINER_ENABLE_LUA )
+    target_compile_definitions( gc_unit_tests PRIVATE GENERIC_CONTAINER_TEST_HAS_LUA )
+  endif()
 
   include( Catch )
   catch_discover_tests(

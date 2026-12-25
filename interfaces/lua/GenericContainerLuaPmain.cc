@@ -604,7 +604,7 @@ static int handle_luainit( lua_State * L )
 #if defined( LUA_USE_WINDOWS ) && !defined( __MINGW32__ )
   size_t       sz;
   char *       buffer;
-  errno_t      err  = _dupenv_s( &buffer, &sz, name );
+  errno_t      err  = _dupenv_s( &buffer, &sz, name + 1 );
   const char * init = err ? nullptr : buffer;
 #else
   const char * init = getenv( name + 1 );
@@ -613,21 +613,24 @@ static int handle_luainit( lua_State * L )
   {
     name = "=" LUA_INIT_VAR;
 #if defined( LUA_USE_WINDOWS ) && !defined( __MINGW32__ )
-    err  = _dupenv_s( &buffer, &sz, name );
+    free( buffer );
+    err  = _dupenv_s( &buffer, &sz, name + 1 );
     init = err ? nullptr : buffer;
 #else
     init = getenv( name + 1 ); /* try alternative name */
 #endif
   }
-#if defined( LUA_USE_WINDOWS ) && !defined( __MINGW32__ )
-  free( buffer );
-#endif
+  int status;
   if ( init == nullptr )
-    return LUA_OK;
+    status = LUA_OK;
   else if ( init[0] == '@' )
-    return dofile( L, init + 1 );
+    status = dofile( L, init + 1 );
   else
-    return dostring( L, init, name );
+    status = dostring( L, init, name );
+#if defined( LUA_USE_WINDOWS ) && !defined( __MINGW32__ )
+  free( buffer ); /* 'init' points into 'buffer': free it only after its last use */
+#endif
+  return status;
 }
 
 /*
@@ -691,8 +694,9 @@ namespace GC_namespace
 
   int LuaInterpreter::interactive( int argc, char const ** argv, char const ** messages, char const * prompt )
   {
-    lua_State * L = luaL_newstate(); /* create state */
-    GC_assert( L != nullptr, "LuaInterpreter::interactive, cannot create state: not enough memory" );
+    lua_State * L = static_cast<lua_State *>( void_L ); /* the state of this interpreter */
+    GC_assert( L != nullptr, "LuaInterpreter::interactive, lua_State invalid" );
+    int const top = lua_gettop( L );
     /* call 'pmain' in protected mode */
     lua_pushcfunction( L, &pmain );
     lua_pushinteger( L, argc );           /* 1st argument */
@@ -703,7 +707,7 @@ namespace GC_namespace
     int status = lua_pcall( L, 4, 1, 0 );
     int result = lua_toboolean( L, -1 ); /* get result */
     report( L, status );
-    lua_close( L );
+    lua_settop( L, top ); /* leave the caller's stack as found; the state stays open */
     return ( result && status == LUA_OK ) ? EXIT_SUCCESS : EXIT_FAILURE;
   }
 

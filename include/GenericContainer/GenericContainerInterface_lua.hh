@@ -76,8 +76,19 @@ namespace GC_namespace
     //! Constructor that initializes the Lua interpreter.
     LuaInterpreter();
 
-    //! Destructor that closes the Lua interpreter.
+    //! Destructor that closes the Lua interpreter (nothing to close after a move).
     ~LuaInterpreter();
+
+    //! The interpreter owns its `lua_State`: it cannot be copied (that would close it twice).
+    LuaInterpreter( LuaInterpreter const & )             = delete;
+    LuaInterpreter & operator=( LuaInterpreter const & ) = delete;
+
+    //! Move constructor: takes over the `lua_State`, the source is left empty (every method of
+    //! an empty interpreter throws "lua_State invalid").
+    LuaInterpreter( LuaInterpreter && rhs ) noexcept;
+
+    //! Move assignment: closes the current `lua_State` and takes over that of `rhs`.
+    LuaInterpreter & operator=( LuaInterpreter && rhs ) noexcept;
 
     //!
     //! \brief Execute a Lua command string.
