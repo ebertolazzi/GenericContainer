@@ -37,8 +37,13 @@ class DoxygenAwesomeFragmentCopyButton extends HTMLElement {
     static successIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>`
     static successDuration = 980
     static init() {
-        $(function() {
-            $(document).ready(function() {
+        // GC: jQuery-free (Doxygen >= 1.14 no longer ships jquery.js)
+        const onReady = (fn) => {
+            if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn)
+            else fn()
+        }
+        onReady(function() {
+            {
                 if(navigator.clipboard) {
                     const fragments = document.getElementsByClassName("fragment")
                     for(const fragment of fragments) {
@@ -54,7 +59,7 @@ class DoxygenAwesomeFragmentCopyButton extends HTMLElement {
             
                     }
                 }
-            })
+            }
         })
     }
 

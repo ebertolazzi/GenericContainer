@@ -85,3 +85,72 @@ div.contents table.markdownTable {
   display: block;
   overflow-x: auto;
 }
+
+/* ---- Page outline panel (Doxygen >= 1.12) ------------------------------
+ * navtree.css hard-codes light colours for #page-nav; the bundled
+ * doxygen-awesome predates this panel, so map it onto the theme variables
+ * (they switch with the light/dark toggle).
+ */
+#page-nav {
+  background: var(--side-nav-background);
+  border-left: 1px solid var(--separator-color);
+}
+
+#page-nav-resize-handle {
+  background-color: var(--separator-color);
+}
+
+#page-nav-resize-handle:after {
+  border-left-color: var(--side-nav-foreground);
+  border-right-color: var(--side-nav-foreground);
+}
+
+ul.page-outline div.item {
+  font-family: var(--font-family-normal);
+  color: var(--side-nav-foreground);
+}
+
+ul.page-outline li.vis {
+  background-color: var(--menu-selected-background, var(--separator-color));
+}
+
+ul.page-outline a {
+  color: var(--primary-color);
+}
+
+/* ---- Inline code (Doxygen >= 1.13 emits <span class="tt">) --------------
+ * doxygen.css gives span.tt a fixed light background (#FBFCFD, and light
+ * tints inside warning/note/... boxes); doxygen-awesome only styles <code>.
+ * Style span.tt exactly like the theme's inline <code>.
+ */
+span.tt {
+  background: var(--code-background);
+  color: var(--code-foreground);
+  border: 1px solid var(--separator-color);
+  border-radius: var(--border-radius-small);
+  padding: 2px 6px;
+  font-family: var(--font-family-monospace);
+  font-size: var(--code-font-size);
+}
+
+dl.warning .tt, dl.attention .tt, dl.important .tt,
+dl.note .tt, dl.remark .tt, dl.todo .tt, dl.test .tt, dl.bug .tt,
+dl.deprecated .tt, dl.invariant .tt, dl.pre .tt, dl.post .tt {
+  background: var(--code-background);
+}
+
+.label span.tt {
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+/* ---- Tree-view "sync with page" button (navtree.css, fixed light colours) */
+div.nav-sync-icon,
+div.nav-sync-icon.active:after {
+  background-color: var(--side-nav-background);
+}
+
+div.nav-sync-icon:hover {
+  background-color: var(--menu-selected-background, var(--separator-color));
+}

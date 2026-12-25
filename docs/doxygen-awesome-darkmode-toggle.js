@@ -56,8 +56,13 @@ class DoxygenAwesomeDarkModeToggle extends HTMLElement {
     }()
 
     static init() {
-        $(function() {
-            $(document).ready(function() {
+        // GC: jQuery-free (Doxygen >= 1.14 no longer ships jquery.js)
+        const onReady = (fn) => {
+            if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn)
+            else fn()
+        }
+        onReady(function() {
+            {
                 const toggleButton = document.createElement('doxygen-awesome-dark-mode-toggle')
                 toggleButton.title = DoxygenAwesomeDarkModeToggle.title
                 toggleButton.updateIcon()
@@ -71,13 +76,13 @@ class DoxygenAwesomeDarkModeToggle extends HTMLElement {
                     }
                 });
 
-                $(document).ready(function(){
-                    document.getElementById("MSearchBox").parentNode.appendChild(toggleButton)
-                })
-                $(window).resize(function(){
-                    document.getElementById("MSearchBox").parentNode.appendChild(toggleButton)
-                })
-            })
+                const mountToggle = function() {
+                    const searchBox = document.getElementById("MSearchBox")
+                    if (searchBox) searchBox.parentNode.appendChild(toggleButton)
+                }
+                mountToggle()
+                window.addEventListener('resize', mountToggle)
+            }
         })
     }
 
