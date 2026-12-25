@@ -213,13 +213,65 @@ namespace GC_namespace
   // plus an optional leading '+'.  A finite token whose magnitude is out of the
   // range of double is not an error: it reads as +-inf (overflow) or as the
   // correctly signed 0 / subnormal value (underflow).
+#if defined( __APPLE__ ) && defined( __ENVIRONMENT_MAC_OS_X_VERSION_MIN_REQUIRED__ ) && \
+  __ENVIRONMENT_MAC_OS_X_VERSION_MIN_REQUIRED__ < 260000
+  // Apple's libc++ provides std::from_chars for floating point only from
+  // macOS 26: with an older deployment target (mex builds target 13.3) the
+  // call does not compile.  Validate the token against the std::from_chars
+  // "general" grammar here, then convert it with the locale-independent
+  // strtod path above (correctly rounded, like from_chars).
+#  define GC_NO_FROM_CHARS_DOUBLE 1
+
+  static bool is_from_chars_real( string_view t )
+  {
+    auto const lower = []( char c ) { return ( c >= 'A' && c <= 'Z' ) ? char( c - 'A' + 'a' ) : c; };
+    auto const iequal = [&lower]( string_view x, string_view y ) {
+      if ( x.size() != y.size() ) return false;
+      for ( std::size_t i{ 0 }; i < x.size(); ++i )
+        if ( lower( x[i] ) != y[i] ) return false;
+      return true;
+    };
+    auto const digit = []( char c ) { return c >= '0' && c <= '9'; };
+    if ( !t.empty() && t[0] == '-' ) t.remove_prefix( 1 );
+    if ( t.empty() ) return false;
+    if ( iequal( t, "inf" ) || iequal( t, "infinity" ) || iequal( t, "nan" ) ) return true;
+    if ( t.size() >= 5 && iequal( t.substr( 0, 4 ), "nan(" ) && t.back() == ')' )
+    {
+      for ( char const c : t.substr( 4, t.size() - 5 ) )
+        if ( !( digit( c ) || ( lower( c ) >= 'a' && lower( c ) <= 'z' ) || c == '_' ) ) return false;
+      return true;
+    }
+    std::size_t i{ 0 }, nd{ 0 };
+    while ( i < t.size() && digit( t[i] ) ) { ++i; ++nd; }
+    if ( i < t.size() && t[i] == '.' )
+    {
+      ++i;
+      while ( i < t.size() && digit( t[i] ) ) { ++i; ++nd; }
+    }
+    if ( nd == 0 ) return false;
+    if ( i < t.size() && ( t[i] == 'e' || t[i] == 'E' ) )
+    {
+      ++i;
+      if ( i < t.size() && ( t[i] == '+' || t[i] == '-' ) ) ++i;
+      std::size_t ne{ 0 };
+      while ( i < t.size() && digit( t[i] ) ) { ++i; ++ne; }
+      if ( ne == 0 ) return false;
+    }
+    return i == t.size();
+  }
+#endif
+
   static bool parse_real( string_view tok, double & value )
   {
     if ( tok.size() > 1 && tok[0] == '+' && tok[1] != '+' && tok[1] != '-' ) tok.remove_prefix( 1 );
     if ( tok.empty() ) return false;
+#ifdef GC_NO_FROM_CHARS_DOUBLE
+    return is_from_chars_real( tok ) && parse_real_out_of_range( tok, value );
+#else
     auto const res{ std::from_chars( tok.data(), tok.data() + tok.size(), value ) };
     if ( res.ec == std::errc::result_out_of_range ) return parse_real_out_of_range( tok, value );
     return res.ec == std::errc() && res.ptr == tok.data() + tok.size();
+#endif
   }
 
   // Remove spaces and tabs around every token and drop the tokens that are

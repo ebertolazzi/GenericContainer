@@ -17,6 +17,22 @@ Structures become maps, cell arrays become vectors, numeric arrays become
 typed vectors or matrices, and sparse matrices become a map with the
 compressed-column arrays `ir`, `jc` and `values`.
 
+Type mapping, from MATLAB to `GenericContainer` and back:
+
+- Integer classes follow the type of the container: `int_type` (INTEGER,
+  VEC_INTEGER, MAT_INTEGER) is exported as `int32`, `long_type` (LONG,
+  VEC_LONG, MAT_LONG) as `int64`. On import `int8`, `uint8`, `int16`,
+  `uint16` and `int32` give `int_type`; `uint32`, `int64` and `uint64` give
+  `long_type` (a `uint64` value above INT64_MAX is an error).
+- Every vector is exported as a column (n x 1), including the string
+  vectors and the generic vectors, which become n x 1 cell arrays. On import
+  both row and column vectors are accepted.
+- A logical scalar is a `bool_type`; a logical vector (1 x n or n x 1) is a
+  `vec_bool_type` and is exported as a `logical` column. There is no boolean
+  matrix in `GenericContainer`: a logical matrix becomes a generic vector with
+  one `vec_bool_type` per row, which is exported as an n_rows x 1 cell array
+  whose cells are logical columns (the rows of the matrix).
+
 The following code stored in `mex_print_recursive.cc`
 
 \code{cpp}

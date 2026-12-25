@@ -53,14 +53,27 @@ namespace GC_namespace
     if ( mxGetNumberOfElements( mx ) == 1 ) { gc = mxIsLogicalScalarTrue( mx ); }
     else
     {
-      // a logical array becomes a vec_bool_type (as GenericContainer_to_mxArray
-      // writes it back); there is no boolean matrix type, so the shape of a
-      // logical matrix is not preserved: it is flattened in column-major order
       mx_check_2d( mx );
       mxLogical const * pr{ mxGetLogicals( mx ) };
-      std::size_t       total_num_of_elements{ mxGetNumberOfElements( mx ) };
-      vec_bool_type &   vec{ gc.set_vec_bool( total_num_of_elements ) };
-      for ( std::size_t idx{ 0 }; idx < total_num_of_elements; ++idx ) vec[idx] = pr[idx] != 0;
+      std::size_t const nr{ mxGetM( mx ) };
+      std::size_t const nc{ mxGetN( mx ) };
+      if ( nr <= 1 || nc <= 1 )
+      {
+        // a logical vector (1 x n or n x 1) becomes a vec_bool_type
+        vec_bool_type & vec{ gc.set_vec_bool( nr * nc ) };
+        for ( std::size_t idx{ 0 }; idx < nr * nc; ++idx ) vec[idx] = pr[idx] != 0;
+      }
+      else
+      {
+        // there is no boolean matrix type: a logical matrix becomes a generic
+        // vector with one vec_bool_type per row
+        gc.set_vector( nr );
+        for ( std::size_t i{ 0 }; i < nr; ++i )
+        {
+          vec_bool_type & row{ gc[i].set_vec_bool( nc ) };
+          for ( std::size_t j{ 0 }; j < nc; ++j ) row[j] = pr[i + j * nr] != 0;
+        }
+      }
     }
   }
 
@@ -484,8 +497,8 @@ namespace GC_namespace
   void to_mxArray( int_type const & val, mxArray *& mx )
   {
     mwSize dims[2]                             = { 1, 1 };
-    mx                                         = mxCreateNumericArray( 2, dims, mxINT64_CLASS, mxREAL );
-    *static_cast<int64_t *>( mxGetData( mx ) ) = static_cast<int64_t>( val );
+    mx                                         = mxCreateNumericArray( 2, dims, mxINT32_CLASS, mxREAL );
+    *static_cast<int32_t *>( mxGetData( mx ) ) = static_cast<int32_t>( val );
   }
 
   void to_mxArray( long_type const & val, mxArray *& mx )
@@ -523,50 +536,49 @@ namespace GC_namespace
     mx = mxCreateString( tmp.c_str() );
   }
 
+  // Vectors are exported as COLUMN vectors (n x 1), whatever the element type.
+
   void to_mxArray( vec_bool_type const & val, mxArray *& mx )
   {
-    // vectors are ROW vectors (1 x n), as mxArray_to_GenericContainer reads them
-    // and as GenericContainer_to_mxArray writes them
-    mwSize dims[2]  = { 1, mwSize( val.size() ) };
+    mwSize dims[2]  = { mwSize( val.size() ), 1 };
     mx              = mxCreateNumericArray( 2, dims, mxLOGICAL_CLASS, mxREAL );
     mxLogical * ptr = static_cast<mxLogical *>( mxGetData( mx ) );
-    for ( mwSize i = 0; i < dims[1]; ++i ) ptr[i] = val[i];
+    for ( mwSize i = 0; i < dims[0]; ++i ) ptr[i] = val[i];
   }
 
   void to_mxArray( vec_int_type const & val, mxArray *& mx )
   {
-    // integers of every width are written as int64 (see to_mxArray( int_type ))
-    mwSize dims[2] = { 1, mwSize( val.size() ) };
-    mx             = mxCreateNumericArray( 2, dims, mxINT64_CLASS, mxREAL );
-    int64_t * ptr  = static_cast<int64_t *>( mxGetData( mx ) );
-    for ( mwSize i = 0; i < dims[1]; ++i ) ptr[i] = int64_t( val[i] );
+    mwSize dims[2] = { mwSize( val.size() ), 1 };
+    mx             = mxCreateNumericArray( 2, dims, mxINT32_CLASS, mxREAL );
+    int32_t * ptr  = static_cast<int32_t *>( mxGetData( mx ) );
+    for ( mwSize i = 0; i < dims[0]; ++i ) ptr[i] = int32_t( val[i] );
   }
 
   void to_mxArray( vec_long_type const & val, mxArray *& mx )
   {
-    mwSize dims[2] = { 1, mwSize( val.size() ) };
+    mwSize dims[2] = { mwSize( val.size() ), 1 };
     mx             = mxCreateNumericArray( 2, dims, mxINT64_CLASS, mxREAL );
     int64_t * ptr  = static_cast<int64_t *>( mxGetData( mx ) );
-    for ( mwSize i = 0; i < dims[1]; ++i ) ptr[i] = int64_t( val[i] );
+    for ( mwSize i = 0; i < dims[0]; ++i ) ptr[i] = int64_t( val[i] );
   }
 
   void to_mxArray( vec_real_type const & val, mxArray *& mx )
   {
-    mwSize dims[2]  = { 1, mwSize( val.size() ) };
+    mwSize dims[2]  = { mwSize( val.size() ), 1 };
     mx              = mxCreateNumericArray( 2, dims, mxDOUBLE_CLASS, mxREAL );
     real_type * ptr = mxGetPr( mx );
-    for ( mwSize i = 0; i < dims[1]; ++i ) ptr[i] = val[i];
+    for ( mwSize i = 0; i < dims[0]; ++i ) ptr[i] = val[i];
   }
 
 
   void to_mxArray( vec_complex_type const & val, mxArray *& mx )
   {
-    mwSize dims[2] = { 1, mwSize( val.size() ) };
+    mwSize dims[2] = { mwSize( val.size() ), 1 };
     mx             = mxCreateNumericArray( 2, dims, mxDOUBLE_CLASS, mxCOMPLEX );
 
 #if MX_HAS_INTERLEAVED_COMPLEX
     mxComplexDouble * data = reinterpret_cast<mxComplexDouble *>( mxGetData( mx ) );
-    for ( mwSize i = 0; i < dims[1]; ++i )
+    for ( mwSize i = 0; i < dims[0]; ++i )
     {
       data[i].real = val[i].real();
       data[i].imag = val[i].imag();
@@ -574,7 +586,7 @@ namespace GC_namespace
 #else
     real_type * ptr = mxGetPr( mx );
     real_type * pti = mxGetPi( mx );
-    for ( mwSize i = 0; i < dims[1]; ++i )
+    for ( mwSize i = 0; i < dims[0]; ++i )
     {
       ptr[i] = val[i].real();
       pti[i] = val[i].imag();
@@ -584,9 +596,9 @@ namespace GC_namespace
 
   void to_mxArray( vec_string_type const & val, mxArray *& mx )
   {
-    mwSize dims[2] = { 1, mwSize( val.size() ) };
+    mwSize dims[2] = { mwSize( val.size() ), 1 };
     mx             = mxCreateCellMatrix( dims[0], dims[1] );
-    for ( mwSize i = 0; i < dims[1]; ++i ) mxSetCell( mx, i, mxCreateString( val[i].c_str() ) );
+    for ( mwSize i = 0; i < dims[0]; ++i ) mxSetCell( mx, i, mxCreateString( val[i].c_str() ) );
   }
 
   void to_mxArray( mat_int_type const & val, mxArray *& mx )
@@ -594,8 +606,8 @@ namespace GC_namespace
     mwSize const nr = static_cast<mwSize>( val.num_rows() );
     mwSize const nc = static_cast<mwSize>( val.num_cols() );
     mwSize      dims[2] = { nr, nc };
-    mx                  = mxCreateNumericArray( 2, dims, mxINT64_CLASS, mxREAL );
-    int64_t * ptr       = static_cast<int64_t *>( mxGetData( mx ) );
+    mx                  = mxCreateNumericArray( 2, dims, mxINT32_CLASS, mxREAL );
+    int32_t * ptr       = static_cast<int32_t *>( mxGetData( mx ) );
     mwSize    k         = 0;
     for ( mwSize j{ 0 }; j < nc; ++j )
       for ( mwSize i{ 0 }; i < nr; ++i ) ptr[k++] = val( i, j );
@@ -722,8 +734,8 @@ namespace GC_namespace
       }
       break;
       case GC_type::INTEGER:
-        mx                                         = mxCreateNumericArray( 2, dims, mxINT64_CLASS, mxREAL );
-        *static_cast<int64_t *>( mxGetData( mx ) ) = static_cast<int64_t>( gc.get_int() );
+        mx                                         = mxCreateNumericArray( 2, dims, mxINT32_CLASS, mxREAL );
+        *static_cast<int32_t *>( mxGetData( mx ) ) = static_cast<int32_t>( gc.get_int() );
         break;
       case GC_type::LONG:
         mx                                         = mxCreateNumericArray( 2, dims, mxINT64_CLASS, mxREAL );
@@ -750,7 +762,7 @@ namespace GC_namespace
       case GC_type::VEC_BOOL:
       {
         mwSize const nelems = static_cast<mwSize>( gc.get_num_elements() );
-        dims[1]             = nelems;
+        dims[0]             = nelems;
         mx                  = mxCreateNumericArray( 2, dims, mxLOGICAL_CLASS, mxREAL );
         mxLogical * ptr     = static_cast<mxLogical *>( mxGetData( mx ) );
         for ( mwSize i = 0; i < nelems; ++i ) ptr[i] = gc.get_bool_at( i, where );
@@ -759,16 +771,16 @@ namespace GC_namespace
       case GC_type::VEC_INTEGER:
       {
         mwSize const nelems = static_cast<mwSize>( gc.get_num_elements() );
-        dims[1]             = nelems;
-        mx                  = mxCreateNumericArray( 2, dims, mxINT64_CLASS, mxREAL );
-        int64_t * ptr       = static_cast<int64_t *>( mxGetData( mx ) );
-        for ( mwSize i = 0; i < nelems; ++i ) ptr[i] = static_cast<int64_t>( gc.get_int_at( i, where ) );
+        dims[0]             = nelems;
+        mx                  = mxCreateNumericArray( 2, dims, mxINT32_CLASS, mxREAL );
+        int32_t * ptr       = static_cast<int32_t *>( mxGetData( mx ) );
+        for ( mwSize i = 0; i < nelems; ++i ) ptr[i] = static_cast<int32_t>( gc.get_int_at( i, where ) );
       }
       break;
       case GC_type::VEC_LONG:
       {
         mwSize const nelems = static_cast<mwSize>( gc.get_num_elements() );
-        dims[1]             = nelems;
+        dims[0]             = nelems;
         mx                  = mxCreateNumericArray( 2, dims, mxINT64_CLASS, mxREAL );
         int64_t * ptr       = static_cast<int64_t *>( mxGetData( mx ) );
         for ( mwSize i = 0; i < nelems; ++i ) ptr[i] = static_cast<int64_t>( gc.get_long_at( i, where ) );
@@ -777,7 +789,7 @@ namespace GC_namespace
       case GC_type::VEC_REAL:
       {
         mwSize const nelems = static_cast<mwSize>( gc.get_num_elements() );
-        dims[1]             = nelems;
+        dims[0]             = nelems;
         mx                  = mxCreateNumericArray( 2, dims, mxDOUBLE_CLASS, mxREAL );
         real_type * ptr     = mxGetPr( mx );
         for ( mwSize i = 0; i < nelems; ++i ) ptr[i] = gc.get_real_at( i, where );
@@ -786,7 +798,7 @@ namespace GC_namespace
       case GC_type::VEC_COMPLEX:
       {
         mwSize const nelems = static_cast<mwSize>( gc.get_num_elements() );
-        dims[1]             = nelems;
+        dims[0]             = nelems;
         mx                  = mxCreateNumericArray( 2, dims, mxDOUBLE_CLASS, mxCOMPLEX );
 
 #if MX_HAS_INTERLEAVED_COMPLEX
@@ -808,7 +820,7 @@ namespace GC_namespace
       case GC_type::VEC_STRING:
       {
         mwSize const nelems = static_cast<mwSize>( gc.get_num_elements() );
-        dims[1]             = nelems;
+        dims[0]             = nelems;
         mx                  = mxCreateCellMatrix( dims[0], dims[1] );
         for ( mwSize i{ 0 }; i < nelems; ++i )
           mxSetCell( mx, i, mxCreateString( gc.get_string_at( i, where ).c_str() ) );
@@ -820,11 +832,11 @@ namespace GC_namespace
         mwSize const nc = static_cast<mwSize>( gc.num_cols() );
         dims[0]         = nr;
         dims[1]         = nc;
-        mx              = mxCreateNumericArray( 2, dims, mxINT64_CLASS, mxREAL );
-        int64_t * ptr   = static_cast<int64_t *>( mxGetData( mx ) );
+        mx              = mxCreateNumericArray( 2, dims, mxINT32_CLASS, mxREAL );
+        int32_t * ptr   = static_cast<int32_t *>( mxGetData( mx ) );
         mwSize    k     = 0;
         for ( mwSize j{ 0 }; j < nc; ++j )
-          for ( mwSize i{ 0 }; i < nr; ++i ) ptr[k++] = static_cast<int64_t>( gc.get_int_at( i, j, where ) );
+          for ( mwSize i{ 0 }; i < nr; ++i ) ptr[k++] = static_cast<int32_t>( gc.get_int_at( i, j, where ) );
       }
       break;
       case GC_type::MAT_LONG:
@@ -894,7 +906,7 @@ namespace GC_namespace
       case GC_type::VECTOR:
       {
         mwSize const nelems = static_cast<mwSize>( gc.get_num_elements() );
-        dims[1]             = nelems;
+        dims[0]             = nelems;
         mx                  = mxCreateCellMatrix( dims[0], dims[1] );
         for ( mwSize i = 0; i < nelems; ++i )
         {
