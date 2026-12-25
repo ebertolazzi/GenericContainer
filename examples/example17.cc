@@ -18,7 +18,7 @@
 \*--------------------------------------------------------------------------*/
 /*!
 
- \example example16.cc
+ \example example17.cc
 
  */
 #include "GenericContainer/GenericContainer.hh"

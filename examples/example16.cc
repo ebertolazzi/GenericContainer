@@ -26,6 +26,7 @@
 #include <string>
 #include <chrono>
 #include <fstream>
+#include <filesystem>
 
 #ifndef DOXYGEN_SHOULD_SKIP_THIS
 
@@ -50,6 +51,12 @@ main()
   GenericContainer gc1;
   GenericContainer gc2;
 
+  // The YAML files produced here go to the system temporary folder: the
+  // example must not overwrite the fixtures tracked in examples/.
+  std::filesystem::path const tmp     = std::filesystem::temp_directory_path();
+  std::string const           out_yml = ( tmp / "gc_example16_test.yml" ).string();
+  std::string const           out2    = ( tmp / "gc_example16_test2.yml" ).string();
+
   std::cout << "READ JSON\n";
   {
     ifstream file( "examples/test.json" );
@@ -58,19 +65,19 @@ main()
   }
   std::cout << "WRITE YAML\n";
   {
-    ofstream file( "examples/test.yml" );
+    ofstream file( out_yml );
     gc1.to_yaml( file );
     file.close();
   }
   std::cout << "READ YAML\n";
   {
-    ifstream file( "examples/test.yml" );
+    ifstream file( out_yml );
     gc2.from_yaml( file );
     file.close();
   }
   std::cout << "WRITE YAML\n";
   {
-    ofstream file( "examples/test2.yml" );
+    ofstream file( out2 );
     gc2.to_yaml( file );
     file.close();
   }

@@ -1,8 +1,7 @@
 # GenericContainer
 
-[![CI](https://github.com/pbosetti/GenericContainer/actions/workflows/ci.yml/badge.svg)](https://github.com/pbosetti/GenericContainer/actions/workflows/ci.yml)
 ![C++20](https://img.shields.io/badge/C%2B%2B-20-blue.svg)
-![CMake](https://img.shields.io/badge/CMake-3.25%2B-informational.svg)
+![CMake](https://img.shields.io/badge/CMake-3.28%2B-informational.svg)
 [![License: BSD 2-Clause](https://img.shields.io/badge/License-BSD--2--Clause-brightgreen.svg)](LICENSE.md)
 
 **A single C++ type that holds anything** — booleans, numbers, strings,
@@ -113,13 +112,16 @@ See [`examples/`](examples/) for complete, compilable programs.
 
 ## Building
 
-Requires **CMake ≥ 3.25** and a **C++20** compiler (Clang, GCC, or MSVC).
-Optional dependencies are fetched automatically via `FetchContent` when
-their backend is enabled:
+Requires **CMake ≥ 3.28** and a **C++20** compiler (Clang, GCC, or MSVC).
+Each enabled backend needs its dependency:
 [nlohmann/json](https://github.com/nlohmann/json),
 [toml++](https://github.com/marzer/tomlplusplus),
 [fkYAML](https://github.com/fktn-k/fkYAML), and
-[Lua](https://www.lua.org).
+[Lua](https://www.lua.org). CMake first looks for a sibling checkout
+(`../json`, `../tomlplusplus`, `../fkYAML`, `../lua`) or a
+`FETCHCONTENT_SOURCE_DIR_<NAME>` path; downloading with `FetchContent` is off
+by default and is enabled with `-DGENERIC_CONTAINER_ALLOW_NETWORK_FETCH=ON`
+(downloads are cached in `.cache/cmake-deps`).
 
 ```sh
 cmake -S . -B build                             # configure (Release by default)
@@ -127,8 +129,14 @@ cmake --build build                             # build
 ctest --test-dir build                          # run the test suite
 cmake --install build --prefix /path/to/prefix  # install
 cmake --build build --target package            # cpack: .tar.gz / .zip
-rake tests                                      # run tests/ via CTest labels
-rake run                                        # run the executables built from examples/
+rake tests                                      # build and run the unit tests
+rake run                                        # build and run the programs in examples/
+rake check                                      # unit tests + examples
+rake asan                                       # sanitizer build (build-asan/) + unit tests
+rake test_all                                   # check + asan
+rake install PREFIX=/path/to/prefix             # install
+rake doc                                        # HTML manual -> doxygen/docs/html
+rake doc_install                                # copy the manual into docs/
 ```
 
 > **NOTE**: the `build.sh` and `build.ps1` scripts provide easier single command builds for the lazy 🫣.
@@ -145,6 +153,11 @@ Useful configure-time options:
 | `GENERIC_CONTAINER_ENABLE_TOML` | `ON` | Build `GenericContainer::Toml` |
 | `GENERIC_CONTAINER_ENABLE_LUA` | `ON` | Build `GenericContainer::Lua` |
 | `GENERIC_CONTAINER_BUILD_EXAMPLES` | `ON` (top-level) | Build runnable executables from `examples/` into `bin/` |
+| `GENERIC_CONTAINER_ALLOW_NETWORK_FETCH` | `OFF` | Let `FetchContent` download missing dependencies |
+| `GENERIC_CONTAINER_ENABLE_LTO` | `OFF` | Interprocedural optimization |
+| `GENERIC_CONTAINER_USE_NATIVE_ARCH` | `OFF` | Optimize Release builds for the build machine's CPU |
+| `GENERIC_CONTAINER_ENABLE_FAST_MATH` | `OFF` | Aggressive floating-point optimizations (changes IEEE-754 semantics) |
+| `UTILS_BUILD_FAT` | `ON` on Apple | Universal binaries for `UTILS_FAT_ARCHITECTURES` |
 
 Turning a backend off skips fetching its dependency entirely:
 
@@ -160,8 +173,8 @@ cmake -S . -B build -DGENERIC_CONTAINER_ENABLE_LUA=OFF -DGENERIC_CONTAINER_ENABL
 include( FetchContent )
 FetchContent_Declare(
   GenericContainer
-  GIT_REPOSITORY https://github.com/pbosetti/GenericContainer.git
-  GIT_TAG        develop   # pin to a commit or tag for reproducible builds
+  GIT_REPOSITORY https://github.com/ebertolazzi/GenericContainer.git
+  GIT_TAG        <commit-or-tag>   # pin it for reproducible builds
 )
 set( BUILD_TESTING OFF )   # don't build GenericContainer's own test suite as a dependency
 FetchContent_MakeAvailable( GenericContainer )

@@ -72,8 +72,13 @@ void print_subheader( const string & title )
        << "\n";
 }
 
+// Number of failed checks: main() returns nonzero when it is not zero, so
+// CTest reports the failure.
+static int g_failed_checks = 0;
+
 void print_test_case( const string & name, bool passed )
 {
+  if ( !passed ) ++g_failed_checks;
   string status = passed ? "✔ PASS" : "✘ FAIL";
   cout << "  " << setw( 40 ) << left << name << " " << status << "\n";
 }
@@ -3661,7 +3666,6 @@ int main()
     test_move_semantics();
     test_performance_stress();
     
-    // Nuovi test aggiunti
     test_mat_type_comprehensive();
     test_promotion_comprehensive();
     test_copyto_methods();
@@ -3675,8 +3679,12 @@ int main()
     test_performance_specific();
 
     cout << "\n" << repeat( 60, "◆" ) << "\n";
-    cout << "          🎉 ALL TESTS COMPLETED SUCCESSFULLY!\n";
+    if ( g_failed_checks == 0 )
+      cout << "          🎉 ALL TESTS COMPLETED SUCCESSFULLY!\n";
+    else
+      cout << "          ❌ " << g_failed_checks << " CHECK(S) FAILED\n";
     cout << repeat( 60, "◆" ) << "\n";
+    if ( g_failed_checks != 0 ) return 1;
   }
   catch ( const exception & e )
   {

@@ -9,6 +9,10 @@ PROJECT_ROOT = File.expand_path(__dir__)
 BUILD_DIR    = File.join(PROJECT_ROOT, 'build')
 INSTALL_DIR  = File.join(PROJECT_ROOT, 'lib')
 BIN_DIR      = File.join(PROJECT_ROOT, 'bin')
+ASAN_DIR     = File.join(PROJECT_ROOT, 'build-asan')
+DOXYGEN_DIR  = File.join(PROJECT_ROOT, 'doxygen')
+DOC_HTML_DIR = File.join(DOXYGEN_DIR, 'docs', 'html')
+DOC_SITE_DIR = File.join(PROJECT_ROOT, 'docs')
 YELLOW       = "\e[33m"
 RESET        = "\e[0m"
 
@@ -25,6 +29,7 @@ def enabled_env?(name, default: true)
   value.match?(/\A(1|on|true|yes)\z/i)
 end
 
+ENABLE_JSON = enabled_env?('JSON')
 ENABLE_YAML = enabled_env?('YAML')
 ENABLE_TOML = enabled_env?('TOML')
 ENABLE_LUA  = enabled_env?('LUA')
@@ -75,15 +80,16 @@ def cmake_build_parallel_args
 end
 
 
-def configure_args(build_testing: false, build_examples: false)
+def configure_args(build_testing: false, build_examples: false, build_dir: BUILD_DIR, build_type: BUILD_TYPE)
   [
     'cmake',
     '-S', PROJECT_ROOT,
-    '-B', BUILD_DIR,
-    "-DCMAKE_BUILD_TYPE=#{BUILD_TYPE}",
+    '-B', build_dir,
+    "-DCMAKE_BUILD_TYPE=#{build_type}",
     "-DBUILD_SHARED_LIBS=#{cmake_bool(BUILD_SHARED_LIBS)}",
     "-DBUILD_TESTING=#{cmake_bool(build_testing)}",
     "-DGENERIC_CONTAINER_BUILD_EXAMPLES=#{cmake_bool(build_examples)}",
+    "-DGENERIC_CONTAINER_ENABLE_JSON=#{cmake_bool(ENABLE_JSON)}",
     "-DGENERIC_CONTAINER_ENABLE_YAML=#{cmake_bool(ENABLE_YAML)}",
     "-DGENERIC_CONTAINER_ENABLE_TOML=#{cmake_bool(ENABLE_TOML)}",
     "-DGENERIC_CONTAINER_ENABLE_LUA=#{cmake_bool(ENABLE_LUA)}",
@@ -116,20 +122,109 @@ task tests: :configure_tests do
   sh_echo('ctest', '--test-dir', BUILD_DIR, '--build-config', BUILD_TYPE, '--output-on-failure', '-L', 'unit')
 end
 
-desc 'Build and run unit tests'
-task run: :tests
-
 desc 'Alias for tests'
 task test: :tests
+
+desc 'Configure with unit tests and examples enabled'
+task :configure_all do
+  FileUtils.mkdir_p(BUILD_DIR)
+  sh_echo(*configure_args(build_testing: true, build_examples: true))
+end
+
+desc 'Build the programs in examples/ (into bin/) and run them through CTest'
+task examples: :configure_all do
+  sh_echo('cmake', '--build', BUILD_DIR, '--config', BUILD_TYPE, *cmake_build_parallel_args)
+  sh_echo('ctest', '--test-dir', BUILD_DIR, '--build-config', BUILD_TYPE, '--output-on-failure', '-L', 'examples')
+end
+
+desc 'Build and run the examples (same as examples)'
+task run: :examples
+
+desc 'Build everything and run the whole CTest suite (unit tests and examples)'
+task check: :configure_all do
+  sh_echo('cmake', '--build', BUILD_DIR, '--config', BUILD_TYPE, *cmake_build_parallel_args)
+  sh_echo('ctest', '--test-dir', BUILD_DIR, '--build-config', BUILD_TYPE, '--output-on-failure')
+end
+
+desc 'Debug build with AddressSanitizer + UndefinedBehaviorSanitizer in build-asan/, then run the unit tests'
+task :asan do
+  flags = '-fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=undefined'
+  args  = configure_args(build_testing: true, build_examples: false, build_dir: ASAN_DIR, build_type: 'Debug')
+  args += ["-DCMAKE_CXX_FLAGS=#{flags}", "-DCMAKE_C_FLAGS=#{flags}",
+           "-DCMAKE_EXE_LINKER_FLAGS=-fsanitize=address,undefined"]
+  # A universal (fat) binary cannot be built with sanitizers.
+  args += ['-DUTILS_BUILD_FAT=OFF'] if RbConfig::CONFIG['host_os'].match?(/darwin/i)
+  FileUtils.mkdir_p(ASAN_DIR)
+  sh_echo(*args)
+  sh_echo('cmake', '--build', ASAN_DIR, '--config', 'Debug', '--target', 'gc_unit_tests', *cmake_build_parallel_args)
+  ENV['ASAN_OPTIONS'] ||= 'detect_leaks=0'
+  sh_echo('ctest', '--test-dir', ASAN_DIR, '--build-config', 'Debug', '--output-on-failure', '-L', 'unit')
+end
+
+desc 'Run everything: Release build with unit tests and examples (check), then the sanitizer build (asan)'
+task :test_all do
+  Rake::Task[:check].invoke
+  Rake::Task[:asan].invoke
+  puts "#{YELLOW}test_all: Release (unit + examples) and ASan/UBSan (unit) passed#{RESET}"
+end
+
+desc 'Install headers, libraries and the CMake package (PREFIX=<dir>, default lib/)'
+task install: :configure do
+  prefix = ENV.fetch('PREFIX', INSTALL_DIR)
+  sh_echo('cmake', '--build', BUILD_DIR, '--config', BUILD_TYPE, *cmake_build_parallel_args)
+  sh_echo('cmake', '--install', BUILD_DIR, '--config', BUILD_TYPE, '--prefix', prefix)
+end
+
+# ---------------------------------------------------------------------------
+# Documentation (needs doxygen; graphviz for the diagrams)
+# ---------------------------------------------------------------------------
+
+desc 'Generate the HTML manual with Doxygen into doxygen/docs/html'
+task :doc do
+  sh_echo('doxygen', 'doxyfile_GC', chdir: DOXYGEN_DIR)
+  puts "Manual: #{File.join(DOC_HTML_DIR, 'index.html')}"
+end
+
+desc 'Rebuild and run the examples, then refresh the Examples chapter of the manual'
+task doc_examples: :examples do
+  sh_echo('python3', 'update_examples.py', '--bin', BIN_DIR, chdir: DOXYGEN_DIR)
+end
+
+desc 'Generate the manual and copy it into docs/ (the published site)'
+task doc_install: :doc do
+  FileUtils.rm_rf(DOC_SITE_DIR)
+  FileUtils.mkdir_p(DOC_SITE_DIR)
+  FileUtils.cp_r(File.join(DOC_HTML_DIR, '.'), DOC_SITE_DIR)
+  FileUtils.touch(File.join(DOC_SITE_DIR, '.nojekyll'))
+  puts "Site updated: #{DOC_SITE_DIR}"
+end
+
+desc 'Open the generated manual in the default browser'
+task :doc_open do
+  index = File.join(DOC_HTML_DIR, 'index.html')
+  Rake::Task[:doc].invoke unless File.exist?(index)
+  opener = case RbConfig::CONFIG['host_os']
+           when /darwin/i then 'open'
+           when /mswin|mingw|cygwin|windows/i then 'start'
+           else 'xdg-open'
+           end
+  sh_echo(opener, index)
+end
+
+desc 'Remove the generated manual in doxygen/docs (docs/ is left alone)'
+task :doc_clean do
+  FileUtils.rm_rf(File.join(DOXYGEN_DIR, 'docs'))
+end
 
 desc 'Build source/binary packages with CPack'
 task cpack: :build do
   sh_echo('cmake', '--build', BUILD_DIR, '--config', BUILD_TYPE, '--target', 'package')
 end
 
-desc 'Remove generated build artifacts'
+desc 'Remove generated build artifacts (build/, build-asan/, lib/, bin/)'
 task :clean do
   FileUtils.rm_rf(BUILD_DIR)
+  FileUtils.rm_rf(ASAN_DIR)
   FileUtils.rm_rf(INSTALL_DIR)
   FileUtils.rm_rf(BIN_DIR)
 end
