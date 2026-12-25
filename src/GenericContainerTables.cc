@@ -127,24 +127,33 @@ namespace GC_namespace
 
   // The headers written by write_table must be read back by read_formatted_data /
   // read_formatted_data2 as the same columns.  The reader splits the header line at
-  // the delimiters, trims blanks and drops empty tokens, and strips comments (default
-  // comment characters `#` and `%`: a comment starts at such a character which is
-  // first on the line or preceded by a blank).  Therefore a header is rejected if it is
-  // empty, if it contains the delimiter, a white space (space, tab, newline, ...) or a
-  // `#`, or if it starts with `%` (it would be read as a comment or split in several
-  // columns).  A `%` inside a word (`eff%`) is not a comment and is accepted.
+  // the delimiters it is given, trims blanks and drops empty tokens, and strips
+  // comments (default comment characters `#` and `%`: a comment starts at such a
+  // character which is first on the line or preceded by a blank).  Therefore a header
+  // is rejected if it is empty, if it contains a line break, if it contains the
+  // delimiter actually used, if it contains a `#`, or if it starts with `%`.  Other
+  // white space (a space inside `time [s]`) is rejected only when the delimiter is
+  // itself white space: with a non blank delimiter the table is read back correctly
+  // by passing the same delimiter to the reader (the default `" \t"` of
+  // read_formatted_data would split such a header).  A `%` inside a word (`eff%`) is
+  // not a comment and is accepted.
   static void check_table_headers( vec_string_type const & headers, char const delimiter, string_view const who )
   {
+    bool const blank_delimiter{
+      delimiter == ' '  || delimiter == '\t' || delimiter == '\n' ||
+      delimiter == '\r' || delimiter == '\v' || delimiter == '\f'
+    };
     std::size_t icol{ 0 };
     for ( auto const & h : headers )
     {
       GC_assert( !h.empty(), "{}: header {} is empty", who, icol );
       for ( char const ch : h )
       {
-        bool const white{ ch == ' ' || ch == '\t' || ch == '\n' || ch == '\r' || ch == '\v' || ch == '\f' };
+        bool const eol{ ch == '\n' || ch == '\r' };
+        bool const blank{ ch == ' ' || ch == '\t' || ch == '\v' || ch == '\f' };
         GC_assert(
-          ch != delimiter && !white && ch != '#',
-          "{}: header {} (`{}') contains the delimiter, a white space or `#' and would not be read back as a single column",
+          ch != delimiter && !eol && ch != '#' && !( blank && blank_delimiter ),
+          "{}: header {} (`{}') contains the delimiter, a line break or `#' and would not be read back as a single column",
           who, icol, h
         );
       }

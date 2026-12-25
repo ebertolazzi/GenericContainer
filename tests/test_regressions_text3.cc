@@ -377,7 +377,7 @@ TEST_CASE( "write_table rejects headers that the reader would misread", "[text3]
   mat( 0, 0 ) = 1;
   mat( 1, 0 ) = 2;
 
-  for ( std::string const & h : { std::string(), std::string( "a b" ), std::string( "a\tb" ), std::string( "a\nb" ), std::string( "a\r" ),
+  for ( std::string const & h : { std::string(), std::string( "a\nb" ), std::string( "a\r" ),
                                   std::string( "#x" ), std::string( "a#b" ), std::string( "%x" ), std::string( "a,b" ) } )
   {
     INFO( "header: " << h );
@@ -386,6 +386,31 @@ TEST_CASE( "write_table rejects headers that the reader would misread", "[text3]
     CHECK_THROWS_AS( write_table( vec_string_type{ h }, mat, s2, ',' ), std::runtime_error );
     CHECK( s1.str().empty() );  // rejected before anything is written
     CHECK( s2.str().empty() );
+  }
+  // a blank is rejected only when the delimiter is itself blank
+  for ( char const delim : { ' ', '\t' } )
+  {
+    INFO( "delimiter: " << static_cast<int>( delim ) );
+    for ( std::string const & h : { std::string( "a b" ), std::string( "a\tb" ) } )
+    {
+      INFO( "header: " << h );
+      std::ostringstream s1, s2;
+      CHECK_THROWS_AS( write_table( vec_string_type{ h }, columns, s1, delim ), std::runtime_error );
+      CHECK_THROWS_AS( write_table( vec_string_type{ h }, mat, s2, delim ), std::runtime_error );
+      CHECK( s1.str().empty() );
+      CHECK( s2.str().empty() );
+    }
+  }
+  // with a non blank delimiter a blank inside a header is kept and read back
+  for ( std::string const & h : { std::string( "time [s]" ), std::string( "a\tb" ) } )
+  {
+    INFO( "header: " << h );
+    std::ostringstream s0;
+    REQUIRE_NOTHROW( write_table( vec_string_type{ h }, columns, s0, ',' ) );
+    std::istringstream in0( s0.str() );
+    GenericContainer   g0;
+    REQUIRE_NOTHROW( g0.read_formatted_data( in0, "#%", "," ) );
+    CHECK( g0( "headers" ).get_vec_string() == vec_string_type{ h } );
   }
   // the delimiter matters: a comma is fine with a tab delimiter
   std::ostringstream s3;
