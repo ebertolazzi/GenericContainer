@@ -73,6 +73,7 @@ void gc_set_bool( gc_handle_t h, int v );
 void gc_set_int32( gc_handle_t h, int32_t v );
 void gc_set_int64( gc_handle_t h, int64_t v );
 void gc_set_real( gc_handle_t h, double v );
+//! A NULL string is an error (last error set, container unchanged), not an empty string.
 void gc_set_string( gc_handle_t h, char const * v );
 
 //! \return The stored value, or 0/0.0 on type mismatch or NULL handle.

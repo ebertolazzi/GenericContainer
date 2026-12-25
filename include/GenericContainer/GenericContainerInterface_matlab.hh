@@ -17,7 +17,20 @@ namespace GC_namespace
 {
 
   //!
-  //! Convert an `mxArray` to a `GenericContainer`
+  //! Convert an `mxArray` to a `GenericContainer`.
+  //! Throws `std::runtime_error` for unsupported data (N-D numeric, logical and
+  //! char arrays, uint64 values above INT64_MAX, unsupported classes): the
+  //! caller must catch it before returning from `mexFunction`.
+  //!
+  //! Mapping: scalars become `bool_type`, `int_type` (int8..int32, uint8,
+  //! uint16), `long_type` (int64, uint32, uint64) or `real_type`; a 1 x n array
+  //! becomes a vector (`vec_bool_type`, `vec_int_type`, ...), any other 2-D
+  //! numeric array a matrix; a logical matrix is flattened (column-major) into
+  //! a `vec_bool_type`. Complex arrays become `complex_type` containers (the
+  //! integer ones are converted to double). A char array with one row becomes a
+  //! string, with several rows a `vec_string_type` (one string per row, padding
+  //! kept). A cell array becomes a generic vector, a struct a map (a struct
+  //! array becomes a vector of the field values, element by element).
   //!
   void mxArray_to_GenericContainer( mxArray const * mx, GenericContainer & gc );
 
@@ -28,12 +41,23 @@ namespace GC_namespace
   //!
   //! - "jc" pointer to the columns
   //! - "ir" index of the rows
-  //! - "values" vector of real numbers with nonzeros of the matrix
+  //! - "values" vector of real (or complex) numbers with nonzeros of the matrix
+  //!   (a logical sparse matrix is stored with values 1.0)
+  //! - "nrows", "ncols" number of rows and columns of the matrix
   //!
   void mxSparse_to_GenericContainer( mxArray const * mx, GenericContainer & gc );
 
   //!
-  //! Convert `GenericContainer` to an `mxArray`
+  //! Convert `GenericContainer` to an `mxArray`.
+  //!
+  //! Vectors are written as ROW vectors (1 x n), matrices column-major, all
+  //! the integer types (int_type and long_type, scalars, vectors, matrices) as
+  //! `int64`, `bool_type` vectors as `logical`, string vectors as cell arrays,
+  //! a generic vector as a cell array and a map as a 1 x 1 struct. A map key that
+  //! is not a valid MATLAB field name is changed like
+  //! `matlab.lang.makeValidName` does (invalid characters become '_', an 'x' is
+  //! prefixed if the first one is not a letter, at most 63 characters, unique).
+  //! Throws `std::runtime_error` if a stored value cannot be read as its type.
   //!
   void GenericContainer_to_mxArray( GenericContainer const & gc, mxArray *& mx );
 
@@ -70,7 +94,13 @@ namespace GC_namespace
   void to_mxArray( complex_type const & val, mxArray *& mx );
 
   //!
-  //! Convert a string integer to a `mxArray`
+  //! Convert a C string to a `mxArray` (without this overload a string
+  //! literal would select the `bool` one)
+  //!
+  void to_mxArray( char const * val, mxArray *& mx );
+
+  //!
+  //! Convert a string to a `mxArray`
   //!
   void to_mxArray( string_view val, mxArray *& mx );
 

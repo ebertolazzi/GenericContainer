@@ -28,7 +28,7 @@
 #define CK( A ) ok = A; if ( ok != GENERIC_CONTAINER_OK ) printf("Error = %d\n",ok )
 
 int
-main() {
+main( void ) {
 
   int ok;
 

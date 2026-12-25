@@ -7,6 +7,7 @@
 #include "GenericContainerInterface_matlab.hh"
 #include "mex.h"
 
+#include <cstdio>
 #include <sstream>
 
 namespace GC_namespace
@@ -14,36 +15,28 @@ namespace GC_namespace
 
   extern "C" void mexFunction( int nlhs, mxArray * plhs[], int nrhs, mxArray const * prhs[] )
   {
+    if ( nrhs != 1 ) mexErrMsgIdAndTxt( "GenericContainer:test_gc:nrhs", "usage: out = test_gc( x )" );
+    if ( nlhs > 1 ) mexErrMsgIdAndTxt( "GenericContainer:test_gc:nlhs", "too many output arguments" );
+
+    // fixed buffer: mexErrMsgIdAndTxt does not unwind the C++ stack
+    char msg[512];
+    msg[0] = '\0';
     try
     {
-      // Check for proper number of arguments, etc
-      /*
-      if ( nrhs != 1 ) {
-        mexErrMsgTxt(
-  "%======================================================================%\n"
-  "%                                                                      %\n"
-  "%  Autor: Enrico Bertolazzi                                            %\n"
-  "%         Department of Industrial Engineering                         %\n"
-  "%         University of Trento                                         %\n"
-  "%         enrico.bertolazzi@unitn.it                                   %\n"
-  "%                                                                      %\n"
-  "%======================================================================%\n" );
-      }
-      */
-
       GenericContainer gc;
       mxArray_to_GenericContainer( prhs[0], gc );
       GenericContainer_to_mxArray( gc, plhs[0] );
-      // mexPrint(gc);
+      return;
     }
     catch ( std::exception & exc )
     {
-      mexPrintf( "Error: %s\n", exc.what() );
+      std::snprintf( msg, sizeof( msg ), "%s", exc.what() );
     }
     catch ( ... )
     {
-      mexPrintf( "Unknown erroe\n" );
+      std::snprintf( msg, sizeof( msg ), "unknown exception" );
     }
+    mexErrMsgIdAndTxt( "GenericContainer:test_gc:error", "%s", msg );
   }
 
 }  // namespace GC_namespace

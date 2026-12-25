@@ -28,6 +28,7 @@
 #include "GenericContainer/GenericContainer_ffi.h"
 #include "GenericContainer/GenericContainer.hh"
 
+#include <stdexcept>
 #include <string>
 #include <utility>
 
@@ -118,7 +119,9 @@ GC_FFI_SET( gc_set_bool, int, as_gc( h )->set_bool( v != 0 ) )
 GC_FFI_SET( gc_set_int32, int32_t, as_gc( h )->set_int( v ) )
 GC_FFI_SET( gc_set_int64, int64_t, as_gc( h )->set_long( v ) )
 GC_FFI_SET( gc_set_real, double, as_gc( h )->set_real( v ) )
-GC_FFI_SET( gc_set_string, char const *, as_gc( h )->set_string( v ? v : "" ) )
+// NULL is rejected (error + unchanged container), like GC_set_string() of the C API:
+// silently storing "" would hide a bug of the caller (a nil passed by the binding)
+GC_FFI_SET( gc_set_string, char const *, if ( !v ) throw std::invalid_argument( "gc_set_string: null string" ); as_gc( h )->set_string( v ) )
 
 #undef GC_FFI_SET
 

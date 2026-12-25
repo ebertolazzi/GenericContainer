@@ -31,25 +31,81 @@
 #ifndef GENERIC_CONTAINER_INTERFACE_C_H
 #define GENERIC_CONTAINER_INTERFACE_C_H
 
+#include <stdint.h>
+
 #ifdef __cplusplus
 extern "C" {
 #endif
 
+//!
+//! \file GenericContainerInterface_C.h
+//! \brief Plain C interface to GenericContainer.
+//!
+//! The functions operate on a set of named containers. One of them is the
+//! *active* container and, inside it, a *head* points to the element that the
+//! next `GC_get_*`, `GC_set_*` or `GC_push_*` call works on.
+//!
+//! \warning The interface keeps this state in global variables (the active
+//! container, the head, the map-key iteration): it is NOT thread safe. All the
+//! calls must come from one thread at a time, or be serialized by the caller.
+//! Only the message returned by GC_last_error() is per-thread.
+//!
+//! \par Lifetime of returned C strings
+//! `GC_get_string()`, `GC_get_string_at_pos()`, `GC_get_type_name()`,
+//! `GC_get_next_key()` and `GC_last_error()` return pointers to storage owned by
+//! the library. Do not free them. The pointers from `GC_get_string()` and
+//! `GC_get_string_at_pos()` stay valid only until the container is modified
+//! (any `GC_set_*`, `GC_push_*`, `GC_delete`, ...). The pointer from
+//! `GC_get_next_key()` is valid until the next `GC_init_map_key()`; the one from
+//! `GC_last_error()` until the next failing call in the same thread; those from
+//! `GC_get_type_name()` are static. Copy the string if you need it longer.
+//!
 //! \note No C++ exception crosses this interface. Functions returning an error
 //! code report failures (wrong type, negative size or index, NULL argument, ...)
 //! with a nonzero code (GENERIC_CONTAINER_NO_DATA for caught errors) and print the
 //! message on stderr. Getters report a failure by returning a neutral value: 0 for
 //! integers and booleans, NaN for reals and for both parts of a complex, "" for
 //! strings. Getters never modify the container.
+//! The message of the last failure is available with GC_last_error().
 //!
-//! \enum GC_ErrorCodes
 //! \brief Error codes returned by the GenericContainer functions.
-enum {
+enum GC_ErrorCodes {
   GENERIC_CONTAINER_OK = 0,
   GENERIC_CONTAINER_BAD_TYPE,
   GENERIC_CONTAINER_NO_DATA,
   GENERIC_CONTAINER_NOT_EMPTY,
   GENERIC_CONTAINER_BAD_HEAD
+};
+
+//!
+//! \brief Type codes returned by GC_get_type().
+//!
+//! The values are those of the C++ enumeration `GC_type`, in this order.
+//! GC_get_type() returns GC_TYPE_ERROR (-1) when no container is active.
+//!
+enum GC_TypeCodes {
+  GC_TYPE_ERROR       = -1,  //!< No active container (not a stored type)
+  GC_TYPE_NOTYPE      = 0,   //!< empty
+  GC_TYPE_POINTER     = 1,
+  GC_TYPE_BOOL        = 2,
+  GC_TYPE_INTEGER     = 3,  //!< 32 bit integer, `GC_get_int()`
+  GC_TYPE_LONG        = 4,  //!< 64 bit integer, `GC_get_long64()`
+  GC_TYPE_REAL        = 5,
+  GC_TYPE_COMPLEX     = 6,
+  GC_TYPE_STRING      = 7,
+  GC_TYPE_VEC_POINTER = 8,
+  GC_TYPE_VEC_BOOL    = 9,
+  GC_TYPE_VEC_INTEGER = 10,
+  GC_TYPE_VEC_LONG    = 11,
+  GC_TYPE_VEC_REAL    = 12,
+  GC_TYPE_VEC_COMPLEX = 13,
+  GC_TYPE_VEC_STRING  = 14,
+  GC_TYPE_MAT_INTEGER = 15,
+  GC_TYPE_MAT_LONG    = 16,
+  GC_TYPE_MAT_REAL    = 17,
+  GC_TYPE_MAT_COMPLEX = 18,
+  GC_TYPE_VECTOR      = 19,  //!< generic vector of containers
+  GC_TYPE_MAP         = 20   //!< map string -> container
 };
 
 //! \struct c_complex_type
@@ -60,18 +116,25 @@ typedef struct {
 } c_complex_type;
 
 //!
-//! \brief Create a new GenericContainer object.
+//! \brief Create a new GenericContainer object and make it the active one.
+//!
+//! If a container named `id` already exists it is NOT recreated: it becomes
+//! the active one with its contents and its head unchanged (use GC_delete()
+//! first for a fresh one, or GC_reset_head() to go back to its root).
 //!
 //! \param[in] id A string identifying the new GenericContainer object.
-//! \return Error code: 0 = OK.
+//! \return Error code: 0 = OK, GENERIC_CONTAINER_NO_DATA if `id` is NULL.
 //!
 int GC_new( char const id[] );
 
 //!
-//! \brief Select an existing GenericContainer object.
+//! \brief Select a GenericContainer object, making it the active one.
+//!
+//! The head of the container is left where it was. An unknown `id` is NOT an
+//! error: a new empty container is created, exactly as GC_new() does.
 //!
 //! \param[in] id A string identifying the GenericContainer to select.
-//! \return Error code: 0 = OK.
+//! \return Error code: 0 = OK, GENERIC_CONTAINER_NO_DATA if `id` is NULL.
 //!
 int GC_select( char const id[] );
 
@@ -85,6 +148,9 @@ int GC_delete( char const id[] );
 
 //!
 //! \brief Fill a GenericContainer with test data.
+//!
+//! Selects the container (creating it if needed), discards its previous
+//! contents, resets its head to the root and builds a sample vector.
 //!
 //! \param[in] id A string identifying the GenericContainer.
 //! \return Error code: 0 = OK.
@@ -118,21 +184,50 @@ int GC_print_content_types( void );
 
 //!
 //! \brief Retrieve the type of the current element pointed by the head in the GenericContainer.
-//! \return Error code: 0 = OK.
+//! \return One of the `GC_TypeCodes` values (GC_TYPE_NOTYPE for an empty
+//!         element), or GC_TYPE_ERROR (-1) when no container is active.
+//!         It is NOT an error code.
 //!
 int GC_get_type( void );
 
 //!
+//! \brief Message of the last failure of the calling thread.
+//!
+//! Every call that fails (a caught C++ exception, no active container, NULL
+//! argument, negative size or index, wrong head type, ...) stores a short
+//! message, in addition to the one printed on stderr for caught exceptions.
+//! Successful calls do not clear it (like `errno`), so read it right after a
+//! failure. Failures of the getters that return a `c_complex_type`, and of the
+//! complex-part getters when no container is active, are not recorded.
+//!
+//! \return The message, or an empty string if nothing failed yet. Never NULL.
+//!         Valid until the next failing call in the same thread.
+//!
+char const * GC_last_error( void );
+
+//!
 //! \brief Retrieve the name of the type of the current element in the GenericContainer.
-//! \return The type name as a string.
+//! \return The type name as a string (static storage); "" if no container is active.
 //!
 char const * GC_get_type_name( void );
 
 //!
 //! \brief Get a pointer to the internal memory of the GenericContainer object.
 //!
+//! The container is selected (and created if it does not exist, as GC_select()
+//! does). The pointer is a `GC_namespace::GenericContainer *` to the ROOT of the
+//! container, valid until GC_delete() of that id.
+//!
+//! \warning The head (see GC_push_vector_position() and GC_push_map_position())
+//! points INTO the elements of the container. If C++ code modifies the container
+//! through this pointer in a way that replaces or reallocates elements (set_*,
+//! resize, clear, assigning another container, ...), a head that is not at the
+//! root dangles. Call GC_reset_head() BEFORE using the pointer, and again after
+//! the modification and before any other `GC_*` call. The same holds for the
+//! strings returned by GC_get_string().
+//!
 //! \param[in] id A string identifying the GenericContainer.
-//! \return Pointer to the internal memory of the object.
+//! \return Pointer to the root of the container, NULL on failure.
 //!
 void * GC_mem_ptr( char const id[] );
 
@@ -242,8 +337,62 @@ int GC_get_int( void );
 //! an error code or unexpected value may be returned.
 //!
 //! \return The long integer value.
+//! \note `long` is 32 bit on Windows: use GC_get_long64() for the full range.
 //!
 long GC_get_long( void );
+
+//!
+//! \brief Retrieve the integer value of the current element as `int64_t`.
+//!
+//! The element must be a `long_type` or an `int_type` (the latter is widened).
+//!
+//! \return The value; 0 on failure (see GC_last_error()).
+//!
+int64_t GC_get_long64( void );
+
+//!
+//! \brief Set the current element to a 64 bit integer (`long_type`).
+//!
+//! \param[in] a The value, any `int64_t`.
+//! \return Error code: 0 = OK.
+//!
+int GC_set_long( int64_t a );
+
+//!
+//! \brief Append a 64 bit integer to the current vector.
+//!
+//! As GC_push_int(), but a vector of `int_type` is promoted to a vector of
+//! `long_type` (no value is lost).
+//!
+//! \param[in] a The value, any `int64_t`.
+//! \return Error code: 0 = OK.
+//!
+int GC_push_long( int64_t a );
+
+//!
+//! \brief Retrieve element `pos` of the current vector as `int64_t`.
+//!
+//! The element must belong to a vector of `long_type`, of `int_type`, or to a
+//! generic vector whose element is an `int_type` or `long_type`.
+//!
+//! \param[in] pos Index (0-based).
+//! \return The value; 0 on failure (see GC_last_error()).
+//!
+int64_t GC_get_long_at_pos( int pos );
+
+//!
+//! \brief Retrieve entry `(i,j)` of the current matrix of `int_type`.
+//!
+//! \return The value; 0 on failure (see GC_last_error()).
+//!
+int GC_get_int_at_coor( int i, int j );
+
+//!
+//! \brief Retrieve entry `(i,j)` of the current matrix of `long_type` (or `int_type`) as `int64_t`.
+//!
+//! \return The value; 0 on failure (see GC_last_error()).
+//!
+int64_t GC_get_long_at_coor( int i, int j );
 
 //!
 //! \brief Retrieve the real number value from the current element of the `GenericContainer`.
@@ -570,6 +719,13 @@ int GC_set_empty_vector_of_int( void );
 int GC_set_empty_vector_of_real( void );
 
 //!
+//! \brief Initialize the current element to an empty vector of 64 bit integers.
+//!
+//! \return Error code: 0 = OK, other values indicate failure.
+//!
+int GC_set_empty_vector_of_long( void );
+
+//!
 //! \brief Initialize the current element of the `GenericContainer` to an empty vector of complex numbers.
 //!
 //! This function sets the currently selected element of the `GenericContainer`
@@ -616,6 +772,16 @@ int GC_set_vector_of_bool( int const * a, int nelem );
 //! \return Error code: 0 = OK, other values indicate failure.
 //!
 int GC_set_vector_of_int( int const * a, int nelem );
+
+//!
+//! \brief Set the current element to a vector of 64 bit integers, copying the values.
+//!
+//! \param[in] a     Array of `int64_t` values to be copied.
+//! \param[in] nelem Number of elements in the array `a`.
+//! \return Error code: 0 = OK, GENERIC_CONTAINER_NO_DATA if `nelem` is negative
+//!         or `a` is NULL with `nelem` > 0.
+//!
+int GC_set_vector_of_long( int64_t const * a, int nelem );
 
 //!
 //! \brief Set the current element of the `GenericContainer` to a vector of real numbers, and copy the provided values.
@@ -718,8 +884,11 @@ int GC_get_matrix_num_cols( void );
 //! \brief Set the insertion point in the current vector of the `GenericContainer`.
 //!
 //! This function sets the insertion point to the element at position `pos` in
-//! the currently selected vector of the `GenericContainer`. If the element is
-//! not a vector or if `pos` is out of range, an error code will be returned.
+//! the currently selected generic vector (see GC_set_vector()). If the element
+//! is not a generic vector, or `pos` is negative or greater than the current
+//! size, an error code is returned. With `pos` equal to the size, the vector
+//! grows by one empty element (append); larger indexes are rejected so a wrong
+//! index cannot trigger a huge allocation.
 //!
 //! \param[in] pos Index position where the insertion point is set.
 //! \return Error code: 0 = OK, other values indicate failure.
@@ -759,17 +928,42 @@ int GC_init_map_key( void );
 //! still lists the keys present at that moment).
 //!
 //! \return The key as a C-string (null-terminated), valid until the next
-//!         `GC_init_map_key()`; an empty string when the keys are exhausted
-//!         or no iteration was started.
+//!         `GC_init_map_key()`; an empty string
+//!         when the keys are exhausted, no iteration was started or no
+//!         container is active.
+//!         An empty string is also a legal key: do not use it to detect the end
+//!         of the iteration, use GC_has_next_key().
 //!
 char const * GC_get_next_key( void );
+
+//!
+//! \brief Tell whether `GC_get_next_key()` has more keys to return.
+//!
+//! \return 1 if a key is pending, 0 if the keys listed by the last
+//!         `GC_init_map_key()` are exhausted (or no iteration was started),
+//!         -1 if no container is active. Typical loop:
+//! \code
+//! GC_init_map_key();
+//! while ( GC_has_next_key() == 1 ) { char const * k = GC_get_next_key(); ... }
+//! \endcode
+//!
+int GC_has_next_key( void );
+
+//!
+//! \brief Number of entries of the map under the head.
+//!
+//! \return The size (0 for an empty map), or -1 if no container is active or
+//!         the current element is not a map (see GC_last_error()).
+//!
+int GC_get_map_size( void );
 
 //!
 //! \brief Set the insertion point to the specified key in the current map of the `GenericContainer`.
 //!
 //! This function sets the insertion point to the map element associated with
-//! the specified key `pos`. If the element is not a map or the key does not
-//! exist, an error code will be returned.
+//! the specified key `pos`. A missing key is NOT an error: it is created (an
+//! empty element) and becomes the insertion point. An error code is returned
+//! if the element is not a map or `pos` is NULL.
 //!
 //! \param[in] pos C-string representing the key.
 //! \return Error code: 0 = OK, other values indicate failure.

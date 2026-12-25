@@ -2,6 +2,9 @@ clc;
 
 NAMES = { 'test_gc', 'print_recursive' };
 
+% Only the core library is needed by the mex files (the JSON/YAML/TOML
+% bridges in ../interfaces are optional and not used here).
+% The library requires C++20 (std::format).
 disp('---------------------------------------------------------');
 SRCS = [...
   '../src/GenericContainer.cc ', ...
@@ -10,25 +13,21 @@ SRCS = [...
   '../src/GenericContainerSerialize.cc ', ...
   '../src/GenericContainerSupport.cc ', ...
   '../src/GenericContainerTables.cc ', ...
-  '../src_toml_interface/from_toml.cc ', ...
-  '../src_toml_interface/to_toml.cc ', ...
-  '../src_yaml_interface/from_yaml.cc ', ...
-  '../src_yaml_interface/to_yaml.cc ', ...
   'GenericContainerInterface_matlab.cc' ...
 ];
 
-for k=1:2
+% output directory (default: this directory)
+if ~exist('GC_MEX_OUTDIR','var'), GC_MEX_OUTDIR = '.'; end
+
+for k=1:numel(NAMES)
   N=NAMES{k};
   fprintf(1,'Compiling: %s\n',N);
 
-  CMD = ['mex -I../src -I../include -I../include/GenericContainer -I../src_yaml_interface -output ',N,' -largeArrayDims mex_',N,'.cc ', SRCS];
+  CMD = ['mex -I../include -I../include/GenericContainer -outdir "',GC_MEX_OUTDIR,'" -output ',N,' -largeArrayDims mex_',N,'.cc ', SRCS];
   if isunix
-    if ismac
-      CMD = [CMD, ' -lstdc++ CXXFLAGS="\$CXXFLAGS -std=c++17 -Wall -O2 -g"'];
-    else
-      CMD = [CMD, ' -lstdc++ CXXFLAGS="\$CXXFLAGS -std=c++17 -Wall -O2 -g"'];
-    end
+    CMD = [CMD, ' CXXFLAGS="\$CXXFLAGS -std=c++20 -Wall -O2 -g"'];
   elseif ispc
+    CMD = [CMD, ' COMPFLAGS="\$COMPFLAGS /std:c++20"'];
   end
   disp(CMD);
   eval(CMD);
