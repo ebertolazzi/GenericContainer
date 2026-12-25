@@ -26,16 +26,16 @@
 #endif
 
 #include "GenericContainer/GenericContainer.hh"
+#include <charconv>
 #include <iomanip>
 #include <fstream>
 #include <cstdlib>
+#include <set>
 
 namespace GC_namespace
 {
 
-  using std::atof;
   using std::string;
-  using std::strtod;
   using std::vector;
 
 
@@ -45,9 +45,20 @@ namespace GC_namespace
     std::ifstream     file( path );
     if ( !file.is_open() ) return false;
 
-    // Utility to check file extension
+    // Utility to check file extension (ASCII case-insensitive: .JSON, .Yml, ...)
     auto ends_with = []( string_view str, string_view suffix ) -> bool
-    { return str.size() >= suffix.size() && str.compare( str.size() - suffix.size(), suffix.size(), suffix ) == 0; };
+    {
+      if ( str.size() < suffix.size() ) return false;
+      str.remove_prefix( str.size() - suffix.size() );
+      for ( std::size_t i{ 0 }; i < suffix.size(); ++i )
+      {
+        auto const c{ static_cast<unsigned char>( str[i] ) };
+        // `suffix` is always lower case
+        if ( ( c >= 'A' && c <= 'Z' ? static_cast<char>( c - 'A' + 'a' ) : static_cast<char>( c ) ) != suffix[i] )
+          return false;
+      }
+      return true;
+    };
 
     // The JSON, YAML and TOML bridges (interfaces/json, interfaces/yaml,
     // interfaces/toml) are compiled directly into this same core target
@@ -152,19 +163,49 @@ namespace GC_namespace
   //  |___/_/  \___/   \__,_|\__|_|_|___/
   */
 
-  static std::size_t get_line_and_skip_comments(
-    istream_type &    stream,
-    string_type &     line,
-    string_view const commentchars )
+  //
+  // Comment rule shared by read_formatted_data and read_formatted_data2:
+  //
+  //  - a comment starts at a comment character which is the first non blank
+  //    character of the line or is preceded by a blank (space or tab);
+  //  - a line whose first non blank character starts a comment is a comment
+  //    line and is skipped;
+  //  - on any other line the comment (from its comment character to the end of
+  //    the line) is stripped, so `1 2 3  # note` is the data line `1 2 3`;
+  //  - a comment character in the middle of a word is NOT a comment, so a
+  //    header such as `eff%` or a value such as `5%x` is preserved;
+  //  - blank lines (also when only made of blanks) are skipped;
+  //  - a trailing '\r' (CRLF files) is removed from every line.
+  //
+  static std::size_t comment_start( string_view const line, string_view const commentchars )
   {
-    std::size_t nl = 0;
-    do
-    {
-      if ( stream.fail() ) return 0;
-      getline( stream, line );
-      ++nl;
-    } while ( line.find_first_of( commentchars ) != string_type::npos );  // ????????????
-    return nl;
+    for ( std::size_t i{ 0 }; i < line.size(); ++i )
+      if ( commentchars.find( line[i] ) != string_view::npos && ( i == 0 || line[i - 1] == ' ' || line[i - 1] == '\t' ) )
+        return i;
+    return string_view::npos;
+  }
+
+  // Parse a real number: the whole token must be consumed (no locale involved).
+  // Accepts what std::from_chars accepts ("nan", "inf", "infinity", exponents)
+  // plus an optional leading '+'.
+  static bool parse_real( string_view tok, double & value )
+  {
+    if ( tok.size() > 1 && tok[0] == '+' && tok[1] != '+' && tok[1] != '-' ) tok.remove_prefix( 1 );
+    if ( tok.empty() ) return false;
+    auto const res{ std::from_chars( tok.data(), tok.data() + tok.size(), value ) };
+    return res.ec == std::errc() && res.ptr == tok.data() + tok.size();
+  }
+
+  static double
+  parse_real_or_throw( string_view const tok, string_view const who, std::size_t const line_number )
+  {
+    double value{ 0 };
+    GC_assert(
+      parse_real( tok, value ),
+      "{}, line {}: invalid number `{}'",
+      who, line_number, tok
+    );
+    return value;
   }
 
   static std::size_t get_line_and_skip_comments2(
@@ -173,41 +214,58 @@ namespace GC_namespace
     string_view const  commentchars,
     GenericContainer * ptr_pars )
   {
-    std::size_t nl      = 0;
-    bool     comment = true;
-    while ( comment )
+    std::size_t nl{ 0 };
+    while ( true )
     {
-      if ( stream.fail() ) return 0;
-      getline( stream, line );
-      comment = line.empty() || line.find_first_of( commentchars ) != string_type::npos;
-      if ( ptr_pars != nullptr && comment && line.length() > 2 && line[1] == '!' )
+      if ( !std::getline( stream, line ) )
       {
-        vec_string_type a_eq_b;
-        tokenizeString( line.substr( 2 ), a_eq_b, "=" );
-        if ( a_eq_b.size() > 1 )
-        {
-          // parse parameter value = data
-          // trim trailing spaces
-          string lhs = a_eq_b[0];
-          string rhs = a_eq_b[1];
-          // trim
-          if ( size_t const endpos{ lhs.find_last_not_of( " \t" ) }; string::npos != endpos )
-            lhs = lhs.substr( 0, endpos + 1 );
-          if ( size_t const startpos{ lhs.find_first_not_of( " \t" ) }; string::npos != startpos )
-            lhs = lhs.substr( startpos );
-          // trim
-          if ( size_t const endpos{ rhs.find_last_not_of( " \t" ) }; string::npos != endpos )
-            rhs = rhs.substr( 0, endpos + 1 );
-          if ( size_t const startpos{ rhs.find_first_not_of( " \t" ) }; string::npos != startpos )
-            rhs = rhs.substr( startpos );
-          char * ptr;
-          ( *ptr_pars )[lhs] = strtod( rhs.data(), &ptr );
-          if ( ptr == rhs.data() ) ( *ptr_pars )[lhs] = rhs;
-        }
+        line.clear();
+        return 0;
       }
       ++nl;
+      if ( !line.empty() && line.back() == '\r' ) line.pop_back();
+      std::size_t const first{ line.find_first_not_of( " \t" ) };
+      if ( first == string_type::npos ) continue;  // blank line
+      std::size_t const cs{ comment_start( line, commentchars ) };
+      if ( cs == first )  // comment line
+      {
+        if ( ptr_pars != nullptr && line.length() > first + 2 && line[first + 1] == '!' )
+        {
+          vec_string_type a_eq_b;
+          tokenizeString( string_view( line ).substr( first + 2 ), a_eq_b, "=" );
+          if ( a_eq_b.size() > 1 )
+          {
+            // parse parameter value = data
+            string lhs = a_eq_b[0];
+            string rhs = a_eq_b[1];
+            // trim
+            if ( size_t const endpos{ lhs.find_last_not_of( " \t" ) }; string::npos != endpos )
+              lhs = lhs.substr( 0, endpos + 1 );
+            if ( size_t const startpos{ lhs.find_first_not_of( " \t" ) }; string::npos != startpos )
+              lhs = lhs.substr( startpos );
+            // trim
+            if ( size_t const endpos{ rhs.find_last_not_of( " \t" ) }; string::npos != endpos )
+              rhs = rhs.substr( 0, endpos + 1 );
+            if ( size_t const startpos{ rhs.find_first_not_of( " \t" ) }; string::npos != startpos )
+              rhs = rhs.substr( startpos );
+            double value;
+            if ( parse_real( rhs, value ) )
+              ( *ptr_pars )[lhs] = value;
+            else
+              ( *ptr_pars )[lhs] = rhs;
+          }
+        }
+        continue;
+      }
+      if ( cs != string_type::npos ) line.erase( cs );  // trailing comment
+      return nl;
     }
-    return nl;
+  }
+
+  static std::size_t
+  get_line_and_skip_comments( istream_type & stream, string_type & line, string_view const commentchars )
+  {
+    return get_line_and_skip_comments2( stream, line, commentchars, nullptr );
   }
 
 #endif
@@ -259,7 +317,7 @@ namespace GC_namespace
 
       // read line and convert into vector of strings
       tokenizeString( line, tokens, delimiters );
-      if ( tokens.empty() ) break;  // riga vuota!
+      if ( tokens.empty() ) continue;  // line made only of delimiters
 
       GC_assert(
         static_cast<std::size_t>( tokens.size() ) == ncol,
@@ -268,7 +326,8 @@ namespace GC_namespace
       );
 
       // store data in row vector
-      for ( std::size_t icol = 0; icol < ncol; ++icol ) data[icol].get_vec_real().push_back( atof( tokens[icol].data() ) );
+      for ( std::size_t icol = 0; icol < ncol; ++icol )
+        data[icol].get_vec_real().push_back( parse_real_or_throw( tokens[icol], "read_formatted_data", nline ) );
     }
     return *this;
   }
@@ -293,6 +352,16 @@ namespace GC_namespace
     tokenizeString( line, headers, delimiters );                                        // tokenize line
     auto const ncol{ static_cast<std::size_t>( headers.size() ) };
 
+    {
+      std::set<string_view> seen;
+      for ( auto const & h : headers )
+        GC_assert(
+          seen.insert( h ).second,
+          "read_formatted_data2, line {}: duplicate column header `{}'",
+          nline, h
+        );
+    }
+
     vector<vec_real_type *> pcolumns( ncol );
 
     GenericContainer & data = ( *this )["data"];
@@ -312,7 +381,7 @@ namespace GC_namespace
 
       // read line and convert into vector of strings
       tokenizeString( line, tokens, delimiters );
-      if ( tokens.empty() ) break;  // riga vuota!
+      if ( tokens.empty() ) continue;  // line made only of delimiters
 
       GC_assert(
         static_cast<std::size_t>( tokens.size() ) == ncol,
@@ -321,7 +390,8 @@ namespace GC_namespace
       );
 
       // store data in row vector
-      for ( std::size_t icol = 0; icol < ncol; ++icol ) pcolumns[icol]->push_back( atof( tokens[icol].data() ) );
+      for ( std::size_t icol = 0; icol < ncol; ++icol )
+        pcolumns[icol]->push_back( parse_real_or_throw( tokens[icol], "read_formatted_data2", nline ) );
     }
     return *this;
   }

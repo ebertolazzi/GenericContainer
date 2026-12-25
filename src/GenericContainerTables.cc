@@ -26,6 +26,7 @@
 #endif
 
 #include "GenericContainer/GenericContainer.hh"
+#include <charconv>
 #include <iomanip>
 #include <string>
 
@@ -34,6 +35,63 @@ namespace GC_namespace
 
 #ifndef DOXYGEN_SHOULD_SKIP_THIS
   using namespace std;
+
+  // Write a real number with the shortest decimal representation that reads
+  // back to the same double (std::to_chars).  The stream is only written to:
+  // its precision, flags and locale are neither used nor modified, so the
+  // caller's stream state is preserved.
+  static void put_real( ostream_type & stream, real_type const value )
+  {
+    char       buf[64];
+    auto const res{ std::to_chars( buf, buf + sizeof( buf ), value ) };
+    stream.write( buf, res.ptr - buf );
+  }
+
+  // A table column must be a numeric vector (or matrix, read as a flat vector)
+  // or a VECTOR of numeric scalars.  A scalar is NOT accepted as a 1-element
+  // column: it used to pass validation and fail later in the middle of the
+  // output, now it is rejected up front, before anything is written.
+  static void check_table_column( GenericContainer const & col, std::size_t const icol, string_view const who )
+  {
+    switch ( col.get_type() )
+    {
+      case GC_type::VEC_BOOL:
+      case GC_type::VEC_INTEGER:
+      case GC_type::VEC_LONG:
+      case GC_type::VEC_REAL:
+      case GC_type::MAT_INTEGER:
+      case GC_type::MAT_LONG:
+      case GC_type::MAT_REAL: return;
+      case GC_type::VECTOR:
+      {
+        std::size_t k{ 0 };
+        for ( auto const & e : col.get_vector() )
+        {
+          switch ( e.get_type() )
+          {
+            case GC_type::BOOL:
+            case GC_type::INTEGER:
+            case GC_type::LONG:
+            case GC_type::REAL: break;
+            default:
+              GC_assert(
+                false,
+                "{}: column {} element {} has type {} which is not a number",
+                who, icol, k, to_string( e.get_type() )
+              );
+          }
+          ++k;
+        }
+        return;
+      }
+      default:
+        GC_assert(
+          false,
+          "{}: column {} has type {}: columns must be numeric vectors or matrices (a scalar is not a column)",
+          who, icol, to_string( col.get_type() )
+        );
+    }
+  }
 
   // Validate the input of the table writers and return the number of rows.
   // Fails with a clear message instead of reading out of bounds.
@@ -45,6 +103,7 @@ namespace GC_namespace
       who, headers.size(), data.size()
     );
     if ( data.empty() ) return 0;
+    for ( std::size_t icol{ 0 }; icol < data.size(); ++icol ) check_table_column( data[icol], icol, who );
     std::size_t const nrow{ data[0].get_num_elements() };
     for ( std::size_t icol{ 1 }; icol < data.size(); ++icol )
     {
@@ -83,8 +142,12 @@ namespace GC_namespace
 
     for ( std::size_t row{ 0 }; row < nrow; ++row )
     {
-      stream << data[0].get_number_at( row );
-      for ( std::size_t icol{ 1 }; icol < ncol; ++icol ) stream << delimiter << data[icol].get_number_at( row );
+      put_real( stream, data[0].get_number_at( row ) );
+      for ( std::size_t icol{ 1 }; icol < ncol; ++icol )
+      {
+        stream << delimiter;
+        put_real( stream, data[icol].get_number_at( row ) );
+      }
       stream << '\n';
     }
   }
@@ -107,8 +170,12 @@ namespace GC_namespace
 
     for ( std::size_t row{ 0 }; row < nrow; ++row )
     {
-      stream << data( row, 0 );
-      for ( std::size_t icol{ 1 }; icol < ncol; ++icol ) stream << delimiter << data( row, icol );
+      put_real( stream, data( row, 0 ) );
+      for ( std::size_t icol{ 1 }; icol < ncol; ++icol )
+      {
+        stream << delimiter;
+        put_real( stream, data( row, icol ) );
+      }
       stream << '\n';
     }
   }

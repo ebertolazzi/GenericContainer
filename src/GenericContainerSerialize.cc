@@ -108,6 +108,63 @@ namespace GC_namespace
     return sizeof( double );
   }
 
+  //!
+  //! Narrow a length/dimension to the int32 used by the wire format.
+  //! Throws std::runtime_error (never silently truncates).
+  //!
+  static int32_t to_i32( uint64_t const v, char const * const what )
+  {
+    GC_assert(
+      v <= static_cast<uint64_t>( std::numeric_limits<int32_t>::max() ),
+      "GenericContainer::serialize, {} {} exceeds the int32 wire-format limit",
+      what, v
+    );
+    return static_cast<int32_t>( v );
+  }
+
+  //!
+  //! Number of elements `nr*nc` of a matrix as written on the wire.  Checks that
+  //! both dimensions fit int32 (so the product cannot overflow 64 bits) and that
+  //! the storage really holds `nr*nc` elements: the wire format stores the
+  //! dimensions only, de_serialize reads exactly `nr*nc` elements.
+  //!
+  template <typename MAT> static uint64_t mat_count( MAT const & m )
+  {
+    uint64_t const nr{ m.num_rows() };
+    uint64_t const nc{ m.num_cols() };
+    to_i32( nr, "matrix dimension" );
+    to_i32( nc, "matrix dimension" );
+    GC_assert(
+      m.size() == nr * nc,
+      "GenericContainer::serialize, inconsistent matrix: {} x {} but {} stored elements",
+      nr, nc, m.size()
+    );
+    return nr * nc;
+  }
+
+  //!
+  //! Pointers travel as int64 (sign-extended intptr_t).  On targets with
+  //! narrower pointers the value read back must fit, otherwise it is rejected
+  //! instead of being truncated.
+  //!
+  //! WARNING: a POINTER / VEC_POINTER read from untrusted data is an arbitrary
+  //! address.  The value is stored as is (it is only meaningful when the buffer
+  //! was produced by the same process); never dereference it unless the
+  //! buffer is trusted.
+  //!
+  static pointer_type ptr_from_wire( int64_t const v )
+  {
+    if constexpr ( sizeof( intptr_t ) < sizeof( int64_t ) )
+    {
+      GC_assert(
+        v >= static_cast<int64_t>( std::numeric_limits<intptr_t>::min() ) &&
+          v <= static_cast<int64_t>( std::numeric_limits<intptr_t>::max() ),
+        "GenericContainer::de_serialize, pointer value {} does not fit this platform", v
+      );
+    }
+    return reinterpret_cast<pointer_type>( static_cast<intptr_t>( v ) );
+  }
+
   /* ---------------------------------------------------------------------------- */
 
   static int32_t buffer_to_uint8( uint8_t const * buffer, int32_t const available, uint8_t * out )
@@ -198,16 +255,16 @@ namespace GC_namespace
         res = header_size + len_size + sizeof( complex_type ) * gc.get_vec_complex().size();
         break;
       case GC_type::MAT_INTEGER:
-        res = header_size + 2 * len_size + sizeof( int_type ) * uint64_t( gc.get_mat_int().size() );
+        res = header_size + 2 * len_size + sizeof( int_type ) * mat_count( gc.get_mat_int() );
         break;
       case GC_type::MAT_LONG:
-        res = header_size + 2 * len_size + sizeof( long_type ) * uint64_t( gc.get_mat_long().size() );
+        res = header_size + 2 * len_size + sizeof( long_type ) * mat_count( gc.get_mat_long() );
         break;
       case GC_type::MAT_REAL:
-        res = header_size + 2 * len_size + sizeof( real_type ) * uint64_t( gc.get_mat_real().size() );
+        res = header_size + 2 * len_size + sizeof( real_type ) * mat_count( gc.get_mat_real() );
         break;
       case GC_type::MAT_COMPLEX:
-        res = header_size + 2 * len_size + sizeof( complex_type ) * uint64_t( gc.get_mat_complex().size() );
+        res = header_size + 2 * len_size + sizeof( complex_type ) * mat_count( gc.get_mat_complex() );
         break;
       case GC_type::VEC_STRING:
         res = header_size + len_size;
@@ -275,12 +332,12 @@ namespace GC_namespace
         available -= nb;
         break;
       case GC_type::POINTER:
-        nb = int64_to_buffer( reinterpret_cast<int64_t>( _p() ), buffer, available );
+        nb = int64_to_buffer( static_cast<int64_t>( reinterpret_cast<intptr_t>( _p() ) ), buffer, available );
         buffer += nb;
         available -= nb;
         break;
       case GC_type::STRING:
-        sz = static_cast<int32_t>( _s().length() + 1 );
+        sz = to_i32( uint64_t( _s().length() ) + 1, "string length" );
         nb = int32_to_buffer( sz, buffer, available );
         buffer += nb;
         available -= nb;
@@ -298,18 +355,18 @@ namespace GC_namespace
         available -= nb;
         break;
       case GC_type::VEC_POINTER:
-        nb = int32_to_buffer( static_cast<int32_t>( _v_p().size() ), buffer, available );
+        nb = int32_to_buffer( to_i32( _v_p().size(), "container length" ), buffer, available );
         buffer += nb;
         available -= nb;
         for ( auto p : _v_p() )
         {
-          nb = int64_to_buffer( reinterpret_cast<int64_t>( p ), buffer, available );
+          nb = int64_to_buffer( static_cast<int64_t>( reinterpret_cast<intptr_t>( p ) ), buffer, available );
           buffer += nb;
           available -= nb;
         }
         break;
       case GC_type::VEC_BOOL:
-        nb = int32_to_buffer( static_cast<int32_t>( _v_b().size() ), buffer, available );
+        nb = int32_to_buffer( to_i32( _v_b().size(), "container length" ), buffer, available );
         buffer += nb;
         available -= nb;
         for ( auto b : _v_b() )
@@ -320,7 +377,7 @@ namespace GC_namespace
         }
         break;
       case GC_type::VEC_INTEGER:
-        nb = int32_to_buffer( static_cast<int32_t>( _v_i().size() ), buffer, available );
+        nb = int32_to_buffer( to_i32( _v_i().size(), "container length" ), buffer, available );
         buffer += nb;
         available -= nb;
         for ( auto & i : _v_i() )
@@ -331,7 +388,7 @@ namespace GC_namespace
         }
         break;
       case GC_type::VEC_LONG:
-        nb = int32_to_buffer( static_cast<int32_t>( _v_l().size() ), buffer, available );
+        nb = int32_to_buffer( to_i32( _v_l().size(), "container length" ), buffer, available );
         buffer += nb;
         available -= nb;
         for ( auto & i : _v_l() )
@@ -342,7 +399,7 @@ namespace GC_namespace
         }
         break;
       case GC_type::VEC_REAL:
-        nb = int32_to_buffer( static_cast<int32_t>( _v_r().size() ), buffer, available );
+        nb = int32_to_buffer( to_i32( _v_r().size(), "container length" ), buffer, available );
         buffer += nb;
         available -= nb;
         for ( auto & r : _v_r() )
@@ -353,7 +410,7 @@ namespace GC_namespace
         }
         break;
       case GC_type::VEC_COMPLEX:
-        nb = int32_to_buffer( static_cast<int32_t>( _v_c().size() ), buffer, available );
+        nb = int32_to_buffer( to_i32( _v_c().size(), "container length" ), buffer, available );
         buffer += nb;
         available -= nb;
         for ( auto & c : _v_c() )
@@ -367,10 +424,11 @@ namespace GC_namespace
         }
         break;
       case GC_type::MAT_INTEGER:
-        nb = int32_to_buffer( static_cast<int32_t>( _m_i().num_rows() ), buffer, available );
+        mat_count( _m_i() );  // dimensions fit int32 and size() == nr*nc
+        nb = int32_to_buffer( to_i32( _m_i().num_rows(), "matrix dimension" ), buffer, available );
         buffer += nb;
         available -= nb;
-        nb = int32_to_buffer( static_cast<int32_t>( _m_i().num_cols() ), buffer, available );
+        nb = int32_to_buffer( to_i32( _m_i().num_cols(), "matrix dimension" ), buffer, available );
         buffer += nb;
         available -= nb;
         for ( auto & i : _m_i() )
@@ -381,10 +439,11 @@ namespace GC_namespace
         }
         break;
       case GC_type::MAT_LONG:
-        nb = int32_to_buffer( static_cast<int32_t>( _m_l().num_rows() ), buffer, available );
+        mat_count( _m_l() );  // dimensions fit int32 and size() == nr*nc
+        nb = int32_to_buffer( to_i32( _m_l().num_rows(), "matrix dimension" ), buffer, available );
         buffer += nb;
         available -= nb;
-        nb = int32_to_buffer( static_cast<int32_t>( _m_l().num_cols() ), buffer, available );
+        nb = int32_to_buffer( to_i32( _m_l().num_cols(), "matrix dimension" ), buffer, available );
         buffer += nb;
         available -= nb;
         for ( auto & i : _m_l() )
@@ -395,10 +454,11 @@ namespace GC_namespace
         }
         break;
       case GC_type::MAT_REAL:
-        nb = int32_to_buffer( static_cast<int32_t>( _m_r().num_rows() ), buffer, available );
+        mat_count( _m_r() );  // dimensions fit int32 and size() == nr*nc
+        nb = int32_to_buffer( to_i32( _m_r().num_rows(), "matrix dimension" ), buffer, available );
         buffer += nb;
         available -= nb;
-        nb = int32_to_buffer( static_cast<int32_t>( _m_r().num_cols() ), buffer, available );
+        nb = int32_to_buffer( to_i32( _m_r().num_cols(), "matrix dimension" ), buffer, available );
         buffer += nb;
         available -= nb;
         for ( auto & r : _m_r() )
@@ -409,10 +469,11 @@ namespace GC_namespace
         }
         break;
       case GC_type::MAT_COMPLEX:
-        nb = int32_to_buffer( static_cast<int32_t>( _m_c().num_rows() ), buffer, available );
+        mat_count( _m_c() );  // dimensions fit int32 and size() == nr*nc
+        nb = int32_to_buffer( to_i32( _m_c().num_rows(), "matrix dimension" ), buffer, available );
         buffer += nb;
         available -= nb;
-        nb = int32_to_buffer( static_cast<int32_t>( _m_c().num_cols() ), buffer, available );
+        nb = int32_to_buffer( to_i32( _m_c().num_cols(), "matrix dimension" ), buffer, available );
         buffer += nb;
         available -= nb;
         for ( auto & c : _m_c() )
@@ -426,12 +487,12 @@ namespace GC_namespace
         }
         break;
       case GC_type::VEC_STRING:
-        nb = int32_to_buffer( static_cast<int32_t>( _v_s().size() ), buffer, available );
+        nb = int32_to_buffer( to_i32( _v_s().size(), "container length" ), buffer, available );
         buffer += nb;
         available -= nb;
         for ( auto & s : _v_s() )
         {
-          sz = static_cast<int32_t>( s.length() + 1 );
+          sz = to_i32( uint64_t( s.length() ) + 1, "string length" );
           nb = int32_to_buffer( sz, buffer, available );
           buffer += nb;
           available -= nb;
@@ -442,7 +503,7 @@ namespace GC_namespace
         }
         break;
       case GC_type::VECTOR:
-        nb = int32_to_buffer( static_cast<int32_t>( _v().size() ), buffer, available );
+        nb = int32_to_buffer( to_i32( _v().size(), "container length" ), buffer, available );
         buffer += nb;
         available -= nb;
         for ( auto & S : _v() )
@@ -453,12 +514,12 @@ namespace GC_namespace
         }
         break;
       case GC_type::MAP:
-        nb = int32_to_buffer( static_cast<int32_t>( _m().size() ), buffer, available );
+        nb = int32_to_buffer( to_i32( _m().size(), "container length" ), buffer, available );
         buffer += nb;
         available -= nb;
         for ( auto & [fst, snd] : _m() )
         {
-          sz = static_cast<int32_t>( fst.length() + 1 );
+          sz = to_i32( uint64_t( fst.length() ) + 1, "key length" );
           nb = int32_to_buffer( sz, buffer, available );
           buffer += nb;
           available -= nb;
@@ -477,325 +538,247 @@ namespace GC_namespace
 
   int32_t GenericContainer::de_serialize( std::vector<uint8_t> const & buffer )
   {
+    GC_assert(
+      buffer.size() <= static_cast<std::size_t>( std::numeric_limits<int32_t>::max() ),
+      "GenericContainer::de_serialize, buffer of {} bytes exceeds the int32 wire-format limit",
+      buffer.size()
+    );
     int32_t const sz{ static_cast<int32_t>( buffer.size() ) };
     return this->de_serialize( sz, buffer.data() );
   }
 
-  int32_t GenericContainer::de_serialize( int32_t buffer_dim, uint8_t const * buffer )
+  //!
+  //! Maximum nesting depth (VECTOR/MAP inside VECTOR/MAP) accepted by de_serialize.
+  //! Matches the limit of the YAML reader.
+  //!
+  static constexpr int max_deserialize_depth{ 512 };
+
+  //!
+  //! Parse one container from the buffer into `out` (a freshly constructed,
+  //! empty container owned by the caller).  Uses the public interface only.
+  //!
+  //! Memory: containers whose elements have a fixed size (vectors of numbers,
+  //! matrices) are allocated only after checking that the remaining bytes can
+  //! actually encode that many elements; containers with variable size
+  //! elements (VECTOR, MAP, VEC_STRING) are grown while parsing, so the live
+  //! memory is always proportional to the bytes really consumed (a claimed
+  //! element count is never used to pre-size anything).
+  //!
+  static int32_t de_serialize_impl( GenericContainer & out, int32_t const buffer_dim, uint8_t const * buffer, int const depth )
   {
-    // int_type ptr_size = 8;
-    int32_t sz, nb, nbyte;
-    double  bf;
-
-    this->clear();
-
-    int32_t nr, nc, i32;
-    nbyte = nb = buffer_to_int32( buffer, buffer_dim, &i32 );
-    buffer += nb;
-
     GC_assert(
-      i32 >= 0 && i32 <= static_cast<int32_t>( GC_type::MAP ),
-      "GenericContainer::de_serialize, invalid type tag {}",
-      i32
+      depth <= max_deserialize_depth,
+      "GenericContainer::de_serialize, nesting deeper than {} levels",
+      max_deserialize_depth
     );
-    switch ( static_cast<TypeAllowed>( i32 ) )
+
+    int32_t nbyte{ 0 };
+
+    auto const avail = [&]() -> int32_t { return buffer_dim - nbyte; };
+    auto const adv   = [&]( int32_t const n ) {
+      buffer += n;
+      nbyte += n;
+    };
+    auto const rd_u8 = [&]() {
+      uint8_t v;
+      adv( buffer_to_uint8( buffer, avail(), &v ) );
+      return v;
+    };
+    auto const rd_i32 = [&]() {
+      int32_t v;
+      adv( buffer_to_int32( buffer, avail(), &v ) );
+      return v;
+    };
+    auto const rd_i64 = [&]() {
+      int64_t v;
+      adv( buffer_to_int64( buffer, avail(), &v ) );
+      return v;
+    };
+    auto const rd_f64 = [&]() {
+      double v;
+      adv( buffer_to_double( buffer, avail(), &v ) );
+      return v;
+    };
+    // length-prefixed, NUL terminated string
+    auto const rd_str = [&]( char const * const what ) {
+      int32_t const len{ rd_i32() };
+      GC_assert( len > 0, "GenericContainer::de_serialize, invalid {} length", what );
+      GC_assert( len <= avail(), deserialize_msg );
+      string_type s( reinterpret_cast<char const *>( buffer ), static_cast<size_t>( len - 1 ) );
+      adv( len );
+      return s;
+    };
+    // element count; at least `min_elem` bytes per element must still be available
+    auto const rd_count = [&]( uint64_t const min_elem ) {
+      int32_t const n{ rd_i32() };
+      GC_assert(
+        n >= 0 && static_cast<uint64_t>( n ) <= static_cast<uint64_t>( avail() ) / min_elem,
+        "GenericContainer::de_serialize, invalid or oversized vector size"
+      );
+      return n;
+    };
+    // matrix dimensions; overflow safe: nr, nc < 2^31 so nr*nc < 2^62
+    auto const rd_dims = [&]( uint64_t const elem_size, std::size_t & nr, std::size_t & nc ) {
+      int32_t const r{ rd_i32() };
+      int32_t const c{ rd_i32() };
+      GC_assert(
+        r >= 0 && c >= 0 &&
+          static_cast<uint64_t>( r ) * static_cast<uint64_t>( c ) <= static_cast<uint64_t>( avail() ) / elem_size,
+        "GenericContainer::de_serialize, invalid or oversized matrix dimensions"
+      );
+      nr = static_cast<std::size_t>( r );
+      nc = static_cast<std::size_t>( c );
+    };
+
+    int32_t const tag{ rd_i32() };
+    GC_assert(
+      tag >= 0 && tag <= static_cast<int32_t>( GC_type::MAP ),
+      "GenericContainer::de_serialize, invalid type tag {}",
+      tag
+    );
+    std::size_t nr{ 0 }, nc{ 0 };
+    switch ( static_cast<TypeAllowed>( tag ) )
     {
-      case GC_type::NOTYPE: m_data.emplace<std::monostate>(); break;
-      case GC_type::BOOL:
-        m_data.emplace<bool_type>();
-        uint8_t b;
-        nb = buffer_to_uint8( buffer, buffer_dim - nbyte, &b );
-        buffer += nb;
-        nbyte += nb;
-        _b() = b > 0;
-        break;
-      case GC_type::INTEGER:
-        m_data.emplace<int_type>();
-        nb = buffer_to_int32( buffer, buffer_dim - nbyte, &_i() );
-        buffer += nb;
-        nbyte += nb;
-        break;
-      case GC_type::LONG:
-        m_data.emplace<long_type>();
-        nb = buffer_to_int64( buffer, buffer_dim - nbyte, &_l() );
-        buffer += nb;
-        nbyte += nb;
-        break;
-      case GC_type::REAL:
-        m_data.emplace<real_type>();
-        nb = buffer_to_double( buffer, buffer_dim - nbyte, &_r() );
-        buffer += nb;
-        nbyte += nb;
-        break;
-      case GC_type::POINTER:
+      case GC_type::NOTYPE: break;
+      case GC_type::BOOL: out.set_bool( rd_u8() > 0 ); break;
+      case GC_type::INTEGER: out.set_int( rd_i32() ); break;
+      case GC_type::LONG: out.set_long( rd_i64() ); break;
+      case GC_type::REAL: out.set_real( rd_f64() ); break;
+      case GC_type::POINTER: out.set_pointer( ptr_from_wire( rd_i64() ) ); break;
+      case GC_type::STRING: out.set_string( rd_str( "string" ) ); break;
+      case GC_type::COMPLEX:
       {
-        m_data.emplace<pointer_type>();
-        int64_t ptr_value{ 0 };
-        nb = buffer_to_int64( buffer, buffer_dim - nbyte, &ptr_value );
-        buffer += nb;
-        nbyte += nb;
-        _p() = reinterpret_cast<pointer_type>( static_cast<intptr_t>( ptr_value ) );
+        double const re{ rd_f64() };
+        double const im{ rd_f64() };
+        out.set_complex( re, im );
         break;
       }
-      case GC_type::STRING:
-        nb = buffer_to_int32( buffer, buffer_dim - nbyte, &i32 );
-        buffer += nb;
-        nbyte += nb;
-        GC_assert( i32 > 0, "GenericContainer::de_serialize, invalid string length" );
-        GC_assert( i32 <= buffer_dim - nbyte, deserialize_msg );
-        allocate_string();
-        _s() = string_type( reinterpret_cast<char const *>( buffer ), static_cast<size_t>( i32 - 1 ) );
-        buffer += i32;
-        nbyte += i32;
-        break;
-      case GC_type::COMPLEX:
-        allocate_complex();
-        nb = buffer_to_double( buffer, buffer_dim - nbyte, &bf );
-        _c().real( bf );
-        buffer += nb;
-        nbyte += nb;
-        nb = buffer_to_double( buffer, buffer_dim - nbyte, &bf );
-        _c().imag( bf );
-        buffer += nb;
-        nbyte += nb;
-        break;
       case GC_type::VEC_POINTER:
-        nb = buffer_to_int32( buffer, buffer_dim - nbyte, &i32 );
-        buffer += nb;
-        nbyte += nb;
-        GC_assert(
-          i32 >= 0 && uint64_t( i32 ) * 8u <= uint64_t( buffer_dim - nbyte ),
-          "GenericContainer::de_serialize, invalid or oversized vector size" );
-        allocate_vec_pointer( static_cast<std::size_t>( i32 ) );
-        for ( auto & p : _v_p() )
-        {
-          int64_t ptr_value{ 0 };
-          sz = buffer_to_int64( buffer, buffer_dim - nbyte, &ptr_value );
-          p  = reinterpret_cast<pointer_type>( static_cast<intptr_t>( ptr_value ) );
-          buffer += sz;
-          nbyte += sz;
-        }
+      {
+        int32_t const n{ rd_count( 8 ) };
+        auto &        v{ out.set_vec_pointer( static_cast<std::size_t>( n ) ) };
+        for ( auto & p : v ) p = ptr_from_wire( rd_i64() );
         break;
+      }
       case GC_type::VEC_BOOL:
-        nb = buffer_to_int32( buffer, buffer_dim - nbyte, &i32 );
-        buffer += nb;
-        nbyte += nb;
-        GC_assert(
-          i32 >= 0 && uint64_t( i32 ) * 1u <= uint64_t( buffer_dim - nbyte ),
-          "GenericContainer::de_serialize, invalid or oversized vector size" );
-        allocate_vec_bool( 0 );
-        _v_b().reserve( static_cast<size_t>( i32 ) );
-        for ( int32_t i = 0; i < i32; ++i )
-        {
-          uint8_t i8;
-          sz = buffer_to_uint8( buffer, buffer_dim - nbyte, &i8 );
-          buffer += sz;
-          nbyte += sz;
-          _v_b().push_back( i8 > 0 );
-        }
+      {
+        int32_t const n{ rd_count( 1 ) };
+        auto &        v{ out.set_vec_bool( static_cast<std::size_t>( n ) ) };
+        for ( int32_t i = 0; i < n; ++i ) v[static_cast<std::size_t>( i )] = rd_u8() > 0;
         break;
+      }
       case GC_type::VEC_INTEGER:
-        nb = buffer_to_int32( buffer, buffer_dim - nbyte, &i32 );
-        buffer += nb;
-        nbyte += nb;
-        GC_assert(
-          i32 >= 0 && uint64_t( i32 ) * sizeof( int_type ) <= uint64_t( buffer_dim - nbyte ),
-          "GenericContainer::de_serialize, invalid or oversized vector size" );
-        allocate_vec_int( static_cast<std::size_t>( i32 ) );
-        for ( auto & i : _v_i() )
-        {
-          sz = buffer_to_int32( buffer, buffer_dim - nbyte, &i );
-          buffer += sz;
-          nbyte += sz;
-        }
+      {
+        int32_t const n{ rd_count( sizeof( int_type ) ) };
+        auto &        v{ out.set_vec_int( static_cast<std::size_t>( n ) ) };
+        for ( auto & e : v ) e = rd_i32();
         break;
+      }
       case GC_type::VEC_LONG:
-        nb = buffer_to_int32( buffer, buffer_dim - nbyte, &i32 );
-        buffer += nb;
-        nbyte += nb;
-        GC_assert(
-          i32 >= 0 && uint64_t( i32 ) * sizeof( long_type ) <= uint64_t( buffer_dim - nbyte ),
-          "GenericContainer::de_serialize, invalid or oversized vector size" );
-        allocate_vec_long( static_cast<std::size_t>( i32 ) );
-        for ( auto & i : _v_l() )
-        {
-          sz = buffer_to_int64( buffer, buffer_dim - nbyte, &i );
-          buffer += sz;
-          nbyte += sz;
-        }
+      {
+        int32_t const n{ rd_count( sizeof( long_type ) ) };
+        auto &        v{ out.set_vec_long( static_cast<std::size_t>( n ) ) };
+        for ( auto & e : v ) e = rd_i64();
         break;
+      }
       case GC_type::VEC_REAL:
-        nb = buffer_to_int32( buffer, buffer_dim - nbyte, &i32 );
-        buffer += nb;
-        nbyte += nb;
-        GC_assert(
-          i32 >= 0 && uint64_t( i32 ) * sizeof( real_type ) <= uint64_t( buffer_dim - nbyte ),
-          "GenericContainer::de_serialize, invalid or oversized vector size" );
-        allocate_vec_real( static_cast<std::size_t>( i32 ) );
-        for ( auto & r : _v_r() )
-        {
-          sz = buffer_to_double( buffer, buffer_dim - nbyte, &r );
-          buffer += sz;
-          nbyte += sz;
-        }
+      {
+        int32_t const n{ rd_count( sizeof( real_type ) ) };
+        auto &        v{ out.set_vec_real( static_cast<std::size_t>( n ) ) };
+        for ( auto & e : v ) e = rd_f64();
         break;
+      }
       case GC_type::VEC_COMPLEX:
-        nb = buffer_to_int32( buffer, buffer_dim - nbyte, &i32 );
-        buffer += nb;
-        nbyte += nb;
-        GC_assert(
-          i32 >= 0 && uint64_t( i32 ) * sizeof( complex_type ) <= uint64_t( buffer_dim - nbyte ),
-          "GenericContainer::de_serialize, invalid or oversized vector size" );
-        allocate_vec_complex( static_cast<std::size_t>( i32 ) );
-        for ( auto & c : _v_c() )
+      {
+        int32_t const n{ rd_count( sizeof( complex_type ) ) };
+        auto &        v{ out.set_vec_complex( static_cast<std::size_t>( n ) ) };
+        for ( auto & c : v )
         {
-          sz = buffer_to_double( buffer, buffer_dim - nbyte, &bf );
-          c.real( bf );
-          buffer += sz;
-          nbyte += sz;
-          sz = buffer_to_double( buffer, buffer_dim - nbyte, &bf );
-          c.imag( bf );
-          buffer += sz;
-          nbyte += sz;
+          double const re{ rd_f64() };
+          double const im{ rd_f64() };
+          c = complex_type( re, im );
         }
         break;
+      }
       case GC_type::MAT_INTEGER:
-        nb = buffer_to_int32( buffer, buffer_dim - nbyte, &nr );
-        buffer += nb;
-        nbyte += nb;
-        nb = buffer_to_int32( buffer, buffer_dim - nbyte, &nc );
-        buffer += nb;
-        nbyte += nb;
-        GC_assert(
-          nr >= 0 && nc >= 0 && uint64_t( nr ) * uint64_t( nc ) * sizeof( int_type ) <= uint64_t( buffer_dim - nbyte ),
-          "GenericContainer::de_serialize, invalid or oversized matrix dimensions" );
-        allocate_mat_int( static_cast<std::size_t>( nr ), static_cast<std::size_t>( nc ) );
-        for ( auto & i : _m_i() )
-        {
-          sz = buffer_to_int32( buffer, buffer_dim - nbyte, &i );
-          buffer += sz;
-          nbyte += sz;
-        }
+      {
+        rd_dims( sizeof( int_type ), nr, nc );
+        auto & m{ out.set_mat_int( nr, nc ) };
+        for ( auto & e : m ) e = rd_i32();
         break;
+      }
       case GC_type::MAT_LONG:
-        nb = buffer_to_int32( buffer, buffer_dim - nbyte, &nr );
-        buffer += nb;
-        nbyte += nb;
-        nb = buffer_to_int32( buffer, buffer_dim - nbyte, &nc );
-        buffer += nb;
-        nbyte += nb;
-        GC_assert(
-          nr >= 0 && nc >= 0 && uint64_t( nr ) * uint64_t( nc ) * sizeof( long_type ) <= uint64_t( buffer_dim - nbyte ),
-          "GenericContainer::de_serialize, invalid or oversized matrix dimensions" );
-        allocate_mat_long( static_cast<std::size_t>( nr ), static_cast<std::size_t>( nc ) );
-        for ( auto & i : _m_l() )
-        {
-          sz = buffer_to_int64( buffer, buffer_dim - nbyte, &i );
-          buffer += sz;
-          nbyte += sz;
-        }
+      {
+        rd_dims( sizeof( long_type ), nr, nc );
+        auto & m{ out.set_mat_long( nr, nc ) };
+        for ( auto & e : m ) e = rd_i64();
         break;
+      }
       case GC_type::MAT_REAL:
-        nb = buffer_to_int32( buffer, buffer_dim - nbyte, &nr );
-        buffer += nb;
-        nbyte += nb;
-        nb = buffer_to_int32( buffer, buffer_dim - nbyte, &nc );
-        buffer += nb;
-        nbyte += nb;
-        GC_assert(
-          nr >= 0 && nc >= 0 && uint64_t( nr ) * uint64_t( nc ) * sizeof( real_type ) <= uint64_t( buffer_dim - nbyte ),
-          "GenericContainer::de_serialize, invalid or oversized matrix dimensions" );
-        allocate_mat_real( static_cast<std::size_t>( nr ), static_cast<std::size_t>( nc ) );
-        for ( auto & r : _m_r() )
-        {
-          sz = buffer_to_double( buffer, buffer_dim - nbyte, &r );
-          buffer += sz;
-          nbyte += sz;
-        }
+      {
+        rd_dims( sizeof( real_type ), nr, nc );
+        auto & m{ out.set_mat_real( nr, nc ) };
+        for ( auto & e : m ) e = rd_f64();
         break;
+      }
       case GC_type::MAT_COMPLEX:
-        nb = buffer_to_int32( buffer, buffer_dim - nbyte, &nr );
-        buffer += nb;
-        nbyte += nb;
-        nb = buffer_to_int32( buffer, buffer_dim - nbyte, &nc );
-        buffer += nb;
-        nbyte += nb;
-        GC_assert(
-          nr >= 0 && nc >= 0 && uint64_t( nr ) * uint64_t( nc ) * sizeof( complex_type ) <= uint64_t( buffer_dim - nbyte ),
-          "GenericContainer::de_serialize, invalid or oversized matrix dimensions" );
-        allocate_mat_complex( static_cast<std::size_t>( nr ), static_cast<std::size_t>( nc ) );
-        for ( auto & c : _m_c() )
+      {
+        rd_dims( sizeof( complex_type ), nr, nc );
+        auto & m{ out.set_mat_complex( nr, nc ) };
+        for ( auto & c : m )
         {
-          sz = buffer_to_double( buffer, buffer_dim - nbyte, &bf );
-          c.real( bf );
-          buffer += sz;
-          nbyte += sz;
-          sz = buffer_to_double( buffer, buffer_dim - nbyte, &bf );
-          c.imag( bf );
-          buffer += sz;
-          nbyte += sz;
+          double const re{ rd_f64() };
+          double const im{ rd_f64() };
+          c = complex_type( re, im );
         }
         break;
+      }
       case GC_type::VEC_STRING:
-        nb = buffer_to_int32( buffer, buffer_dim - nbyte, &i32 );
-        buffer += nb;
-        nbyte += nb;
-        GC_assert(
-          i32 >= 0 && uint64_t( i32 ) * 4u <= uint64_t( buffer_dim - nbyte ),
-          "GenericContainer::de_serialize, invalid or oversized vector size" );
-        allocate_vec_string( static_cast<std::size_t>( i32 ) );
-        for ( auto & s : _v_s() )
-        {
-          nb = buffer_to_int32( buffer, buffer_dim - nbyte, &i32 );
-          buffer += nb;
-          nbyte += nb;
-          GC_assert( i32 > 0, "GenericContainer::de_serialize, invalid string length" );
-          GC_assert( i32 <= buffer_dim - nbyte, deserialize_msg );
-          s = string_type( reinterpret_cast<char const *>( buffer ), static_cast<size_t>( i32 - 1 ) );
-          buffer += i32;
-          nbyte += i32;
-        }
+      {
+        int32_t const n{ rd_count( 5 ) };  // length (4) + at least the NUL
+        auto &        v{ out.set_vec_string( 0 ) };
+        for ( int32_t i = 0; i < n; ++i ) v.emplace_back( rd_str( "string" ) );
         break;
+      }
       case GC_type::VECTOR:
-        nb = buffer_to_int32( buffer, buffer_dim - nbyte, &i32 );
-        buffer += nb;
-        nbyte += nb;
-        GC_assert(
-          i32 >= 0 && uint64_t( i32 ) * 4u <= uint64_t( buffer_dim - nbyte ),
-          "GenericContainer::de_serialize, invalid or oversized vector size" );
-        allocate_vector( static_cast<std::size_t>( i32 ) );
-        for ( auto & S : _v() )
+      {
+        int32_t const n{ rd_count( 4 ) };  // at least the type tag
+        auto &        v{ out.set_vector( 0 ) };
+        for ( int32_t i = 0; i < n; ++i )
         {
-          sz = S.de_serialize( buffer_dim - nbyte, buffer );
-          buffer += sz;
-          nbyte += sz;
+          v.emplace_back();
+          adv( de_serialize_impl( v.back(), avail(), buffer, depth + 1 ) );
         }
         break;
+      }
       case GC_type::MAP:
-        nb = buffer_to_int32( buffer, buffer_dim - nbyte, &i32 );
-        nr = i32;
-        buffer += nb;
-        nbyte += nb;
-        GC_assert( nr >= 0, "GenericContainer::de_serialize, invalid map size" );
-        allocate_map();
-        for ( int32_t i = 0; i < nr; ++i )
+      {
+        int32_t const n{ rd_count( 9 ) };  // key length (4) + NUL + value tag (4)
+        auto &        m{ out.set_map() };
+        for ( int32_t i = 0; i < n; ++i )
         {
-          nb = buffer_to_int32( buffer, buffer_dim - nbyte, &i32 );
-          buffer += nb;
-          nbyte += nb;
-          GC_assert( i32 > 0, "GenericContainer::de_serialize, invalid key length" );
-          GC_assert( i32 <= buffer_dim - nbyte, deserialize_msg );
-          string_type key( reinterpret_cast<char const *>( buffer ), static_cast<size_t>( i32 - 1 ) );
-          buffer += i32;
-          nbyte += i32;
-          // std::cout << "key[" << i << "] = " << key << '\n';
-          sz = _m()[key].de_serialize( buffer_dim - nbyte, buffer );
-          buffer += sz;
-          nbyte += sz;
+          string_type      key{ rd_str( "key" ) };
+          GenericContainer child;
+          adv( de_serialize_impl( child, avail(), buffer, depth + 1 ) );
+          m[key] = std::move( child );
         }
         break;
+      }
     }
-    GC_assert( nbyte <= buffer_dim, "GenericContainer::serialize, buffer overflow" );
+    GC_assert( nbyte <= buffer_dim, "GenericContainer::de_serialize, buffer overflow" );
+    return nbyte;
+  }
+
+  //!
+  //! Strong exception guarantee: the buffer is parsed into a temporary which
+  //! replaces `*this` only when the whole buffer has been read successfully.
+  //! On failure `*this` is left untouched.
+  //!
+  int32_t GenericContainer::de_serialize( int32_t buffer_dim, uint8_t const * buffer )
+  {
+    GenericContainer tmp;
+    int32_t const    nbyte{ de_serialize_impl( tmp, buffer_dim, buffer, 1 ) };
+    *this = std::move( tmp );
     return nbyte;
   }
 
