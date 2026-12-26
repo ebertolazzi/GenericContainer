@@ -1,0 +1,743 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>GenericContainer: Installation guide &#8212; GenericContainer</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=f537eb2c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/doxygen-dark.css?v=2d6fea69" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../_static/documentation_options.js?v=60dbed4a"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=fc97db16"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'doxygen/html/_install';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/GC-new.jpeg" class="logo__image only-light" alt="GenericContainer - home"/>
+    <img src="../../_static/GC-new.jpeg" class="logo__image only-dark pst-js-only" alt="GenericContainer - home"/>
+  
+  
+    <p class="title logo__title">GenericContainer</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="index.html">
+    Manual
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../bridges.html">
+    Bridges
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/GenericContainer" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="index.html">
+    Manual
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../bridges.html">
+    Bridges
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/GenericContainer" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">GenericContainer: Installation guide</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="installation-guide">
+<h1>Installation guide<a class="headerlink" href="#installation-guide" title="Link to this heading">#</a></h1>
+<div class="doxygen-content docutils container">
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>GenericContainer: Installation guide</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/ams']
+  },
+  tex: {
+    macros: {},
+    packages: ['base','configmacros','ams']
+  }
+};
+</script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">GenericContainer<span id="projectnumber">&#160;2.0</span>
+   </div>
+   <div id="projectbrief">Heterogeneous, recursive data container for C++</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.18.0 -->
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": false,
+  "searchEngine": false,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="doc-content">
+<div><div class="header">
+  <div class="headertitle"><div class="title">Installation guide </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="toc"><h3>Table of Contents</h3>
+<ul>
+  <li class="level1">
+    <a href="#install_req">Requirements </a>
+  </li>
+  <li class="level1">
+    <a href="#install_build">Building with CMake </a>
+    <ul>
+      <li class="level2">
+        <a href="#install_deps">Where the dependencies come from </a>
+      </li>
+      <li class="level2">
+        <a href="#install_options">Configure options </a>
+      </li>
+      <li class="level2">
+        <a href="#install_layout">Installed files </a>
+      </li>
+    </ul>
+  </li>
+  <li class="level1">
+    <a href="#install_rake">Using Rake </a>
+  </li>
+  <li class="level1">
+    <a href="#install_use">Using the library from your project </a>
+    <ul>
+      <li class="level2">
+        <a href="#install_fetch">With FetchContent </a>
+      </li>
+      <li class="level2">
+        <a href="#install_findpackage">With an installed package </a>
+      </li>
+      <li class="level2">
+        <a href="#install_manual">Without CMake </a>
+      </li>
+    </ul>
+  </li>
+  <li class="level1">
+    <a href="#install_docs">Building this manual </a>
+  </li>
+</ul>
+</div>
+<div class="textblock"><h1 class="doxsection"><a class="anchor" id="install_req"></a>
+Requirements</h1>
+<ul>
+<li>A C++20 compiler: GCC 11+, Clang 14+, Apple Clang 15+ or MSVC 19.30+ (the headers use <span class="tt">&lt;format&gt;</span>, <span class="tt">&lt;span&gt;</span> and concepts).</li>
+<li><a href="https://cmake.org">CMake</a> 3.28 or newer.</li>
+<li>Optional: <a href="https://ruby.github.io/rake/">Rake</a> for the shortcut tasks, <a href="https://www.doxygen.nl">Doxygen</a> and Graphviz to build this manual.</li>
+</ul>
+<p>The optional bridges depend on third-party libraries, found next to the source tree or fetched by CMake:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Bridge  </th><th class="markdownTableHeadNone">Library  </th><th class="markdownTableHeadNone">CMake option  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">JSON  </td><td class="markdownTableBodyNone"><a href="https://github.com/nlohmann/json">nlohmann::json</a>  </td><td class="markdownTableBodyNone"><span class="tt">GENERIC_CONTAINER_ENABLE_JSON</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">YAML  </td><td class="markdownTableBodyNone"><a href="https://github.com/fktn-k/fkYAML">fkYAML</a>  </td><td class="markdownTableBodyNone"><span class="tt">GENERIC_CONTAINER_ENABLE_YAML</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">TOML  </td><td class="markdownTableBodyNone"><a href="https://github.com/marzer/tomlplusplus">toml++</a>  </td><td class="markdownTableBodyNone"><span class="tt">GENERIC_CONTAINER_ENABLE_TOML</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Lua  </td><td class="markdownTableBodyNone"><a href="https://www.lua.org">Lua 5.4</a>  </td><td class="markdownTableBodyNone"><span class="tt">GENERIC_CONTAINER_ENABLE_LUA</span>  </td></tr>
+</table>
+<h1 class="doxsection"><a class="anchor" id="install_build"></a>
+Building with CMake</h1>
+<div class="fragment"><div class="line">cmake -S . -B build                             # configure (Release by default)</div>
+<div class="line">cmake --build build -j                          # build</div>
+<div class="line">ctest --test-dir build --output-on-failure      # unit tests and examples</div>
+<div class="line">cmake --install build --prefix /path/to/prefix  # install headers, libraries, CMake package</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="install_deps"></a>
+Where the dependencies come from</h2>
+<p>For each enabled bridge, CMake first looks for a local checkout: the sibling directories <span class="tt">../json</span>, <span class="tt">../fkYAML</span>, <span class="tt">../tomlplusplus</span> and <span class="tt">../lua</span>, or the paths given with <span class="tt">FETCHCONTENT_SOURCE_DIR_&lt;NAME&gt;</span>. Downloads are disabled by default; if a dependency is missing, either point CMake at it or allow the download:</p>
+<div class="fragment"><div class="line">cmake -S . -B build -DGENERIC_CONTAINER_ALLOW_NETWORK_FETCH=ON</div>
+</div><!-- fragment --><p>Downloaded sources are cached in <span class="tt">.cache/cmake-deps</span>, so later configures work offline. Turning a bridge off skips its dependency entirely:</p>
+<div class="fragment"><div class="line">cmake -S . -B build -DGENERIC_CONTAINER_ENABLE_LUA=OFF -DGENERIC_CONTAINER_ENABLE_YAML=OFF</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="install_options"></a>
+Configure options</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Option  </th><th class="markdownTableHeadNone">Default  </th><th class="markdownTableHeadNone">Effect  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">BUILD_SHARED_LIBS</span>  </td><td class="markdownTableBodyNone"><span class="tt">OFF</span>  </td><td class="markdownTableBodyNone">Build a shared library instead of a static one  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">BUILD_TESTING</span>  </td><td class="markdownTableBodyNone"><span class="tt">ON</span>  </td><td class="markdownTableBodyNone">Build the Catch2 unit tests (top-level builds only)  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">GENERIC_CONTAINER_BUILD_EXAMPLES</span>  </td><td class="markdownTableBodyNone">top-level  </td><td class="markdownTableBodyNone">Build the programs in <span class="tt">examples/</span> into <span class="tt">bin/</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">GENERIC_CONTAINER_INSTALL</span>  </td><td class="markdownTableBodyNone">top-level  </td><td class="markdownTableBodyNone">Generate install, export and package rules  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">GENERIC_CONTAINER_ENABLE_JSON</span> / <span class="tt">_YAML</span> / <span class="tt">_TOML</span> / <span class="tt">_LUA</span>  </td><td class="markdownTableBodyNone"><span class="tt">ON</span>  </td><td class="markdownTableBodyNone">Enable each bridge  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">GENERIC_CONTAINER_ALLOW_NETWORK_FETCH</span>  </td><td class="markdownTableBodyNone"><span class="tt">OFF</span>  </td><td class="markdownTableBodyNone">Let FetchContent download missing dependencies  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">GENERIC_CONTAINER_ENABLE_LTO</span>  </td><td class="markdownTableBodyNone"><span class="tt">OFF</span>  </td><td class="markdownTableBodyNone">Interprocedural optimization  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">GENERIC_CONTAINER_USE_NATIVE_ARCH</span>  </td><td class="markdownTableBodyNone"><span class="tt">OFF</span>  </td><td class="markdownTableBodyNone">Optimize Release builds for the build machine's CPU  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">GENERIC_CONTAINER_UNROLL_LOOPS</span>  </td><td class="markdownTableBodyNone"><span class="tt">OFF</span>  </td><td class="markdownTableBodyNone">Explicit loop unrolling in Release builds  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">GENERIC_CONTAINER_ENABLE_FAST_MATH</span>  </td><td class="markdownTableBodyNone"><span class="tt">OFF</span>  </td><td class="markdownTableBodyNone">Aggressive floating-point optimizations (changes IEEE-754 semantics)  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">UTILS_BUILD_FAT</span>  </td><td class="markdownTableBodyNone"><span class="tt">ON</span> on Apple  </td><td class="markdownTableBodyNone">Build universal binaries for <span class="tt">UTILS_FAT_ARCHITECTURES</span> (default <span class="tt">arm64;x86_64</span>)  </td></tr>
+</table>
+<h2 class="doxsection"><a class="anchor" id="install_layout"></a>
+Installed files</h2>
+<div class="fragment"><div class="line">&lt;prefix&gt;</div>
+<div class="line">├── include</div>
+<div class="line">│   ├── GenericContainer.hh                  (forwards to GenericContainer/GenericContainer.hh)</div>
+<div class="line">│   └── GenericContainer</div>
+<div class="line">│       ├── GenericContainer.hh</div>
+<div class="line">│       ├── GenericContainerInterface_C.h</div>
+<div class="line">│       ├── GenericContainer_ffi.h</div>
+<div class="line">│       ├── GenericContainerInterface_json.hh</div>
+<div class="line">│       ├── GenericContainerInterface_nlohmann.hh</div>
+<div class="line">│       ├── GenericContainerInterface_yaml.hh</div>
+<div class="line">│       ├── GenericContainerInterface_toml.hh</div>
+<div class="line">│       ├── GenericContainerInterface_lua.hh</div>
+<div class="line">│       ├── GenericContainerInterface_matlab.hh</div>
+<div class="line">│       └── ...</div>
+<div class="line">└── lib</div>
+<div class="line">    ├── libGenericContainer_&lt;platform&gt;.a     (real file; libGenericContainer.a is an alias)</div>
+<div class="line">    ├── libLua_&lt;platform&gt;.a                  (when the Lua bridge is enabled)</div>
+<div class="line">    └── cmake/GenericContainer/              (CMake package files)</div>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="install_rake"></a>
+Using Rake</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Task  </th><th class="markdownTableHeadNone">Effect  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">rake</span> / <span class="tt">rake build</span>  </td><td class="markdownTableBodyNone">Configure, build and install into <span class="tt">lib/</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">rake tests</span>  </td><td class="markdownTableBodyNone">Build and run the unit tests (<span class="tt">ctest -L unit</span>)  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">rake examples</span> (alias <span class="tt">rake run</span>)  </td><td class="markdownTableBodyNone">Build the programs in <span class="tt">examples/</span> into <span class="tt">bin/</span> and run them  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">rake check</span>  </td><td class="markdownTableBodyNone">Build everything and run the whole CTest suite  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">rake test_all</span>  </td><td class="markdownTableBodyNone"><span class="tt">check</span> followed by <span class="tt">asan</span>: everything that can be tested  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">rake asan</span>  </td><td class="markdownTableBodyNone">Debug build with AddressSanitizer and UBSan in <span class="tt">build-asan/</span>, then run the unit tests  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">rake install PREFIX=&lt;dir&gt;</span>  </td><td class="markdownTableBodyNone">Install headers, libraries and the CMake package (default <span class="tt">lib/</span>)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">rake cpack</span>  </td><td class="markdownTableBodyNone">Build source and binary packages  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">rake doc</span>  </td><td class="markdownTableBodyNone">Generate this manual into <span class="tt">doc_generate/build/html</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">rake doc_examples</span>  </td><td class="markdownTableBodyNone">Run the examples and refresh the Examples chapter  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">rake doc_install</span>  </td><td class="markdownTableBodyNone">Generate the manual and copy it into <span class="tt">docs/</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">rake doc_open</span>  </td><td class="markdownTableBodyNone">Open the manual in the browser  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">rake doc_clean</span> / <span class="tt">rake clean</span>  </td><td class="markdownTableBodyNone">Remove the generated manual / the build folders  </td></tr>
+</table>
+<p>Switches are passed as environment variables, for example <span class="tt">rake tests BUILD_TYPE=Debug SHARED=1 <a class="el" href="group___l_u_a.html" title="This module provides integration between the GenericContainer and Lua.">GenericContainer Lua Interface</a>=0 NETWORK_FETCH=0</span> (<span class="tt"><a class="el" href="group___j_s_o_n.html" title="This module provides interface with JSON files.">GenericContainer JSON Interface</a></span>, <span class="tt"><a class="el" href="group___y_a_m_l.html" title="This module provides interface with YAML files.">GenericContainer YAML Interface</a></span>, <span class="tt"><a class="el" href="group___t_o_m_l.html" title="This module provides interface with TOML files.">GenericContainer TOML Interface</a></span>, <span class="tt"><a class="el" href="group___l_u_a.html" title="This module provides integration between the GenericContainer and Lua.">GenericContainer Lua Interface</a></span>, <span class="tt">EXAMPLES</span>, <span class="tt">NETWORK_FETCH</span>).</p>
+<p>The <span class="tt">build.sh</span> (Unix) and <span class="tt">build.ps1</span> (Windows) scripts wrap the same CMake commands in a single call.</p>
+<h1 class="doxsection"><a class="anchor" id="install_use"></a>
+Using the library from your project</h1>
+<h2 class="doxsection"><a class="anchor" id="install_fetch"></a>
+With FetchContent</h2>
+<div class="fragment"><div class="line">include( FetchContent )</div>
+<div class="line">FetchContent_Declare(</div>
+<div class="line">  GenericContainer</div>
+<div class="line">  GIT_REPOSITORY https://github.com/ebertolazzi/GenericContainer.git</div>
+<div class="line">  GIT_TAG        &lt;commit-or-tag&gt;     # pin it for reproducible builds</div>
+<div class="line">)</div>
+<div class="line">set( BUILD_TESTING OFF )</div>
+<div class="line">FetchContent_MakeAvailable( GenericContainer )</div>
+<div class="line"> </div>
+<div class="line">target_link_libraries( my_app PRIVATE</div>
+<div class="line">  GenericContainer::GenericContainer</div>
+<div class="line">  GenericContainer::Toml             # optional: one target per bridge you use</div>
+<div class="line">)</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="install_findpackage"></a>
+With an installed package</h2>
+<div class="fragment"><div class="line">find_package( GenericContainer REQUIRED )   # add -DCMAKE_PREFIX_PATH=&lt;prefix&gt; if needed</div>
+<div class="line">target_link_libraries( my_app PRIVATE GenericContainer::GenericContainer GenericContainer::Yaml )</div>
+</div><!-- fragment --><p>The bridge targets are <span class="tt">GenericContainer::Json</span>, <span class="tt">GenericContainer::Yaml</span>, <span class="tt">GenericContainer::Toml</span> and <span class="tt">GenericContainer::Lua</span>. JSON, YAML and TOML are compiled into the main library; the bridge targets only record that the feature is wanted. Lua is linked as the separate runtime library <span class="tt">GenericContainer::LuaVM</span>.</p>
+<h2 class="doxsection"><a class="anchor" id="install_manual"></a>
+Without CMake</h2>
+<div class="fragment"><div class="line">c++ -std=c++20 -I&lt;prefix&gt;/include my_app.cc -L&lt;prefix&gt;/lib -lGenericContainer -o my_app</div>
+</div><!-- fragment --><p>Add <span class="tt">-lLua</span> when the Lua bridge was built.</p>
+<h1 class="doxsection"><a class="anchor" id="install_docs"></a>
+Building this manual</h1>
+<p>The manual is built by Doxygen, doxysphinx and Sphinx from the conda environment <span class="tt">doxygen-doc</span> (see <span class="tt">doc_generate/README-DOC.md</span>).</p>
+<div class="fragment"><div class="line">rake doc            # or: cd doc_generate &amp;&amp; make html -&gt; doc_generate/build/html</div>
+<div class="line">rake doc_install    # build it and copy it into docs/ (the published site)</div>
+</div><!-- fragment --> </div></div><!-- contents -->
+</div><!-- PageDoc -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0
+</small></address>
+</div><!-- doc-content -->
+</body>
+</html>
+</div>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

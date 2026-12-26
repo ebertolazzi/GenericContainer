@@ -1,0 +1,14 @@
+.. meta::27d2a789dc800abd5ef385917882007a9be1755be0f352d9f618b9355952c2a6455efc97b4d5972d2d3983a1f9f69316a3cc11d408c13fc13992c6fb0858e512
+
+:orphan:
+
+.. title:: GenericContainer: GC_namespace::exception Class Reference
+
+exception Class Reference
+=========================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: class_g_c__namespace_1_1exception.html

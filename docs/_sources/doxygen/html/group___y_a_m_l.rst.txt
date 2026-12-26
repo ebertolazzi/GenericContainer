@@ -1,0 +1,14 @@
+.. meta::985efd35cc1d26348a7d677497ec1b9dc1f263f218e723793c844d8942369da0100c4e28f941406cbb6c6c3d0fb9772aace1695be5722ab6b26513c2a009060a
+
+:orphan:
+
+.. title:: GenericContainer: GenericContainer YAML Interface
+
+GenericContainer YAML Interface
+===============================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: group___y_a_m_l.html

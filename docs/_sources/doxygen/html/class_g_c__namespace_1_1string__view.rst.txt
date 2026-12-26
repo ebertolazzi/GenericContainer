@@ -1,0 +1,14 @@
+.. meta::1301cc1e8c95015e3d231bceb91616f78288e86ebc16f06fdf6bb4693c970476e091073f6227d6b38d897d4184c06eb6f10779b857ebf1497359be4cb65d8cc0
+
+:orphan:
+
+.. title:: GenericContainer: GC_namespace::string_view Class Reference
+
+string\_view Class Reference
+============================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: class_g_c__namespace_1_1string__view.html

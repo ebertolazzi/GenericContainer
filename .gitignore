@@ -4,7 +4,7 @@
 /bin/
 /lib/
 /.cache/
-/doxygen/docs/
+/doxygen/
 /Testing/
 CMakeFiles/
 DerivedData/

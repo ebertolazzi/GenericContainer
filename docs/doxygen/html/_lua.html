@@ -1,0 +1,656 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>GenericContainer: Lua Support &#8212; GenericContainer</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=f537eb2c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/doxygen-dark.css?v=2d6fea69" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../_static/documentation_options.js?v=60dbed4a"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=fc97db16"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'doxygen/html/_lua';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/GC-new.jpeg" class="logo__image only-light" alt="GenericContainer - home"/>
+    <img src="../../_static/GC-new.jpeg" class="logo__image only-dark pst-js-only" alt="GenericContainer - home"/>
+  
+  
+    <p class="title logo__title">GenericContainer</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="index.html">
+    Manual
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../bridges.html">
+    Bridges
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/GenericContainer" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="index.html">
+    Manual
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../bridges.html">
+    Bridges
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/GenericContainer" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">GenericContainer: Lua Support</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="lua-support">
+<h1>Lua Support<a class="headerlink" href="#lua-support" title="Link to this heading">#</a></h1>
+<div class="doxygen-content docutils container">
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>GenericContainer: Lua Support</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/ams']
+  },
+  tex: {
+    macros: {},
+    packages: ['base','configmacros','ams']
+  }
+};
+</script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">GenericContainer<span id="projectnumber">&#160;2.0</span>
+   </div>
+   <div id="projectbrief">Heterogeneous, recursive data container for C++</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.18.0 -->
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": false,
+  "searchEngine": false,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="doc-content">
+<div><div class="header">
+  <div class="headertitle"><div class="title">Lua Support </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="toc"><h3>Table of Contents</h3>
+<ul>
+  <li class="level1">
+    <a href="#lua_interp">The embedded interpreter </a>
+  </li>
+  <li class="level1">
+    <a href="#lua_rules">Conversion rules </a>
+  </li>
+  <li class="level1">
+    <a href="#lua_examples">Example programs </a>
+  </li>
+</ul>
+</div>
+<div class="textblock"><p>The Lua bridge converts between <span class="tt">GenericContainer</span> and Lua values and embeds a Lua 5.4 interpreter.</p>
+<p>It is built when <span class="tt">GENERIC_CONTAINER_ENABLE_LUA=ON</span> (the default); link your program with the <span class="tt">GenericContainer::Lua</span> target and include</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &quot;GenericContainer/GenericContainerInterface_lua.hh&quot;</span></div>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="lua_interp"></a>
+The embedded interpreter</h1>
+<p><span class="tt"><a class="el" href="class_g_c__namespace_1_1_lua_interpreter.html" title="A class implementing a simple Lua interpreter.">GC_namespace::LuaInterpreter</a></span> owns a <span class="tt">lua_State</span> with the standard libraries opened. It cannot be copied; it can be moved.</p>
+<div class="fragment"><div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespace_g_c__namespace.html">GC</a>;</div>
+<div class="line"> </div>
+<div class="line">LuaInterpreter lua;</div>
+<div class="line">lua.do_file( <span class="stringliteral">&quot;config.lua&quot;</span> );             <span class="comment">// run a script</span></div>
+<div class="line">lua.execute( <span class="stringliteral">&quot;x = { a = 1, b = { 1.5, 2.5 } }&quot;</span> );</div>
+<div class="line"> </div>
+<div class="line">GenericContainer gc;</div>
+<div class="line">lua.global_to_GC( <span class="stringliteral">&quot;x&quot;</span>, gc );             <span class="comment">// Lua global -&gt; container</span></div>
+<div class="line">gc[<span class="stringliteral">&quot;c&quot;</span>] = <span class="stringliteral">&quot;added from C++&quot;</span>;</div>
+<div class="line">lua.GC_to_global( gc, <span class="stringliteral">&quot;y&quot;</span> );             <span class="comment">// container -&gt; Lua global</span></div>
+<div class="line"> </div>
+<div class="line"><span class="comment">// call a global Lua function with one argument and one result</span></div>
+<div class="line">GenericContainer io, res;</div>
+<div class="line">io[<span class="stringliteral">&quot;function&quot;</span>] = <span class="stringliteral">&quot;process&quot;</span>;              <span class="comment">// name of the global function</span></div>
+<div class="line">io[<span class="stringliteral">&quot;args&quot;</span>]     = gc;                     <span class="comment">// passed as its single argument</span></div>
+<div class="line">lua.call( io, res );</div>
+<div class="ttc" id="anamespace_g_c__namespace_html"><div class="ttname"><a href="namespace_g_c__namespace.html">GC_namespace</a></div><div class="ttdoc">Namespace for the Generic Container.</div><div class="ttdef"><b>Definition</b> GenericContainer.hh:67</div></div>
+</div><!-- fragment --><table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Member  </th><th class="markdownTableHeadNone">Effect  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">execute(code)</span>  </td><td class="markdownTableBodyNone">Run a string of Lua code  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">do_file(fname)</span>  </td><td class="markdownTableBodyNone">Run a Lua file  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">global_to_GC(name, gc)</span>  </td><td class="markdownTableBodyNone">Convert the global <span class="tt">name</span> into <span class="tt">gc</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">GC_to_global(gc, name)</span>  </td><td class="markdownTableBodyNone">Store <span class="tt">gc</span> in the global <span class="tt">name</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">call(io, res)</span>  </td><td class="markdownTableBodyNone">Call the global function <span class="tt">io["function"]</span> with <span class="tt">io["args"]</span>, store the result in <span class="tt">res</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">state()</span>  </td><td class="markdownTableBodyNone">The raw <span class="tt">lua_State *</span> (still owned by the interpreter)  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">interactive(argc, argv, messages, prompt)</span>  </td><td class="markdownTableBodyNone">Start a REPL on the interpreter's own state, with the options of the standalone <span class="tt">lua</span> program (<span class="tt">-e</span>, <span class="tt">-l</span>, <span class="tt">-i</span>, <span class="tt">-v</span>, <span class="tt">-E</span>)  </td></tr>
+</table>
+<p>Every member throws <span class="tt">std::runtime_error</span> when Lua reports an error; the stack of the interpreter is left as it was. The free functions <span class="tt">Lua_global_to_GC()</span> and <span class="tt">Lua_GC_to_global()</span> do the same conversions on a <span class="tt">lua_State</span> you created yourself.</p>
+<h1 class="doxsection"><a class="anchor" id="lua_rules"></a>
+Conversion rules</h1>
+<p>Lua to GenericContainer**</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Lua value  </th><th class="markdownTableHeadNone">GenericContainer  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">boolean</span>  </td><td class="markdownTableBodyNone"><span class="tt">BOOL</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">integer  </td><td class="markdownTableBodyNone"><span class="tt">INTEGER</span> if it fits in 32 bits, otherwise <span class="tt">LONG</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">float  </td><td class="markdownTableBodyNone"><span class="tt">REAL</span> (<span class="tt">3.0</span> stays <span class="tt">REAL</span>)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">string  </td><td class="markdownTableBodyNone"><span class="tt">STRING</span> (embedded zeros preserved)  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">table whose keys are exactly <span class="tt">1..n</span>  </td><td class="markdownTableBodyNone">a typed vector when all elements share a type (<span class="tt">vec_bool</span>, <span class="tt">vec_int</span>, <span class="tt">vec_long</span>, <span class="tt">vec_real</span>, <span class="tt">vec_string</span>), otherwise <span class="tt">VECTOR</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">any other table  </td><td class="markdownTableBodyNone"><span class="tt">MAP</span>; numeric keys become their text (<span class="tt">"1"</span>, <span class="tt">"2.5"</span>); an empty table is an empty <span class="tt">MAP</span>  </td></tr>
+</table>
+<p>Functions, userdata and threads cannot be converted: a global of that kind throws, a map entry of that kind is skipped, and an array element of that kind becomes an empty (<span class="tt">NOTYPE</span>) element of a <span class="tt">VECTOR</span>.</p>
+<p>GenericContainer to Lua**</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">GenericContainer  </th><th class="markdownTableHeadNone">Lua value  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">BOOL</span>, <span class="tt">INTEGER</span>, <span class="tt">LONG</span>, <span class="tt">REAL</span>, <span class="tt">STRING</span>  </td><td class="markdownTableBodyNone">boolean, integer, integer, float, string  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">typed vectors and <span class="tt">VECTOR</span>  </td><td class="markdownTableBodyNone">array table indexed from 1  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">MAP</span>  </td><td class="markdownTableBodyNone">table with string keys  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">COMPLEX</span>  </td><td class="markdownTableBodyNone"><span class="tt">{ re = ..., im = ... }</span>; <span class="tt">VEC_COMPLEX</span> is an array of these  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">MAT_INTEGER</span>, <span class="tt">MAT_LONG</span>, <span class="tt">MAT_REAL</span>, <span class="tt">MAT_COMPLEX</span>  </td><td class="markdownTableBodyNone">array of rows: <span class="tt">m[i][j]</span> is row <span class="tt">i</span>, column <span class="tt">j</span> (1-based)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">NOTYPE</span>  </td><td class="markdownTableBodyNone"><span class="tt">nil</span>, allowed only as the whole value (it clears the global)  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">POINTER</span>, <span class="tt">VEC_POINTER</span>, or <span class="tt">NOTYPE</span> inside a vector or map  </td><td class="markdownTableBodyNone">not representable: throws, naming the path (e.g. <span class="tt">$.a[2].b</span>)  </td></tr>
+</table>
+<p>Limits and errors.** Both directions stop at 200 levels of nesting (which also catches cyclic tables), and a Lua-to-container conversion stops after 4194304 entries (shared sub-tables expand exponentially). All entry points run under <span class="tt">lua_pcall</span>: Lua errors (including errors raised by metamethods of <span class="tt">_G</span>) and C++ exceptions are reported as <span class="tt">std::runtime_error</span>, with a Lua traceback for errors in Lua code, and the Lua stack is left as it was.</p>
+<dl class="section note"><dt>Note</dt><dd>Round trips are not the identity: map keys stay strings (<span class="tt">{10, 20, x = 3}</span> becomes a map with keys <span class="tt">"1"</span>, <span class="tt">"2"</span>, <span class="tt">"x"</span>, and goes back to Lua with string keys), an empty vector comes back as an empty map, complex values come back as a map <span class="tt">{re, im}</span> and matrices as a vector of rows. The full rules are in the <a class="el" href="group___l_u_a.html" title="GenericContainer Lua Interface">Lua topic</a>.</dd></dl>
+<h1 class="doxsection"><a class="anchor" id="lua_examples"></a>
+Example programs</h1>
+<p>The folder <span class="tt">interfaces/lua/tests</span> contains three small programs (<span class="tt">example_lua1.cc</span>, <span class="tt">example_lua2.cc</span>, <span class="tt">example_lua3.cc</span>) and the Lua scripts they load. They are not part of the CMake build; the bridge is exercised by <span class="tt">tests/test_lua_interface.cc</span>. </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0
+</small></address>
+</div><!-- doc-content -->
+</body>
+</html>
+</div>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,697 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>GenericContainer: GenericContainer JSON Interface &#8212; GenericContainer</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=f537eb2c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/doxygen-dark.css?v=2d6fea69" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../_static/documentation_options.js?v=60dbed4a"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=fc97db16"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'doxygen/html/group___j_s_o_n';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/GC-new.jpeg" class="logo__image only-light" alt="GenericContainer - home"/>
+    <img src="../../_static/GC-new.jpeg" class="logo__image only-dark pst-js-only" alt="GenericContainer - home"/>
+  
+  
+    <p class="title logo__title">GenericContainer</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="index.html">
+    Manual
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../bridges.html">
+    Bridges
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/GenericContainer" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="index.html">
+    Manual
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../bridges.html">
+    Bridges
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/GenericContainer" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">GenericContainer: GenericContainer JSON Interface</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="genericcontainer-json-interface">
+<h1>GenericContainer JSON Interface<a class="headerlink" href="#genericcontainer-json-interface" title="Link to this heading">#</a></h1>
+<div class="doxygen-content docutils container">
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>GenericContainer: GenericContainer JSON Interface</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/ams']
+  },
+  tex: {
+    macros: {},
+    packages: ['base','configmacros','ams']
+  }
+};
+</script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">GenericContainer<span id="projectnumber">&#160;2.0</span>
+   </div>
+   <div id="projectbrief">Heterogeneous, recursive data container for C++</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.18.0 -->
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": false,
+  "searchEngine": false,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="doc-content">
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a>  </div>
+  <div class="headertitle"><div class="title">GenericContainer JSON Interface </div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>This module provides interface with JSON files.  
+<a href="#details">More...</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:nlohmann_3A_3Aadl_5Fserializer_3C_20GC_5Fnamespace_3A_3AGenericContainer_20_3E" id="r_nlohmann_3A_3Aadl_5Fserializer_3C_20GC_5Fnamespace_3A_3AGenericContainer_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structnlohmann_1_1adl__serializer_3_01_g_c__namespace_1_1_generic_container_01_4.html">nlohmann::adl_serializer&lt; GC_namespace::GenericContainer &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">nlohmann::adl_serializer</span> specialization for <span class="tt"><a class="el" href="structnlohmann_1_1adl__serializer_3_01_g_c__namespace_1_1_generic_container_01_4.html#aaba5e4718cdca2e829cfdf6147df57ea" title="Shorthand for GC_namespace::GenericContainer.">GenericContainer</a></span>.  <a href="structnlohmann_1_1adl__serializer_3_01_g_c__namespace_1_1_generic_container_01_4.html#details">More...</a><br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>This module provides interface with JSON files. </p>
+<p>The GenericContainer (GC) module offers a flexible container for storing various data types such as booleans, integers, floating-point numbers, complex numbers, and strings. It also supports structured data types such as vectors and maps. The C++ interface allows for seamless interaction with the container, enabling users to perform operations like adding elements, retrieving data, and managing hierarchical structures.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md37"></a>
+Overview</h2>
+<p>This tutorial explains how to use the <span class="tt">GenericContainer</span> JSON interface for converting between JSON data and the <span class="tt">GenericContainer</span> object.</p>
+<p>The <span class="tt">GenericContainer</span> is a flexible structure that can store various data types like booleans, integers, floating-point numbers, complex numbers, strings, vectors, and maps. The interface provides multiple ways to convert JSON files, streams, or strings into <span class="tt">GenericContainer</span> objects and vice versa.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md38"></a>
+Loading JSON Data into a GenericContainer</h2>
+<p>There are several ways to load JSON data into a <span class="tt">GenericContainer</span>.</p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md39"></a>
+Loading JSON from a File</h3>
+<p>The <span class="tt">file_JSON_to_GC</span> function reads JSON data from a file and populates a <span class="tt">GenericContainer</span>. This is useful for handling configuration files or other data stored in JSON format.</p>
+<div class="fragment"><div class="line"><span class="keywordtype">bool</span> file_JSON_to_GC( std::string <span class="keyword">const</span> &amp; file_name_JSON, GenericContainer &amp; gc );</div>
+</div><!-- fragment --><p>Example:</p>
+<div class="fragment"><div class="line">GenericContainer gc;</div>
+<div class="line">std::string file_name = <span class="stringliteral">&quot;config.JSON&quot;</span>;</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordflow">if</span> (file_JSON_to_GC(file_name, gc)) {</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;JSON file successfully loaded into GenericContainer.&quot;</span> &lt;&lt; std::endl;</div>
+<div class="line">} <span class="keywordflow">else</span> {</div>
+<div class="line">  std::cerr &lt;&lt; <span class="stringliteral">&quot;Failed to load JSON file.&quot;</span> &lt;&lt; std::endl;</div>
+<div class="line">}</div>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md40"></a>
+Loading JSON from an Input Stream</h3>
+<p>The <span class="tt">JSON_to_GC</span> function allows loading JSON data from an input stream, such as a file stream or a string stream.</p>
+<div class="fragment"><div class="line"><span class="keywordtype">bool</span> JSON_to_GC( istream_type &amp; file_JSON, GenericContainer &amp; gc );</div>
+</div><!-- fragment --><p>Example: </p><div class="fragment"><div class="line">GenericContainer gc;</div>
+<div class="line">std::ifstream file_stream(<span class="stringliteral">&quot;config.JSON&quot;</span>);</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordflow">if</span> (JSON_to_GC(file_stream, gc)) {</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;JSON stream successfully loaded into GenericContainer.&quot;</span> &lt;&lt; std::endl;</div>
+<div class="line">} <span class="keywordflow">else</span> {</div>
+<div class="line">  std::cerr &lt;&lt; <span class="stringliteral">&quot;Failed to load JSON stream.&quot;</span> &lt;&lt; std::endl;</div>
+<div class="line">}</div>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md41"></a>
+Loading JSON from a String</h3>
+<p>You can convert a JSON string directly into a <span class="tt">GenericContainer</span> using the <span class="tt">JSON_to_GC</span> function.</p>
+<div class="fragment"><div class="line"><span class="keywordtype">bool</span> JSON_to_GC( std::string <span class="keyword">const</span> &amp; JSON, GenericContainer &amp; gc );</div>
+</div><!-- fragment --><p>Example: </p><div class="fragment"><div class="line">GenericContainer gc;</div>
+<div class="line">std::string JSON_data = R<span class="stringliteral">&quot;(</span></div>
+<div class="line"><span class="stringliteral">{</span></div>
+<div class="line"><span class="stringliteral">  &quot;products&quot;: [</span></div>
+<div class="line"><span class="stringliteral">    {</span></div>
+<div class="line"><span class="stringliteral">      &quot;id&quot;: 1,</span></div>
+<div class="line"><span class="stringliteral">      &quot;name&quot;: &quot;Laptop&quot;,</span></div>
+<div class="line"><span class="stringliteral">      &quot;price&quot;: 999.99,</span></div>
+<div class="line"><span class="stringliteral">      &quot;in_stock&quot;: true</span></div>
+<div class="line"><span class="stringliteral">    },</span></div>
+<div class="line"><span class="stringliteral">    {</span></div>
+<div class="line"><span class="stringliteral">      &quot;id&quot;: 2,</span></div>
+<div class="line"><span class="stringliteral">      &quot;name&quot;: &quot;Smartphone&quot;,</span></div>
+<div class="line"><span class="stringliteral">      &quot;price&quot;: 499.99,</span></div>
+<div class="line"><span class="stringliteral">      &quot;in_stock&quot;: false</span></div>
+<div class="line"><span class="stringliteral">    }</span></div>
+<div class="line"><span class="stringliteral">  ],</span></div>
+<div class="line"><span class="stringliteral">  &quot;meta&quot;: {</span></div>
+<div class="line"><span class="stringliteral">    &quot;total_products&quot;: 2,</span></div>
+<div class="line"><span class="stringliteral">    &quot;available_products&quot;: 1</span></div>
+<div class="line"><span class="stringliteral">  }</span></div>
+<div class="line"><span class="stringliteral">}</span></div>
+<div class="line"><span class="stringliteral">)&quot;;</span></div>
+<div class="line"><span class="stringliteral"></span> </div>
+<div class="line"><span class="stringliteral"></span><span class="keywordflow">if</span> (JSON_to_GC(JSON_data, gc)) {</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;JSON string successfully loaded into GenericContainer.&quot;</span> &lt;&lt; std::endl;</div>
+<div class="line">} <span class="keywordflow">else</span> {</div>
+<div class="line">  std::cerr &lt;&lt; <span class="stringliteral">&quot;Failed to load JSON string.&quot;</span> &lt;&lt; std::endl;</div>
+<div class="line">}</div>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md42"></a>
+Loading JSON from a Vector of Strings</h3>
+<p>If you have multiple JSON strings in a vector, you can load them into a <span class="tt">GenericContainer</span> using the <span class="tt">JSON_to_GC</span> function.</p>
+<div class="fragment"><div class="line"><span class="keywordtype">bool</span> JSON_to_GC( std::vector&lt;std::string&gt; <span class="keyword">const</span> &amp; JSON, GenericContainer &amp; gc );</div>
+</div><!-- fragment --><p>Example: </p><div class="fragment"><div class="line">GenericContainer gc;</div>
+<div class="line">std::vector&lt;std::string&gt; JSON_fragments = {</div>
+<div class="line">  <span class="stringliteral">&quot;{&quot;</span>,</div>
+<div class="line">  <span class="stringliteral">&quot;  \&quot;products\&quot;: [&quot;</span>,</div>
+<div class="line">  <span class="stringliteral">&quot;    {&quot;</span>,</div>
+<div class="line">  <span class="stringliteral">&quot;      \&quot;id\&quot;: 1,&quot;</span>,</div>
+<div class="line">  <span class="stringliteral">&quot;      \&quot;name\&quot;: &quot;</span>Laptop<span class="stringliteral">&quot;,&quot;</span>,</div>
+<div class="line">  <span class="stringliteral">&quot;      \&quot;price\&quot;: 999.99,&quot;</span>,</div>
+<div class="line">  <span class="stringliteral">&quot;      \&quot;in_stock\&quot;: true&quot;</span>,</div>
+<div class="line">  <span class="stringliteral">&quot;    },&quot;</span>,</div>
+<div class="line">  <span class="stringliteral">&quot;    {&quot;</span>,</div>
+<div class="line">  <span class="stringliteral">&quot;      \&quot;id\&quot;: 2,&quot;</span>,</div>
+<div class="line">  <span class="stringliteral">&quot;      \&quot;name\&quot;: &quot;</span>Smartphone<span class="stringliteral">&quot;,&quot;</span>,</div>
+<div class="line">  <span class="stringliteral">&quot;      \&quot;price\&quot;: 499.99,&quot;</span>,</div>
+<div class="line">  <span class="stringliteral">&quot;      \&quot;in_stock\&quot;: false&quot;</span>,</div>
+<div class="line">  <span class="stringliteral">&quot;    }&quot;</span>,</div>
+<div class="line">  <span class="stringliteral">&quot;  ],&quot;</span>,</div>
+<div class="line">  <span class="stringliteral">&quot;  \&quot;meta\&quot;: {&quot;</span>,</div>
+<div class="line">  <span class="stringliteral">&quot;    &quot;</span>total_products<span class="stringliteral">&quot;: 2,&quot;</span>,</div>
+<div class="line">  <span class="stringliteral">&quot;    &quot;</span>available_products<span class="stringliteral">&quot;: 1&quot;</span>,</div>
+<div class="line">  <span class="stringliteral">&quot;  }&quot;</span>,</div>
+<div class="line">  <span class="stringliteral">&quot;}&quot;</span></div>
+<div class="line">};</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordflow">if</span> (JSON_to_GC(JSON_fragments, gc)) {</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;JSON fragments successfully loaded into GenericContainer.&quot;</span> &lt;&lt; std::endl;</div>
+<div class="line">} <span class="keywordflow">else</span> {</div>
+<div class="line">  std::cerr &lt;&lt; <span class="stringliteral">&quot;Failed to load JSON fragments.&quot;</span> &lt;&lt; std::endl;</div>
+<div class="line">}</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md43"></a>
+Converting a GenericContainer to JSON</h2>
+<p>You can also convert a <span class="tt">GenericContainer</span> back to JSON format.</p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md44"></a>
+Converting to a Vector of JSON Strings</h3>
+<p>The <span class="tt">GC_to_JSON</span> function converts the contents of a <span class="tt">GenericContainer</span> into a vector of JSON strings.</p>
+<div class="fragment"><div class="line"><span class="keywordtype">void</span> GC_to_JSON( GenericContainer <span class="keyword">const</span> &amp; gc, std::vector&lt;std::string&gt; &amp; JSON );</div>
+</div><!-- fragment --><p>Example: </p><div class="fragment"><div class="line">GenericContainer gc;</div>
+<div class="line">gc[<span class="stringliteral">&quot;key1&quot;</span>] = <span class="stringliteral">&quot;value1&quot;</span>;</div>
+<div class="line">gc[<span class="stringliteral">&quot;key2&quot;</span>] = 42;</div>
+<div class="line"> </div>
+<div class="line">std::vector&lt;std::string&gt; JSON_output;</div>
+<div class="line">GC_to_JSON(gc, JSON_output);</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span> &amp;line : JSON_output) {</div>
+<div class="line">    std::cout &lt;&lt; line &lt;&lt; std::endl;</div>
+<div class="line">}</div>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md45"></a>
+Converting to a JSON File Stream</h3>
+<p>You can write the contents of a <span class="tt">GenericContainer</span> to an output stream (e.g., a file) in JSON format using the <span class="tt">GC_to_JSON</span> function.</p>
+<div class="fragment"><div class="line"><span class="keywordtype">void</span> GC_to_JSON( GenericContainer <span class="keyword">const</span> &amp; gc, ostream_type &amp; file_JSON );</div>
+</div><!-- fragment --><p>Example: </p><div class="fragment"><div class="line">GenericContainer gc;</div>
+<div class="line">gc[<span class="stringliteral">&quot;key1&quot;</span>] = <span class="stringliteral">&quot;value1&quot;</span>;</div>
+<div class="line">gc[<span class="stringliteral">&quot;key2&quot;</span>] = 42;</div>
+<div class="line"> </div>
+<div class="line">std::ofstream file_stream(<span class="stringliteral">&quot;output.JSON&quot;</span>);</div>
+<div class="line">GC_to_JSON(gc, file_stream);</div>
+<div class="line"> </div>
+<div class="line">std::cout &lt;&lt; <span class="stringliteral">&quot;JSON data written to output.JSON&quot;</span> &lt;&lt; std::endl;</div>
+</div><!-- fragment --> </div></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0
+</small></address>
+</div><!-- doc-content -->
+</body>
+</html>
+</div>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

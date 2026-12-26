@@ -1,0 +1,14 @@
+.. meta::666bf725a0408cda4bd65419f57ddf64dc584c190f8ffe8100aa29fdca2f19e39828d63794961d447344e02029d7b3e48430e140ec39bd5bd45775e7142fcf2c
+
+:orphan:
+
+.. title:: GenericContainer: GC_namespace::GC_details::gc_extra_integer Concept Reference
+
+gc\_extra\_integer Concept Reference
+====================================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: concept_g_c__namespace_1_1_g_c__details_1_1gc__extra__integer.html

@@ -1,0 +1,717 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>GenericContainer: C, FFI and Ruby interfaces &#8212; GenericContainer</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=f537eb2c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/doxygen-dark.css?v=2d6fea69" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../_static/documentation_options.js?v=60dbed4a"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=fc97db16"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'doxygen/html/_c_interface';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/GC-new.jpeg" class="logo__image only-light" alt="GenericContainer - home"/>
+    <img src="../../_static/GC-new.jpeg" class="logo__image only-dark pst-js-only" alt="GenericContainer - home"/>
+  
+  
+    <p class="title logo__title">GenericContainer</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="index.html">
+    Manual
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../bridges.html">
+    Bridges
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/GenericContainer" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="index.html">
+    Manual
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../bridges.html">
+    Bridges
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/GenericContainer" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">GenericContainer: C, FFI and Ruby interfaces</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="c-ffi-and-ruby-interfaces">
+<h1>C, FFI and Ruby interfaces<a class="headerlink" href="#c-ffi-and-ruby-interfaces" title="Link to this heading">#</a></h1>
+<div class="doxygen-content docutils container">
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>GenericContainer: C, FFI and Ruby interfaces</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/ams']
+  },
+  tex: {
+    macros: {},
+    packages: ['base','configmacros','ams']
+  }
+};
+</script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">GenericContainer<span id="projectnumber">&#160;2.0</span>
+   </div>
+   <div id="projectbrief">Heterogeneous, recursive data container for C++</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.18.0 -->
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": false,
+  "searchEngine": false,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="doc-content">
+<div><div class="header">
+  <div class="headertitle"><div class="title">C, FFI and Ruby interfaces </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="toc"><h3>Table of Contents</h3>
+<ul>
+  <li class="level1">
+    <a href="#capi_model">The GC_ interface </a>
+    <ul>
+      <li class="level2">
+        <a href="#capi_errors">Return values and errors </a>
+      </li>
+      <li class="level2">
+        <a href="#capi_reference">Function groups </a>
+      </li>
+    </ul>
+  </li>
+  <li class="level1">
+    <a href="#ffi_model">The gc_ handle interface </a>
+  </li>
+  <li class="level1">
+    <a href="#ruby_binding">Ruby </a>
+  </li>
+</ul>
+</div>
+<div class="textblock"><p>Besides the C++ class, the library exports two plain C interfaces, both compiled into the main <span class="tt">GenericContainer</span> library:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Header  </th><th class="markdownTableHeadNone">Prefix  </th><th class="markdownTableHeadNone">Model  </th><th class="markdownTableHeadNone">Use it for  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="_generic_container_interface___c_8h.html" title="Plain C interface to GenericContainer.">GenericContainerInterface_C.h</a></span>  </td><td class="markdownTableBodyNone"><span class="tt">GC_</span>  </td><td class="markdownTableBodyNone">named containers, a <em>head</em> that walks the tree  </td><td class="markdownTableBodyNone">C programs, the Ruby binding, tools that build a whole tree  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">GenericContainer_ffi.h</span>  </td><td class="markdownTableBodyNone"><span class="tt">gc_</span>  </td><td class="markdownTableBodyNone">opaque handles, scalar values only  </td><td class="markdownTableBodyNone">foreign function interfaces (Python <span class="tt">ctypes</span>, Julia, ...)  </td></tr>
+</table>
+<p>Both headers compile as C99 (<span class="tt">examples/example06.c</span> is built as C to check it) and never let a C++ exception cross the C boundary: a failure is reported by the return value and by a message from <span class="tt"><a class="el" href="group___g_c.html#gab8fa11229e879610b1d759e659226b14" title="Message of the last failure of the calling thread.">GC_last_error()</a></span> / <span class="tt"><a class="el" href="group___g_c.html#gaf3b615a063f42af2483b5227a5f8f680">gc_last_error()</a></span>.</p>
+<h1 class="doxsection"><a class="anchor" id="capi_model"></a>
+The GC_ interface</h1>
+<p>The <span class="tt">GC_</span> functions operate on a set of containers identified by a name. <span class="tt"><a class="el" href="group___g_c.html#ga58e721f53614a628c86aa3192a10bda5" title="Select a GenericContainer object, making it the active one.">GC_select</a>( "name" )</span> (or <span class="tt"><a class="el" href="group___g_c.html#gabc5be84dd048a37ae7b391f1a5a2f798" title="Create a new GenericContainer object and make it the active one.">GC_new</a></span>) makes one of them the <em>active</em> container; inside it a <em>head</em> points to the element that the next <span class="tt">GC_set_*</span>, <span class="tt">GC_get_*</span> or <span class="tt">GC_push_*</span> call works on. <span class="tt"><a class="el" href="group___g_c.html#ga446e5e057707b59033f27ddcfb8a99ac" title="Set the insertion point in the current vector of the GenericContainer.">GC_push_vector_position</a></span> and <span class="tt"><a class="el" href="group___g_c.html#ga466ad50bf43dcf4100e95d64f238900d" title="Set the insertion point to the specified key in the current map of the GenericContainer.">GC_push_map_position</a></span> move the head down into a vector element or a map value, <span class="tt"><a class="el" href="group___g_c.html#ga8759861ed319121cb4680f69ac606108" title="Move the head pointer up one level in the GenericContainer.">GC_pop_head</a></span> moves it up one level and <span class="tt"><a class="el" href="group___g_c.html#ga0970c098632ead4d47aacff7ead0bdf1" title="Reset the head pointer to the first level in the GenericContainer.">GC_reset_head</a></span> back to the root.</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &quot;<a class="code" href="_generic_container_interface___c_8h.html">GenericContainer/GenericContainerInterface_C.h</a>&quot;</span></div>
+<div class="line"> </div>
+<div class="line"><a class="code hl_function" href="group___g_c.html#ga58e721f53614a628c86aa3192a10bda5">GC_select</a>( <span class="stringliteral">&quot;data&quot;</span> );            <span class="comment">/* create (or reuse) and activate &quot;data&quot;   */</span></div>
+<div class="line"><a class="code hl_function" href="group___g_c.html#ga2aba8801dff66148b42d9cca0045a19a">GC_set_map</a>();                   <span class="comment">/* the root becomes a map                  */</span></div>
+<div class="line"> </div>
+<div class="line"><a class="code hl_function" href="group___g_c.html#ga466ad50bf43dcf4100e95d64f238900d">GC_push_map_position</a>( <span class="stringliteral">&quot;n&quot;</span> );    <span class="comment">/* head -&gt; data[&quot;n&quot;] (created if missing)  */</span></div>
+<div class="line"><a class="code hl_function" href="group___g_c.html#gaefdbe7c4491e06d76ce6699b961055ed">GC_set_int</a>( 10 );</div>
+<div class="line"><a class="code hl_function" href="group___g_c.html#ga8759861ed319121cb4680f69ac606108">GC_pop_head</a>();                  <span class="comment">/* head -&gt; root                            */</span></div>
+<div class="line"> </div>
+<div class="line"><a class="code hl_function" href="group___g_c.html#ga466ad50bf43dcf4100e95d64f238900d">GC_push_map_position</a>( <span class="stringliteral">&quot;v&quot;</span> );</div>
+<div class="line"><a class="code hl_function" href="group___g_c.html#ga0a465cc772c7a07527931c288c780093">GC_set_empty_vector_of_real</a>();</div>
+<div class="line"><a class="code hl_function" href="group___g_c.html#ga2b76609cd898d84e6a381533407d9f63">GC_push_real</a>( 1.5 );</div>
+<div class="line"><a class="code hl_function" href="group___g_c.html#ga2b76609cd898d84e6a381533407d9f63">GC_push_real</a>( 2.5 );</div>
+<div class="line"><a class="code hl_function" href="group___g_c.html#ga8759861ed319121cb4680f69ac606108">GC_pop_head</a>();</div>
+<div class="line"> </div>
+<div class="line"><a class="code hl_function" href="group___g_c.html#ga8016f5e693c1157b5a1ce02a05c68de7">GC_dump</a>();                      <span class="comment">/* print the active container              */</span></div>
+<div class="line"><a class="code hl_function" href="group___g_c.html#ga9ab1bd1155b5508ec3a00212ae354e2e">GC_delete</a>( <span class="stringliteral">&quot;data&quot;</span> );</div>
+<div class="ttc" id="a_generic_container_interface___c_8h_html"><div class="ttname"><a href="_generic_container_interface___c_8h.html">GenericContainerInterface_C.h</a></div><div class="ttdoc">Plain C interface to GenericContainer.</div></div>
+<div class="ttc" id="agroup___g_c_html_ga0a465cc772c7a07527931c288c780093"><div class="ttname"><a href="group___g_c.html#ga0a465cc772c7a07527931c288c780093">GC_set_empty_vector_of_real</a></div><div class="ttdeci">int GC_set_empty_vector_of_real(void)</div><div class="ttdoc">Initialize the current element of the GenericContainer to an empty vector of real numbers.</div></div>
+<div class="ttc" id="agroup___g_c_html_ga2aba8801dff66148b42d9cca0045a19a"><div class="ttname"><a href="group___g_c.html#ga2aba8801dff66148b42d9cca0045a19a">GC_set_map</a></div><div class="ttdeci">int GC_set_map(void)</div><div class="ttdoc">Initialize the current element of the GenericContainer to a map.</div></div>
+<div class="ttc" id="agroup___g_c_html_ga2b76609cd898d84e6a381533407d9f63"><div class="ttname"><a href="group___g_c.html#ga2b76609cd898d84e6a381533407d9f63">GC_push_real</a></div><div class="ttdeci">int GC_push_real(double a)</div><div class="ttdoc">Append a floating-point value to the currently selected vector of real numbers in the GenericContaine...</div></div>
+<div class="ttc" id="agroup___g_c_html_ga466ad50bf43dcf4100e95d64f238900d"><div class="ttname"><a href="group___g_c.html#ga466ad50bf43dcf4100e95d64f238900d">GC_push_map_position</a></div><div class="ttdeci">int GC_push_map_position(char const pos[])</div><div class="ttdoc">Set the insertion point to the specified key in the current map of the GenericContainer.</div></div>
+<div class="ttc" id="agroup___g_c_html_ga58e721f53614a628c86aa3192a10bda5"><div class="ttname"><a href="group___g_c.html#ga58e721f53614a628c86aa3192a10bda5">GC_select</a></div><div class="ttdeci">int GC_select(char const id[])</div><div class="ttdoc">Select a GenericContainer object, making it the active one.</div></div>
+<div class="ttc" id="agroup___g_c_html_ga8016f5e693c1157b5a1ce02a05c68de7"><div class="ttname"><a href="group___g_c.html#ga8016f5e693c1157b5a1ce02a05c68de7">GC_dump</a></div><div class="ttdeci">int GC_dump(void)</div><div class="ttdoc">Dump the contents of the current GenericContainer.</div></div>
+<div class="ttc" id="agroup___g_c_html_ga8759861ed319121cb4680f69ac606108"><div class="ttname"><a href="group___g_c.html#ga8759861ed319121cb4680f69ac606108">GC_pop_head</a></div><div class="ttdeci">int GC_pop_head(void)</div><div class="ttdoc">Move the head pointer up one level in the GenericContainer.</div></div>
+<div class="ttc" id="agroup___g_c_html_ga9ab1bd1155b5508ec3a00212ae354e2e"><div class="ttname"><a href="group___g_c.html#ga9ab1bd1155b5508ec3a00212ae354e2e">GC_delete</a></div><div class="ttdeci">int GC_delete(char const id[])</div><div class="ttdoc">Delete a GenericContainer object.</div></div>
+<div class="ttc" id="agroup___g_c_html_gaefdbe7c4491e06d76ce6699b961055ed"><div class="ttname"><a href="group___g_c.html#gaefdbe7c4491e06d76ce6699b961055ed">GC_set_int</a></div><div class="ttdeci">int GC_set_int(int a)</div><div class="ttdoc">Set the current element of the GenericContainer to an integer value.</div></div>
+</div><!-- fragment --><dl class="section warning"><dt>Warning</dt><dd>The active container, the head and the map-key iteration are global state: the interface is not thread safe. Only the last-error message is per thread.</dd></dl>
+<h2 class="doxsection"><a class="anchor" id="capi_errors"></a>
+Return values and errors</h2>
+<p>Functions that change the container return an <span class="tt">int</span> from <span class="tt">enum <a class="el" href="group___g_c.html#ga3f52b9197a1e8a33a2268218b6a9083d" title="Error codes returned by the GenericContainer functions.">GC_ErrorCodes</a></span>:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Code  </th><th class="markdownTableHeadNone">Meaning  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group___g_c.html#gga3f52b9197a1e8a33a2268218b6a9083da10cac9643f13d14a6340fde2ffb52862" title="success">GENERIC_CONTAINER_OK</a></span> (0)  </td><td class="markdownTableBodyNone">success  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group___g_c.html#gga3f52b9197a1e8a33a2268218b6a9083dab4c3cc98ed3d5ca75eb8e0364a73559e" title="the element under the head has the wrong type">GENERIC_CONTAINER_BAD_TYPE</a></span>  </td><td class="markdownTableBodyNone">the element under the head has the wrong type  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group___g_c.html#gga3f52b9197a1e8a33a2268218b6a9083da818e2c729fe66ecef8c5640fdb66584e" title="no data under the head, or an error was caught (bad argument, ...); see GC_last_error()">GENERIC_CONTAINER_NO_DATA</a></span>  </td><td class="markdownTableBodyNone">no active container, NULL argument, index out of range  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group___g_c.html#gga3f52b9197a1e8a33a2268218b6a9083dac172ab4356b118118134320b824fc96c" title="the element under the head already holds a value of a different type">GENERIC_CONTAINER_NOT_EMPTY</a></span>  </td><td class="markdownTableBodyNone">the element is not empty where an empty one is required  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group___g_c.html#gga3f52b9197a1e8a33a2268218b6a9083da3879c1942c8b331b52936300ce4d6bac" title="empty head stack or no active container">GENERIC_CONTAINER_BAD_HEAD</a></span>  </td><td class="markdownTableBodyNone">the head cannot be moved as requested  </td></tr>
+</table>
+<p>Getters return a neutral value on failure (<span class="tt">0</span>, <span class="tt">NaN</span>, <span class="tt">""</span>, <span class="tt"><a class="el" href="group___g_c.html#ggafbe63a5d6adf407f6e74dc53ab720c95ae157759999a161884e7cd6dc32c2927a" title="No active container (not a stored type).">GC_TYPE_ERROR</a></span> for <span class="tt"><a class="el" href="group___g_c.html#ga28186cbadc6c3221441e55aa99a56bc2" title="Retrieve the type of the current element pointed by the head in the GenericContainer.">GC_get_type</a></span>), so check <span class="tt"><a class="el" href="group___g_c.html#gab8fa11229e879610b1d759e659226b14" title="Message of the last failure of the calling thread.">GC_last_error()</a></span> when the value alone is ambiguous. Strings returned by the library (<span class="tt"><a class="el" href="group___g_c.html#ga843ef2a3bbbcf9681d03023e072d55dc" title="Retrieve the string from the current element of the GenericContainer.">GC_get_string</a></span>, <span class="tt"><a class="el" href="group___g_c.html#ga266d3ecc49b8e5dd722f24d5e8af2d6c" title="Retrieve the name of the type of the current element in the GenericContainer.">GC_get_type_name</a></span>, <span class="tt"><a class="el" href="group___g_c.html#gacde674b88c7a12d216edba8ae270c1f8" title="Retrieve the key of the next element in a map from the GenericContainer.">GC_get_next_key</a></span>, <span class="tt"><a class="el" href="group___g_c.html#gab8fa11229e879610b1d759e659226b14" title="Message of the last failure of the calling thread.">GC_last_error</a></span>) are owned by it: do not free them, and do not keep the pointer from <span class="tt"><a class="el" href="group___g_c.html#ga843ef2a3bbbcf9681d03023e072d55dc" title="Retrieve the string from the current element of the GenericContainer.">GC_get_string</a></span> past the next change of the container.</p>
+<h2 class="doxsection"><a class="anchor" id="capi_reference"></a>
+Function groups</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Group  </th><th class="markdownTableHeadNone">Functions  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">containers  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group___g_c.html#gabc5be84dd048a37ae7b391f1a5a2f798" title="Create a new GenericContainer object and make it the active one.">GC_new</a></span>, <span class="tt"><a class="el" href="group___g_c.html#ga58e721f53614a628c86aa3192a10bda5" title="Select a GenericContainer object, making it the active one.">GC_select</a></span>, <span class="tt"><a class="el" href="group___g_c.html#ga9ab1bd1155b5508ec3a00212ae354e2e" title="Delete a GenericContainer object.">GC_delete</a></span>, <span class="tt"><a class="el" href="group___g_c.html#ga6f5d49dd5f593cb0ef29f3fc292a6ded" title="Fill a GenericContainer with test data.">GC_fill_for_test</a></span>, <span class="tt"><a class="el" href="group___g_c.html#ga4a566d5451f6a76c8d065b6f1efc19f7" title="Get a pointer to the internal memory of the GenericContainer object.">GC_mem_ptr</a></span> (the <span class="tt">GenericContainer *</span> of the root, for C++ code)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">head  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group___g_c.html#ga446e5e057707b59033f27ddcfb8a99ac" title="Set the insertion point in the current vector of the GenericContainer.">GC_push_vector_position</a></span>, <span class="tt"><a class="el" href="group___g_c.html#ga466ad50bf43dcf4100e95d64f238900d" title="Set the insertion point to the specified key in the current map of the GenericContainer.">GC_push_map_position</a></span>, <span class="tt"><a class="el" href="group___g_c.html#ga8759861ed319121cb4680f69ac606108" title="Move the head pointer up one level in the GenericContainer.">GC_pop_head</a></span>, <span class="tt"><a class="el" href="group___g_c.html#ga0970c098632ead4d47aacff7ead0bdf1" title="Reset the head pointer to the first level in the GenericContainer.">GC_reset_head</a></span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">inspection  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group___g_c.html#ga28186cbadc6c3221441e55aa99a56bc2" title="Retrieve the type of the current element pointed by the head in the GenericContainer.">GC_get_type</a></span>, <span class="tt"><a class="el" href="group___g_c.html#ga266d3ecc49b8e5dd722f24d5e8af2d6c" title="Retrieve the name of the type of the current element in the GenericContainer.">GC_get_type_name</a></span>, <span class="tt"><a class="el" href="group___g_c.html#ga8016f5e693c1157b5a1ce02a05c68de7" title="Dump the contents of the current GenericContainer.">GC_dump</a></span>, <span class="tt"><a class="el" href="group___g_c.html#gad7651cdbf64b5e41a01efb6712af379e" title="Print the content types of the current GenericContainer.">GC_print_content_types</a></span>, <span class="tt"><a class="el" href="group___g_c.html#gab8fa11229e879610b1d759e659226b14" title="Message of the last failure of the calling thread.">GC_last_error</a></span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">scalars  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group___g_c.html#ga8ae675381c32aae8bc1a23c4682a4174" title="Set actual pointed element of GenericContainer to bool with value a.">GC_set_bool</a></span>, <span class="tt"><a class="el" href="group___g_c.html#gaefdbe7c4491e06d76ce6699b961055ed" title="Set the current element of the GenericContainer to an integer value.">GC_set_int</a></span>, <span class="tt"><a class="el" href="group___g_c.html#gaa2d77b603b1c236d253acc78eff37444" title="Set the current element to a 64 bit integer (long_type).">GC_set_long</a></span>, <span class="tt"><a class="el" href="group___g_c.html#ga02e8daa89960a53e8d19d67e5595a3c0" title="Set the current element of the GenericContainer to a real number.">GC_set_real</a></span>, <span class="tt"><a class="el" href="group___g_c.html#ga876d695c75b7e4ada206895af4f5dbce" title="Set the current element of the GenericContainer to a complex number.">GC_set_complex</a></span>, <span class="tt"><a class="el" href="group___g_c.html#ga38fbe10d7dcfd37182c4a48036045a6b" title="Set the current element of the GenericContainer to a complex number using real and imaginary parts.">GC_set_complex2</a></span>, <span class="tt"><a class="el" href="group___g_c.html#ga620562c4b3400d365a7da44d799f1255" title="Set the current element of the GenericContainer to a string.">GC_set_string</a></span> and the matching <span class="tt"><a class="el" href="group___g_c.html#gabfbf021ca7794fbac83b5a3676be27cf" title="Retrieve the boolean value from the current element of the GenericContainer.">GC_get_bool</a></span>, <span class="tt"><a class="el" href="group___g_c.html#gaafba3dc8206bf2213c835c416b3dd83a" title="Retrieve the integer value from the current element of the GenericContainer.">GC_get_int</a></span>, <span class="tt"><a class="el" href="group___g_c.html#ga8bffec3b42f197453d73948212d07e98" title="Retrieve the long integer value from the current element of the GenericContainer.">GC_get_long</a></span>, <span class="tt"><a class="el" href="group___g_c.html#ga135f68869574a4661f7d680360cd14a8" title="Retrieve the integer value of the current element as int64_t.">GC_get_long64</a></span>, <span class="tt"><a class="el" href="group___g_c.html#ga1a65d824f528f9d3ed6b7a3e07dea638" title="Retrieve the real number value from the current element of the GenericContainer.">GC_get_real</a></span>, <span class="tt"><a class="el" href="group___g_c.html#gae3a2b3cb5b4c8a9a25dc0c5d91b466d4" title="Retrieve the real part of a complex number from the current element of the GenericContainer.">GC_get_complex_re</a></span>, <span class="tt"><a class="el" href="group___g_c.html#ga656bf2460cad9562b73264860223653b" title="Retrieve the imaginary part of a complex number from the current element of the GenericContainer.">GC_get_complex_im</a></span>, <span class="tt"><a class="el" href="group___g_c.html#ga843ef2a3bbbcf9681d03023e072d55dc" title="Retrieve the string from the current element of the GenericContainer.">GC_get_string</a></span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">typed vectors  </td><td class="markdownTableBodyNone"><span class="tt">GC_set_empty_vector_of_{bool,int,long,real,complex,string}</span>, <span class="tt">GC_set_vector_of_{bool,int,long,real,complex,string}</span> (from a C array), <span class="tt">GC_push_{bool,int,long,real,complex,complex2,string}</span>, <span class="tt"><a class="el" href="group___g_c.html#gacb9977758b52238c23178af5fb57b2b2" title="Retrieve the number of elements in the current vector of the GenericContainer.">GC_get_vector_size</a></span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">element access  </td><td class="markdownTableBodyNone"><span class="tt">GC_get_{bool,int,long,real,complex_real,complex_imag,string}_at_pos( pos )</span>, <span class="tt">GC_get_{int,long,real,complex_real,complex_imag}_at_coor( i, j )</span>, <span class="tt"><a class="el" href="group___g_c.html#gaf1ce794543269553dd23df92f024ac8b" title="Retrieve the number of rows in the current matrix of the GenericContainer.">GC_get_matrix_num_rows</a></span>, <span class="tt"><a class="el" href="group___g_c.html#ga8dfeaed438885376af2811193e835068" title="Retrieve the number of columns in the current matrix of the GenericContainer.">GC_get_matrix_num_cols</a></span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">generic vectors  </td><td class="markdownTableBodyNone"><span class="tt">GC_set_vector( n )</span>, <span class="tt"><a class="el" href="group___g_c.html#gae2b64cb3142f223c987a3b20ccefa438" title="Set the current element of the GenericContainer to an empty vector of GenericContainer elements.">GC_set_empty_vector</a></span>, then <span class="tt"><a class="el" href="group___g_c.html#ga446e5e057707b59033f27ddcfb8a99ac" title="Set the insertion point in the current vector of the GenericContainer.">GC_push_vector_position</a></span> to fill each element  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">maps  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group___g_c.html#ga2aba8801dff66148b42d9cca0045a19a" title="Initialize the current element of the GenericContainer to a map.">GC_set_map</a></span>, <span class="tt"><a class="el" href="group___g_c.html#ga41d87388ea8c63ce82aa5d9d66a9f9c7" title="Number of entries of the map under the head.">GC_get_map_size</a></span>, and the key iteration <span class="tt"><a class="el" href="group___g_c.html#gae1c977e85af40fd21b96f0ddc958b9f9" title="Initialize the current element as a map key in the GenericContainer.">GC_init_map_key</a></span>, <span class="tt"><a class="el" href="group___g_c.html#ga1f15f148358a2bda48995da50c986fd7" title="Tell whether GC_get_next_key() has more keys to return.">GC_has_next_key</a></span>, <span class="tt"><a class="el" href="group___g_c.html#gacde674b88c7a12d216edba8ae270c1f8" title="Retrieve the key of the next element in a map from the GenericContainer.">GC_get_next_key</a></span>  </td></tr>
+</table>
+<p><span class="tt"><a class="el" href="group___g_c.html#ga8bffec3b42f197453d73948212d07e98" title="Retrieve the long integer value from the current element of the GenericContainer.">GC_get_long</a></span> returns a C <span class="tt">long</span> (32 bits on Windows); use <span class="tt"><a class="el" href="group___g_c.html#ga135f68869574a4661f7d680360cd14a8" title="Retrieve the integer value of the current element as int64_t.">GC_get_long64</a></span>, <span class="tt"><a class="el" href="group___g_c.html#gaa2d77b603b1c236d253acc78eff37444" title="Set the current element to a 64 bit integer (long_type).">GC_set_long</a></span> and <span class="tt"><a class="el" href="group___g_c.html#ga21199ef123600c62af2c9675d257aabf" title="Append a 64 bit integer to the current vector.">GC_push_long</a></span>, which take <span class="tt">int64_t</span>, for portable 64-bit values. Indexes are 0-based. The full reference of each function is in the <a class="el" href="_generic_container_interface___c_8h.html" title="GenericContainerInterface_C.h">header documentation</a>; a complete program is <a class="el" href="_usage.html" title="Examples">example 6</a>.</p>
+<p>Iterating the keys of the map under the head:</p>
+<div class="fragment"><div class="line"><a class="code hl_function" href="group___g_c.html#gae1c977e85af40fd21b96f0ddc958b9f9">GC_init_map_key</a>();</div>
+<div class="line"><span class="keywordflow">while</span> ( <a class="code hl_function" href="group___g_c.html#ga1f15f148358a2bda48995da50c986fd7">GC_has_next_key</a>() ) {</div>
+<div class="line">  <span class="keywordtype">char</span> <span class="keyword">const</span> * key = <a class="code hl_function" href="group___g_c.html#gacde674b88c7a12d216edba8ae270c1f8">GC_get_next_key</a>();</div>
+<div class="line">  <a class="code hl_function" href="group___g_c.html#ga466ad50bf43dcf4100e95d64f238900d">GC_push_map_position</a>( key );</div>
+<div class="line">  printf( <span class="stringliteral">&quot;%s : %s\n&quot;</span>, key, <a class="code hl_function" href="group___g_c.html#ga266d3ecc49b8e5dd722f24d5e8af2d6c">GC_get_type_name</a>() );</div>
+<div class="line">  <a class="code hl_function" href="group___g_c.html#ga8759861ed319121cb4680f69ac606108">GC_pop_head</a>();</div>
+<div class="line">}</div>
+<div class="ttc" id="agroup___g_c_html_ga1f15f148358a2bda48995da50c986fd7"><div class="ttname"><a href="group___g_c.html#ga1f15f148358a2bda48995da50c986fd7">GC_has_next_key</a></div><div class="ttdeci">int GC_has_next_key(void)</div><div class="ttdoc">Tell whether GC_get_next_key() has more keys to return.</div></div>
+<div class="ttc" id="agroup___g_c_html_ga266d3ecc49b8e5dd722f24d5e8af2d6c"><div class="ttname"><a href="group___g_c.html#ga266d3ecc49b8e5dd722f24d5e8af2d6c">GC_get_type_name</a></div><div class="ttdeci">char const * GC_get_type_name(void)</div><div class="ttdoc">Retrieve the name of the type of the current element in the GenericContainer.</div></div>
+<div class="ttc" id="agroup___g_c_html_gacde674b88c7a12d216edba8ae270c1f8"><div class="ttname"><a href="group___g_c.html#gacde674b88c7a12d216edba8ae270c1f8">GC_get_next_key</a></div><div class="ttdeci">char const * GC_get_next_key(void)</div><div class="ttdoc">Retrieve the key of the next element in a map from the GenericContainer.</div></div>
+<div class="ttc" id="agroup___g_c_html_gae1c977e85af40fd21b96f0ddc958b9f9"><div class="ttname"><a href="group___g_c.html#gae1c977e85af40fd21b96f0ddc958b9f9">GC_init_map_key</a></div><div class="ttdeci">int GC_init_map_key(void)</div><div class="ttdoc">Initialize the current element as a map key in the GenericContainer.</div></div>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="ffi_model"></a>
+The gc_ handle interface</h1>
+<p><span class="tt">GenericContainer_ffi.h</span> exposes containers as opaque handles and covers the case where the whole container holds one scalar, which is what most foreign function interfaces need first:</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &quot;GenericContainer/GenericContainer_ffi.h&quot;</span></div>
+<div class="line"> </div>
+<div class="line"><a class="code hl_typedef" href="group___g_c.html#ga40c94cd0d3eb51242dce95bd433f80a5">gc_handle_t</a> h = <a class="code hl_function" href="group___g_c.html#gaf703bef937f6e4baba3c3b90578b9d35">gc_new</a>();</div>
+<div class="line"><a class="code hl_function" href="group___g_c.html#ga4c6846d0023d7b668acf7cbda8ede379">gc_set_real</a>( h, 3.5 );</div>
+<div class="line"><span class="keywordtype">double</span> x = <a class="code hl_function" href="group___g_c.html#gadfaaa32bd287d78aa83b1f05aade49aa">gc_get_real</a>( h );           <span class="comment">/* 3.5                        */</span></div>
+<div class="line">printf( <span class="stringliteral">&quot;%s\n&quot;</span>, <a class="code hl_function" href="group___g_c.html#gaed2ef8e50d19162df328467309131ba8">gc_type_name</a>( h ) );   <span class="comment">/* &quot;real_type&quot;                */</span></div>
+<div class="line"><a class="code hl_function" href="group___g_c.html#ga71e2ceed0a76f2442f39607e270200a8">gc_set_string</a>( h, <span class="stringliteral">&quot;hello&quot;</span> );</div>
+<div class="line">printf( <span class="stringliteral">&quot;%s\n&quot;</span>, <a class="code hl_function" href="group___g_c.html#gac67035795d15bae57448bc8fa995742a">gc_get_string</a>( h ) );</div>
+<div class="line"><a class="code hl_function" href="group___g_c.html#ga9bc3c06daba6fee696d53098469adadb">gc_free</a>( h );</div>
+<div class="ttc" id="agroup___g_c_html_ga40c94cd0d3eb51242dce95bd433f80a5"><div class="ttname"><a href="group___g_c.html#ga40c94cd0d3eb51242dce95bd433f80a5">gc_handle_t</a></div><div class="ttdeci">void * gc_handle_t</div><div class="ttdoc">Opaque handle to a GenericContainer instance.</div><div class="ttdef"><b>Definition</b> GenericContainer_ffi.h:56</div></div>
+<div class="ttc" id="agroup___g_c_html_ga4c6846d0023d7b668acf7cbda8ede379"><div class="ttname"><a href="group___g_c.html#ga4c6846d0023d7b668acf7cbda8ede379">gc_set_real</a></div><div class="ttdeci">void gc_set_real(gc_handle_t h, double v)</div><div class="ttdoc">Store a real number in h.</div></div>
+<div class="ttc" id="agroup___g_c_html_ga71e2ceed0a76f2442f39607e270200a8"><div class="ttname"><a href="group___g_c.html#ga71e2ceed0a76f2442f39607e270200a8">gc_set_string</a></div><div class="ttdeci">void gc_set_string(gc_handle_t h, char const *v)</div><div class="ttdoc">Store a copy of a C string in h.</div></div>
+<div class="ttc" id="agroup___g_c_html_ga9bc3c06daba6fee696d53098469adadb"><div class="ttname"><a href="group___g_c.html#ga9bc3c06daba6fee696d53098469adadb">gc_free</a></div><div class="ttdeci">void gc_free(gc_handle_t h)</div><div class="ttdoc">Destroy a GenericContainer created by gc_new().</div></div>
+<div class="ttc" id="agroup___g_c_html_gac67035795d15bae57448bc8fa995742a"><div class="ttname"><a href="group___g_c.html#gac67035795d15bae57448bc8fa995742a">gc_get_string</a></div><div class="ttdeci">char const * gc_get_string(gc_handle_t h)</div><div class="ttdoc">Read the string stored in h.</div></div>
+<div class="ttc" id="agroup___g_c_html_gadfaaa32bd287d78aa83b1f05aade49aa"><div class="ttname"><a href="group___g_c.html#gadfaaa32bd287d78aa83b1f05aade49aa">gc_get_real</a></div><div class="ttdeci">double gc_get_real(gc_handle_t h)</div><div class="ttdoc">Read the real number stored in h.</div></div>
+<div class="ttc" id="agroup___g_c_html_gaed2ef8e50d19162df328467309131ba8"><div class="ttname"><a href="group___g_c.html#gaed2ef8e50d19162df328467309131ba8">gc_type_name</a></div><div class="ttdeci">char const * gc_type_name(gc_handle_t h)</div><div class="ttdoc">Name of the type of the value stored in h.</div></div>
+<div class="ttc" id="agroup___g_c_html_gaf703bef937f6e4baba3c3b90578b9d35"><div class="ttname"><a href="group___g_c.html#gaf703bef937f6e4baba3c3b90578b9d35">gc_new</a></div><div class="ttdeci">gc_handle_t gc_new(void)</div><div class="ttdoc">Create a new, empty GenericContainer.</div></div>
+</div><!-- fragment --><table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Function  </th><th class="markdownTableHeadNone">Purpose  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group___g_c.html#gaf703bef937f6e4baba3c3b90578b9d35" title="Create a new, empty GenericContainer.">gc_new</a></span>, <span class="tt"><a class="el" href="group___g_c.html#ga9bc3c06daba6fee696d53098469adadb" title="Destroy a GenericContainer created by gc_new().">gc_free</a></span>  </td><td class="markdownTableBodyNone">create and destroy a container (<span class="tt">gc_free(NULL)</span> is a no-op)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group___g_c.html#ga2f4955f37da8c9ad6fe40e85f4b0792a" title="Store a boolean in h (any nonzero v stores true).">gc_set_bool</a></span>, <span class="tt"><a class="el" href="group___g_c.html#gaafa6706f080321732561cded50875bd1" title="Store a 32 bit integer in h.">gc_set_int32</a></span>, <span class="tt"><a class="el" href="group___g_c.html#ga7c7d906342c84b3a15ef180228659ed8" title="Store a 64 bit integer in h.">gc_set_int64</a></span>, <span class="tt"><a class="el" href="group___g_c.html#ga4c6846d0023d7b668acf7cbda8ede379" title="Store a real number in h.">gc_set_real</a></span>, <span class="tt"><a class="el" href="group___g_c.html#ga71e2ceed0a76f2442f39607e270200a8" title="Store a copy of a C string in h.">gc_set_string</a></span>  </td><td class="markdownTableBodyNone">store a scalar  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group___g_c.html#ga9fb60ca172ae1e4e39cc1ddc8157aea0" title="Read the boolean stored in h.">gc_get_bool</a></span>, <span class="tt"><a class="el" href="group___g_c.html#gad5a10653c0858516fd6dbd2b52096c5f" title="Read the 32 bit integer stored in h.">gc_get_int32</a></span>, <span class="tt"><a class="el" href="group___g_c.html#ga12637b7bac69b0f81bdda312adc6f32d" title="Read the integer stored in h as 64 bits.">gc_get_int64</a></span>, <span class="tt"><a class="el" href="group___g_c.html#gadfaaa32bd287d78aa83b1f05aade49aa" title="Read the real number stored in h.">gc_get_real</a></span>, <span class="tt"><a class="el" href="group___g_c.html#gac67035795d15bae57448bc8fa995742a" title="Read the string stored in h.">gc_get_string</a></span>  </td><td class="markdownTableBodyNone">read a scalar of exactly that type (another type gives <span class="tt">0</span>, <span class="tt">0.0</span> or <span class="tt">""</span> and an error)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group___g_c.html#ga34ac46c86dc5477c2efee47680655eee" title="Type of the value stored in h.">gc_type</a></span>, <span class="tt"><a class="el" href="group___g_c.html#gaed2ef8e50d19162df328467309131ba8" title="Name of the type of the value stored in h.">gc_type_name</a></span>  </td><td class="markdownTableBodyNone">the <span class="tt">GC_type</span> code and its name  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group___g_c.html#gaf3b615a063f42af2483b5227a5f8f680">gc_last_error</a></span>  </td><td class="markdownTableBodyNone">the message of the last failure on this thread, <span class="tt">""</span> after a success  </td></tr>
+</table>
+<p>Every function accepts a NULL handle without crashing: it records an error and returns a neutral value. The string returned by <span class="tt"><a class="el" href="group___g_c.html#gac67035795d15bae57448bc8fa995742a" title="Read the string stored in h.">gc_get_string</a></span> is valid until the container is changed or freed.</p>
+<h1 class="doxsection"><a class="anchor" id="ruby_binding"></a>
+Ruby</h1>
+<p><span class="tt">ruby/GenericContainer_ffi.rb</span> binds the <span class="tt">GC_</span> interface with the <a href="https://github.com/ffi/ffi">ffi</a> gem and converts Ruby data in both directions: <span class="tt">Hash</span> to map (keys become strings), <span class="tt">Array</span> to a typed vector chosen from its first element (bool, integer, real or string), <span class="tt">Integer</span> to int or long, <span class="tt">Float</span> to real, <span class="tt">String</span> and <span class="tt">Symbol</span> to string, <span class="tt">true</span>/<span class="tt">false</span> to bool. Matrices of the container come back as arrays of rows, and complex values as two-element arrays <span class="tt">[re, im]</span>.</p>
+<div class="fragment"><div class="line">require &#39;./GenericContainer_ffi.rb&#39;</div>
+<div class="line"> </div>
+<div class="line">gc = ::GenericContainer::GenericContainer.new   # a named container, freed by the GC</div>
+<div class="line">gc.load( { :n =&gt; 10, :v =&gt; [1.5, 2.5], :name =&gt; &quot;test&quot; } )</div>
+<div class="line">gc.dump                                        # print it</div>
+<div class="line">hsh = gc.get_data                              # back to a Ruby Hash</div>
+</div><!-- fragment --><p>The shared library is looked up as <span class="tt">libGenericContainer.{dylib,so,dll}</span> in the current directory and in <span class="tt">./lib</span>, <span class="tt">../lib</span>, <span class="tt">./libs</span>, <span class="tt">../libs</span>; to give an explicit path, set the module variable <span class="tt">@libGenericContainer</span> first (<span class="tt">module GenericContainer; @libGenericContainer = "/path/libGenericContainer.so"; end</span>). Build the library with <span class="tt">-DBUILD_SHARED_LIBS=ON</span> for this binding. Errors of the C layer are raised as <span class="tt">RuntimeError</span> with the message of <span class="tt"><a class="el" href="group___g_c.html#gab8fa11229e879610b1d759e659226b14" title="Message of the last failure of the calling thread.">GC_last_error</a></span>. </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0
+</small></address>
+</div><!-- doc-content -->
+</body>
+</html>
+</div>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

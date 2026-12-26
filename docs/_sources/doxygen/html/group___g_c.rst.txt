@@ -1,0 +1,14 @@
+.. meta::30100ea57d9e9acd395192378a6c69e7e8ee6e97cb84f3d57cf1f9eaf9b09cd134a5d70cfcab31538aca650f7c20bd1ecaef99c3b5b4b0b19071eed72a3570f3
+
+:orphan:
+
+.. title:: GenericContainer: GenericContainer C Interface
+
+GenericContainer C Interface
+============================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: group___g_c.html

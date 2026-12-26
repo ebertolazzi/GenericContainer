@@ -1,0 +1,14 @@
+.. meta::4aa8879c7fe6bd5c16fd8b2275a8916d6feef716e5d8282ec670e78f4360bc3c773b6e2ecd2d6308ce5e246caf9ab9c76a0ccc5f0a88e4a006a4192bc612e1d6
+
+:orphan:
+
+.. title:: GenericContainer: nlohmann::adl_serializer&lt; GC_namespace::GenericContainer &gt; Struct Reference
+
+GenericContainer &gt; Struct Reference
+======================================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: structnlohmann_1_1adl__serializer_3_01_g_c__namespace_1_1_generic_container_01_4.html

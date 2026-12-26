@@ -1,0 +1,14 @@
+.. meta::6697012b0001f9749c4a53bf0c6f68d512a37d9553d764f1c8e8837ef0d19d41e233237187647918e26d1167d8cee4a67bb060d4e1d89402ad6c5518db2a4d59
+
+:orphan:
+
+.. title:: GenericContainer: GC_namespace::GC_details Namespace Reference
+
+GC\_details Namespace Reference
+===============================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: namespace_g_c__namespace_1_1_g_c__details.html

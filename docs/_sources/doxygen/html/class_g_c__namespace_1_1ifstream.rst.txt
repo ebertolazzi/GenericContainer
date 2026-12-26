@@ -1,0 +1,14 @@
+.. meta::26668207f2a0a3d31daabe0b8c00ddd2addf68595034bf4e9149a86e995256091c02a8026b77efc162be5cb85e841c6a8741dee7466aa2942fa8b1e0eba2db17
+
+:orphan:
+
+.. title:: GenericContainer: GC_namespace::ifstream Class Reference
+
+ifstream Class Reference
+========================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: class_g_c__namespace_1_1ifstream.html

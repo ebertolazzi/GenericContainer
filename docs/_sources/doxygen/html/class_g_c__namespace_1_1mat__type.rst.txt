@@ -1,0 +1,14 @@
+.. meta::5df1a09e75bfb51a5e71ea3d58943b9157aae994fe332668a52a75212184a8ee96333df4cc6003e22b9b310cdbafe168c6c2c005af271567e03138a717a5dbf1
+
+:orphan:
+
+.. title:: GenericContainer: GC_namespace::mat_type&lt; TYPE &gt; Class Template Reference
+
+mat\_type&lt; TYPE &gt; Class Template Reference
+================================================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: class_g_c__namespace_1_1mat__type.html

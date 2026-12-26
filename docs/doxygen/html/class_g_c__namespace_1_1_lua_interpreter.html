@@ -1,0 +1,939 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>GenericContainer: GC_namespace::LuaInterpreter Class Reference &#8212; GenericContainer</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=f537eb2c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/doxygen-dark.css?v=2d6fea69" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../_static/documentation_options.js?v=60dbed4a"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=fc97db16"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'doxygen/html/class_g_c__namespace_1_1_lua_interpreter';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/GC-new.jpeg" class="logo__image only-light" alt="GenericContainer - home"/>
+    <img src="../../_static/GC-new.jpeg" class="logo__image only-dark pst-js-only" alt="GenericContainer - home"/>
+  
+  
+    <p class="title logo__title">GenericContainer</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="index.html">
+    Manual
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../bridges.html">
+    Bridges
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/GenericContainer" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="index.html">
+    Manual
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../bridges.html">
+    Bridges
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/GenericContainer" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">GenericContainer: GC_namespace::LuaInterpreter Class Reference</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="luainterpreter-class-reference">
+<h1>LuaInterpreter Class Reference<a class="headerlink" href="#luainterpreter-class-reference" title="Link to this heading">#</a></h1>
+<div class="doxygen-content docutils container">
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>GenericContainer: GC_namespace::LuaInterpreter Class Reference</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/ams']
+  },
+  tex: {
+    macros: {},
+    packages: ['base','configmacros','ams']
+  }
+};
+</script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">GenericContainer<span id="projectnumber">&#160;2.0</span>
+   </div>
+   <div id="projectbrief">Heterogeneous, recursive data container for C++</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.18.0 -->
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": false,
+  "searchEngine": false,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a href="namespace_g_c__namespace.html">GC_namespace</a></li><li class="navelem"><a href="class_g_c__namespace_1_1_lua_interpreter.html">LuaInterpreter</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div id="doc-content">
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="class_g_c__namespace_1_1_lua_interpreter-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">GC_namespace::LuaInterpreter Class Reference<div class="ingroups"><a class="el" href="group___l_u_a.html">GenericContainer Lua Interface</a></div></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>A class implementing a simple Lua interpreter.  
+ <a href="#details">More...</a></p>
+
+<p><code>#include &lt;GenericContainerInterface_lua.hh&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:aa40e6542d470e59ab58d3f59c15d4d11" id="r_aa40e6542d470e59ab58d3f59c15d4d11"><td class="memItemLeft">void *&#160;</td><td class="memItemRight"><a class="el" href="#aa40e6542d470e59ab58d3f59c15d4d11">state</a> () const</td></tr>
+<tr class="memdesc:aa40e6542d470e59ab58d3f59c15d4d11"><td class="mdescLeft">&#160;</td><td class="mdescRight">The raw <span class="tt">lua_State *</span> owned by this interpreter (null after a move).  <br /></td></tr>
+<tr class="memitem:a2c67dc333eb7557ae31c0548072d9215" id="r_a2c67dc333eb7557ae31c0548072d9215"><td class="memItemLeft"><a id="a2c67dc333eb7557ae31c0548072d9215" name="a2c67dc333eb7557ae31c0548072d9215"></a>
+&#160;</td><td class="memItemRight"><b>LuaInterpreter</b> ()</td></tr>
+<tr class="memdesc:a2c67dc333eb7557ae31c0548072d9215"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor that initializes the Lua interpreter. <br /></td></tr>
+<tr class="memitem:a84401a9f69469a3888fdd80bf8c2f41e" id="r_a84401a9f69469a3888fdd80bf8c2f41e"><td class="memItemLeft"><a id="a84401a9f69469a3888fdd80bf8c2f41e" name="a84401a9f69469a3888fdd80bf8c2f41e"></a>
+&#160;</td><td class="memItemRight"><b>~LuaInterpreter</b> ()</td></tr>
+<tr class="memdesc:a84401a9f69469a3888fdd80bf8c2f41e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destructor that closes the Lua interpreter (nothing to close after a move). <br /></td></tr>
+<tr class="memitem:ac97887ebd2693ca0d670c61335af84b1" id="r_ac97887ebd2693ca0d670c61335af84b1"><td class="memItemLeft"><a id="ac97887ebd2693ca0d670c61335af84b1" name="ac97887ebd2693ca0d670c61335af84b1"></a>
+&#160;</td><td class="memItemRight"><b>LuaInterpreter</b> (LuaInterpreter const &amp;)=delete</td></tr>
+<tr class="memdesc:ac97887ebd2693ca0d670c61335af84b1"><td class="mdescLeft">&#160;</td><td class="mdescRight">The interpreter owns its <span class="tt">lua_State</span>: it cannot be copied (that would close it twice). <br /></td></tr>
+<tr class="memitem:aab05ca7db5627cc814abfd3d8a5dcc35" id="r_aab05ca7db5627cc814abfd3d8a5dcc35"><td class="memItemLeft"><a class="el" href="#a2c67dc333eb7557ae31c0548072d9215">LuaInterpreter</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#aab05ca7db5627cc814abfd3d8a5dcc35">operator=</a> (<a class="el" href="#a2c67dc333eb7557ae31c0548072d9215">LuaInterpreter</a> const &amp;)=delete</td></tr>
+<tr class="memdesc:aab05ca7db5627cc814abfd3d8a5dcc35"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy assignment (deleted, see the copy constructor).  <br /></td></tr>
+<tr class="memitem:ae641e5c0dbd8bbb2bf1b00364d8cd475" id="r_ae641e5c0dbd8bbb2bf1b00364d8cd475"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ae641e5c0dbd8bbb2bf1b00364d8cd475">LuaInterpreter</a> (LuaInterpreter &amp;&amp;rhs) noexcept</td></tr>
+<tr class="memdesc:ae641e5c0dbd8bbb2bf1b00364d8cd475"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move constructor: takes over the <span class="tt">lua_State</span>, the source is left empty (every method of an empty interpreter throws "lua_State invalid").  <br /></td></tr>
+<tr class="memitem:ad975b811f778e092f13d2b126f82579b" id="r_ad975b811f778e092f13d2b126f82579b"><td class="memItemLeft"><a class="el" href="#a2c67dc333eb7557ae31c0548072d9215">LuaInterpreter</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ad975b811f778e092f13d2b126f82579b">operator=</a> (<a class="el" href="#a2c67dc333eb7557ae31c0548072d9215">LuaInterpreter</a> &amp;&amp;rhs) noexcept</td></tr>
+<tr class="memdesc:ad975b811f778e092f13d2b126f82579b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move assignment: closes the current <span class="tt">lua_State</span> and takes over that of <span class="tt">rhs</span>.  <br /></td></tr>
+<tr class="memitem:aceb0cfbc2635061987f1e9059d94467c" id="r_aceb0cfbc2635061987f1e9059d94467c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aceb0cfbc2635061987f1e9059d94467c">execute</a> (char const cmd[])</td></tr>
+<tr class="memdesc:aceb0cfbc2635061987f1e9059d94467c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Execute a Lua command string.  <br /></td></tr>
+<tr class="memitem:a186148c0e5ade70406e0b8d598c3f25e" id="r_a186148c0e5ade70406e0b8d598c3f25e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a186148c0e5ade70406e0b8d598c3f25e">call</a> (<a class="el" href="class_g_c__namespace_1_1_generic_container.html">GenericContainer</a> const &amp;arguments, <a class="el" href="class_g_c__namespace_1_1_generic_container.html">GenericContainer</a> &amp;res)</td></tr>
+<tr class="memdesc:a186148c0e5ade70406e0b8d598c3f25e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Call a Lua function with arguments from a <span class="tt"><a class="el" href="class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span>.  <br /></td></tr>
+<tr class="memitem:acdc77aab9959d7a61c925873730a1163" id="r_acdc77aab9959d7a61c925873730a1163"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#acdc77aab9959d7a61c925873730a1163">do_file</a> (char const fname[])</td></tr>
+<tr class="memdesc:acdc77aab9959d7a61c925873730a1163"><td class="mdescLeft">&#160;</td><td class="mdescRight">Load and execute a Lua script file.  <br /></td></tr>
+<tr class="memitem:a954f6908998c24db8a3597dd6e4c9973" id="r_a954f6908998c24db8a3597dd6e4c9973"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a954f6908998c24db8a3597dd6e4c9973">GC_to_global</a> (<a class="el" href="class_g_c__namespace_1_1_generic_container.html">GenericContainer</a> const &amp;gc, char const global_var[])</td></tr>
+<tr class="memdesc:a954f6908998c24db8a3597dd6e4c9973"><td class="mdescLeft">&#160;</td><td class="mdescRight">Store a <span class="tt"><a class="el" href="class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> as a Lua global variable.  <br /></td></tr>
+<tr class="memitem:a4b9ef737cde0975ad5ee4dbdc613c19b" id="r_a4b9ef737cde0975ad5ee4dbdc613c19b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a4b9ef737cde0975ad5ee4dbdc613c19b">global_to_GC</a> (char const var[], <a class="el" href="class_g_c__namespace_1_1_generic_container.html">GenericContainer</a> &amp;gc)</td></tr>
+<tr class="memdesc:a4b9ef737cde0975ad5ee4dbdc613c19b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert a Lua global variable into a <span class="tt"><a class="el" href="class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span>.  <br /></td></tr>
+<tr class="memitem:a49a8963a83b5e9f75826007c6eba7b91" id="r_a49a8963a83b5e9f75826007c6eba7b91"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a49a8963a83b5e9f75826007c6eba7b91">interactive</a> (int argc, char const **argv, char const **messages, char const *prompt)</td></tr>
+<tr class="memdesc:a49a8963a83b5e9f75826007c6eba7b91"><td class="mdescLeft">&#160;</td><td class="mdescRight">Launch an interactive Lua interpreter mode.  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>A class implementing a simple Lua interpreter. </p>
+<p>The <span class="tt"><a class="el" href="class_g_c__namespace_1_1_lua_interpreter.html" title="A class implementing a simple Lua interpreter.">LuaInterpreter</a></span> class provides an interface for loading and executing Lua scripts, as well as interacting with Lua global variables using the <span class="tt"><a class="el" href="class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span>. </p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="ae641e5c0dbd8bbb2bf1b00364d8cd475" name="ae641e5c0dbd8bbb2bf1b00364d8cd475"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae641e5c0dbd8bbb2bf1b00364d8cd475">&#9670;&#160;</a></span>LuaInterpreter()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">GC_namespace::LuaInterpreter::LuaInterpreter </td>
+          <td>(</td>
+          <td class="paramtype">LuaInterpreter &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Move constructor: takes over the <span class="tt">lua_State</span>, the source is left empty (every method of an empty interpreter throws "lua_State invalid"). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">rhs</td><td>Interpreter to take the state from. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="aa40e6542d470e59ab58d3f59c15d4d11" name="aa40e6542d470e59ab58d3f59c15d4d11"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa40e6542d470e59ab58d3f59c15d4d11">&#9670;&#160;</a></span>state()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void * GC_namespace::LuaInterpreter::state </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The raw <span class="tt">lua_State *</span> owned by this interpreter (null after a move). </p>
+<p>It stays owned by the interpreter: do not close it. Useful to use the Lua C API directly.</p>
+<dl class="section return"><dt>Returns</dt><dd>The <span class="tt">lua_State *</span> (as <span class="tt">void *</span>), or null after a move. </dd></dl>
+
+</div>
+</div>
+<a id="aab05ca7db5627cc814abfd3d8a5dcc35" name="aab05ca7db5627cc814abfd3d8a5dcc35"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aab05ca7db5627cc814abfd3d8a5dcc35">&#9670;&#160;</a></span>operator=() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a2c67dc333eb7557ae31c0548072d9215">LuaInterpreter</a> &amp; GC_namespace::LuaInterpreter::operator= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a2c67dc333eb7557ae31c0548072d9215">LuaInterpreter</a> const &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel delete">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Copy assignment (deleted, see the copy constructor). </p>
+<dl class="section return"><dt>Returns</dt><dd>Not applicable (deleted). </dd></dl>
+
+</div>
+</div>
+<a id="ad975b811f778e092f13d2b126f82579b" name="ad975b811f778e092f13d2b126f82579b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad975b811f778e092f13d2b126f82579b">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a2c67dc333eb7557ae31c0548072d9215">LuaInterpreter</a> &amp; GC_namespace::LuaInterpreter::operator= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a2c67dc333eb7557ae31c0548072d9215">LuaInterpreter</a> &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Move assignment: closes the current <span class="tt">lua_State</span> and takes over that of <span class="tt">rhs</span>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">rhs</td><td>Interpreter to take the state from. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">*this</span>. </dd></dl>
+
+</div>
+</div>
+<a id="aceb0cfbc2635061987f1e9059d94467c" name="aceb0cfbc2635061987f1e9059d94467c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aceb0cfbc2635061987f1e9059d94467c">&#9670;&#160;</a></span>execute()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void GC_namespace::LuaInterpreter::execute </td>
+          <td>(</td>
+          <td class="paramtype">char const</td>          <td class="paramname"><span class="paramname"><em>cmd</em></span>[]</td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Execute a Lua command string. </p>
+<p>This function allows you to run arbitrary Lua code passed as a string.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">cmd</td><td>Lua command to execute. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a186148c0e5ade70406e0b8d598c3f25e" name="a186148c0e5ade70406e0b8d598c3f25e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a186148c0e5ade70406e0b8d598c3f25e">&#9670;&#160;</a></span>call()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void GC_namespace::LuaInterpreter::call </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="class_g_c__namespace_1_1_generic_container.html">GenericContainer</a> const &amp;</td>          <td class="paramname"><span class="paramname"><em>arguments</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="class_g_c__namespace_1_1_generic_container.html">GenericContainer</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>res</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Call a Lua function with arguments from a <span class="tt"><a class="el" href="class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span>. </p>
+<p>This function invokes a Lua function and passes the arguments stored in a <span class="tt"><a class="el" href="class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span>. The result of the function is returned in another <span class="tt"><a class="el" href="class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span>.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">arguments</td><td><span class="tt"><a class="el" href="class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> containing the Lua function name and arguments. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">res</td><td><span class="tt"><a class="el" href="class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> where the result of the Lua function will be stored. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="acdc77aab9959d7a61c925873730a1163" name="acdc77aab9959d7a61c925873730a1163"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acdc77aab9959d7a61c925873730a1163">&#9670;&#160;</a></span>do_file()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void GC_namespace::LuaInterpreter::do_file </td>
+          <td>(</td>
+          <td class="paramtype">char const</td>          <td class="paramname"><span class="paramname"><em>fname</em></span>[]</td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Load and execute a Lua script file. </p>
+<p>This function reads and executes a Lua script from a file.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">fname</td><td>Name of the Lua script file. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a954f6908998c24db8a3597dd6e4c9973" name="a954f6908998c24db8a3597dd6e4c9973"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a954f6908998c24db8a3597dd6e4c9973">&#9670;&#160;</a></span>GC_to_global()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void GC_namespace::LuaInterpreter::GC_to_global </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="class_g_c__namespace_1_1_generic_container.html">GenericContainer</a> const &amp;</td>          <td class="paramname"><span class="paramname"><em>gc</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char const</td>          <td class="paramname"><span class="paramname"><em>global_var</em></span>[]&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Store a <span class="tt"><a class="el" href="class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> as a Lua global variable. </p>
+<p>This function converts a <span class="tt"><a class="el" href="class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> into a Lua global variable.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">gc</td><td>The <span class="tt"><a class="el" href="class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> to convert. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">global_var</td><td>Name of the Lua global variable. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a4b9ef737cde0975ad5ee4dbdc613c19b" name="a4b9ef737cde0975ad5ee4dbdc613c19b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4b9ef737cde0975ad5ee4dbdc613c19b">&#9670;&#160;</a></span>global_to_GC()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void GC_namespace::LuaInterpreter::global_to_GC </td>
+          <td>(</td>
+          <td class="paramtype">char const</td>          <td class="paramname"><span class="paramname"><em>var</em></span>[], </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="class_g_c__namespace_1_1_generic_container.html">GenericContainer</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>gc</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Convert a Lua global variable into a <span class="tt"><a class="el" href="class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span>. </p>
+<p>This function retrieves a Lua global variable and converts it into a <span class="tt"><a class="el" href="class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span>.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">var</td><td>Name of the Lua global variable. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">gc</td><td><span class="tt"><a class="el" href="class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a></span> where the Lua variable will be stored. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a49a8963a83b5e9f75826007c6eba7b91" name="a49a8963a83b5e9f75826007c6eba7b91"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a49a8963a83b5e9f75826007c6eba7b91">&#9670;&#160;</a></span>interactive()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int GC_namespace::LuaInterpreter::interactive </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>argc</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char const **</td>          <td class="paramname"><span class="paramname"><em>argv</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char const **</td>          <td class="paramname"><span class="paramname"><em>messages</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char const *</td>          <td class="paramname"><span class="paramname"><em>prompt</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Launch an interactive Lua interpreter mode. </p>
+<p>This function starts an interactive Lua session, allowing users to enter and execute Lua commands. It accepts the options of the stand-alone <span class="tt">lua</span> program (<span class="tt">-e</span>, <span class="tt">-l</span>, <span class="tt">-i</span>, <span class="tt">-v</span>, <span class="tt">-E</span>, <span class="tt">--</span>, script). <span class="tt">-E</span> ignores <span class="tt">LUA_INIT</span>, <span class="tt">LUA_PATH</span> and <span class="tt">LUA_CPATH</span> (the latter two are reset to the compiled-in defaults even though the libraries of this state were already open).</p>
+<dl class="section note"><dt>Note</dt><dd>Not reentrant and not usable from two threads at once (the SIGINT handler needs process-wide state): a concurrent or nested call throws.</dd></dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">argc</td><td>Number of arguments; only <span class="tt">argv[0..argc-1]</span> are read (<span class="tt">argv[argc]</span> need not be null, a null entry ends the list). A null <span class="tt">argv</span> means no arguments. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">argv</td><td>List of command-line arguments. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">messages</td><td>Messages printed by <span class="tt">-v</span> and at start-up: an array terminated by a null pointer, or null. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">prompt</td><td>Prompt string printed before the results (null: the default <span class="tt">"&gt; "</span>). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">EXIT_SUCCESS</span> on success, <span class="tt">EXIT_FAILURE</span> otherwise. </dd></dl>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following file:<ul>
+<li>/Users/enricobertolazzi/Ricerca/PINS/PINS-submodules/GC/include/GenericContainer/<b>GenericContainerInterface_lua.hh</b></li>
+</ul>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0
+</small></address>
+</div><!-- doc-content -->
+</body>
+</html>
+</div>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

@@ -135,7 +135,7 @@ rake check                                      # unit tests + examples
 rake asan                                       # sanitizer build (build-asan/) + unit tests
 rake test_all                                   # check + asan
 rake install PREFIX=/path/to/prefix             # install
-rake doc                                        # HTML manual -> doxygen/docs/html
+rake doc                                        # HTML manual -> doc_generate/build/html
 rake doc_install                                # copy the manual into docs/
 ```
 

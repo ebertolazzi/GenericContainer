@@ -1,0 +1,41 @@
+/*!
+
+\mainpage GenericContainer
+
+`GenericContainer` is a C++20 class that stores heterogeneous and possibly
+recursive data: scalars, vectors, matrices, and nested vectors and maps of
+other containers. It is meant for passing structured data between C++ code,
+configuration files (JSON, YAML, TOML) and scripting languages (Lua, MATLAB,
+Ruby, plain C).
+
+\code{.cpp}
+#include "GenericContainer.hh"
+using namespace GC;
+
+GenericContainer gc;
+gc["name"]   = "solver";
+gc["tol"]    = 1e-8;
+gc["iters"]  = 100;
+gc["weights"].set_vec_real( { 1.0, 0.5, 0.25 } );
+gc.print( std::cout );
+\endcode
+
+This manual is organised as follows:
+
+- \ref Introduction "Introduction" — Supported types, design and a first example.
+- \ref Install "Installation" — Build with CMake, options, and use from your own project.
+- \ref Usage "Examples" — Eighteen complete programs with their real output.
+- \ref Quick "Quick reference" — The most used member functions at a glance.
+- \ref GC_namespace::GenericContainer "Class reference" — Every member of GenericContainer.
+- Bridges — \ref Lua "Lua", \ref Matlab "MATLAB", \ref CInterface "C, FFI and Ruby", JSON, YAML and TOML (see Topics).
+
+\author Enrico Bertolazzi
+\n Dipartimento di Ingegneria Industriale, Università degli Studi di Trento
+\n [Personal homepage](https://e.bertolazzi.dii.unitn.it) ·
+[GitHub repository](https://github.com/ebertolazzi/GenericContainer)
+
+\copyright Copyright © 2013–2026 Enrico Bertolazzi.
+Distributed under the [BSD 2-Clause License](https://opensource.org/license/bsd-2-clause);
+see the `LICENSE.md` file in the repository.
+
+*/

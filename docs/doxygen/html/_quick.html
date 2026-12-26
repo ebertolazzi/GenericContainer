@@ -1,0 +1,1086 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>GenericContainer: Quick Reference &#8212; GenericContainer</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=f537eb2c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/doxygen-dark.css?v=2d6fea69" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../_static/documentation_options.js?v=60dbed4a"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=fc97db16"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'doxygen/html/_quick';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/GC-new.jpeg" class="logo__image only-light" alt="GenericContainer - home"/>
+    <img src="../../_static/GC-new.jpeg" class="logo__image only-dark pst-js-only" alt="GenericContainer - home"/>
+  
+  
+    <p class="title logo__title">GenericContainer</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="index.html">
+    Manual
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../bridges.html">
+    Bridges
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/GenericContainer" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="index.html">
+    Manual
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../bridges.html">
+    Bridges
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/GenericContainer" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">GenericContainer: Quick Reference</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="quick-reference">
+<h1>Quick Reference<a class="headerlink" href="#quick-reference" title="Link to this heading">#</a></h1>
+<div class="doxygen-content docutils container">
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>GenericContainer: Quick Reference</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/ams']
+  },
+  tex: {
+    macros: {},
+    packages: ['base','configmacros','ams']
+  }
+};
+</script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">GenericContainer<span id="projectnumber">&#160;2.0</span>
+   </div>
+   <div id="projectbrief">Heterogeneous, recursive data container for C++</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.18.0 -->
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": false,
+  "searchEngine": false,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="doc-content">
+<div><div class="header">
+  <div class="headertitle"><div class="title">Quick Reference </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><h2 class="doxsection"><a class="anchor" id="autotoc_md0"></a>
+Initialize GenericContainer</h2>
+<div class="fragment"><div class="line"><span class="keyword">using </span>string           = string;</div>
+<div class="line"><span class="keyword">using </span>bool_type        = bool;</div>
+<div class="line"><span class="keyword">using </span>int_type         = int32_t;</div>
+<div class="line"><span class="keyword">using </span>long_type        = int64_t;</div>
+<div class="line"><span class="keyword">using </span>uint_type        = uint32_t;</div>
+<div class="line"><span class="keyword">using </span>ulong_type       = uint64_t;</div>
+<div class="line"><span class="keyword">using </span>real_type        = double;</div>
+<div class="line"><span class="keyword">using </span>complex_type     = complex&lt;real_type&gt;;</div>
+<div class="line"><span class="keyword">using </span>string_type      = string;</div>
+<div class="line"><span class="keyword">using </span>vec_pointer_type = vector&lt;pointer_type&gt;;</div>
+<div class="line"><span class="keyword">using </span>vec_bool_type    = vector&lt;bool_type&gt;;</div>
+<div class="line"><span class="keyword">using </span>vec_int_type     = vector&lt;int_type&gt;;</div>
+<div class="line"><span class="keyword">using </span>vec_long_type    = vector&lt;long_type&gt;;</div>
+<div class="line"><span class="keyword">using </span>vec_real_type    = vector&lt;real_type&gt;;</div>
+<div class="line"><span class="keyword">using </span>vec_complex_type = vector&lt;complex_type&gt;;</div>
+<div class="line"><span class="keyword">using </span>vec_string_type  = vector&lt;string_type&gt;;</div>
+<div class="line"><span class="keyword">using </span>vector_type      = vector&lt;GenericContainer&gt;;</div>
+<div class="line"><span class="keyword">using </span>map_type         = map&lt;string_type,GenericContainer&gt;;</div>
+<div class="line"><span class="keyword">using </span>vec_uint_type    = vector&lt;uint_type&gt;;</div>
+<div class="line"><span class="keyword">using </span>vec_ulong_type   = vector&lt;ulong_type&gt;;</div>
+<div class="line"><span class="keyword">using </span>mat_int_type     = mat_type&lt;int_type&gt;;</div>
+<div class="line"><span class="keyword">using </span>mat_long_type    = mat_type&lt;long_type&gt;;</div>
+<div class="line"><span class="keyword">using </span>mat_real_type    = mat_type&lt;real_type&gt;;</div>
+<div class="line"><span class="keyword">using </span>mat_complex_type = mat_type&lt;complex_type&gt;;</div>
+</div><!-- fragment --><div class="fragment"><div class="line">gc.clear();          <span class="comment">// Clears the content of the `GenericContainer`, resetting it to an empty state.</span></div>
+<div class="line">gc.erase( <span class="stringliteral">&quot;pippo&quot;</span> ); <span class="comment">// Removes an item from the map stored in the `GenericContainer` by its key.</span></div>
+</div><!-- fragment --><div class="fragment"><div class="line"><a class="code hl_typedef" href="namespace_g_c__namespace.html#a638017cff2286972d6a30b9a3c409077">GC::vec_string_type</a> keys;</div>
+<div class="line">gc.get_keys( keys ); <span class="comment">// Extracts the keys of the map stored in the `GenericContainer` into a vector of strings</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">string</span> keys = gc.get_keys(); <span class="comment">// Extracts the keys of the map stored in the `GenericContainer` as a comma-separated string</span></div>
+<div class="ttc" id="anamespace_g_c__namespace_html_a638017cff2286972d6a30b9a3c409077"><div class="ttname"><a href="namespace_g_c__namespace.html#a638017cff2286972d6a30b9a3c409077">GC_namespace::vec_string_type</a></div><div class="ttdeci">vector&lt; string_type &gt; vec_string_type</div><div class="ttdoc">vector of strings</div><div class="ttdef"><b>Definition</b> GenericContainer.hh:216</div></div>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md1"></a>
+ENUM</h3>
+<p>This enum class defines the types that are allowed to be used in the <span class="tt">GenericContainer</span>. The types are categorized as simple types, vector types, matrix types, and complex types.</p>
+<div class="fragment"><div class="line">NOTYPE,      </div>
+<div class="line">POINTER,     </div>
+<div class="line">BOOL,        </div>
+<div class="line">INTEGER,     </div>
+<div class="line">LONG,        </div>
+<div class="line">REAL,        </div>
+<div class="line">COMPLEX,     </div>
+<div class="line">STRING,      </div>
+<div class="line"> </div>
+<div class="line"><span class="comment">// Vector types</span></div>
+<div class="line">VEC_POINTER, </div>
+<div class="line">VEC_BOOL,    </div>
+<div class="line">VEC_INTEGER, </div>
+<div class="line">VEC_LONG,    </div>
+<div class="line">VEC_REAL,    </div>
+<div class="line">VEC_COMPLEX, </div>
+<div class="line">VEC_STRING,  </div>
+<div class="line"> </div>
+<div class="line"><span class="comment">// Matrix types</span></div>
+<div class="line">MAT_INTEGER, </div>
+<div class="line">MAT_LONG,    </div>
+<div class="line">MAT_REAL,    </div>
+<div class="line">MAT_COMPLEX, </div>
+<div class="line"> </div>
+<div class="line"><span class="comment">// Complex types</span></div>
+<div class="line">VECTOR,      </div>
+<div class="line">MAP          </div>
+</div><!-- fragment --><div class="fragment"><div class="line">TypeAllowed t = gc.get_type();</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">string</span> s = gc.get_type_name(); <span class="comment">// Return a string representing the type of data stored.</span></div>
+<div class="line"> </div>
+<div class="line">gc.info( std::cout ); <span class="comment">// Print information about the kind of data stored to a stream.</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">string</span> res = gc.info(); <span class="comment">// Print information about the kind of data stored as a string.</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">unsigned</span> ne = gc.get_num_elements(); <span class="comment">// Return the number of elements in the first level of the generic container.</span></div>
+<div class="line">                                     <span class="comment">// For scalar elements (e.g., boolean, integer, double), it returns 1.</span></div>
+<div class="line">                                     <span class="comment">// For vector types, it returns the size of the vector.</span></div>
+<div class="line">                                     <span class="comment">// For maps, it returns the number of keys.</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">unsigned</span> nr = gc.num_rows(); <span class="comment">// Return the number of rows in the internally stored matrix. Return 1 for scalar.</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">unsigned</span> nr = gc.num_cols(); <span class="comment">// Return the number of columns in the internally stored matrix. Return 1 for scalar.</span></div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
+Scalars write</h2>
+<div class="fragment"><div class="line">GenericContainer gc;</div>
+<div class="line">gc = 12;</div>
+<div class="line">gc.set_int(1);</div>
+<div class="line">gc.set_long(1);</div>
+</div><!-- fragment --><div class="fragment"><div class="line">gc.set(  value ); <span class="comment">// value can be bool, int, double etc.</span></div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
+Matrix</h2>
+<div class="fragment"><div class="line"><a class="code hl_class" href="class_g_c__namespace_1_1mat__type.html">GC::mat_type</a> m;</div>
+<div class="line"> </div>
+<div class="line">m.<a class="code hl_function" href="class_g_c__namespace_1_1mat__type.html#a5f07f6ad1dc9f517d07f8d1bfd3a4744">resize</a>( num_row, num_col );</div>
+<div class="line"> </div>
+<div class="line">vector&lt;double&gt; C; </div>
+<div class="line">m.<a class="code hl_function" href="class_g_c__namespace_1_1mat__type.html#abc157e9a31acb8e0d2a1af64ebb382f3">get_column</a>( nc, C ); <span class="comment">// Copy the specified column of the matrix to a vector.</span></div>
+<div class="line"> </div>
+<div class="line">vector&lt;double&gt; R; </div>
+<div class="line">m.<a class="code hl_function" href="class_g_c__namespace_1_1mat__type.html#a545065e1f363da9bab1a1c4c2541fdd1">get_row</a>( nr, R ); <span class="comment">// Copy the specified row of the matrix to a vector.</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">unsigned</span> rows = m.<a class="code hl_function" href="class_g_c__namespace_1_1mat__type.html#a6667b80b1788d17f008883d4d3bdb358">num_rows</a>();</div>
+<div class="line"><span class="keywordtype">unsigned</span> cols = m.<a class="code hl_function" href="class_g_c__namespace_1_1mat__type.html#a188b808e3ae54815946b2b466fb5ca0b">num_cols</a>();</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">unsigned</span> i=0, j=1;</div>
+<div class="line"><span class="keywordtype">double</span> mij = m(i,j); <span class="comment">// Provides constant access to the element at position (i, j).</span></div>
+<div class="line"> </div>
+<div class="line">m.<a class="code hl_function" href="class_g_c__namespace_1_1mat__type.html#a712e3e72ee4ecf43374f5ea0cfd1dd43">info</a>( std::cout );</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">string</span> res = m.<a class="code hl_function" href="class_g_c__namespace_1_1mat__type.html#a712e3e72ee4ecf43374f5ea0cfd1dd43">info</a>();</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">double</span> * ptr = m.data();</div>
+<div class="ttc" id="aclass_g_c__namespace_1_1mat__type_html"><div class="ttname"><a href="class_g_c__namespace_1_1mat__type.html">GC_namespace::mat_type</a></div><div class="ttdoc">Dense dynamic matrix type backed by std::vector.</div><div class="ttdef"><b>Definition</b> GenericContainer.hh:360</div></div>
+<div class="ttc" id="aclass_g_c__namespace_1_1mat__type_html_a188b808e3ae54815946b2b466fb5ca0b"><div class="ttname"><a href="class_g_c__namespace_1_1mat__type.html#a188b808e3ae54815946b2b466fb5ca0b">GC_namespace::mat_type::num_cols</a></div><div class="ttdeci">std::size_t num_cols() const</div><div class="ttdoc">Number of columns.</div><div class="ttdef"><b>Definition</b> GenericContainer.hh:498</div></div>
+<div class="ttc" id="aclass_g_c__namespace_1_1mat__type_html_a545065e1f363da9bab1a1c4c2541fdd1"><div class="ttname"><a href="class_g_c__namespace_1_1mat__type.html#a545065e1f363da9bab1a1c4c2541fdd1">GC_namespace::mat_type::get_row</a></div><div class="ttdeci">void get_row(std::size_t const nr, vector&lt; TYPE &gt; &amp;R) const</div><div class="ttdoc">Copy row nr into vector R (resized to num_cols()).</div><div class="ttdef"><b>Definition</b> GenericContainer.hh:570</div></div>
+<div class="ttc" id="aclass_g_c__namespace_1_1mat__type_html_a5f07f6ad1dc9f517d07f8d1bfd3a4744"><div class="ttname"><a href="class_g_c__namespace_1_1mat__type.html#a5f07f6ad1dc9f517d07f8d1bfd3a4744">GC_namespace::mat_type::resize</a></div><div class="ttdeci">void resize(std::size_t const nr, std::size_t const nc)</div><div class="ttdoc">Resize to nr x nc, zero-filling all elements (destructive, as before).</div><div class="ttdef"><b>Definition</b> GenericContainer.hh:454</div></div>
+<div class="ttc" id="aclass_g_c__namespace_1_1mat__type_html_a6667b80b1788d17f008883d4d3bdb358"><div class="ttname"><a href="class_g_c__namespace_1_1mat__type.html#a6667b80b1788d17f008883d4d3bdb358">GC_namespace::mat_type::num_rows</a></div><div class="ttdeci">std::size_t num_rows() const</div><div class="ttdoc">Number of rows.</div><div class="ttdef"><b>Definition</b> GenericContainer.hh:492</div></div>
+<div class="ttc" id="aclass_g_c__namespace_1_1mat__type_html_a712e3e72ee4ecf43374f5ea0cfd1dd43"><div class="ttname"><a href="class_g_c__namespace_1_1mat__type.html#a712e3e72ee4ecf43374f5ea0cfd1dd43">GC_namespace::mat_type::info</a></div><div class="ttdeci">void info(ostream_type &amp;stream) const</div><div class="ttdoc">Print a short description of the matrix to stream.</div><div class="ttdef"><b>Definition</b> GenericContainer.hh:635</div></div>
+<div class="ttc" id="aclass_g_c__namespace_1_1mat__type_html_abc157e9a31acb8e0d2a1af64ebb382f3"><div class="ttname"><a href="class_g_c__namespace_1_1mat__type.html#abc157e9a31acb8e0d2a1af64ebb382f3">GC_namespace::mat_type::get_column</a></div><div class="ttdeci">void get_column(std::size_t const nc, vector&lt; TYPE &gt; &amp;C) const</div><div class="ttdoc">Copy column nc into vector C (resized to num_rows()).</div><div class="ttdef"><b>Definition</b> GenericContainer.hh:540</div></div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
+Scalars write</h2>
+<div class="fragment"><div class="line"><span class="keywordtype">int</span> a{1};</div>
+<div class="line">gc.set_pointer( &amp; a ); <span class="comment">// Set the data type to `pointer_type` and assign a value</span></div>
+<div class="line"> </div>
+<div class="line">gc.free_pointer(); <span class="comment">// Free the pointer and reset the container to an empty state.</span></div>
+</div><!-- fragment --><div class="fragment"><div class="line">gc.set_bool( <span class="keyword">true</span> );  <span class="comment">// Set the data type to `bool_type` and assign a boolean value.</span></div>
+<div class="line">gc.set_int( 12 );     <span class="comment">// Set the data type to `int_type` and assign an integer value.</span></div>
+<div class="line">gc.set_long( 2345 );  <span class="comment">// Set the data type to `long_type` and assign a long integer value.</span></div>
+<div class="line">gc.set_real( 12.34 ); <span class="comment">// Set the data type to `real_type` and assign a floating-point value.</span></div>
+<div class="line"> </div>
+<div class="line"><a class="code hl_typedef" href="namespace_g_c__namespace.html#a2e0eb02c625923e195bdb791b1eeb30f">GC::complex_type</a> c(2,3.4);</div>
+<div class="line">gc.set_complex( c ); <span class="comment">// Set the data type to `complex_type` and assign a complex value.</span></div>
+<div class="line"> </div>
+<div class="line"><a class="code hl_typedef" href="namespace_g_c__namespace.html#aad3d5c33d82da816678e3d65a224036e">GC::real_type</a> re{1.2}, im{2.1} </div>
+<div class="line">gc.set_complex( re, im );</div>
+<div class="line"> </div>
+<div class="line">gc.set_string( <span class="stringliteral">&quot;pippo&quot;</span> ); <span class="comment">// Set the data type to `string_type`, allocate memory, and assign a string value.</span></div>
+<div class="ttc" id="anamespace_g_c__namespace_html_a2e0eb02c625923e195bdb791b1eeb30f"><div class="ttname"><a href="namespace_g_c__namespace.html#a2e0eb02c625923e195bdb791b1eeb30f">GC_namespace::complex_type</a></div><div class="ttdeci">complex&lt; real_type &gt; complex_type</div><div class="ttdoc">complex number with real_type parts</div><div class="ttdef"><b>Definition</b> GenericContainer.hh:208</div></div>
+<div class="ttc" id="anamespace_g_c__namespace_html_aad3d5c33d82da816678e3d65a224036e"><div class="ttname"><a href="namespace_g_c__namespace.html#aad3d5c33d82da816678e3d65a224036e">GC_namespace::real_type</a></div><div class="ttdeci">double real_type</div><div class="ttdoc">double precision real number</div><div class="ttdef"><b>Definition</b> GenericContainer.hh:207</div></div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
+Scalars read</h2>
+<div class="fragment"><div class="line"><a class="code hl_typedef" href="namespace_g_c__namespace.html#aad3d5c33d82da816678e3d65a224036e">GC::real_type</a> res = gc.get_number( <span class="stringliteral">&quot;message if fail&quot;</span> ); <span class="comment">// Get a stored numeric value if the data is boolean, integer, or real type.</span></div>
+<div class="line"> </div>
+<div class="line"><a class="code hl_typedef" href="namespace_g_c__namespace.html#a2e0eb02c625923e195bdb791b1eeb30f">GC::complex_type</a> res = gc.get_complex_number( <span class="stringliteral">&quot;message if fail&quot;</span> ); <span class="comment">// Get a stored complex number if the data is boolean, integer, real, or complex type.</span></div>
+<div class="line"> </div>
+<div class="line">real_type re, im;</div>
+<div class="line"><a class="code hl_typedef" href="namespace_g_c__namespace.html#a2e0eb02c625923e195bdb791b1eeb30f">GC::complex_type</a> res = gc.get_complex_number( re, im ); <span class="comment">// Get a stored complex number if the data is boolean, integer, real, or complex type.</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">void</span> * p = gc.get_pvoid( <span class="stringliteral">&quot;message if fail&quot;</span> ); <span class="comment">// Return the stored data as a generic pointer.</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">void</span> ** p = gc.get_ppvoid( <span class="stringliteral">&quot;message if fail&quot;</span> ); <span class="comment">// Return the stored data as a generic double pointer.</span></div>
+<div class="line"> </div>
+<div class="line">int_type * p = gc.get_int_pointer(); <span class="comment">// Return the stored data as a pointer to integer</span></div>
+<div class="line"> </div>
+<div class="line">long_type * p = gc.get_long_pointer(); <span class="comment">// Return the stored data as a pointer to long</span></div>
+<div class="line"> </div>
+<div class="line">real_type * p = gc.get_real_pointer(); <span class="comment">// Return the stored data as a pointer to real_type.</span></div>
+<div class="line"> </div>
+<div class="line">complex_type * p = gc.get_complex_pointer(); <span class="comment">// Return the stored data as a pointer to complex_type.</span></div>
+</div><!-- fragment --><div class="fragment"><div class="line"><span class="keywordtype">int</span>    res1;</div>
+<div class="line"><span class="keywordtype">double</span> res2;</div>
+<div class="line"><span class="keywordtype">long</span>   res3;</div>
+<div class="line">gc1.get_value&lt;<span class="keywordtype">int</span>&gt;   ( res1, <span class="stringliteral">&quot;message if fail&quot;</span> ); <span class="comment">// Get the stored value.</span></div>
+<div class="line">gc2.get_value&lt;<span class="keywordtype">double</span>&gt;( res2, <span class="stringliteral">&quot;message if fail&quot;</span> ); <span class="comment">// Get the stored value.</span></div>
+<div class="line">gc3.get_value&lt;<span class="keywordtype">long</span>&gt;  ( res3, <span class="stringliteral">&quot;message if fail&quot;</span> ); <span class="comment">// Get the stored value.</span></div>
+</div><!-- fragment --><div class="fragment"><div class="line"><span class="keywordtype">int</span>    res1;</div>
+<div class="line"><span class="keywordtype">double</span> res2;</div>
+<div class="line"><span class="keywordtype">long</span>   res3;</div>
+<div class="line"><span class="keywordtype">int</span>    * res1 = gc1.get_pointer&lt;<span class="keywordtype">int</span>&gt;   ( res1, <span class="stringliteral">&quot;message if fail&quot;</span> ); <span class="comment">// Get the stored value.</span></div>
+<div class="line"><span class="keywordtype">double</span> * res2 = gc2.get_pointer&lt;<span class="keywordtype">double</span>&gt;( res2, <span class="stringliteral">&quot;message if fail&quot;</span> ); <span class="comment">// Get the stored value.</span></div>
+<div class="line"><span class="keywordtype">long</span>   * res3 = gc3.get_pointer&lt;<span class="keywordtype">int</span>&gt;   ( res3, <span class="stringliteral">&quot;message if fail&quot;</span> ); <span class="comment">// Get the stored value.</span></div>
+</div><!-- fragment --><div class="fragment"><div class="line">bool_type res = gc.get_bool( <span class="stringliteral">&quot;message if fail&quot;</span> ); <span class="comment">// Get the stored value as a boolean.</span></div>
+<div class="line">int_type  res = gc.get_int( <span class="stringliteral">&quot;message if fail&quot;</span> );  <span class="comment">// Get the stored value as an integer.</span></div>
+<div class="line">long_type res = gc.get_long( <span class="stringliteral">&quot;message if fail&quot;</span> );  <span class="comment">// Get the stored value as a long integer.</span></div>
+<div class="line"> </div>
+<div class="line">int_type   res = gc.get_as_int( <span class="stringliteral">&quot;message if fail&quot;</span> );  <span class="comment">// Get the stored value that can bve converted as an integer.</span></div>
+<div class="line">uint_type  res = gc.get_as_uint( <span class="stringliteral">&quot;message if fail&quot;</span> );</div>
+<div class="line">long_type  res = gc.get_as_long( <span class="stringliteral">&quot;message if fail&quot;</span> );</div>
+<div class="line">ulong_type res = gc.get_as_ulong( <span class="stringliteral">&quot;message if fail&quot;</span> );</div>
+<div class="line"> </div>
+<div class="line">real_type    res = gc.get_real( <span class="stringliteral">&quot;message if fail&quot;</span> );</div>
+<div class="line">complex_type res = gc.get_complex( <span class="stringliteral">&quot;message if fail&quot;</span> );</div>
+<div class="line">string_type  res = gc.get_string( <span class="stringliteral">&quot;message if fail&quot;</span> );</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md6"></a>
+Vector write</h2>
+<div class="fragment"><div class="line">gc.set_vector( 200 ); <span class="comment">// Initializes a vector of GenericContainer of 200 elements</span></div>
+</div><!-- fragment --><div class="fragment"><div class="line">gc.set_vec_pointer( 100 ); <span class="comment">// Set the data to `vec_pointer_type`, allocate and initialize.</span></div>
+<div class="line"> </div>
+<div class="line">vec_pointer_type v;</div>
+<div class="line">gc.set_vec_pointer( v ); <span class="comment">// SSet the data to `vec_pointer_type` by copying from another vector.</span></div>
+<div class="line"> </div>
+<div class="line">gc.set_vec_bool( 100 );  <span class="comment">// Set the data to `vec_bool_type`, allocate and initialize.</span></div>
+<div class="line"> </div>
+<div class="line">vec_bool_type v;</div>
+<div class="line">gc.set_vec_bool( v ); <span class="comment">// Set the data to `vec_bool_type` by copying from another vector</span></div>
+<div class="line"> </div>
+<div class="line">gc.set_vec_int( 100 ); <span class="comment">// Set the data to `vec_int_type`, allocate and initialize.</span></div>
+<div class="line"> </div>
+<div class="line">vec_int_type v;</div>
+<div class="line">gc.set_vec_int( v ); <span class="comment">// Set the data to `vec_int_type` by copying from another vector.</span></div>
+<div class="line"> </div>
+<div class="line">gc.set_vec_long( 100 ); <span class="comment">// Set the data to `vec_long_type`, allocate and initialize.</span></div>
+<div class="line"> </div>
+<div class="line">vec_long_type v;</div>
+<div class="line">gc.set_vec_long( v ); <span class="comment">// Set the data to `vec_long_type` by copying from another vector.</span></div>
+<div class="line"> </div>
+<div class="line">gc.set_vec_real( 100 );</div>
+<div class="line"> </div>
+<div class="line">vec_real_type v;</div>
+<div class="line">gc.set_vec_real( v ); <span class="comment">// Set the data to `vec_real_type` by copying from another vector.</span></div>
+<div class="line"> </div>
+<div class="line">gc.set_vec_complex( 100 ); <span class="comment">// Set the data to `vec_complex_type`, allocate and initialize.</span></div>
+<div class="line"> </div>
+<div class="line">vec_complex_type v;</div>
+<div class="line">gc.set_vec_complex( v ); <span class="comment">// Set the data to `vec_complex_type` by copying from another vector.</span></div>
+<div class="line"> </div>
+<div class="line">gc.set_vec_string( 100 );</div>
+<div class="line"> </div>
+<div class="line">vec_string_type v;</div>
+<div class="line">gc.set_vec_string( v ); <span class="comment">// Set the data to `vec_string_type` by copying from another vector.</span></div>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md7"></a>
+Push</h3>
+<div class="fragment"><div class="line">gc.push_bool( <span class="keyword">true</span> ); <span class="comment">// Add a boolean value to `vec_bool_type` or a general `vector_type`.</span></div>
+<div class="line"> </div>
+<div class="line">gc.push_int( 23 );   <span class="comment">// Add an integer value to `vec_int_type` or a general `vector_type`.</span></div>
+<div class="line"> </div>
+<div class="line">gc.push_long( 2345678998 ); <span class="comment">// Add a long integer value to `vec_long_type` or a general `vector_type`.</span></div>
+<div class="line"> </div>
+<div class="line">gc.push_real( 12.34 ); <span class="comment">// Add a real number to `vec_real_type` or a general `vector_type`.</span></div>
+<div class="line"> </div>
+<div class="line">complex_type c;</div>
+<div class="line">gc.push_complex( c ); <span class="comment">// Add a complex number to `vec_complex_type` or a general `vector_type`.</span></div>
+<div class="line"> </div>
+<div class="line">gc.push_complex( 23.0, 34.0 ); <span class="comment">// Add a complex number to `vec_complex_type` or a general `vector_type`.</span></div>
+<div class="line"> </div>
+<div class="line">gc.push_string(<span class="stringliteral">&quot;pippo&quot;</span>); <span class="comment">// Add a string to `vec_string_type` or a general `vector_type`.</span></div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md8"></a>
+Vector read</h2>
+<div class="fragment"><div class="line">vector_type      &amp; res = gc.get_vector( <span class="stringliteral">&quot;message if fail&quot;</span> ); <span class="comment">// Get the stored value as a vector of `GenericoContainer`</span></div>
+<div class="line">vec_pointer_type &amp; res = gc.get_vec_pointer( <span class="stringliteral">&quot;message if fail&quot;</span> );</div>
+<div class="line">vec_bool_type    &amp; res = gc.get_vec_bool( <span class="stringliteral">&quot;message if fail&quot;</span> );</div>
+<div class="line">vec_int_type     &amp; res = gc.get_vec_int( <span class="stringliteral">&quot;message if fail&quot;</span> );</div>
+<div class="line">vec_long_type    &amp; res = gc.get_vec_long( <span class="stringliteral">&quot;message if fail&quot;</span> );</div>
+<div class="line">vec_real_type    &amp; res = gc.get_vec_real( <span class="stringliteral">&quot;message if fail&quot;</span> );</div>
+<div class="line">vec_complex_type &amp; res = gc.get_vec_complex( <span class="stringliteral">&quot;message if fail&quot;</span> );</div>
+<div class="line">vec_string_type  &amp; res = gc.get_vec_string( <span class="stringliteral">&quot;message if fail&quot;</span> );</div>
+</div><!-- fragment --><div class="fragment"><div class="line">integer i{ 2 };</div>
+<div class="line">GenericContainer &amp; <a class="code hl_namespace" href="namespace_g_c__namespace.html">GC</a> = gc[i];                   <span class="comment">// Get the `i`-th `GenericContainer` of the stored data, create if not exixts.</span></div>
+<div class="line">GenericContainer &amp; <a class="code hl_namespace" href="namespace_g_c__namespace.html">GC</a> = gc(i,<span class="stringliteral">&quot;message if fail&quot;</span>); <span class="comment">// Get the `i`-th `GenericContainer` of the stored data.</span></div>
+<div class="ttc" id="anamespace_g_c__namespace_html"><div class="ttname"><a href="namespace_g_c__namespace.html">GC_namespace</a></div><div class="ttdoc">Namespace for the Generic Container.</div><div class="ttdef"><b>Definition</b> GenericContainer.hh:67</div></div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md9"></a>
+Map write</h2>
+<div class="fragment"><div class="line">map_type &amp; m = gc.set_map(); <span class="comment">// Initializes a map of GenericContainer.</span></div>
+</div><!-- fragment --><div class="fragment"><div class="line">GenericContainer &amp; <a class="code hl_namespace" href="namespace_g_c__namespace.html">GC</a> = gc[<span class="stringliteral">&quot;key&quot;</span>]; <span class="comment">// create GenericContainer if key do not exists</span></div>
+<div class="line">GenericContainer &amp; <a class="code hl_namespace" href="namespace_g_c__namespace.html">GC</a> = gc(<span class="stringliteral">&quot;key&quot;</span>, <span class="stringliteral">&quot;message if fail&quot;</span> );</div>
+<div class="line"> </div>
+<div class="line">vec_string_type keys;</div>
+<div class="line">keys.push_back(<span class="stringliteral">&quot;pippo&quot;</span>);</div>
+<div class="line">keys.push_back(<span class="stringliteral">&quot;pluto&quot;</span>);</div>
+<div class="line">GenericContainer &amp; <a class="code hl_namespace" href="namespace_g_c__namespace.html">GC</a> = gc(keys, <span class="stringliteral">&quot;message if fail&quot;</span> );</div>
+<div class="line"> </div>
+<div class="line"><span class="preprocessor">## Map read</span></div>
+<div class="line"> </div>
+<div class="line">\code{.cc}</div>
+<div class="line">map_type &amp; m = gc.get_map( <span class="stringliteral">&quot;message if fail&quot;</span> ); <span class="comment">// Get the stored data as a map of `GenericContainer`.</span></div>
+</div><!-- fragment --><div class="fragment"><div class="line">bool_type res = gc.get_map_bool( <span class="stringliteral">&quot;key&quot;</span>, <span class="stringliteral">&quot;message if fail&quot;</span> ); <span class="comment">// Get the stored value in the map as boolean.</span></div>
+<div class="line"> </div>
+<div class="line">bool_type res = gc.get_map_bool( std::initializer_list&lt;string&gt;{<span class="stringliteral">&quot;pippo&quot;</span>,<span class="stringliteral">&quot;pluto&quot;</span>});</div>
+<div class="line"><span class="comment">// equivalent to: bool_type res = gc(&quot;pippo&quot;)(&quot;pluto&quot;).get_bool();</span></div>
+<div class="line"> </div>
+<div class="line">vec_string_type keys;</div>
+<div class="line">keys.push_back(<span class="stringliteral">&quot;pippo&quot;</span>);</div>
+<div class="line">keys.push_back(<span class="stringliteral">&quot;pluto&quot;</span>);</div>
+<div class="line">bool_type res = gc.get_map_bool( keys, , <span class="stringliteral">&quot;message if fail&quot;</span> );</div>
+<div class="line"><span class="comment">// equivalent to: bool_type res = gc(&quot;pippo&quot;)(&quot;pluto&quot;).get_bool(&quot;message if fail&quot;);</span></div>
+</div><!-- fragment --><div class="fragment"><div class="line">int_type res = gc.get_map_int( <span class="stringliteral">&quot;key&quot;</span>, <span class="stringliteral">&quot;message if fail&quot;</span> ); <span class="comment">// Get the stored value in the map as integer.</span></div>
+<div class="line"> </div>
+<div class="line">int_type res = gc.get_map_int( std::initializer_list&lt;string&gt;{<span class="stringliteral">&quot;pippo&quot;</span>,<span class="stringliteral">&quot;pluto&quot;</span>});</div>
+<div class="line"><span class="comment">// equivalent to: bool_type res = gc(&quot;pippo&quot;)(&quot;pluto&quot;).get_bool();</span></div>
+<div class="line"> </div>
+<div class="line">vec_string_type keys;</div>
+<div class="line">keys.push_back(<span class="stringliteral">&quot;pippo&quot;</span>);</div>
+<div class="line">keys.push_back(<span class="stringliteral">&quot;pluto&quot;</span>);</div>
+<div class="line">int_type res = gc.get_map_int( keys, , <span class="stringliteral">&quot;message if fail&quot;</span> );</div>
+<div class="line"><span class="comment">// equivalent to: bool_type res = gc(&quot;pippo&quot;)(&quot;pluto&quot;).get_int(&quot;message if fail&quot;);</span></div>
+</div><!-- fragment --><div class="fragment"><div class="line">real_type res = gc.get_map_number( <span class="stringliteral">&quot;key&quot;</span>, <span class="stringliteral">&quot;message if fail&quot;</span> ); <span class="comment">// Get the stored value in the map as real number.</span></div>
+<div class="line"> </div>
+<div class="line">real_type res = gc.get_map_int( std::initializer_list&lt;string&gt;{<span class="stringliteral">&quot;pippo&quot;</span>,<span class="stringliteral">&quot;pluto&quot;</span>});</div>
+<div class="line"><span class="comment">// equivalent to: bool_type res = gc(&quot;pippo&quot;)(&quot;pluto&quot;).get_number();</span></div>
+<div class="line"> </div>
+<div class="line">vec_string_type keys;</div>
+<div class="line">keys.push_back(<span class="stringliteral">&quot;pippo&quot;</span>);</div>
+<div class="line">keys.push_back(<span class="stringliteral">&quot;pluto&quot;</span>);</div>
+<div class="line">real_type res = gc.get_map_number( keys, , <span class="stringliteral">&quot;message if fail&quot;</span> );</div>
+<div class="line"><span class="comment">// equivalent to: bool_type res = gc(&quot;pippo&quot;)(&quot;pluto&quot;).get_int(&quot;message if fail&quot;);</span></div>
+</div><!-- fragment --><div class="fragment"><div class="line"><span class="keywordtype">string</span> res = gc.get_map_string( <span class="stringliteral">&quot;key&quot;</span>, <span class="stringliteral">&quot;message if fail&quot;</span> ); <span class="comment">// Get the stored value in the map as string.</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">string</span> res = gc.get_map_int( std::initializer_list&lt;string&gt;{<span class="stringliteral">&quot;pippo&quot;</span>,<span class="stringliteral">&quot;pluto&quot;</span>});</div>
+<div class="line"><span class="comment">// equivalent to: bool_type res = gc(&quot;pippo&quot;)(&quot;pluto&quot;).get_string();</span></div>
+<div class="line"> </div>
+<div class="line">vec_string_type keys;</div>
+<div class="line">keys.push_back(<span class="stringliteral">&quot;pippo&quot;</span>);</div>
+<div class="line">keys.push_back(<span class="stringliteral">&quot;pluto&quot;</span>);</div>
+<div class="line"><span class="keywordtype">string</span> res = gc.get_map_string( keys, , <span class="stringliteral">&quot;message if fail&quot;</span> );</div>
+<div class="line"><span class="comment">// equivalent to: bool_type res = gc(&quot;pippo&quot;)(&quot;pluto&quot;).get_string(&quot;message if fail&quot;);</span></div>
+</div><!-- fragment --><div class="fragment"><div class="line">vec_real_type <span class="keyword">const</span> &amp; res = gc.get_map_vec_real( <span class="stringliteral">&quot;key&quot;</span>, <span class="stringliteral">&quot;message if fail&quot;</span> ); <span class="comment">// Get the stored value in the map as vector of reals.</span></div>
+<div class="line"> </div>
+<div class="line">vec_real_type <span class="keyword">const</span> &amp; res = gc.get_map_vec_real( std::initializer_list&lt;string&gt;{<span class="stringliteral">&quot;pippo&quot;</span>,<span class="stringliteral">&quot;pluto&quot;</span>});</div>
+<div class="line"><span class="comment">// equivalent to: bool_type res = gc(&quot;pippo&quot;)(&quot;pluto&quot;).get_vec_real();</span></div>
+<div class="line"> </div>
+<div class="line">vec_string_type keys;</div>
+<div class="line">keys.push_back(<span class="stringliteral">&quot;pippo&quot;</span>);</div>
+<div class="line">keys.push_back(<span class="stringliteral">&quot;pluto&quot;</span>);</div>
+<div class="line">vec_real_type <span class="keyword">const</span> &amp; res = gc.get_map_vec_real( keys, <span class="stringliteral">&quot;message if fail&quot;</span> );</div>
+<div class="line"><span class="comment">// equivalent to: bool_type res = gc(&quot;pippo&quot;)(&quot;pluto&quot;).get_vec_real(&quot;message if fail&quot;);</span></div>
+</div><!-- fragment --><div class="fragment"><div class="line">vec_complex_type <span class="keyword">const</span> &amp; res = gc.get_map_vec_complex( <span class="stringliteral">&quot;key&quot;</span>, <span class="stringliteral">&quot;message if fail&quot;</span> ); <span class="comment">// Get the stored value in the map as vector of complex number.</span></div>
+<div class="line"> </div>
+<div class="line">vec_complex_type <span class="keyword">const</span> &amp; res = gc.get_map_vec_complex( std::initializer_list&lt;string&gt;{<span class="stringliteral">&quot;pippo&quot;</span>,<span class="stringliteral">&quot;pluto&quot;</span>});</div>
+<div class="line"><span class="comment">// equivalent to: bool_type res = gc(&quot;pippo&quot;)(&quot;pluto&quot;).get_vec_real();</span></div>
+<div class="line"> </div>
+<div class="line">vec_string_type keys;</div>
+<div class="line">keys.push_back(<span class="stringliteral">&quot;pippo&quot;</span>);</div>
+<div class="line">keys.push_back(<span class="stringliteral">&quot;pluto&quot;</span>);</div>
+<div class="line">vec_complex_type <span class="keyword">const</span> &amp; res = gc.get_map_vec_complex( keys, , <span class="stringliteral">&quot;message if fail&quot;</span> );</div>
+<div class="line"><span class="comment">// equivalent to: bool_type res = gc(&quot;pippo&quot;)(&quot;pluto&quot;).get_vec_real(&quot;message if fail&quot;);</span></div>
+</div><!-- fragment --><div class="fragment"><div class="line">vec_string_type <span class="keyword">const</span> &amp; res = gc.get_map_vec_string( <span class="stringliteral">&quot;key&quot;</span>, <span class="stringliteral">&quot;message if fail&quot;</span> ); <span class="comment">// Get the stored value in the map as vector of strings.</span></div>
+<div class="line"> </div>
+<div class="line">vec_complex_type <span class="keyword">const</span> &amp; res = gc.get_map_vec_string( std::initializer_list&lt;string&gt;{<span class="stringliteral">&quot;pippo&quot;</span>,<span class="stringliteral">&quot;pluto&quot;</span>});</div>
+<div class="line"><span class="comment">// equivalent to: bool_type res = gc(&quot;pippo&quot;)(&quot;pluto&quot;).get_vec_real();</span></div>
+<div class="line"> </div>
+<div class="line">vec_string_type keys;</div>
+<div class="line">keys.push_back(<span class="stringliteral">&quot;pippo&quot;</span>);</div>
+<div class="line">keys.push_back(<span class="stringliteral">&quot;pluto&quot;</span>);</div>
+<div class="line">vec_string_type <span class="keyword">const</span> &amp; res = gc.get_map_vec_string( keys, <span class="stringliteral">&quot;message if fail&quot;</span> );</div>
+<div class="line"><span class="comment">// equivalent to: bool_type res = gc(&quot;pippo&quot;)(&quot;pluto&quot;).get_vec_real(&quot;message if fail&quot;);</span></div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md10"></a>
+Matrix write</h2>
+<div class="fragment"><div class="line"><span class="keywordtype">unsigned</span> nr{2}, nc{3};</div>
+<div class="line">gc.set_mat_int( nr, nc ); <span class="comment">// Set the data to `mat_int_type`, allocate and initialize.</span></div>
+<div class="line"> </div>
+<div class="line"><a class="code hl_typedef" href="namespace_g_c__namespace.html#a0af8d4ef7f1578c9ee717f82285a2bdd">mat_int_type</a> m;</div>
+<div class="line">gc.set_mat_int( m ); <span class="comment">// Set the data to `mat_int_type` by copying from another matrix.</span></div>
+<div class="line"> </div>
+<div class="line">gc.set_mat_long( nr, nc ); <span class="comment">// Set the data to `mat_long_type`, allocate and initialize.</span></div>
+<div class="line"> </div>
+<div class="line"><a class="code hl_typedef" href="namespace_g_c__namespace.html#a160b17e464aa5634213779e62efd841a">mat_long_type</a> m;</div>
+<div class="line">gc.set_mat_long( m ); <span class="comment">// Set the data to `mat_long_type` by copying from another matrix.</span></div>
+<div class="line"> </div>
+<div class="line">gc.set_mat_real( nr, nc ); <span class="comment">// Set the data to `mat_real_type`, allocate and initialize.</span></div>
+<div class="line"> </div>
+<div class="line"><a class="code hl_typedef" href="namespace_g_c__namespace.html#a2e60874c678fe38416bfa3bd9866e102">mat_real_type</a> m;</div>
+<div class="line">gc.set_mat_real( m ); <span class="comment">// Set the data to `mat_real_type` by copying from another matrix.</span></div>
+<div class="line"> </div>
+<div class="line">gc.set_mat_complex( nr, nc ); <span class="comment">// Set the data to `mat_complex_type`, allocate and initialize.</span></div>
+<div class="line"> </div>
+<div class="line"><a class="code hl_typedef" href="namespace_g_c__namespace.html#a78b1dd4a53b6369660231f2aa3f39da4">mat_complex_type</a> m;</div>
+<div class="line">gc.set_mat_complex( m ); <span class="comment">// Set the data to `mat_complex_type` by copying from another matrix.</span></div>
+<div class="ttc" id="anamespace_g_c__namespace_html_a0af8d4ef7f1578c9ee717f82285a2bdd"><div class="ttname"><a href="namespace_g_c__namespace.html#a0af8d4ef7f1578c9ee717f82285a2bdd">GC_namespace::mat_int_type</a></div><div class="ttdeci">mat_type&lt; int_type &gt; mat_int_type</div><div class="ttdoc">matrix of int_type</div><div class="ttdef"><b>Definition</b> GenericContainer.hh:672</div></div>
+<div class="ttc" id="anamespace_g_c__namespace_html_a160b17e464aa5634213779e62efd841a"><div class="ttname"><a href="namespace_g_c__namespace.html#a160b17e464aa5634213779e62efd841a">GC_namespace::mat_long_type</a></div><div class="ttdeci">mat_type&lt; long_type &gt; mat_long_type</div><div class="ttdoc">matrix of long_type</div><div class="ttdef"><b>Definition</b> GenericContainer.hh:673</div></div>
+<div class="ttc" id="anamespace_g_c__namespace_html_a2e60874c678fe38416bfa3bd9866e102"><div class="ttname"><a href="namespace_g_c__namespace.html#a2e60874c678fe38416bfa3bd9866e102">GC_namespace::mat_real_type</a></div><div class="ttdeci">mat_type&lt; real_type &gt; mat_real_type</div><div class="ttdoc">matrix of real_type</div><div class="ttdef"><b>Definition</b> GenericContainer.hh:674</div></div>
+<div class="ttc" id="anamespace_g_c__namespace_html_a78b1dd4a53b6369660231f2aa3f39da4"><div class="ttname"><a href="namespace_g_c__namespace.html#a78b1dd4a53b6369660231f2aa3f39da4">GC_namespace::mat_complex_type</a></div><div class="ttdeci">mat_type&lt; complex_type &gt; mat_complex_type</div><div class="ttdoc">matrix of complex_type</div><div class="ttdef"><b>Definition</b> GenericContainer.hh:675</div></div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md11"></a>
+Matrix read</h2>
+<div class="fragment"><div class="line">mat_int_type     &amp; m = gc.get_mat_int( <span class="stringliteral">&quot;message if fail&quot;</span> ); <span class="comment">// Get the stored value as a matrix of integers</span></div>
+<div class="line">mat_long_type    &amp; m = gc.get_mat_long( <span class="stringliteral">&quot;message if fail&quot;</span> );</div>
+<div class="line">mat_real_type    &amp; m = gc.get_mat_real( <span class="stringliteral">&quot;message if fail&quot;</span> );</div>
+<div class="line">mat_complex_type &amp; m = gc.get_mat_complex( <span class="stringliteral">&quot;message if fail&quot;</span> );</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md12"></a>
+Conversion</h2>
+<div class="fragment"><div class="line">vec_int_type v;</div>
+<div class="line">gc.copyto_vec_int( v, <span class="stringliteral">&quot;message if fail&quot;</span> );</div>
+<div class="line"> </div>
+<div class="line">vec_uint_type v;</div>
+<div class="line">gc.copyto_vec_uint( v, <span class="stringliteral">&quot;message if fail&quot;</span> );</div>
+<div class="line"> </div>
+<div class="line">vec_long_type v;</div>
+<div class="line">gc.copyto_vec_long( v, <span class="stringliteral">&quot;message if fail&quot;</span> );</div>
+<div class="line"> </div>
+<div class="line">vec_ulong_type v;</div>
+<div class="line">gc.copyto_vec_ulong( v, <span class="stringliteral">&quot;message if fail&quot;</span> );</div>
+<div class="line"> </div>
+<div class="line">vec_real_type v;</div>
+<div class="line">gc.copyto_vec_real( v, <span class="stringliteral">&quot;message if fail&quot;</span> );</div>
+<div class="line"> </div>
+<div class="line">vec_complex_type v;</div>
+<div class="line">gc.copyto_vec_complex( v, <span class="stringliteral">&quot;message if fail&quot;</span> );</div>
+<div class="line"> </div>
+<div class="line">vec_string_type v;</div>
+<div class="line">gc.copyto_vec_string( v, <span class="stringliteral">&quot;message if fail&quot;</span> );</div>
+</div><!-- fragment --><div class="fragment"><div class="line">mat_int_type m;</div>
+<div class="line">gc.copyto_mat_int( m, <span class="stringliteral">&quot;message if fail&quot;</span> );</div>
+<div class="line"> </div>
+<div class="line">mat_long_type m;</div>
+<div class="line">gc.copyto_mat_long( m, <span class="stringliteral">&quot;message if fail&quot;</span> );</div>
+<div class="line"> </div>
+<div class="line">mat_real_type m;</div>
+<div class="line">gc.copyto_mat_real( m, <span class="stringliteral">&quot;message if fail&quot;</span> );</div>
+<div class="line"> </div>
+<div class="line">mat_complex_type m;</div>
+<div class="line">gc.copyto_mat_complex( m, <span class="stringliteral">&quot;message if fail&quot;</span> );</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md13"></a>
+get at position</h2>
+<div class="fragment"><div class="line">integer i;</div>
+<div class="line">real_type res = gc.get_number_at( i, <span class="stringliteral">&quot;message if fail&quot;</span> );</div>
+<div class="line"> </div>
+<div class="line">complex_type res = gc.get_complex_number_at( i, <span class="stringliteral">&quot;message if fail&quot;</span> );</div>
+<div class="line"> </div>
+<div class="line">complex_type re, im;</div>
+<div class="line">gc.get_complex_number_at( i, re, im, <span class="stringliteral">&quot;message if fail&quot;</span> );</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> * ip = gc.get_pointer_at&lt;<span class="keywordtype">int</span>&gt;( i );</div>
+<div class="line"> </div>
+<div class="line">bool_type    res = gc.get_bool_at( i, <span class="stringliteral">&quot;message if fail&quot;</span> );</div>
+<div class="line">int_type     res = gc.get_int_at( i, <span class="stringliteral">&quot;message if fail&quot;</span> );</div>
+<div class="line">long_type    res = gc.get_long_at( i, <span class="stringliteral">&quot;message if fail&quot;</span> );</div>
+<div class="line">real_type    res = gc.get_real_at( i, <span class="stringliteral">&quot;message if fail&quot;</span> );</div>
+<div class="line">complex_type res = gc.get_complex_at( i, <span class="stringliteral">&quot;message if fail&quot;</span> );</div>
+<div class="line"><span class="keywordtype">string</span>       res = gc.get_string_at( i, <span class="stringliteral">&quot;message if fail&quot;</span> );</div>
+<div class="line"> </div>
+<div class="line">int_type     res = gc.get_int_at( i, j, <span class="stringliteral">&quot;message if fail&quot;</span> );</div>
+<div class="line">long_type    res = gc.get_long_at( i, j, <span class="stringliteral">&quot;message if fail&quot;</span> );</div>
+<div class="line">real_type    res = gc.get_real_at( i, j, <span class="stringliteral">&quot;message if fail&quot;</span> );</div>
+<div class="line">complex_type res = gc.get_complex_at( i, j, <span class="stringliteral">&quot;message if fail&quot;</span> );</div>
+<div class="line"> </div>
+<div class="line"><a class="code hl_class" href="class_g_c__namespace_1_1_generic_container.html">GC::GenericContainer</a> <a class="code hl_namespace" href="namespace_g_c__namespace.html">GC</a> = gc.get_gc_at( i, <span class="stringliteral">&quot;message if fail&quot;</span> );</div>
+<div class="ttc" id="aclass_g_c__namespace_1_1_generic_container_html"><div class="ttname"><a href="class_g_c__namespace_1_1_generic_container.html">GC_namespace::GenericContainer</a></div><div class="ttdoc">The GenericContainer class provides a flexible container for storing heterogeneous data types.</div><div class="ttdef"><b>Definition</b> GenericContainer.hh:936</div></div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md14"></a>
+promotion</h2>
+<div class="fragment"><div class="line">gc.promote_to_int();</div>
+<div class="line">gc.promote_to_long();</div>
+<div class="line">gc.promote_to_real();</div>
+<div class="line">gc.promote_to_complex();</div>
+<div class="line">gc.promote_to_vec_int();</div>
+<div class="line">gc.promote_to_vec_long();</div>
+<div class="line">gc.promote_to_vec_real();</div>
+<div class="line">gc.promote_to_vec_complex();</div>
+<div class="line">gc.promote_to_mat_int();</div>
+<div class="line">gc.promote_to_mat_long();</div>
+<div class="line">gc.promote_to_mat_real();</div>
+<div class="line">gc.promote_to_mat_complex();</div>
+<div class="line">gc.promote_to_vector();</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md15"></a>
+Check</h2>
+<div class="fragment"><div class="line"><span class="keywordtype">bool</span> ok = gc.exists( <span class="stringliteral">&quot;key&quot;</span> ); <span class="comment">// true if is a map and the key exists.</span></div>
+<div class="line"> </div>
+<div class="line">vec_string_type keys;</div>
+<div class="line">keys.push_back(<span class="stringliteral">&quot;pippo&quot;</span>);</div>
+<div class="line">keys.push_back(<span class="stringliteral">&quot;pluto&quot;</span>);</div>
+<div class="line"><span class="keywordtype">bool</span> ok = gc.exists( keys ); <span class="comment">// true if is a map and any of the keys exists.</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">string</span> key = gc.must_exists( keys, <span class="stringliteral">&quot;message if fail&quot;</span> ); <span class="comment">// return founded key</span></div>
+<div class="line"> </div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">bool</span> ok = get_if_exists( <span class="stringliteral">&quot;key&quot;</span>, value ); <span class="comment">// value any of bool, int, etc</span></div>
+<div class="line"><span class="keywordtype">bool</span> ok = get_if_exists( keys, value ); <span class="comment">// value any of bool, int, etc</span></div>
+<div class="line"> </div>
+<div class="line"> </div>
+<div class="line"><span class="preprocessor">## print and copy</span></div>
+<div class="line"> </div>
+<div class="line">\code{.cc}</div>
+<div class="line"> </div>
+<div class="line"><span class="comment">// print content of gc</span></div>
+<div class="line">gc.dump( std::cout );</div>
+<div class="line">gc.print( std::cout ); <span class="comment">// alias of dump</span></div>
+<div class="line"> </div>
+<div class="line"><span class="comment">// print content of gc without values</span></div>
+<div class="line">gc.print_content_types( std::cout );</div>
+<div class="line"> </div>
+<div class="line"><span class="comment">// return a string with the first difference found, if the string is empty the containers are identical.</span></div>
+<div class="line"><span class="keywordtype">string</span> diff = gc.compare_content( gc1, <span class="stringliteral">&quot;message if fail&quot;</span> );</div>
+<div class="line"> </div>
+<div class="line">gc.to_gc(gc1);   <span class="comment">// Copy the contents of gc int gc1</span></div>
+<div class="line">gc.from_gc(gc1); <span class="comment">// Copy the contents of gc1 int gc</span></div>
+<div class="line">gc.merge(gc1);   <span class="comment">// make a union of gc and gc1</span></div>
+<div class="line">gc.swap(gc1);    <span class="comment">// exchange the contents in O(1), no copy</span></div>
+<div class="line"> </div>
+<div class="line"><span class="comment">// recursively turn a VECTOR of numbers (or of strings) into the smallest VEC_*</span></div>
+<div class="line"><span class="comment">// type that holds them all (bool &lt; int &lt; long &lt; real &lt; complex), and a VECTOR</span></div>
+<div class="line"><span class="comment">// of equal-length numeric vectors into a matrix</span></div>
+<div class="line">gc.collapse();</div>
+<div class="line"> </div>
+<div class="line"><span class="comment">// name of a type tag</span></div>
+<div class="line">std::string_view name = to_string( GC_type::VEC_REAL );   <span class="comment">// &quot;vec_real_type&quot;</span></div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md16"></a>
+Serialization</h2>
+<div class="fragment"><div class="line">int32_t n = gc.mem_size();                     <span class="comment">// bytes needed by the serialized form</span></div>
+<div class="line"> </div>
+<div class="line">std::vector&lt;uint8_t&gt; buffer = gc.serialize();  <span class="comment">// allocate and serialize in one call</span></div>
+<div class="line"> </div>
+<div class="line">std::vector&lt;uint8_t&gt; buf2;</div>
+<div class="line">int32_t written = gc.serialize( buf2 );        <span class="comment">// resizes buf2 as needed</span></div>
+<div class="line"> </div>
+<div class="line">uint8_t raw[1024];</div>
+<div class="line">int32_t w = gc.serialize( 1024, raw );         <span class="comment">// into a caller-owned buffer; returns bytes written</span></div>
+<div class="line"> </div>
+<div class="line">GenericContainer gc2;</div>
+<div class="line">int32_t read = gc2.de_serialize( buffer );     <span class="comment">// rebuild from a buffer; returns bytes read</span></div>
+<div class="line">gc2.de_serialize( 1024, raw );</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md17"></a>
+Tables</h2>
+<div class="fragment"><div class="line"><span class="comment">// read a whitespace-separated table with a header line</span></div>
+<div class="line">gc.read_formatted_data( <span class="stringliteral">&quot;data.txt&quot;</span> );               <span class="comment">// map with &quot;headers&quot; and &quot;data&quot;</span></div>
+<div class="line">GenericContainer pars;</div>
+<div class="line">gc.read_formatted_data2( <span class="stringliteral">&quot;data.txt&quot;</span>, <span class="stringliteral">&quot;#%&quot;</span>, <span class="stringliteral">&quot; \t&quot;</span>, &amp;pars ); <span class="comment">// one named vector per column</span></div>
+<div class="line"> </div>
+<div class="line">gc.write_formatted_data( std::cout, <span class="charliteral">&#39;\t&#39;</span> );         <span class="comment">// inverse of read_formatted_data</span></div>
+<div class="line"> </div>
+<div class="line"><span class="comment">// free functions</span></div>
+<div class="line">vec_string_type headers{ <span class="stringliteral">&quot;t&quot;</span>, <span class="stringliteral">&quot;x&quot;</span> };</div>
+<div class="line">vector_type     columns;                            <span class="comment">// one vector per column</span></div>
+<div class="line">write_table( headers, columns, std::cout, <span class="charliteral">&#39;\t&#39;</span> );</div>
+<div class="line">mat_real_type   mat( 10, 2 );</div>
+<div class="line">write_table( headers, mat, std::cout, <span class="charliteral">&#39;\t&#39;</span> );</div>
+<div class="line">write_table_formatted( headers, columns, std::cout ); <span class="comment">// aligned columns, for humans</span></div>
+</div><!-- fragment --><p><span class="tt">writeTable</span> and <span class="tt">writeTableFormatted</span> are the deprecated names of <span class="tt">write_table</span> and <span class="tt">write_table_formatted</span>.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md18"></a>
+JSON, YAML and TOML</h2>
+<div class="fragment"><div class="line"><span class="keywordtype">bool</span> ok = gc.from_file( <span class="stringliteral">&quot;config.yaml&quot;</span> );  <span class="comment">// format chosen from the extension: .json, .yaml/.yml, .toml</span></div>
+<div class="line"> </div>
+<div class="line">std::ifstream in( <span class="stringliteral">&quot;in.yaml&quot;</span> );</div>
+<div class="line">ok = gc.from_yaml( in );                  <span class="comment">// also from_json( in ), from_toml( in )</span></div>
+<div class="line">ok = gc.from_yaml( std::string( <span class="stringliteral">&quot;a: 1&quot;</span> ) );</div>
+<div class="line"> </div>
+<div class="line">std::ofstream out( <span class="stringliteral">&quot;out.json&quot;</span> );</div>
+<div class="line">gc.to_json( out );                        <span class="comment">// also to_yaml( out ), to_toml( out )</span></div>
+<div class="line">std::string text = gc.to_yaml();          <span class="comment">// to_json() and to_toml() return strings too</span></div>
+<div class="line"> </div>
+<div class="line"><span class="comment">// static constructors: build a new container from text</span></div>
+<div class="line">GenericContainer a = GenericContainer::gc_from_json( R<span class="stringliteral">&quot;({&quot;x&quot;: 1})&quot; );</span></div>
+<div class="line"><span class="stringliteral">GenericContainer b = GenericContainer::gc_from_yaml( </span><span class="stringliteral">&quot;x: 1&quot;</span> );</div>
+<div class="line">GenericContainer c = GenericContainer::gc_from_toml( <span class="stringliteral">&quot;x = 1&quot;</span> );</div>
+</div><!-- fragment --><p>The readers return <span class="tt">false</span> and leave a message on <span class="tt">std::cerr</span> when the input cannot be parsed. Each format needs its bridge to be enabled at build time. </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0
+</small></address>
+</div><!-- doc-content -->
+</body>
+</html>
+</div>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+.. meta::faec18d701310e90382a499cfe4364303377149f3e491cdc131801cd83552c0232dab71f3577cafcb368b341c1f1fb6e09e267dff9b8575b3f4275830edae15c
+
+:orphan:
+
+.. title:: GenericContainer: C, FFI and Ruby interfaces
+
+C, FFI and Ruby interfaces
+==========================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: _c_interface.html

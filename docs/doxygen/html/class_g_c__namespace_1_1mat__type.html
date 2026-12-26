@@ -1,0 +1,1402 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>GenericContainer: GC_namespace::mat_type&amp;lt; TYPE &amp;gt; Class Template Reference &#8212; GenericContainer</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=f537eb2c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/doxygen-dark.css?v=2d6fea69" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../_static/documentation_options.js?v=60dbed4a"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=fc97db16"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'doxygen/html/class_g_c__namespace_1_1mat__type';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/GC-new.jpeg" class="logo__image only-light" alt="GenericContainer - home"/>
+    <img src="../../_static/GC-new.jpeg" class="logo__image only-dark pst-js-only" alt="GenericContainer - home"/>
+  
+  
+    <p class="title logo__title">GenericContainer</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="index.html">
+    Manual
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../bridges.html">
+    Bridges
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/GenericContainer" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="index.html">
+    Manual
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../bridges.html">
+    Bridges
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/GenericContainer" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">GenericContainer: GC_namespace::mat_type&amp;lt; TYPE &amp;gt; Class Template Reference</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="mat-type-lt-type-gt-class-template-reference">
+<h1>mat_type&amp;lt; TYPE &amp;gt; Class Template Reference<a class="headerlink" href="#mat-type-lt-type-gt-class-template-reference" title="Link to this heading">#</a></h1>
+<div class="doxygen-content docutils container">
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>GenericContainer: GC_namespace::mat_type&lt; TYPE &gt; Class Template Reference</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/ams']
+  },
+  tex: {
+    macros: {},
+    packages: ['base','configmacros','ams']
+  }
+};
+</script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">GenericContainer<span id="projectnumber">&#160;2.0</span>
+   </div>
+   <div id="projectbrief">Heterogeneous, recursive data container for C++</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.18.0 -->
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": false,
+  "searchEngine": false,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a href="namespace_g_c__namespace.html">GC_namespace</a></li><li class="navelem"><a href="class_g_c__namespace_1_1mat__type.html">mat_type</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div id="doc-content">
+<div class="header">
+  <div class="summary">
+<a href="#pub-types">Public Types</a> &#124;
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="class_g_c__namespace_1_1mat__type-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">GC_namespace::mat_type&lt; TYPE &gt; Class Template Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Dense dynamic matrix type backed by <span class="tt">std::vector</span>.  
+ <a href="#details">More...</a></p>
+
+<p><code>#include &lt;GenericContainer.hh&gt;</code></p>
+<div class="dynheader">
+Inheritance diagram for GC_namespace::mat_type&lt; TYPE &gt;:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_g_c__namespace_1_1mat__type__inherit__graph.svg" width="188" height="126"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<center><span class="legend">[<a href="graph_legend.html">legend</a>]</span></center></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
+Public Types</h2></td></tr>
+<tr class="memitem:add74a216a8dd47258ce90bd629f5e241" id="r_add74a216a8dd47258ce90bd629f5e241"><td class="memItemLeft"><a id="add74a216a8dd47258ce90bd629f5e241" name="add74a216a8dd47258ce90bd629f5e241"></a>
+using&#160;</td><td class="memItemRight"><b>Base</b> = std::vector&lt;TYPE&gt;</td></tr>
+<tr class="memdesc:add74a216a8dd47258ce90bd629f5e241"><td class="mdescLeft">&#160;</td><td class="mdescRight">Underlying <span class="tt">std::vector</span> type. <br /></td></tr>
+<tr class="memitem:a31edc124537fac962d4badf44a8a5018" id="r_a31edc124537fac962d4badf44a8a5018"><td class="memItemLeft"><a id="a31edc124537fac962d4badf44a8a5018" name="a31edc124537fac962d4badf44a8a5018"></a>
+using&#160;</td><td class="memItemRight"><b>value_type</b> = TYPE</td></tr>
+<tr class="memdesc:a31edc124537fac962d4badf44a8a5018"><td class="mdescLeft">&#160;</td><td class="mdescRight">Type of the matrix elements. <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:ab59f1ec2db53142a315015556f522f9a" id="r_ab59f1ec2db53142a315015556f522f9a"><td class="memItemLeft"><a id="ab59f1ec2db53142a315015556f522f9a" name="ab59f1ec2db53142a315015556f522f9a"></a>
+&#160;</td><td class="memItemRight"><b>mat_type</b> ()</td></tr>
+<tr class="memdesc:ab59f1ec2db53142a315015556f522f9a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Empty 0 x 0 matrix. <br /></td></tr>
+<tr class="memitem:a96d73b7bb9efefb58958309c5c3c6098" id="r_a96d73b7bb9efefb58958309c5c3c6098"><td class="memItemLeft"><a id="a96d73b7bb9efefb58958309c5c3c6098" name="a96d73b7bb9efefb58958309c5c3c6098"></a>
+&#160;</td><td class="memItemRight"><b>mat_type</b> (mat_type const &amp;)=default</td></tr>
+<tr class="memdesc:a96d73b7bb9efefb58958309c5c3c6098"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy constructor (copies storage and dimensions). <br /></td></tr>
+<tr class="memitem:a83a12ab8e8fa8565c05b300c53b2fb47" id="r_a83a12ab8e8fa8565c05b300c53b2fb47"><td class="memItemLeft"><a class="el" href="#ab59f1ec2db53142a315015556f522f9a">mat_type</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a83a12ab8e8fa8565c05b300c53b2fb47">operator=</a> (<a class="el" href="#ab59f1ec2db53142a315015556f522f9a">mat_type</a> const &amp;)=default</td></tr>
+<tr class="memdesc:a83a12ab8e8fa8565c05b300c53b2fb47"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy assignment (copies storage and dimensions).  <br /></td></tr>
+<tr class="memitem:ad1ac539070779963b4a6e87fa8fb1bc1" id="r_ad1ac539070779963b4a6e87fa8fb1bc1"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ad1ac539070779963b4a6e87fa8fb1bc1">mat_type</a> (mat_type &amp;&amp;other) noexcept</td></tr>
+<tr class="memdesc:ad1ac539070779963b4a6e87fa8fb1bc1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move constructor; the source is left as an empty 0 x 0 matrix.  <br /></td></tr>
+<tr class="memitem:a7faa88524a9577b341888827a6168c7e" id="r_a7faa88524a9577b341888827a6168c7e"><td class="memItemLeft"><a class="el" href="#ab59f1ec2db53142a315015556f522f9a">mat_type</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a7faa88524a9577b341888827a6168c7e">operator=</a> (<a class="el" href="#ab59f1ec2db53142a315015556f522f9a">mat_type</a> &amp;&amp;other) noexcept</td></tr>
+<tr class="memdesc:a7faa88524a9577b341888827a6168c7e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move assignment; the source is left as an empty 0 x 0 matrix.  <br /></td></tr>
+<tr class="memitem:aaefb13faf1a224d6016f83855132689e" id="r_aaefb13faf1a224d6016f83855132689e"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aaefb13faf1a224d6016f83855132689e">mat_type</a> (std::size_t const nr, std::size_t const nc)</td></tr>
+<tr class="memdesc:aaefb13faf1a224d6016f83855132689e"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">nr</span> x <span class="tt">nc</span> matrix with all elements zero-initialized.  <br /></td></tr>
+<tr class="memitem:a5f07f6ad1dc9f517d07f8d1bfd3a4744" id="r_a5f07f6ad1dc9f517d07f8d1bfd3a4744"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a5f07f6ad1dc9f517d07f8d1bfd3a4744">resize</a> (std::size_t const nr, std::size_t const nc)</td></tr>
+<tr class="memdesc:a5f07f6ad1dc9f517d07f8d1bfd3a4744"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resize to <span class="tt">nr</span> x <span class="tt">nc</span>, zero-filling all elements (destructive, as before).  <br /></td></tr>
+<tr class="memitem:a8b5dac658feb05e69ab903788033fbbd" id="r_a8b5dac658feb05e69ab903788033fbbd"><td class="memItemLeft"><a id="a8b5dac658feb05e69ab903788033fbbd" name="a8b5dac658feb05e69ab903788033fbbd"></a>
+void&#160;</td><td class="memItemRight"><b>clear</b> ()</td></tr>
+<tr class="memdesc:a8b5dac658feb05e69ab903788033fbbd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reset to an empty 0 x 0 matrix. <br /></td></tr>
+<tr class="memitem:a1786d1616e1130acd6375ffee48b82be" id="r_a1786d1616e1130acd6375ffee48b82be"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a1786d1616e1130acd6375ffee48b82be">empty</a> () const noexcept</td></tr>
+<tr class="memdesc:a1786d1616e1130acd6375ffee48b82be"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when the matrix holds no elements.  <br /></td></tr>
+<tr class="memitem:ab96aa65fe01765265b058dcf51856c0d" id="r_ab96aa65fe01765265b058dcf51856c0d"><td class="memTemplParams" colspan="2">template&lt;std::integral T1, std::integral T2&gt; </td></tr>
+<tr class="memitem:ab96aa65fe01765265b058dcf51856c0d template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab96aa65fe01765265b058dcf51856c0d">resize</a> (T1 const nr, T2 const nc)</td></tr>
+<tr class="memdesc:ab96aa65fe01765265b058dcf51856c0d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resize to <span class="tt">nr</span> x <span class="tt">nc</span> (any integral types), zero-filling all elements.  <br /></td></tr>
+<tr class="memitem:a6667b80b1788d17f008883d4d3bdb358" id="r_a6667b80b1788d17f008883d4d3bdb358"><td class="memItemLeft">std::size_t&#160;</td><td class="memItemRight"><a class="el" href="#a6667b80b1788d17f008883d4d3bdb358">num_rows</a> () const</td></tr>
+<tr class="memdesc:a6667b80b1788d17f008883d4d3bdb358"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of rows.  <br /></td></tr>
+<tr class="memitem:a188b808e3ae54815946b2b466fb5ca0b" id="r_a188b808e3ae54815946b2b466fb5ca0b"><td class="memItemLeft">std::size_t&#160;</td><td class="memItemRight"><a class="el" href="#a188b808e3ae54815946b2b466fb5ca0b">num_cols</a> () const</td></tr>
+<tr class="memdesc:a188b808e3ae54815946b2b466fb5ca0b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of columns.  <br /></td></tr>
+<tr class="memitem:ae06b6b034188aae861df2cf9927de07c" id="r_ae06b6b034188aae861df2cf9927de07c"><td class="memItemLeft">TYPE const &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ae06b6b034188aae861df2cf9927de07c">operator()</a> (std::size_t const i, std::size_t const j) const</td></tr>
+<tr class="memdesc:ae06b6b034188aae861df2cf9927de07c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bounds-checked element access (throws on out-of-range indices).  <br /></td></tr>
+<tr class="memitem:ac95eb04fec85833d6278dedd6d796d13" id="r_ac95eb04fec85833d6278dedd6d796d13"><td class="memItemLeft">TYPE &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ac95eb04fec85833d6278dedd6d796d13">operator()</a> (std::size_t const i, std::size_t const j)</td></tr>
+<tr class="memdesc:ac95eb04fec85833d6278dedd6d796d13"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bounds-checked element access (throws on out-of-range indices).  <br /></td></tr>
+<tr class="memitem:abc157e9a31acb8e0d2a1af64ebb382f3" id="r_abc157e9a31acb8e0d2a1af64ebb382f3"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#abc157e9a31acb8e0d2a1af64ebb382f3">get_column</a> (std::size_t const nc, vector&lt; TYPE &gt; &amp;C) const</td></tr>
+<tr class="memdesc:abc157e9a31acb8e0d2a1af64ebb382f3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy column <span class="tt">nc</span> into vector <span class="tt">C</span> (resized to <span class="tt"><a class="el" href="#a6667b80b1788d17f008883d4d3bdb358" title="Number of rows.">num_rows()</a></span>).  <br /></td></tr>
+<tr class="memitem:a212f4ef80050d25d1dc7a1d184c3122a" id="r_a212f4ef80050d25d1dc7a1d184c3122a"><td class="memTemplParams" colspan="2">template&lt;std::integral T&gt; </td></tr>
+<tr class="memitem:a212f4ef80050d25d1dc7a1d184c3122a template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a212f4ef80050d25d1dc7a1d184c3122a">get_column</a> (T const nc, vector&lt; TYPE &gt; &amp;C) const</td></tr>
+<tr class="memdesc:a212f4ef80050d25d1dc7a1d184c3122a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy column <span class="tt">nc</span> into vector <span class="tt">C</span> (any integral index type).  <br /></td></tr>
+<tr class="memitem:a545065e1f363da9bab1a1c4c2541fdd1" id="r_a545065e1f363da9bab1a1c4c2541fdd1"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a545065e1f363da9bab1a1c4c2541fdd1">get_row</a> (std::size_t const nr, vector&lt; TYPE &gt; &amp;R) const</td></tr>
+<tr class="memdesc:a545065e1f363da9bab1a1c4c2541fdd1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy row <span class="tt">nr</span> into vector <span class="tt">R</span> (resized to <span class="tt"><a class="el" href="#a188b808e3ae54815946b2b466fb5ca0b" title="Number of columns.">num_cols()</a></span>).  <br /></td></tr>
+<tr class="memitem:ac7a9dee6fa3e0f576dfef121eeadc5e9" id="r_ac7a9dee6fa3e0f576dfef121eeadc5e9"><td class="memTemplParams" colspan="2">template&lt;std::integral T&gt; </td></tr>
+<tr class="memitem:ac7a9dee6fa3e0f576dfef121eeadc5e9 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ac7a9dee6fa3e0f576dfef121eeadc5e9">get_row</a> (T const nr, vector&lt; TYPE &gt; &amp;R) const</td></tr>
+<tr class="memdesc:ac7a9dee6fa3e0f576dfef121eeadc5e9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy row <span class="tt">nr</span> into vector <span class="tt">R</span> (any integral index type).  <br /></td></tr>
+<tr class="memitem:af6a631d71c3fbfab806f4b599c4199c3" id="r_af6a631d71c3fbfab806f4b599c4199c3"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#af6a631d71c3fbfab806f4b599c4199c3">get_column</a> (std::size_t const nc, TYPE *C) const</td></tr>
+<tr class="memdesc:af6a631d71c3fbfab806f4b599c4199c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy column <span class="tt">nc</span> into buffer <span class="tt">C</span> (must hold <span class="tt"><a class="el" href="#a6667b80b1788d17f008883d4d3bdb358" title="Number of rows.">num_rows()</a></span> elements).  <br /></td></tr>
+<tr class="memitem:ad6120c422b49039f0717b86d40bb37a2" id="r_ad6120c422b49039f0717b86d40bb37a2"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad6120c422b49039f0717b86d40bb37a2">get_row</a> (std::size_t const nr, TYPE *R) const</td></tr>
+<tr class="memdesc:ad6120c422b49039f0717b86d40bb37a2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy row <span class="tt">nr</span> into buffer <span class="tt">R</span> (must hold <span class="tt"><a class="el" href="#a188b808e3ae54815946b2b466fb5ca0b" title="Number of columns.">num_cols()</a></span> elements).  <br /></td></tr>
+<tr class="memitem:a712e3e72ee4ecf43374f5ea0cfd1dd43" id="r_a712e3e72ee4ecf43374f5ea0cfd1dd43"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a712e3e72ee4ecf43374f5ea0cfd1dd43">info</a> (<a class="el" href="namespace_g_c__namespace.html#aba86b1e2daf9221d49718c3eedd4c4f4">ostream_type</a> &amp;stream) const</td></tr>
+<tr class="memdesc:a712e3e72ee4ecf43374f5ea0cfd1dd43"><td class="mdescLeft">&#160;</td><td class="mdescRight">Print a short description of the matrix to <span class="tt">stream</span>.  <br /></td></tr>
+<tr class="memitem:ae713c804755b629195e7cf29ad471ebb" id="r_ae713c804755b629195e7cf29ad471ebb"><td class="memItemLeft"><a class="el" href="namespace_g_c__namespace.html#a7250c42d61e9b5d7965be75dda31a692">string_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#ae713c804755b629195e7cf29ad471ebb">info</a> () const</td></tr>
+<tr class="memdesc:ae713c804755b629195e7cf29ad471ebb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return a short description of the matrix as a string.  <br /></td></tr>
+<tr class="memitem:ab2313cfcf3d10de0eb86c0b37e8ca1e9" id="r_ab2313cfcf3d10de0eb86c0b37e8ca1e9"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ab2313cfcf3d10de0eb86c0b37e8ca1e9">operator==</a> (<a class="el" href="#ab59f1ec2db53142a315015556f522f9a">mat_type</a> const &amp;other) const</td></tr>
+<tr class="memdesc:ab2313cfcf3d10de0eb86c0b37e8ca1e9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Deep element-wise equality (dimensions and values).  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><div class="compoundTemplParams">template&lt;typename TYPE&gt;<br />
+class GC_namespace::mat_type&lt; TYPE &gt;</div><p>Dense dynamic matrix type backed by <span class="tt">std::vector</span>. </p>
+<p><span class="tt"><a class="el" href="class_g_c__namespace_1_1mat__type.html" title="Dense dynamic matrix type backed by std::vector.">mat_type</a>&lt;TYPE&gt;</span> publicly derives from <span class="tt">std::vector&lt;TYPE&gt;</span> and stores matrix elements in column-major order, matching the historical layout used by <a class="el" href="class_g_c__namespace_1_1_generic_container.html" title="The GenericContainer class provides a flexible container for storing heterogeneous data types.">GenericContainer</a> serialization.</p>
+<p>On top of the vector storage this type preserves the historical matrix semantics:</p><ul>
+<li>the sized constructor and <span class="tt">resize(nr,nc)</span> zero-fill;</li>
+<li><span class="tt"><a class="el" href="#a6667b80b1788d17f008883d4d3bdb358" title="Number of rows.">num_rows()</a>/num_cols()</span> std::size_t accessors;</li>
+<li>linear <span class="tt">operator[]</span> indexing in storage order;</li>
+<li><span class="tt">get_row/get_column</span> copy-out helpers (they throw if the storage is smaller than <span class="tt">nr*nc</span>);</li>
+<li>moving from a matrix leaves it as an empty 0 x 0 matrix.</li>
+</ul>
+<p>Since the base class is a public <span class="tt">std::vector</span>, the storage can be resized behind the matrix's back (<span class="tt">push_back</span>, ...); the checked accessors detect that and throw.</p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">TYPE</td><td>The scalar type of the matrix elements. </td></tr>
+  </table>
+  </dd>
+</dl>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="ad1ac539070779963b4a6e87fa8fb1bc1" name="ad1ac539070779963b4a6e87fa8fb1bc1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad1ac539070779963b4a6e87fa8fb1bc1">&#9670;&#160;</a></span>mat_type() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename TYPE&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="class_g_c__namespace_1_1mat__type.html">GC_namespace::mat_type</a>&lt; TYPE &gt;::mat_type </td>
+          <td>(</td>
+          <td class="paramtype">mat_type&lt; TYPE &gt; &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Move constructor; the source is left as an empty 0 x 0 matrix. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">other</td><td>Matrix to move from (reset to 0 x 0). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aaefb13faf1a224d6016f83855132689e" name="aaefb13faf1a224d6016f83855132689e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaefb13faf1a224d6016f83855132689e">&#9670;&#160;</a></span>mat_type() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename TYPE&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="class_g_c__namespace_1_1mat__type.html">GC_namespace::mat_type</a>&lt; TYPE &gt;::mat_type </td>
+          <td>(</td>
+          <td class="paramtype">std::size_t const</td>          <td class="paramname"><span class="paramname"><em>nr</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t const</td>          <td class="paramname"><span class="paramname"><em>nc</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><span class="tt">nr</span> x <span class="tt">nc</span> matrix with all elements zero-initialized. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">nr</td><td>Number of rows. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">nc</td><td>Number of columns. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a83a12ab8e8fa8565c05b300c53b2fb47" name="a83a12ab8e8fa8565c05b300c53b2fb47"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a83a12ab8e8fa8565c05b300c53b2fb47">&#9670;&#160;</a></span>operator=() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename TYPE&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#ab59f1ec2db53142a315015556f522f9a">mat_type</a> &amp; <a class="el" href="class_g_c__namespace_1_1mat__type.html">GC_namespace::mat_type</a>&lt; TYPE &gt;::operator= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#ab59f1ec2db53142a315015556f522f9a">mat_type</a>&lt; TYPE &gt; const &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel default">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Copy assignment (copies storage and dimensions). </p>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">*this</span>. </dd></dl>
+
+</div>
+</div>
+<a id="a7faa88524a9577b341888827a6168c7e" name="a7faa88524a9577b341888827a6168c7e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7faa88524a9577b341888827a6168c7e">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename TYPE&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#ab59f1ec2db53142a315015556f522f9a">mat_type</a> &amp; <a class="el" href="class_g_c__namespace_1_1mat__type.html">GC_namespace::mat_type</a>&lt; TYPE &gt;::operator= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#ab59f1ec2db53142a315015556f522f9a">mat_type</a>&lt; TYPE &gt; &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Move assignment; the source is left as an empty 0 x 0 matrix. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">other</td><td>Matrix to move from (reset to 0 x 0). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">*this</span>. </dd></dl>
+
+</div>
+</div>
+<a id="a5f07f6ad1dc9f517d07f8d1bfd3a4744" name="a5f07f6ad1dc9f517d07f8d1bfd3a4744"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5f07f6ad1dc9f517d07f8d1bfd3a4744">&#9670;&#160;</a></span>resize() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename TYPE&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="class_g_c__namespace_1_1mat__type.html">GC_namespace::mat_type</a>&lt; TYPE &gt;::resize </td>
+          <td>(</td>
+          <td class="paramtype">std::size_t const</td>          <td class="paramname"><span class="paramname"><em>nr</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t const</td>          <td class="paramname"><span class="paramname"><em>nc</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Resize to <span class="tt">nr</span> x <span class="tt">nc</span>, zero-filling all elements (destructive, as before). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">nr</td><td>Number of rows. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">nc</td><td>Number of columns. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a1786d1616e1130acd6375ffee48b82be" name="a1786d1616e1130acd6375ffee48b82be"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1786d1616e1130acd6375ffee48b82be">&#9670;&#160;</a></span>empty()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename TYPE&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="class_g_c__namespace_1_1mat__type.html">GC_namespace::mat_type</a>&lt; TYPE &gt;::empty </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>True when the matrix holds no elements. </p>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if the matrix is empty. </dd></dl>
+
+</div>
+</div>
+<a id="ab96aa65fe01765265b058dcf51856c0d" name="ab96aa65fe01765265b058dcf51856c0d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab96aa65fe01765265b058dcf51856c0d">&#9670;&#160;</a></span>resize() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename TYPE&gt; </div>
+<div class="memtemplate">
+template&lt;std::integral T1, std::integral T2&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="class_g_c__namespace_1_1mat__type.html">GC_namespace::mat_type</a>&lt; TYPE &gt;::resize </td>
+          <td>(</td>
+          <td class="paramtype">T1 const</td>          <td class="paramname"><span class="paramname"><em>nr</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T2 const</td>          <td class="paramname"><span class="paramname"><em>nc</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Resize to <span class="tt">nr</span> x <span class="tt">nc</span> (any integral types), zero-filling all elements. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">nr</td><td>Number of rows. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">nc</td><td>Number of columns. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a6667b80b1788d17f008883d4d3bdb358" name="a6667b80b1788d17f008883d4d3bdb358"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6667b80b1788d17f008883d4d3bdb358">&#9670;&#160;</a></span>num_rows()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename TYPE&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t <a class="el" href="class_g_c__namespace_1_1mat__type.html">GC_namespace::mat_type</a>&lt; TYPE &gt;::num_rows </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Number of rows. </p>
+<dl class="section return"><dt>Returns</dt><dd>The number of rows. </dd></dl>
+
+</div>
+</div>
+<a id="a188b808e3ae54815946b2b466fb5ca0b" name="a188b808e3ae54815946b2b466fb5ca0b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a188b808e3ae54815946b2b466fb5ca0b">&#9670;&#160;</a></span>num_cols()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename TYPE&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t <a class="el" href="class_g_c__namespace_1_1mat__type.html">GC_namespace::mat_type</a>&lt; TYPE &gt;::num_cols </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Number of columns. </p>
+<dl class="section return"><dt>Returns</dt><dd>The number of columns. </dd></dl>
+
+</div>
+</div>
+<a id="ae06b6b034188aae861df2cf9927de07c" name="ae06b6b034188aae861df2cf9927de07c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae06b6b034188aae861df2cf9927de07c">&#9670;&#160;</a></span>operator()() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename TYPE&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">TYPE const  &amp; <a class="el" href="class_g_c__namespace_1_1mat__type.html">GC_namespace::mat_type</a>&lt; TYPE &gt;::operator() </td>
+          <td>(</td>
+          <td class="paramtype">std::size_t const</td>          <td class="paramname"><span class="paramname"><em>i</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t const</td>          <td class="paramname"><span class="paramname"><em>j</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Bounds-checked element access (throws on out-of-range indices). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">i</td><td>Row index (0-based). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">j</td><td>Column index (0-based). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Reference to the element <span class="tt">(i,j)</span>. </dd></dl>
+
+</div>
+</div>
+<a id="ac95eb04fec85833d6278dedd6d796d13" name="ac95eb04fec85833d6278dedd6d796d13"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac95eb04fec85833d6278dedd6d796d13">&#9670;&#160;</a></span>operator()() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename TYPE&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">TYPE &amp; <a class="el" href="class_g_c__namespace_1_1mat__type.html">GC_namespace::mat_type</a>&lt; TYPE &gt;::operator() </td>
+          <td>(</td>
+          <td class="paramtype">std::size_t const</td>          <td class="paramname"><span class="paramname"><em>i</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t const</td>          <td class="paramname"><span class="paramname"><em>j</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Bounds-checked element access (throws on out-of-range indices). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">i</td><td>Row index (0-based). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">j</td><td>Column index (0-based). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Reference to the element <span class="tt">(i,j)</span>. </dd></dl>
+
+</div>
+</div>
+<a id="abc157e9a31acb8e0d2a1af64ebb382f3" name="abc157e9a31acb8e0d2a1af64ebb382f3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abc157e9a31acb8e0d2a1af64ebb382f3">&#9670;&#160;</a></span>get_column() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename TYPE&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="class_g_c__namespace_1_1mat__type.html">GC_namespace::mat_type</a>&lt; TYPE &gt;::get_column </td>
+          <td>(</td>
+          <td class="paramtype">std::size_t const</td>          <td class="paramname"><span class="paramname"><em>nc</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">vector&lt; TYPE &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>C</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Copy column <span class="tt">nc</span> into vector <span class="tt">C</span> (resized to <span class="tt"><a class="el" href="#a6667b80b1788d17f008883d4d3bdb358" title="Number of rows.">num_rows()</a></span>). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">nc</td><td>Column index (0-based). </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">C</td><td>Vector receiving the column. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a212f4ef80050d25d1dc7a1d184c3122a" name="a212f4ef80050d25d1dc7a1d184c3122a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a212f4ef80050d25d1dc7a1d184c3122a">&#9670;&#160;</a></span>get_column() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename TYPE&gt; </div>
+<div class="memtemplate">
+template&lt;std::integral T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="class_g_c__namespace_1_1mat__type.html">GC_namespace::mat_type</a>&lt; TYPE &gt;::get_column </td>
+          <td>(</td>
+          <td class="paramtype">T const</td>          <td class="paramname"><span class="paramname"><em>nc</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">vector&lt; TYPE &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>C</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Copy column <span class="tt">nc</span> into vector <span class="tt">C</span> (any integral index type). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">nc</td><td>Column index (0-based). </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">C</td><td>Vector receiving the column. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a545065e1f363da9bab1a1c4c2541fdd1" name="a545065e1f363da9bab1a1c4c2541fdd1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a545065e1f363da9bab1a1c4c2541fdd1">&#9670;&#160;</a></span>get_row() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename TYPE&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="class_g_c__namespace_1_1mat__type.html">GC_namespace::mat_type</a>&lt; TYPE &gt;::get_row </td>
+          <td>(</td>
+          <td class="paramtype">std::size_t const</td>          <td class="paramname"><span class="paramname"><em>nr</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">vector&lt; TYPE &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>R</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Copy row <span class="tt">nr</span> into vector <span class="tt">R</span> (resized to <span class="tt"><a class="el" href="#a188b808e3ae54815946b2b466fb5ca0b" title="Number of columns.">num_cols()</a></span>). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">nr</td><td>Row index (0-based). </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">R</td><td>Vector receiving the row. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ac7a9dee6fa3e0f576dfef121eeadc5e9" name="ac7a9dee6fa3e0f576dfef121eeadc5e9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac7a9dee6fa3e0f576dfef121eeadc5e9">&#9670;&#160;</a></span>get_row() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename TYPE&gt; </div>
+<div class="memtemplate">
+template&lt;std::integral T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="class_g_c__namespace_1_1mat__type.html">GC_namespace::mat_type</a>&lt; TYPE &gt;::get_row </td>
+          <td>(</td>
+          <td class="paramtype">T const</td>          <td class="paramname"><span class="paramname"><em>nr</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">vector&lt; TYPE &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>R</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Copy row <span class="tt">nr</span> into vector <span class="tt">R</span> (any integral index type). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">nr</td><td>Row index (0-based). </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">R</td><td>Vector receiving the row. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="af6a631d71c3fbfab806f4b599c4199c3" name="af6a631d71c3fbfab806f4b599c4199c3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af6a631d71c3fbfab806f4b599c4199c3">&#9670;&#160;</a></span>get_column() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename TYPE&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="class_g_c__namespace_1_1mat__type.html">GC_namespace::mat_type</a>&lt; TYPE &gt;::get_column </td>
+          <td>(</td>
+          <td class="paramtype">std::size_t const</td>          <td class="paramname"><span class="paramname"><em>nc</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">TYPE *</td>          <td class="paramname"><span class="paramname"><em>C</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Copy column <span class="tt">nc</span> into buffer <span class="tt">C</span> (must hold <span class="tt"><a class="el" href="#a6667b80b1788d17f008883d4d3bdb358" title="Number of rows.">num_rows()</a></span> elements). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">nc</td><td>Column index (0-based). </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">C</td><td>Buffer receiving the column. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ad6120c422b49039f0717b86d40bb37a2" name="ad6120c422b49039f0717b86d40bb37a2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad6120c422b49039f0717b86d40bb37a2">&#9670;&#160;</a></span>get_row() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename TYPE&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="class_g_c__namespace_1_1mat__type.html">GC_namespace::mat_type</a>&lt; TYPE &gt;::get_row </td>
+          <td>(</td>
+          <td class="paramtype">std::size_t const</td>          <td class="paramname"><span class="paramname"><em>nr</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">TYPE *</td>          <td class="paramname"><span class="paramname"><em>R</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Copy row <span class="tt">nr</span> into buffer <span class="tt">R</span> (must hold <span class="tt"><a class="el" href="#a188b808e3ae54815946b2b466fb5ca0b" title="Number of columns.">num_cols()</a></span> elements). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">nr</td><td>Row index (0-based). </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">R</td><td>Buffer receiving the row. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a712e3e72ee4ecf43374f5ea0cfd1dd43" name="a712e3e72ee4ecf43374f5ea0cfd1dd43"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a712e3e72ee4ecf43374f5ea0cfd1dd43">&#9670;&#160;</a></span>info() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename TYPE&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="class_g_c__namespace_1_1mat__type.html">GC_namespace::mat_type</a>&lt; TYPE &gt;::info </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_g_c__namespace.html#aba86b1e2daf9221d49718c3eedd4c4f4">ostream_type</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>stream</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Print a short description of the matrix to <span class="tt">stream</span>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[out]</td><td class="paramname">stream</td><td>Output stream. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ae713c804755b629195e7cf29ad471ebb" name="ae713c804755b629195e7cf29ad471ebb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae713c804755b629195e7cf29ad471ebb">&#9670;&#160;</a></span>info() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename TYPE&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_g_c__namespace.html#a7250c42d61e9b5d7965be75dda31a692">string_type</a> <a class="el" href="class_g_c__namespace_1_1mat__type.html">GC_namespace::mat_type</a>&lt; TYPE &gt;::info </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return a short description of the matrix as a string. </p>
+<dl class="section return"><dt>Returns</dt><dd>The description (same text as <span class="tt"><a class="el" href="#a712e3e72ee4ecf43374f5ea0cfd1dd43" title="Print a short description of the matrix to stream.">info</a>(<a class="el" href="namespace_g_c__namespace.html#aba86b1e2daf9221d49718c3eedd4c4f4" title="Alias for a character-based output stream.">ostream_type</a>&amp;)</span>). </dd></dl>
+
+</div>
+</div>
+<a id="ab2313cfcf3d10de0eb86c0b37e8ca1e9" name="ab2313cfcf3d10de0eb86c0b37e8ca1e9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab2313cfcf3d10de0eb86c0b37e8ca1e9">&#9670;&#160;</a></span>operator==()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename TYPE&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="class_g_c__namespace_1_1mat__type.html">GC_namespace::mat_type</a>&lt; TYPE &gt;::operator== </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#ab59f1ec2db53142a315015556f522f9a">mat_type</a>&lt; TYPE &gt; const &amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Deep element-wise equality (dimensions and values). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">other</td><td>Matrix to compare with. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if dimensions and all elements are equal. </dd></dl>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following file:<ul>
+<li>/Users/enricobertolazzi/Ricerca/PINS/PINS-submodules/GC/include/GenericContainer/<b>GenericContainer.hh</b></li>
+</ul>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0
+</small></address>
+</div><!-- doc-content -->
+</body>
+</html>
+</div>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

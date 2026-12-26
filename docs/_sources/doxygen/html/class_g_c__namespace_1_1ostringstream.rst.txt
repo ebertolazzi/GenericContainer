@@ -1,0 +1,14 @@
+.. meta::2614ef29f5befa7f0206efe7bfd4bb0b363e3fc5ed808b793e2877b4e7b7672dafdf8e544f55ac515270e2a784dabc25510c6c546e5e116a23a7f3c56f53e1c4
+
+:orphan:
+
+.. title:: GenericContainer: GC_namespace::ostringstream Class Reference
+
+ostringstream Class Reference
+=============================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: class_g_c__namespace_1_1ostringstream.html

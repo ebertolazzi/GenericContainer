@@ -10,8 +10,9 @@ BUILD_DIR    = File.join(PROJECT_ROOT, 'build')
 INSTALL_DIR  = File.join(PROJECT_ROOT, 'lib')
 BIN_DIR      = File.join(PROJECT_ROOT, 'bin')
 ASAN_DIR     = File.join(PROJECT_ROOT, 'build-asan')
-DOXYGEN_DIR  = File.join(PROJECT_ROOT, 'doxygen')
-DOC_HTML_DIR = File.join(DOXYGEN_DIR, 'docs', 'html')
+DOC_DIR      = File.join(PROJECT_ROOT, 'doc_generate')
+DOC_BUILD_DIR = File.join(DOC_DIR, 'build')
+DOC_HTML_DIR = File.join(DOC_BUILD_DIR, 'html')
 DOC_SITE_DIR = File.join(PROJECT_ROOT, 'docs')
 YELLOW       = "\e[33m"
 RESET        = "\e[0m"
@@ -176,30 +177,62 @@ task install: :configure do
 end
 
 # ---------------------------------------------------------------------------
-# Documentation (needs doxygen; graphviz for the diagrams)
+# Documentation (doc_generate/: Doxygen -> doxysphinx -> Sphinx, see
+# doc_generate/README-DOC.md). The tools come from the conda environment
+# `doxygen-doc` (doc_generate/doxygen-doc-env.yml); DOC_CONDA_ENV overrides its
+# name. If doxysphinx is already on PATH (environment active) it is used
+# directly.
 # ---------------------------------------------------------------------------
 
-desc 'Generate the HTML manual with Doxygen into doxygen/docs/html'
+def tool_on_path?(name)
+  ENV.fetch('PATH', '').split(File::PATH_SEPARATOR).any? do |dir|
+    exe = File.join(dir, name)
+    File.file?(exe) && File.executable?(exe)
+  end
+end
+
+def doc_make_command
+  make = ['make', 'html', "BUILD_DIR=#{DOC_BUILD_DIR}"]
+  return make if tool_on_path?('doxysphinx')
+
+  conda = ENV['CONDA_EXE']
+  conda = 'conda' if conda.nil? || conda.empty?
+  env   = ENV.fetch('DOC_CONDA_ENV', 'doxygen-doc')
+  [conda, 'run', '--no-capture-output', '-n', env, *make]
+end
+
+desc 'Build the documentation (Doxygen + doxysphinx + Sphinx) in doc_generate/build/html'
 task :doc do
-  sh_echo('doxygen', 'doxyfile_GC', chdir: DOXYGEN_DIR)
-  puts "Manual: #{File.join(DOC_HTML_DIR, 'index.html')}"
+  abort 'doxygen not found: install it (e.g. brew install doxygen) and retry' unless tool_on_path?('doxygen')
+  sh_echo(*doc_make_command, chdir: DOC_DIR)
+  index = File.join(DOC_HTML_DIR, 'index.html')
+  abort "Sphinx produced no #{index}" unless File.exist?(index)
+  log = File.join(DOC_DIR, 'doxygen_warnings.log')
+  n = File.exist?(log) ? File.readlines(log).count { |l| l.include?('warning:') } : 0
+  puts "doxygen_warnings.log: #{n} warning(s)"
+  puts "Documentation: #{index}"
 end
 
 desc 'Rebuild and run the examples, then refresh the Examples chapter of the manual'
 task doc_examples: :examples do
-  sh_echo('python3', 'update_examples.py', '--bin', BIN_DIR, chdir: DOXYGEN_DIR)
+  sh_echo('python3', 'update_examples.py', '--bin', BIN_DIR, chdir: DOC_DIR)
 end
 
-desc 'Generate the manual and copy it into docs/ (the published site)'
+desc 'Build the documentation and copy it into docs/ (the published site)'
 task doc_install: :doc do
-  FileUtils.rm_rf(DOC_SITE_DIR)
   FileUtils.mkdir_p(DOC_SITE_DIR)
+  # replace the old site, keeping .nojekyll (needed by GitHub Pages)
+  Dir.children(DOC_SITE_DIR).each do |entry|
+    next if entry == '.nojekyll'
+
+    FileUtils.rm_rf(File.join(DOC_SITE_DIR, entry))
+  end
   FileUtils.cp_r(File.join(DOC_HTML_DIR, '.'), DOC_SITE_DIR)
   FileUtils.touch(File.join(DOC_SITE_DIR, '.nojekyll'))
   puts "Site updated: #{DOC_SITE_DIR}"
 end
 
-desc 'Open the generated manual in the default browser'
+desc 'Open the generated documentation in the default browser'
 task :doc_open do
   index = File.join(DOC_HTML_DIR, 'index.html')
   Rake::Task[:doc].invoke unless File.exist?(index)
@@ -211,9 +244,10 @@ task :doc_open do
   sh_echo(opener, index)
 end
 
-desc 'Remove the generated manual in doxygen/docs (docs/ is left alone)'
+desc 'Remove the generated documentation in doc_generate/ (docs/ is left alone)'
 task :doc_clean do
-  FileUtils.rm_rf(File.join(DOXYGEN_DIR, 'docs'))
+  %w[build doxygen].each { |d| FileUtils.rm_rf(File.join(DOC_DIR, d)) }
+  FileUtils.rm_f(File.join(DOC_DIR, 'doxygen_warnings.log'))
 end
 
 desc 'Build source/binary packages with CPack'
